@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from datetime import date
 
-from . import download, macro, sgs, stage
+from . import download, groups, macro, sgs, stage
 from .config import Settings
 from .db import connect, rule_variables, run_sql
 
@@ -76,6 +76,7 @@ def build(settings: Settings, download_data: bool = True, log=print):
     log("Analysis")
     for step in ANALYSIS_STEPS:
         run_sql(con, settings, step, **rule_variables(settings))
+    groups.record_check(con, settings, log=log)
     log(f"Built in {time.time() - started:.0f} s")
     return con, zips, sgs_rows
 

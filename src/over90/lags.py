@@ -4,7 +4,7 @@ The comparison uses 12-month changes, never levels: two series that both drift u
 years correlate in levels without any link between them. For each lag k from 0 to the maximum,
 the 12-month change of the rate in month t is paired with the 12-month change of the macro series
 in month t minus k. The lag with the largest absolute correlation is reported with a percentile
-interval from a moving block bootstrap (12-month changes of neighbouring months overlap, so months
+interval from a circular block bootstrap (12-month changes of neighbouring months overlap, so months
 are resampled in blocks) and with the number of months used.
 
 Twelve-month changes of the rate that cross the accounting change of January 2025 compare months
@@ -129,7 +129,8 @@ def surrogate_p(rate_change: dict[date, float], macro_change: dict[date, float],
 
     The macro change series is shifted in a circle by every offset of at least `min_shift` months
     (each shift keeps its autocorrelation but breaks its timing with the rate), and the whole lag
-    search is repeated. p is the share of shifts whose largest |r| reaches the observed one.
+    search is repeated. p is the share of shifts whose largest |r| reaches the observed one;
+    `hits` is how many shifts did.
     """
     keys = sorted(macro_change)
     values = [macro_change[k] for k in keys]
@@ -145,7 +146,8 @@ def surrogate_p(rate_change: dict[date, float], macro_change: dict[date, float],
         total += 1
         if abs(top["r"]) >= abs(observed) - 1e-12:
             hits += 1
-    return {"p_value": (hits + 1) / (total + 1) if total else None, "shifts": total, "min_shift": min_shift}
+    return {"p_value": (hits + 1) / (total + 1) if total else None, "shifts": total, "hits": hits if total else None,
+            "min_shift": min_shift}
 
 
 def window_months(first: date, last: date) -> list[date]:
@@ -164,22 +166,47 @@ def analyse(rate: dict[date, float], macro: dict[date, float], first: date, last
     the last month used. `excluded(t)` leaves out single months. With `fixed_lag`, the result is read
     at that lag instead of the best one (used to check a window at the main lag).
     """
-    rate_change = {t: v for t, v in yoy(rate).items() if not excluded(t)}
-    macro_change = yoy(macro)
-    months = window_months(shift(first, -12), last)
-    rows = panel(rate_change, macro_change, months, max_lag)
-    prof = profile(rows, max_lag)
+    rate_change, macro_change, months, rows, prof = _search(rate, macro, first, last, excluded, max_lag)
     top = best(prof) if fixed_lag is None else (prof[fixed_lag] if prof[fixed_lag]["r"] is not None else None)
     if top is None:
         return {"profile": prof, "best_lag": None, "r": None, "n_months": 0, "strength": "none"}
     ci = bootstrap(rows, max_lag, top["lag"], reps, block, seed, level)
     null = surrogate_p({t: v for t, v in rate_change.items() if t in set(months)}, macro_change, months, max_lag, top["r"])
-    used = [m for (y, x), m in zip(rows, months) if y is not None and x[top["lag"]] is not None]
+    used = _used(rows, months, top["lag"])
     return {
         "profile": prof,
         "best_lag": top["lag"], "r": top["r"], "n_months": top["n"],
         "first_month": used[0] if used else None, "last_month": used[-1] if used else None,
-        "ci": ci, "p_value": null["p_value"], "shifts": null["shifts"],
+        "ci": ci, "p_value": null["p_value"], "shifts": null["shifts"], "n_as_strong": null["hits"],
         "direction": "same" if top["r"] > 0 else "opposite",
         "strength": strength(top["r"], ci["low"], ci["high"], null["p_value"]),
     }
+
+
+def _search(rate, macro, first, last, excluded, max_lag):
+    rate_change = {t: v for t, v in yoy(rate).items() if not excluded(t)}
+    macro_change = yoy(macro)
+    months = window_months(shift(first, -12), last)
+    rows = panel(rate_change, macro_change, months, max_lag)
+    return rate_change, macro_change, months, rows, profile(rows, max_lag)
+
+
+def _used(rows, months, lag):
+    return [m for (y, x), m in zip(rows, months) if y is not None and x[lag] is not None]
+
+
+def search_only(rate: dict[date, float], macro: dict[date, float], first: date, last: date, excluded,
+                max_lag: int, main_lag: int | None = None) -> dict:
+    """The lag search alone, without the bootstrap or the test against chance (for a sensitivity cut).
+
+    Returns the best lag, its r and months used, and the r at `main_lag` when given.
+    """
+    _, _, months, rows, prof = _search(rate, macro, first, last, excluded, max_lag)
+    top = best(prof)
+    at_main = prof[main_lag]["r"] if main_lag is not None and 0 <= main_lag <= max_lag else None
+    if top is None:
+        return {"best_lag": None, "r": None, "n_months": 0, "r_at_main_lag": at_main}
+    used = _used(rows, months, top["lag"])
+    return {"best_lag": top["lag"], "r": top["r"], "n_months": top["n"],
+            "first_month": used[0] if used else None, "last_month": used[-1] if used else None,
+            "r_at_main_lag": at_main}

@@ -63,6 +63,12 @@ class Settings:
     reclass_min_amount: float = 1e9
     reclass_min_share: float = 0.20
     reclass_series_share: float = 0.05
+    # Modality groups, the same on every screen: per client type, the `modality_named_groups`
+    # largest modalities by portfolio in the last month, leaving out the SCR catch-all "Outros
+    # créditos" (`modality_other_id`), then one group `modality_rest_id` with everything else.
+    modality_named_groups: int = 4
+    modality_other_id: str = "outros"
+    modality_rest_id: str = "outras"
     # Site and validation.
     site_months: int = 36
     sgs_range_alert_pp: float = 0.3
@@ -89,6 +95,9 @@ class Settings:
     # Periods and events (data/periods.csv, data/events.csv). Tests use their own.
     periods_file: Path | None = None
     events_file: Path | None = None
+    # Id of the period that is the base of the index (= 100) and of each state's rate before the
+    # pandemic. Looked up by id, so a period added before it in data/periods.csv cannot take its place.
+    base_period_id: str = "pre_pandemic"
 
     @property
     def out(self) -> Path:

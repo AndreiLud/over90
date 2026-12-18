@@ -26,6 +26,7 @@ def fixture_settings(work: Path) -> Settings:
         fixture_macro=FIXTURES / "macro_fixture.json",
         periods_file=FIXTURES / "periods_fixture.csv",
         events_file=FIXTURES / "events_fixture.csv",
+        base_period_id="before",
         macro_start=date(2019, 1, 1),
         lag_max=6,
         lag_reps=200,

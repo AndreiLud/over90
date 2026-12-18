@@ -14,7 +14,9 @@ different levels can be compared on one scale.
 from __future__ import annotations
 
 import csv
+import statistics
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 
 from . import backtest_ci
 from .config import Settings
@@ -159,10 +161,7 @@ def backtest_by_period(con, periods: list[dict], start: date, end: date) -> list
     Signals after the main window have outcomes under the accounting rules of 2025, so they stay out,
     as in the main test.
     """
-    months = [dict(zip(("signal_month", "n_eligible", "n_worsened", "n_rule", "n_rule_hits", "n_baseline_hits",
-                        "n_leading", "n_leading_hits"), r))
-              for r in con.execute("SELECT * FROM q6_months WHERE signal_month BETWEEN ? AND ? ORDER BY signal_month",
-                                   [start, end]).fetchall()]
+    months = backtest_ci.months(con, start, end)
     out = []
     for p in periods:
         rows = [m for m in months if p["start"] <= m["signal_month"] <= p["end"]]
@@ -172,6 +171,93 @@ def backtest_by_period(con, periods: list[dict], start: date, end: date) -> list
         out.append({"period": p["id"], "months": len(rows), "first": rows[0]["signal_month"],
                     "last": rows[-1]["signal_month"], "ci": ci})
     return out
+
+
+def pre_rule_max(con, break_month: date) -> dict:
+    """For the country and each client type: the highest monthly rate before the accounting change."""
+    out = {}
+    for grp, month, rate in con.execute("""
+            SELECT grp, arg_max(month, rate), max(rate) FROM q1_national WHERE month < ? GROUP BY grp""",
+            [break_month]).fetchall():
+        out[grp.lower()] = {"rate": rate, "month": month}
+    return out
+
+
+def record_1590(con) -> dict:
+    """For the country and each client type: the highest 15 to 90 day ratio of the series, its month,
+    and whether the last month is that high."""
+    out = {}
+    for grp in ("Total", "PF", "PJ"):
+        rows = con.execute("SELECT month, rate_1590 FROM q1_national WHERE grp = ? AND rate_1590 IS NOT NULL ORDER BY month",
+                           [grp]).fetchall()
+        if not rows:
+            continue
+        month, rate = max(rows, key=lambda r: (r[1], r[0]))
+        out[grp.lower()] = {"rate": rate, "month": month, "is_series_high": month == rows[-1][0]}
+    return out
+
+
+def typical_share(history: list[dict]) -> dict:
+    """Median monthly share of the eligible cuts on the list, without the months whose 12-month change
+    crosses the accounting change (as for the peak)."""
+    shares = [h["share"] for h in history if not h.get("cross_rule") and h["share"] is not None]
+    return {"typical_share": statistics.median(shares) if shares else None, "typical_n_months": len(shares)}
+
+
+def above_as_shown(index: float) -> bool:
+    """True when an index (base = 100) reads above 1,0 in times with one decimal, as the screens show it:
+    the value as written to the JSON (4 decimals) over 100, rounded half away from zero. 101.03 reads 1,0
+    and is not above; 105 reads 1,1 (render.num and lib.js fmt round the same way)."""
+    shown = Decimal(repr(round(float(index), 4) / 100)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return shown > 1
+
+
+def group_facts(rates: list[dict], index: list[dict], periods: list[dict], last: date,
+                order: dict[str, list[str]], rest_id: str, base_id: str | None = None) -> dict:
+    """Period numbers by modality group (every group, the rest group included).
+
+    * movers_by_group: for each client type, the change of every group from the first period to the
+      last, the group that rose the most and the one that rose the least (or fell), among all groups
+      (`worst`, `best`) and among the named groups only (`worst_named`, `best_named`).
+    * index_by_group: the index of every group in the last month (rate in the base period = 100), sorted
+      from the highest, the id of the base period, and per client type the count above 100 and the count
+      that reads above 1,0x with one decimal (n_above_shown).
+    """
+    by = {}
+    for r in rates:
+        by.setdefault((r["client"], r["group"]), {})[r["period"]] = r["rate"]
+    first, final = periods[0]["id"], periods[-1]["id"]
+    last_index = {(r["client"], r["group"]): (r["index"], r["rate"]) for r in index if r["month"] == last}
+    movers, idx_rows, by_client = {}, [], {}
+    for client in ("PF", "PJ"):
+        items = []
+        for g in order.get(client, []):
+            vals = by.get((client, g), {})
+            if first in vals and final in vals and vals[first] is not None and vals[final] is not None:
+                items.append({"group": g, "first": vals[first], "last": vals[final], "change_pp": vals[final] - vals[first],
+                              "ratio": vals[final] / vals[first] if vals[first] else None})
+        ranked = sorted(items, key=lambda x: x["change_pp"], reverse=True)
+        named = [x for x in ranked if x["group"] != rest_id]
+        movers[client.lower()] = {
+            "groups": items, "worst": ranked[0] if ranked else None, "best": ranked[-1] if ranked else None,
+            "worst_named": named[0] if named else None, "best_named": named[-1] if named else None,
+            "n_worse": sum(1 for x in items if x["change_pp"] > 0), "n": len(items)}
+        rows = [{"client": client, "group": g, "index": last_index[(client, g)][0], "rate": last_index[(client, g)][1]}
+                for g in order.get(client, []) if (client, g) in last_index]
+        idx_rows += rows
+        ranked_idx = sorted(rows, key=lambda x: x["index"], reverse=True)
+        named_idx = [x for x in ranked_idx if x["group"] != rest_id]
+        by_client[client] = {"n_above_100": sum(1 for x in rows if x["index"] > 100),
+                             "n_above_shown": sum(1 for x in rows if above_as_shown(x["index"])), "n_groups": len(rows),
+                             "top": ranked_idx[0] if ranked_idx else None, "top_named": named_idx[0] if named_idx else None}
+    idx_rows.sort(key=lambda x: x["index"], reverse=True)
+    return {
+        "movers_by_group": movers,
+        "index_by_group": {"month": last, "base_period_id": base_id, "groups": idx_rows,
+                           "n_above_100": sum(1 for x in idx_rows if x["index"] > 100),
+                           "n_above_shown": sum(1 for x in idx_rows if above_as_shown(x["index"])), "n_groups": len(idx_rows),
+                           "by_client": by_client},
+    }
 
 
 def record_since(con) -> dict:
@@ -184,6 +270,29 @@ def record_since(con) -> dict:
         out[grp.lower()] = {"is_series_high": not higher, "higher_last": max(higher) if higher else None,
                             "series_start": rows[0][0]}
     return out
+
+
+BT_ESTIMATES = ("base_rate", "precision_rule", "precision_baseline", "precision_leading", "rule_minus_base",
+                "leading_minus_base", "draw_rule", "draw_baseline", "draw_leading", "rule_minus_draw",
+                "baseline_minus_draw", "leading_minus_draw")
+
+
+def backtest_period_item(b: dict) -> dict:
+    """One period of the backtest: the estimates at the top level (the old keys and the same-month draw of
+    each criterion with its difference) and the bootstrap of the period under `ci`.
+
+    A period with no more signal months than the block length has a single block to resample, so every
+    replication repeats the period and the interval would only repeat the estimate: its `low` and `high`
+    are left empty (`ci.resampled` false)."""
+    ci = b["ci"]
+    m = ci["metrics"]
+    resampled = b["months"] > ci["block_months"]
+    return ({"period": b["period"], "months": b["months"], "first": b["first"], "last": b["last"]}
+            | {k: m[k]["estimate"] for k in BT_ESTIMATES}
+            | {"ci": {"level": ci["level"], "block_months": ci["block_months"], "replications": ci["replications"],
+                      "resampled": resampled,
+                      "metrics": {k: {"estimate": v["estimate"], "low": v["low"] if resampled else None,
+                                      "high": v["high"] if resampled else None} for k, v in m.items()}}})
 
 
 def build_facts(periods: list[dict], rates: list[dict], index: list[dict], history: list[dict],
@@ -214,13 +323,10 @@ def build_facts(periods: list[dict], rates: list[dict], index: list[dict], histo
     groups_idx.sort(key=lambda x: x["index"], reverse=True)
     comparable = [h for h in history if not h.get("cross_rule")]
     peak = max(comparable, key=lambda h: h["share"] or 0) if comparable else None
-    bt = []
-    for b in bt_periods:
-        m = b["ci"]["metrics"]
-        bt.append({"period": b["period"], "months": b["months"], "first": b["first"], "last": b["last"],
-                   "base_rate": m["base_rate"]["estimate"], "precision_rule": m["precision_rule"]["estimate"],
-                   "precision_leading": m["precision_leading"]["estimate"],
-                   "rule_minus_base": m["rule_minus_base"]["estimate"], "leading_minus_base": m["leading_minus_base"]["estimate"]})
+    # The lowest share after the peak (comparable months only, the first one on a tie).
+    after = [h for h in comparable if peak and h["month"] > peak["month"] and h["share"] is not None]
+    low = min(after, key=lambda h: h["share"]) if after else None
+    bt = [backtest_period_item(b) for b in bt_periods]
     return {
         "list": plist, "first": first, "last": final,
         "change_pf_pp": plist[-1]["pf"] - plist[0]["pf"], "change_pj_pp": plist[-1]["pj"] - plist[0]["pj"],
@@ -233,7 +339,8 @@ def build_facts(periods: list[dict], rates: list[dict], index: list[dict], histo
         "watch_list_history": None if not history else {
             "first_month": history[0]["month"], "peak_month": peak["month"], "peak_share": peak["share"],
             "peak_flagged": peak["flagged"], "peak_eligible": peak["eligible"],
-            "last_share": history[-1]["share"], "last_flagged": history[-1]["flagged"]},
+            "low_month": low["month"] if low else None, "low_share": low["share"] if low else None,
+            "last_share": history[-1]["share"], "last_flagged": history[-1]["flagged"]} | typical_share(history),
         "backtest_by_period": bt,
     }
 
