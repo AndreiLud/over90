@@ -1,0 +1,43 @@
+{
+  "title": "{group} das {client_lc}: {times} {times_word} o nível de antes da pandemia",
+  "times_one": "vez",
+  "times_many": "vezes",
+  "group_other": "Outros tipos de crédito",
+  "support": {
+    "some": "{n_above} dos {n_groups} tipos de crédito das {client_lc} estão acima da própria média de antes da pandemia, a linha de {one}.",
+    "one": "{n_above} dos {n_groups} tipos de crédito das {client_lc} está acima da própria média de antes da pandemia, a linha de {one}.",
+    "all": "Os {n_groups} tipos de crédito das {client_lc} estão acima da própria média de antes da pandemia, a linha de {one}.",
+    "none": "Nenhum dos {n_groups} tipos de crédito das {client_lc} está acima da própria média de antes da pandemia, a linha de {one}."
+  },
+  "caption": "Taxa de cada mês dividida pela média do próprio tipo de crédito de {base_start} a {base_end}, de {start} a {end}. Mesmo eixo, de {zero} a {top}, em todos os quadros; o quadro em destaque é maior.",
+  "x": "{v}x",
+  "ref_label": "{one}: antes da pandemia",
+  "ref_short": "{one}: antes",
+  "all_label": "todos os tipos",
+  "all_label_short": "total",
+  "all_short": "Todos os tipos",
+  "all_table_short": "Total",
+  "end_rates": "{rate} hoje, {base} antes",
+  "end_one": "{x} ({rates})",
+  "ma_label": "média de 12 meses",
+  "ro_value": "{times} {times_word} o nível de antes",
+  "ro_note": "{rate} contra {base} antes da pandemia ({diff})",
+  "ro_ma": "média de 12 meses: {times} {times_word}",
+  "chart_label": "Inadimplência de cada tipo de crédito das {client_lc}, de {start} a {end}, em vezes a média de antes da pandemia. Em destaque, {group}.",
+  "keys": "Use as setas para a esquerda e para a direita para ler cada mês, e para cima e para baixo para trocar de quadro.",
+  "table_caption": "{client} em {month}. Taxas em %; a média de antes da pandemia vai de {base_start} a {base_end}; a diferença entre as duas taxas está em pontos.",
+  "col_group": "Tipo de crédito",
+  "col_times": "Vezes a média",
+  "col_rate": "Taxa em {month}",
+  "col_base": "Média de antes",
+  "col_diff": "Diferença",
+  "how_to_read": [
+    "Cada quadro é um tipo de crédito do tipo de cliente escolhido. A linha mostra a inadimplência de cada mês dividida pela média do próprio tipo de crédito antes da pandemia, de {base_start} a {base_end}. Em {one}, ele está como antes; em {two}, no dobro; abaixo de {one}, melhor que antes.",
+    "Todos os quadros vão de {zero} a {top}; compare pelas marcas de {one} e {top}, porque o quadro em destaque é maior. Em vermelho, o tipo de crédito mais acima do próprio nível de antes; a linha cinza clara, igual em todos os quadros, é o total do tipo de cliente.",
+    "Vezes não mostram o tamanho da taxa: uma taxa pequena dobra com pouco. Por isso o rótulo no fim da linha vermelha traz também a taxa de hoje, de {month_short}, e a de antes da pandemia, e a linha abaixo do gráfico traz as duas taxas de qualquer mês.",
+    "A taxa é o saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira. Os tipos de crédito são os mesmos do resto do site: os {n_named} maiores de cada tipo de cliente pela carteira em {month_short} e Outras, com todo o resto.",
+    "A faixa hachurada sob o quadro em destaque marca a regra contábil nova, em vigor desde {break_month}: ela mantém os atrasos mais tempo na carteira e eleva a taxa medida.",
+    "Suavizar a curva troca cada mês pela média dos 12 meses até ele. A média não mistura meses de antes e de depois de {break_month}, por isso a linha suavizada recomeça em {restart}.",
+    "Passe o mouse para ver qualquer mês de qualquer quadro; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico. As setas para cima e para baixo trocam de quadro."
+  ]
+}

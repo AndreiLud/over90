@@ -1,0 +1,17 @@
+/* Screen periodos: only what is particular to this screen; tokens and k- classes come from styles/base.css.
+   The slope chart (site/js/charts/periods.js) uses the kit's SVG classes; here the header of the column
+   being read, and the table with the months under each period name. */
+#periodos .k-svg [data-k="head"].is-on { fill: var(--ink); }
+/* Table: the months of each period under its name, so four columns fit a 360 px phone. */
+#periodos .k-table tbody th { white-space: normal; }
+#periodos .pd-sub { display: block; color: var(--ink-2); }
+#periodos .pd-nw { white-space: nowrap; }
+@media (max-width: 599px) {
+  #periodos .pd-sep { display: none; }
+  #periodos .pd-months { display: block; }
+}
+/* Readout on a phone: the three rates of a column are short and carry no note, so they share rows (as on
+   desktop) instead of one line each; the line under the chart stays short. */
+@media (max-width: 599px) {
+  #periodos .k-readout .k-ro-rows { flex-direction: row; column-gap: 16px; }
+}

@@ -1,0 +1,51 @@
+{
+  "title": {
+    "record": "Delinquency is at its highest level since {start_year}",
+    "since": "Delinquency is at its highest level since {higher_short}",
+    "up": "Delinquency rose to {rate} in 12 months",
+    "down": "Delinquency fell to {rate} in 12 months",
+    "steady": "Delinquency held at {rate}, the same level as 12 months earlier"
+  },
+  "hero_label": "Of every R$\u00a01,000 lent, {per_1000} is in loans with an instalment more than 90 days late.",
+  "hero_delta": "{move}, from {prev_rate} in {prev_month_short} to {rate} in {month_short}.",
+  "in_12": "in 12 months",
+  "support": "Part of the rise since {break_month} comes from a new accounting rule.",
+  "caption": "Balance with an instalment more than 90 days late, as % of the portfolio, from {start} to {end}.",
+  "note_1590": "The share 15 to 90 days late, untouched by the rule, {change}.",
+  "ref": "pre-pandemic average: {rate}",
+  "macro_title": "Policy rate and unemployment, in %",
+  "selic": "Selic",
+  "unemployment": "Unemployment",
+  "ma_gap": "average starts again in {restart} (new rule)",
+  "event_foot": "Event: {events}",
+  "chart_label": "Delinquency from {start} to {end}: Brazil in red, individuals and businesses in grey, the pre-pandemic average dashed, the periods and the marked events; below, in a separate panel with its own scale, the policy rate (Selic) in steps and unemployment.",
+  "table_caption": "In %, from the latest month to the earliest.",
+  "table_cols": {
+    "month": "Month",
+    "total": "Brazil",
+    "pf": "Individuals",
+    "pj": "Businesses",
+    "selic": "Selic",
+    "unemployment": "Unemployment"
+  },
+  "read": {
+    "lines": "The red line is Brazil, individuals and businesses together; the grey ones show each of the two on its own. The dashed line marks the pre-pandemic average, {pre_rate}.",
+    "strip": "Below, in a separate panel with its own scale and the same time line, the Selic (the policy interest rate, set by the Copom) in steps and unemployment (the IBGE unemployment rate).",
+    "ruler": "The band under the years shows the site's periods; the hatching marks the months since {break_month}, when the new accounting rule took effect. The dots on the red line mark events.",
+    "smooth": "Smoothing the curve replaces each month with the average of the 12 months up to it: the month to month swings go away and the trend is easier to see. The average does not mix months from before and after {break_month}, so the smoothed line starts again in {restart}.",
+    "touch": "Hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart."
+  },
+  "rule": {
+    "button": "See the amounts and the rule",
+    "amounts": "In {month_short}, {delinquent} had an instalment more than 90 days late, in a portfolio of {portfolio}: {rate}.",
+    "what": "Since {break_month}, a new accounting rule keeps late loans longer on the books, which raises the measured rate.",
+    "two_numbers": "The Banco Central associates about {h1_share} of the rise in the first half of {break_year} with the rule, and {dec_share} of the rise from {dec_from} to {dec_to}. Both numbers measure the same effect over different periods: over the longer one, other reasons for the rise weigh more.",
+    "jump": "From {dec} to {jan} the rate {move}, as at the turn of the year when the rule began ({pp_break}); before the rule no turn of the year had passed {pp_max}.",
+    "before": "Before the rule, the series high had been {pre_max}, in {pre_max_month}. Because the rule raises the measured rate, the comparison with {rate} in {month_short} is not exact.",
+    "pf_1590_now": "The rule does not change the share 15 to 90 days late; for individuals, that share is at its series high.",
+    "pf_1590_peak": "The rule does not change the share 15 to 90 days late; for individuals, its series high was {pf_rate}, in {pf_month}.",
+    "sources": "Banco Central estimates:",
+    "source_h1": "first half of {break_year}",
+    "source_dec": "{dec_from} to {dec_to}"
+  }
+}

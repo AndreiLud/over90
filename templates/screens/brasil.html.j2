@@ -1,0 +1,26 @@
+{% import "macros.html.j2" as m with context %}
+{#- Opening (chapter 1): the big number and its 12-month change, then the long curve with the smoothing switch
+    under it. The delta links "ponto", the support "regra contábil nova" and the note "atraso de 15 a 90 dias" to
+    the glossary (screens/brasil.py, render.link_term). -#}
+{% call m.hero(s.title, s.number, s.label, delta=s.delta, support=s.support) %}
+{{ m.figure('long', caption=s.caption, note=s.note, note_attrs={'data-note': '1590'}, readout=true, size='hero',
+            below=m.check('long', L.common.ma)) }}
+{% call(item) m.details(['ler', 'tabela', {'id': 'regra', 'label': L.brasil.rule.button, 'wide': false}, 'fonte']) %}
+{% if item == 'ler' %}
+{% for p in s.how_to_read %}
+<p>{{ p }}</p>
+{% endfor %}
+{% elif item == 'tabela' %}
+{{ m.table('long', caption=s.table_caption) }}
+{% elif item == 'regra' %}
+{% for p in s.rule %}
+<p>{{ p }}</p>
+{% endfor %}
+{% if s.rule_links %}
+<p class="k-src">{{ L.brasil.rule.sources }} {% for a in s.rule_links %}<a href="{{ a.href }}">{{ a.text }}</a>{{ '; ' if not loop.last }}{% endfor %}.</p>
+{% endif %}
+{% elif item == 'fonte' %}
+{{ m.source_panel(L.common.macro_source) }}
+{% endif %}
+{% endcall %}
+{% endcall %}

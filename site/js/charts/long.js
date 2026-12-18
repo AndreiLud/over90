@@ -1,146 +1,474 @@
-// Screen 1: the whole history of the rate (country, individuals, businesses) with the periods,
-// up to five events and a thin strip with the Selic target and unemployment on the same time axis.
-import { S, fmt, COLORS, load, tip, table, onResize, ready, hoverable, monthDate, monthKey, movingAverage,
-  periodBands, eventMarks, eventsIn, periodLabel, eventLabel } from "../lib.js";
+// Screen 1 (brasil): the whole series of the national rate in red, individuals and businesses in grey, the
+// pre-pandemic average (dashed), up to three labelled events on the red line and, after a clear gap, a
+// separate panel with its own one-line title: the Selic target (a stepped line) and unemployment (a solid
+// line), both in grey, on the same time axis; then the years and the period ruler. On a phone the main panel
+// keeps its own year ticks, so the first window shows years even when the panel below is under the fold.
+// A switch under the chart smooths the lines with a 12-month average that never mixes months of the old and
+// the new accounting rule. Every number comes from site/data; every word from S.brasil and S.common.
+import { S, fmt, fill, el, load, fontsReady, textWidth, mi, yearAxis, yGrid, periodRuler, periodNameAt,
+  pointLabel, chartReadout, dataTable, COLORS, NARROW, ready, onResize } from "../lib.js";
 
-export async function render(el, d3) {
-  const [hist, per, facts] = await Promise.all([load("history.json"), load("periods.json"), load("facts.json")]);
-  const record = facts.national.total.record && facts.national.total.record.is_series_high;
-  const toggle = document.querySelector('[data-ma="long"]');
-  let smooth = false;
-  const groups = [
-    { key: "Total", name: S.brasil.series_total, color: COLORS.Total, width: 2.5 },
-    { key: "PF", name: S.common.pf, color: COLORS.PF, width: 1.75 },
-    { key: "PJ", name: S.common.pj, color: COLORS.PJ, width: 1.75 },
+// Events labelled on the line, most important first (ids of periods.json events, all marked highlight).
+// The other highlighted events are read on a tap, in the readout line. When the labels cannot all be placed,
+// the least important go, and the same ones go in both languages.
+const LABELLED = ["reg_cmn4966_contabil", "auxilio_pagamentos_2020", "novo_desenrola_mp1355"];
+const LH = 17;                // line height of the labels
+const ASC = 11, DESC = 4;     // text box above and below the baseline at 14 px
+const LANGS = ["pt", "en"];
+
+// Lane modes, one row first (up to three lines a label), then two rows: [most lines of a label, rows].
+const MODES = [[1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [3, 2]];
+
+/**
+ * Event labels in a lane over the chart, each with a leader down to its dot. Each label has up to three
+ * forms (one, two or three lines); the modes are tried one row first, and in each mode the placement with
+ * the fewest lines, the fewest rows and the most labels on their natural side wins. A leader never crosses
+ * another label, and labels in different rows never sit over each other (stacked, two labels read as one).
+ * When nothing fits, the last (least important) label is dropped.
+ * items: [{ x, forms: [{ lines: [text], w }] }] in priority order.
+ * Returns { rowH, rows, placed: [{ item, form, row, a, b, anchor }] }.
+ */
+function laneLayout(items, W) {
+  for (let k = items.length; k > 0; k--) {
+    const set = items.slice(0, k);
+    for (const [maxLines, rows] of MODES) {
+      const per = maxLines * 2 * rows;
+      let best = null;
+      const combos = per ** set.length;
+      for (let c = 0; c < combos; c++) {
+        let code = c, score = 0, ok = true;
+        const placed = set.map((item) => {
+          const choice = code % per; code = Math.floor(code / per);
+          const f = choice % maxLines, rest = Math.floor(choice / maxLines);
+          const anchor = rest % 2 ? "end" : "start", row = Math.floor(rest / 2);
+          const form = item.forms[Math.min(f, item.forms.length - 1)];
+          const a = anchor === "start" ? item.x - 3 : item.x + 3 - form.w;
+          return { item, form, f, row, a, b: a + form.w, anchor };
+        });
+        for (const p of placed) {
+          if (p.a < 0 || p.b > W) ok = false;
+          score += p.f * 3 + p.row * 10 + (p.anchor === (p.item.x < W / 2 ? "start" : "end") ? 0 : 1);
+        }
+        for (let i = 0; ok && i < placed.length; i++) for (let j = 0; ok && j < placed.length; j++) {
+          if (i === j) continue;
+          const p = placed[i], q = placed[j];
+          if (i < j && !(p.b + (p.row === q.row ? 12 : 4) <= q.a || q.b + (p.row === q.row ? 12 : 4) <= p.a)) ok = false;
+          // The leader of p runs down through every row under it.
+          if (q.row > p.row && p.item.x >= q.a - 6 && p.item.x <= q.b + 6) ok = false;
+        }
+        if (ok && (!best || score < best.score)) best = { score, placed };
+      }
+      if (best) {
+        const used = Math.max(...best.placed.map((p) => p.form.lines.length));
+        return { rowH: used * LH, rows: 1 + Math.max(...best.placed.map((p) => p.row)), placed: best.placed };
+      }
+    }
+  }
+  return { rowH: LH, rows: 0, placed: [] };
+}
+
+export async function render(el0, d3) {
+  const [hist, per, facts] = await Promise.all(["history.json", "periods.json", "facts.json"].map(load));
+  await fontsReady();
+  const B = S.brasil;
+  const figure = el0.closest("figure");
+  const readout = figure.querySelector('[data-readout-for="long"]');
+  const toggle = figure.querySelector('[data-ma="long"]');
+  const tableBox = el0.closest("section").querySelector('[data-table-for="long"]');
+
+  /* ---------- data ---------- */
+  const months = hist.national.Total.map((r) => mi(r[0]));
+  const i0 = months[0], i1 = months.at(-1), n = months.length;
+  const brk = mi(facts.accounting_change.month);
+  const raw = Object.fromEntries(["Total", "PF", "PJ"].map((g) => [g, hist.national[g].map((r) => r[1])]));
+  // 12-month average inside each accounting regime: a window that crosses the rule month has no value.
+  const average = (vals) => vals.map((_, j) => {
+    if (j < 11 || (months[j] >= brk && months[j - 11] < brk)) return null;
+    const win = vals.slice(j - 11, j + 1);
+    return win.some((v) => v == null) ? null : d3.mean(win);
+  });
+  const smooth = Object.fromEntries(Object.entries(raw).map(([g, v]) => [g, average(v)]));
+  const SERIES = [
+    { key: "PF", name: S.common.pf },
+    { key: "Total", name: S.common.series_total, hi: true },
+    { key: "PJ", name: S.common.pj },
   ];
-  const months = hist.national.Total.map((r) => r[0]);
-  const rateOf = (key) => {
-    const raw = hist.national[key].map((r) => r[1]);
-    return smooth ? movingAverage(raw, 12) : raw;
-  };
-  const macro = {
-    selic: new Map(hist.macro.selic.map(([m, v]) => [m, v])),
-    unemployment: new Map(hist.macro.unemployment.map(([m, v]) => [m, v])),
-  };
-  const periodOf = (key) => per.periods.find((p) => p.start <= key && key <= p.end);
+  const macroOf = (list) => new Map(list.map(([k, v]) => [mi(k), v]));
+  const selic = macroOf(hist.macro.selic), unemp = macroOf(hist.macro.unemployment);
+  const base = facts.periods.list.find((p) => p.id === "pre_pandemic") || facts.periods.list[0];
+  const events = per.events
+    .map((e) => ({ ...e, i: mi(e.start_date.slice(0, 7)), name: S.lang === "pt" ? e.label_pt : e.label_en,
+      names: { pt: e.label_pt, en: e.label_en } }))
+    .filter((e) => e.highlight && e.i >= i0 && e.i <= i1);
+  const labelled = LABELLED.map((id) => events.find((e) => e.event_id === id)).filter(Boolean);
+  const eventsAt = (i) => events.filter((e) => e.i === i);
+  // First month of the smoothed lines after the rule (the average starts again 11 months after it).
+  const restart = months.find((i) => i >= brk && smooth.Total[i - i0] != null);
 
-  function draw() {
-    tip.hideWithin(el);
-    const W = el.clientWidth;
-    const narrow = W < 560;
-    const m = { t: 8, r: narrow ? 120 : 128, b: 22, l: 34 };
-    const H = narrow ? 300 : 360;
-    const SH = 74;
-    const totalH = H + 18 + SH + 24;
-    const x = d3.scaleTime().domain([monthDate(months[0]), monthDate(months.at(-1))]).range([m.l, W - m.r]);
-    const series = groups.map((g) => ({ ...g, values: rateOf(g.key) }));
-    const maxV = d3.max(series, (s) => d3.max(s.values, (v) => v ?? 0));
-    const y = d3.scaleLinear().domain([0, maxV * 1.08]).nice(4).range([H - m.b, m.t + 72]);
-    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${totalH}`).attr("role", "img").attr("aria-label", S.brasil.chart_label);
-    const back = svg.append("g");
-    periodBands(back, x, m.t, H - m.b, per.periods);
-    periodBands(back, x, H + 18, H + 18 + SH, per.periods, { labels: false });
-    svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(""));
-    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(4).tickFormat((v) => fmt.num(v, 0) + "%")).call((g) => g.select(".domain").remove());
-    const shown = eventMarks(svg.append("g"), x, m.t + 10, H - m.b, per.events, { narrow });
-    const line = (vals) => d3.line().defined((d, i) => vals[i] != null).x((d, i) => x(monthDate(months[i]))).y((d, i) => y(vals[i]))(months);
-    for (const s of series) {
-      svg.append("path").attr("class", "series").attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.width).attr("d", line(s.values));
-    }
-    // Direct labels at the end, kept apart.
-    const ends = series.map((s) => ({ s, v: s.values.at(-1), yy: y(s.values.at(-1)) })).sort((a, b) => a.yy - b.yy);
-    for (let i = 1; i < ends.length; i++) {
-      const gap = ends[i - 1].s.key === "Total" && record ? 40 : 28;
-      if (ends[i].yy - ends[i - 1].yy < gap) ends[i].yy = ends[i - 1].yy + gap;
-    }
-    for (const e of ends) {
-      svg.append("circle").attr("cx", x(monthDate(months.at(-1)))).attr("cy", y(e.v)).attr("r", 3.5).attr("fill", e.s.color);
-      const t = svg.append("text").attr("class", e.s.key === "Total" ? "lbl-strong" : "lbl").attr("x", W - m.r + 8).attr("y", e.yy - 2);
-      t.append("tspan").text(e.s.name);
-      t.append("tspan").attr("x", W - m.r + 8).attr("dy", 13).text(fmt.pct(e.v));
-      if (e.s.key === "Total" && record && !smooth) t.append("tspan").attr("class", "lbl-muted").attr("x", W - m.r + 8).attr("dy", 13).text(S.brasil.record_tag);
-    }
-    // Peak of the country line, if it is not the last month.
-    const tot = series[0].values;
-    const peakI = d3.maxIndex(tot);
-    if (peakI < tot.length - 1) {
-      const px = x(monthDate(months[peakI])), py = y(tot[peakI]);
-      svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 3).attr("fill", COLORS.Total);
-      svg.append("text").attr("class", "lbl-muted").attr("x", px).attr("y", py - 8).attr("text-anchor", "middle")
-        .text(`${S.common.peak} ${fmt.pct(tot[peakI])}`);
-    }
-    // Macro strip: Selic target and unemployment, same time axis, one % scale.
-    const ys = d3.scaleLinear().domain([0, d3.max([...macro.selic.values(), ...macro.unemployment.values()]) * 1.1])
-      .range([H + 18 + SH, H + 18 + 6]);
-    svg.append("text").attr("class", "lbl-muted").attr("x", m.l).attr("y", H + 14).text(S.brasil.macro_title);
-    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(ys).tickValues([0, Math.floor(ys.domain()[1] / 5) * 5]).tickFormat((v) => fmt.num(v, 0) + "%"))
-      .call((g) => g.select(".domain").remove());
-    const mline = (map) => d3.line().defined((k) => map.has(k)).x((k) => x(monthDate(k))).y((k) => ys(map.get(k)))(months);
-    const macroSeries = [["selic", S.brasil.selic, "#57534B", null], ["unemployment", S.brasil.unemployment, "#9B9488", "4 3"]];
-    for (const [key, name, color, dash] of macroSeries) {
-      svg.append("path").attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.5)
-        .attr("stroke-dasharray", dash).attr("d", mline(macro[key]));
-    }
-    const macroEnds = macroSeries.map(([key, name]) => ({ name, v: macro[key].get(months.at(-1)), yy: ys(macro[key].get(months.at(-1)) ?? 0) }))
-      .sort((a, b) => a.yy - b.yy);
-    for (let i = 1; i < macroEnds.length; i++) if (macroEnds[i].yy - macroEnds[i - 1].yy < 12) macroEnds[i].yy = macroEnds[i - 1].yy + 12;
-    for (const e of macroEnds) {
-      if (e.v == null) continue;
-      svg.append("text").attr("class", "lbl-muted").attr("x", W - m.r + 8).attr("y", e.yy + 4).text(`${e.name} ${fmt.pct(e.v, e.name === S.brasil.selic ? 2 : 1)}`);
-    }
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H + 18 + SH})`)
-      .call(d3.axisBottom(x).ticks(d3.timeYear.every(narrow ? 2 : 1)).tickFormat(d3.timeFormat("%Y")))
-      .call((g) => g.select(".domain").remove());
-    // Crosshair and tooltip.
-    const cross = svg.append("line").attr("class", "crosshair").attr("y1", m.t).attr("y2", H + 18 + SH).attr("visibility", "hidden");
-    const hit = svg.append("rect").attr("class", "hit").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r)
-      .attr("height", H + 18 + SH - m.t).attr("tabindex", 0).attr("aria-label", S.brasil.cross_hint)
-      .attr("role", "slider").attr("aria-valuemin", 0).attr("aria-valuemax", months.length - 1)
-      .attr("aria-valuenow", months.length - 1).attr("aria-valuetext", fmt.monthLong(months.at(-1)));
-    let idx = months.length - 1;
-    const show = (i, point) => {
-      idx = Math.max(0, Math.min(months.length - 1, i));
-      const key = months[idx];
-      hit.attr("aria-valuenow", idx).attr("aria-valuetext", fmt.monthLong(key));
-      const cx = x(monthDate(key));
-      cross.attr("x1", cx).attr("x2", cx).attr("visibility", "visible");
-      const p = periodOf(key);
-      const lines = [{ cls: "tip-name", text: `${fmt.monthLong(key)}${p ? " · " + periodLabel(p) : ""}` }];
-      for (const s of series) if (s.values[idx] != null) lines.push({ text: `${s.name}: ${fmt.pct(s.values[idx])}`, color: s.key === "Total" ? "#F5F2EB" : s.color });
-      if (macro.selic.has(key)) lines.push({ text: `${S.brasil.selic}: ${fmt.pct(macro.selic.get(key), 2)}` });
-      if (macro.unemployment.has(key)) lines.push({ text: `${S.brasil.unemployment}: ${fmt.pct(macro.unemployment.get(key))}` });
-      for (const e of eventsIn(per.events, key)) lines.push({ cls: "tip-flag", text: eventLabel(e) });
-      tip.show(hit.node(), lines, point || { x: hit.node().getBoundingClientRect().left + cx - m.l, y: hit.node().getBoundingClientRect().top + 40 });
+  let smoothOn = false;
+  const shown = (g) => (smoothOn ? smooth[g] : raw[g]);
+  const valueAt = (g, i) => { const j = i - i0; return shown(g)[j] ?? raw[g][j]; };
+
+  /* ---------- readout: the month's values; with smoothing, the Brasil average too ---------- */
+  const reading = (i) => {
+    const j = i - i0;
+    const t = raw.Total[j];
+    // The 12-month change; from jan to dec of the rule's first year it compares the old rule with the new one.
+    const note = smoothOn
+      ? (smooth.Total[j] != null ? `${S.common.ma_head}: ${fmt.pct(smooth.Total[j])}` : null)
+      : (j >= 12 ? fmt.moveYear(i, t - raw.Total[j - 12], { span: B.in_12 }) : null);
+    const rows = [
+      { key: COLORS.red, label: S.common.series_total, value: fmt.pct(t), note },
+      { key: COLORS.ink2, label: S.common.pf, value: fmt.pct(raw.PF[j]) },
+      { key: COLORS.ink2, label: S.common.pj, value: fmt.pct(raw.PJ[j]) },
+    ];
+    if (selic.has(i)) rows.push({ key: COLORS.ink2, label: B.selic, value: fmt.selic(selic.get(i)) });
+    if (unemp.has(i)) rows.push({ key: COLORS.ink2, label: B.unemployment, value: fmt.pct(unemp.get(i)) });
+    const ev = eventsAt(i);
+    return {
+      head: [fmt.month(i), periodNameAt(per, i)],
+      rows,
+      foot: ev.length ? fill(B.event_foot, { events: ev.map((e) => e.name).join("; ") }) : null,
     };
-    const fromEvent = (ev) => {
-      const [mx] = d3.pointer(ev, svg.node());
-      const date = x.invert(mx);
-      return d3.bisector((k) => monthDate(k)).center(months, date);
-    };
-    hoverable(hit, (ev) => show(fromEvent(ev), { x: ev.clientX, y: ev.clientY }));
-    hit.on("pointerleave.cross", () => cross.attr("visibility", "hidden"));
-    hit.on("keydown", (ev) => {
-      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); show(idx + (ev.key === "ArrowLeft" ? -1 : 1)); }
+  };
+
+  /* ---------- table (once) ---------- */
+  if (tableBox && !tableBox.firstChild) {
+    const table = dataTable({
+      bare: true,
+      // Six columns; on a narrow phone the box scrolls and lib.js adds the "swipe for more" cue.
+      cols: ["month", "total", "pf", "pj", "selic", "unemployment"].map((k, j) => ({ label: B.table_cols[k], num: j > 0 })),
+      rows: [...months].reverse().map((i) => {
+        const j = i - i0;
+        return [fmt.month(i), fmt.num(raw.Total[j]), fmt.num(raw.PF[j]), fmt.num(raw.PJ[j]),
+          selic.has(i) ? fmt.num(selic.get(i), 2) : "", unemp.has(i) ? fmt.num(unemp.get(i)) : ""];
+      }),
     });
-    hit.on("focus", () => show(idx)).on("blur", () => { tip.hide(); cross.attr("visibility", "hidden"); });
-    el.replaceChildren(svg.node());
-    if (narrow && shown.length) {
-      const ol = document.createElement("ol");
-      ol.className = "event-key";
-      for (const e of shown) { const li = document.createElement("li"); li.textContent = `${fmt.monthShort(e.start_date.slice(0, 7))}: ${eventLabel(e)}`; ol.append(li); }
-      el.append(ol);
-    }
-    ready(el);
-    table(document.querySelector('[data-table-for="long"]'), null,
-      [S.common.month, S.brasil.series_total, S.common.pf, S.common.pj, S.brasil.selic, S.brasil.unemployment],
-      months.map((k, i) => [fmt.monthShort(k), ...series.map((s) => (s.values[i] == null ? "" : fmt.pct(s.values[i]))),
-        macro.selic.has(k) ? fmt.pct(macro.selic.get(k), 2) : "", macro.unemployment.has(k) ? fmt.pct(macro.unemployment.get(k)) : ""]).reverse());
+    tableBox.replaceChildren(table);
   }
 
-  if (toggle) toggle.addEventListener("change", () => { smooth = toggle.checked; draw(); });
+  /* ---------- chart ---------- */
+  let ro = null;
+  const draw = () => {
+    const W = Math.round(el0.clientWidth);
+    if (!W) return;
+    const narrow = W < NARROW;
+    const svg = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 600`);
+    el0.replaceChildren(svg.node());
+    const sv = svg.node();
+    const bold = (cls) => cls === "k-label-hi" || cls === "k-value";
+    const tw = (t, cls, size = 14) => textWidth(t, { svg: sv, cls, size, weight: bold(cls) ? 600 : 400 });
+    const boxes = [];                                  // text already placed: [x0, y0, x1, y1]
+    const leaders = [];                                // event leaders: [x0, y0, x1, y1]
+    const clear = (r, list, dx = 4, dy = 2) => list.every((b) => r[2] + dx <= b[0] || r[0] >= b[2] + dx || r[3] + dy <= b[1] || r[1] >= b[3] + dy);
+    const free = (r) => clear(r, boxes) && clear(r, leaders, 3, 0);
+    // Best split of a label into 2 or 3 lines (the widest line as short as possible).
+    const splits = (text, parts, cls) => {
+      const words = text.split(" ");
+      if (words.length < parts) return null;
+      let best = null, bw = Infinity;
+      const cut = (from, left) => (left === 1 ? [[words.slice(from).join(" ")]]
+        : Array.from({ length: words.length - from - left + 1 }, (_, k) => k + from + 1)
+          .flatMap((to) => cut(to, left - 1).map((rest) => [words.slice(from, to).join(" "), ...rest])));
+      for (const ls of cut(0, parts)) {
+        const w = Math.max(...ls.map((t) => tw(t, cls)));
+        if (w < bw) { bw = w; best = ls; }
+      }
+      return best;
+    };
+
+    /* -- the last values and their labels decide the right margin -- */
+    const ends = SERIES.map((s) => ({ ...s, v: valueAt(s.key, i1) }))
+      .map((s) => ({ ...s, lines: [{ text: s.name, cls: s.hi ? "k-label-hi" : "k-label" }, { text: fmt.pct(s.v), cls: s.hi ? "k-value" : "k-label" }] }))
+      .map((s) => ({ ...s, w: Math.max(...s.lines.map((l) => tw(l.text, l.cls))) }));
+    const top = ends.reduce((a, b) => (b.v > a.v ? b : a));
+    // The lower panel's end labels, in secondary ink: "Selic 13,75%" beside the line on desktop, name above
+    // value on a phone (so the right margin stays narrow).
+    const macroEnds = [
+      { key: "selic", map: selic, name: B.selic, text: fmt.selic(selic.get(i1)) },
+      { key: "unemployment", map: unemp, name: B.unemployment, text: fmt.pct(unemp.get(i1)) },
+    ].filter((m) => m.map.has(i1));
+    for (const m of macroEnds) {
+      m.lines = narrow ? [{ text: m.name, cls: "k-label" }, { text: m.text, cls: "k-label" }] : [{ text: `${m.name} ${m.text}`, cls: "k-label" }];
+      m.w = Math.max(...m.lines.map((l) => tw(l.text, l.cls)));
+    }
+    // Desktop: every label beside its point. Phone: when the top line has the widest label, it goes above its
+    // point, so the margin only has to fit the others.
+    const others = ends.filter((s) => s !== top);
+    const topAbove = narrow && top.w > Math.max(...others.map((s) => s.w), ...macroEnds.map((m) => m.w));
+    const besideW = Math.max(...(topAbove ? others : ends).map((s) => s.w), ...macroEnds.map((m) => m.w));
+    const gapR = 8;
+    const R = W - Math.ceil(besideW) - gapR - 2;
+    const Lm = Math.ceil(Math.max(tw(fmt.pct(10, 0), "k-tick", 12), tw(fmt.pct(8, 0), "k-tick", 12))) + 8;
+    const x = d3.scaleLinear().domain([i0 - 0.5, i1 + 0.5]).range([Lm, R]);
+    const xEnd = x(i1);
+
+    /* -- event lane over the chart: the same events in both languages -- */
+    const formsOf = (text) => [[text], splits(text, 2, "k-event"), splits(text, 3, "k-event")].filter(Boolean)
+      .map((lines) => ({ lines, w: Math.max(...lines.map((t) => tw(t, "k-event"))) }));
+    const itemsIn = (lang) => labelled.map((e) => ({ e, x: x(e.i), forms: formsOf(e.names[lang]) }));
+    const keep = Math.min(...LANGS.map((lang) => laneLayout(itemsIn(lang), W).placed.length));
+    const lane = laneLayout(itemsIn(S.lang).slice(0, keep), W);
+    const laneH = lane.rows ? lane.rows * lane.rowH + 8 : 0;
+    const lineY = (p) => 14 + p.row * lane.rowH;      // baseline of a label's first line
+    for (const p of lane.placed) boxes.push([p.a, lineY(p) - ASC, p.b, lineY(p) + (p.form.lines.length - 1) * LH + DESC]);
+    const leaderX = lane.placed.map((p) => p.item.x);
+
+    // Phone: the top line's label above its point, right-aligned to the chart; when a leader would run
+    // through it, the name takes two lines (narrower), or the label moves left of the leader.
+    let topLabel = null;
+    if (topAbove) {
+      const value = top.lines[1];
+      const two = splits(top.name, 2, top.lines[0].cls);
+      const forms = [top.lines, two && [...two.map((t) => ({ text: t, cls: top.lines[0].cls })), value]].filter(Boolean)
+        .map((lines) => ({ lines, w: Math.max(...lines.map((l) => tw(l.text, l.cls))) }));
+      const clearOf = (a, b) => leaderX.every((lx) => lx < a - 4 || lx > b + 4);
+      topLabel = forms.map((f) => ({ ...f, right: W })).find((f) => clearOf(W - f.w, W));
+      if (!topLabel) {
+        const lx = Math.min(...leaderX.filter((v) => v > W - forms[0].w - 4));
+        topLabel = { ...forms[0], right: lx - 6 };
+      }
+    }
+
+    /* -- vertical layout -- */
+    // On a phone the lane and the main panel share a fixed height (a three-line lane leaves the panel a
+    // little shorter), so the title and the main panel fit one window in both languages.
+    const PT = laneH + 6;
+    const PH = narrow ? Math.max(160, 228 - PT) : 168;
+    const PB = PT + PH;
+    const mainYears = narrow;                          // phone: years under the main panel too
+    const G = PB + (mainYears ? 22 : 0);
+    const titleY = G + (narrow ? 24 : 30);             // baseline of the lower panel's title
+    const ST = titleY + DESC + (narrow ? 10 : 8);
+    const SH = narrow ? 40 : 44;
+    const SB = ST + SH;
+
+    // y: from zero, with room above the top line for its label on the phone.
+    const vmax = d3.max(SERIES, (s) => d3.max(raw[s.key]));
+    let yMax = Math.ceil(vmax * 1.04);
+    if (topLabel) while ((yMax - top.v) * PH / yMax < topLabel.lines.length * LH + 6) yMax += 1;
+    const y = d3.scaleLinear().domain([0, yMax]).range([PB, PT]);
+    const smax = d3.max(months, (i) => Math.max(selic.get(i) ?? 0, unemp.get(i) ?? 0));
+    const ys = d3.scaleLinear().domain([0, smax * 1.08]).range([SB, ST]);
+
+    yGrid(sv, y, { left: Lm, right: R, values: d3.range(0, yMax + 0.01, 2) });
+    yGrid(sv, ys, { left: Lm, right: R, values: [0, 10] });
+    if (mainYears) yearAxis(sv, x, { top: PB, first: i0, last: i1 });
+    const ax = yearAxis(sv, x, { top: SB, first: i0, last: i1 });
+    const ruler = periodRuler(sv, x, { top: SB + ax.height + 4, periods: per, accountingMonth: brk, first: i0, last: i1, narrow });
+    const H = Math.ceil(ruler.bottom + 4);
+    svg.attr("viewBox", `0 0 ${W} ${H}`);
+    sv.dataset.mainBottom = G;                         // bottom of the main panel with its years (tests, probes)
+    sv.querySelectorAll(".k-years text, .k-ruler text, .k-ygrid text").forEach((t) => {
+      const b = t.getBBox(); boxes.push([b.x, b.y, b.x + b.width, b.y + b.height]);
+    });
+    // Leaders: from under their label down to their dot on the red line.
+    const leaderOf = (p) => {
+      const yTop = lineY(p) + (p.form.lines.length - 1) * LH + 5;
+      return [p.item.x - 1, yTop, p.item.x + 1, y(valueAt("Total", p.item.e.i)) - 7];
+    };
+    for (const p of lane.placed) leaders.push(leaderOf(p));
+
+    /* -- pre-pandemic average: dashed line, and its key in the empty band over zero -- */
+    const yRef = Math.round(y(base.total)) + 0.5;
+    el("line", { class: "k-ref", x1: Lm, x2: R, y1: yRef, y2: yRef, "data-k": "ref-line" }, sv);
+    const refText = fill(B.ref, { rate: fmt.pct(base.total) });
+    const keyY = PB - 10;
+    el("line", { class: "k-ref", x1: Lm + 6, x2: Lm + 26, y1: keyY - 4.5, y2: keyY - 4.5 }, sv);
+    pointLabel(sv, { x: Lm + 32, y: keyY, anchor: "start", lines: [{ text: refText, cls: "k-label" }] }).dataset.k = "ref";
+    boxes.push([Lm + 6, keyY - ASC, Lm + 32 + tw(refText, "k-label"), keyY + DESC]);
+
+    /* -- the lower panel: its title, the Selic in steps and unemployment, both solid and grey -- */
+    const st = el("text", { class: "k-label k-halo", x: 0, y: titleY, "data-k": "strip-title" }, sv);
+    st.textContent = B.macro_title;
+    boxes.push([0, titleY - ASC, tw(B.macro_title, "k-label"), titleY + DESC]);
+    const mline = (map, curve) => d3.line().curve(curve).defined((i) => map.has(i)).x((i) => x(i)).y((i) => ys(map.get(i)));
+    svg.append("path").attr("class", "k-macro k-macro-step").attr("data-series", "selic").attr("d", mline(selic, d3.curveStepAfter)(months));
+    svg.append("path").attr("class", "k-macro").attr("data-series", "unemployment").attr("d", mline(unemp, d3.curveLinear)(months));
+
+    /* -- lines -- */
+    const pts = (vals) => months.map((i, j) => (vals[j] == null ? null : [x(i), y(vals[j])]));
+    const line = d3.line().defined((d) => d != null).x((d) => d[0]).y((d) => d[1]);
+    const polys = [];
+    if (smoothOn) {
+      for (const s of SERIES) {
+        svg.append("path").attr("class", "k-raw").attr("data-series", `${s.key}-raw`).attr("d", line(pts(raw[s.key])));
+        polys.push(pts(raw[s.key]));
+      }
+    }
+    for (const s of [...SERIES].sort((a, b) => (a.hi ? 1 : 0) - (b.hi ? 1 : 0))) {
+      const p = pts(shown(s.key));
+      polys.push(p);
+      svg.append("path").attr("class", s.hi ? "k-line k-line-hi" : "k-line").attr("data-series", s.key).attr("d", line(p));
+    }
+
+    const hitsLine = (r, list) => list.some((poly) => {
+      for (let k = 1; k < poly.length; k++) {
+        const a = poly[k - 1], b = poly[k];
+        if (!a || !b || b[0] < r[0] - 2 || a[0] > r[2] + 2) continue;
+        const xa = Math.max(a[0], r[0] - 2), xb = Math.min(b[0], r[2] + 2);
+        const at = (xx) => (b[0] === a[0] ? a[1] : a[1] + ((b[1] - a[1]) * (xx - a[0])) / (b[0] - a[0]));
+        const lo = Math.min(at(xa), at(xb)), hi = Math.max(at(xa), at(xb));
+        if (hi >= r[1] - 3 && lo <= r[3] + 3) return true;
+      }
+      return false;
+    });
+
+    /* -- end labels -- */
+    const boxOf = (xx, yLast, lines, anchor, w) => {
+      const x0 = anchor === "end" ? xx - w : anchor === "middle" ? xx - w / 2 : xx;
+      return [x0, yLast - (lines.length - 1) * LH - ASC, x0 + w, yLast + DESC];
+    };
+    // The first free candidate; if none is free, the one that covers the least (text and leaders first,
+    // then lines). With a limit, null when even the best one costs more (0: nothing touched; 1: a line only).
+    const place = (item, cands, list, limit = Infinity) => {
+      const cost = (cc) => {
+        const r = boxOf(cc.x, cc.y, item.lines, cc.anchor, item.w);
+        if (r[0] < 0 || r[2] > W + 0.5 || r[1] < 0 || r[3] > H) return 1000;
+        return (free(r) ? 0 : 100) + (hitsLine(r, list) ? 1 : 0);
+      };
+      let c = cands[0], best = Infinity;
+      for (const cc of cands) { const k = cost(cc); if (k < best) { best = k; c = cc; } if (!k) break; }
+      if (best > limit) return null;
+      boxes.push(boxOf(c.x, c.y, item.lines, c.anchor, item.w));
+      return pointLabel(sv, { x: c.x, y: c.y, anchor: c.anchor, lines: item.lines, lineHeight: LH });
+    };
+    const heightOf = (item) => (item.lines.length - 1) * LH + ASC + DESC;
+    // Labels beside the last points, in the order of the points, pushed apart so none touches the next and
+    // kept between lo and hi.
+    const besideAll = (list, lo, hi) => {
+      list.sort((a, b) => a.py - b.py);
+      let prev = -Infinity;
+      for (const it of list) { it.top = Math.max(it.py - heightOf(it.item) / 2, prev + 3); prev = it.top + heightOf(it.item); }
+      let limit = hi;
+      for (let k = list.length - 1; k >= 0; k--) { const it = list[k]; it.top = Math.min(it.top, limit - heightOf(it.item)); limit = it.top - 3; }
+      let floor = lo;
+      for (const it of list) { it.top = Math.max(it.top, floor); floor = it.top + heightOf(it.item) + 3; }
+      for (const it of list) {
+        const yLast = it.top + ASC + (it.item.lines.length - 1) * LH;
+        boxes.push(boxOf(xEnd + gapR, yLast, it.item.lines, "start", it.item.w));
+        pointLabel(sv, { x: xEnd + gapR, y: yLast, anchor: "start", lines: it.item.lines, lineHeight: LH }).dataset.k = it.k;
+      }
+    };
+    const besideMain = [];
+    let lo = PT - 4;
+    for (const s of ends) {
+      const py = y(s.v);
+      el("circle", { class: s.hi ? "k-dot-hi" : "k-dot", cx: xEnd, cy: py, r: s.hi ? 4.5 : 3.5 }, sv);
+      if (topLabel && s === top) {
+        // Phone: the top line's label sits above its point, clear of the line's highest value under the
+        // label (the raw line too, when smoothed) and of the event leaders.
+        const item = { lines: topLabel.lines, w: topLabel.w };
+        const under = months.filter((i) => x(i) >= topLabel.right - item.w - 4);
+        const pyA = Math.min(py, ...under.map((i) => y(Math.max(raw[s.key][i - i0], shown(s.key)[i - i0] ?? 0))));
+        place(item, [9, 15, 21].map((d) => ({ x: topLabel.right, y: pyA - d, anchor: "end" })), polys).dataset.k = `end-${s.key}`;
+        lo = Math.max(lo, boxes.at(-1)[3] + 3);
+      } else besideMain.push({ item: s, py, k: `end-${s.key}` });
+    }
+    besideAll(besideMain, lo, G - 8);
+    if (smoothOn) {
+      // One note by the end labels: their values are averages. Over them, right-aligned; when a leader runs
+      // there (phones), in two lines in the margin, over the top end label or under the lowest one.
+      const ys0 = [...sv.querySelectorAll("[data-k^='end-']")].map((t) => t.getBBox());
+      const yTop = Math.min(...ys0.map((b) => b.y)), yLow = Math.max(...ys0.map((b) => b.y + b.height));
+      const one = { lines: [{ text: S.common.ma_label, cls: "k-label" }] };
+      one.w = tw(S.common.ma_label, "k-label");
+      const halves = splits(S.common.ma_label, 2, "k-label");
+      const two = halves && { lines: halves.map((t) => ({ text: t, cls: "k-label" })) };
+      if (two) two.w = Math.max(...two.lines.map((l) => tw(l.text, l.cls)));
+      const xx = Math.min(W, xEnd + gapR + one.w);
+      const twoCands = [{ x: xEnd + gapR, y: yTop - 6, anchor: "start" },
+        ...[0, 6, 12, 18, 24].map((d) => ({ x: xEnd + gapR, y: yLow + 3 + d + ASC + LH, anchor: "start" }))];
+      const t = place(one, [{ x: xx, y: yTop - 6, anchor: "end" }], polys, 1)
+        || (two && place(two, twoCands, polys, 1))
+        || place(one, [{ x: xx, y: yTop - 6, anchor: "end" }], polys);
+      t.dataset.k = "ma-note";
+    }
+    // The lower panel's labels may rise into the title row only where the title leaves the margin free; on a
+    // phone they may also go down beside the years (nothing else is drawn right of the plot there).
+    const titleClear = tw(B.macro_title, "k-label") + 6 <= xEnd + gapR;
+    const stripLo = titleClear ? ST - (narrow ? 22 : 8) : titleY + DESC + 3;
+    const stripHi = narrow ? SB + 34 : SB + 4;
+    besideAll(macroEnds.map((m) => ({ item: m, py: ys(m.map.get(i1)), k: `end-${m.key}` })), stripLo, stripHi);
+
+    /* -- events: a dot on the red line and a thin leader up to the label -- */
+    lane.placed.forEach((p, k) => {
+      const e = p.item.e;
+      const [, ly0, , ly1] = leaders[k];
+      el("line", { class: "k-leader", x1: p.item.x, x2: p.item.x, y1: ly0, y2: ly1, "data-event": e.event_id }, sv);
+      const lines = p.form.lines.map((text) => ({ text, cls: "k-event" }));
+      const t = pointLabel(sv, { x: p.anchor === "start" ? p.a : p.b, y: lineY(p) + (lines.length - 1) * LH, anchor: p.anchor, lines, lineHeight: LH });
+      t.dataset.k = "event";
+      t.dataset.event = e.event_id;
+      el("circle", { class: "k-event-dot", cx: p.item.x, cy: y(valueAt("Total", e.i)), r: narrow ? 4 : 4.5, "data-event": e.event_id }, sv);
+    });
+
+    /* -- smoothed: why the averages stop for a year at the rule, by the gap -- */
+    if (smoothOn && restart != null && restart > brk) {
+      const gx = (x(brk) + x(restart)) / 2;
+      const text = fill(B.ma_gap, { restart: fmt.month(restart) });
+      const halves = splits(text, 2, "k-tick") || [text];
+      const item = { lines: halves.map((t) => ({ text: t, cls: "k-tick" })) };
+      item.w = Math.max(...item.lines.map((l) => tw(l.text, l.cls, 12)));
+      const yLowest = Math.max(...SERIES.flatMap((s) => raw[s.key].slice(brk - i0, restart - i0 + 1).map((v) => y(v))));
+      const cands = [];
+      for (const dy of [14, 24, 34]) for (const dx of [0, -0.25, 0.25, -0.5]) {
+        cands.push({ x: gx + dx * item.w, y: yLowest + dy + LH, anchor: "middle" });
+      }
+      const t = place(item, cands, polys, 0);
+      if (t) t.dataset.k = "ma-gap";
+    }
+
+    /* -- peak of the red line, when it is not the last month -- */
+    const tot = shown("Total");
+    const pk = d3.maxIndex(tot);
+    if (pk >= 0 && pk < n - 1 && tot[pk] > tot[n - 1]) {
+      const px = x(months[pk]), py = y(tot[pk]);
+      const item = { lines: [{ text: `${S.common.peak} ${fmt.pct(tot[pk])}`, cls: "k-label" }, { text: fmt.month(months[pk]), cls: "k-label" }] };
+      item.w = Math.max(...item.lines.map((l) => tw(l.text, l.cls)));
+      el("circle", { class: "k-dot", cx: px, cy: py, r: 3.5 }, sv);
+      const mid = py - heightOf(item) / 2 + ASC + LH;
+      place(item, [
+        { x: px, y: py - 9, anchor: "middle" }, { x: px, y: py - 15, anchor: "middle" },
+        { x: px - 8, y: mid, anchor: "end" }, { x: px + 8, y: mid, anchor: "start" },
+        { x: px - 8, y: py - 9, anchor: "end" }, { x: px + 8, y: py - 9, anchor: "start" },
+        { x: px, y: py + 9 + ASC + LH, anchor: "middle" },
+      ], polys).dataset.k = "peak";
+    }
+
+    /* -- the reading: crosshair, focus dots, tip, keyboard -- */
+    const focus = SERIES.map((s) => el("circle", { class: s.hi ? "k-focus-hi" : "k-focus", r: s.hi ? 5 : 3.5, style: "display:none" }, sv));
+    const state = ro?.state();
+    ro?.destroy();
+    ro = chartReadout({
+      svg: sv, readout, x, points: months,
+      plot: { left: Lm, right: R, top: PT, bottom: SB },
+      hit: { left: Lm, right: Math.min(W, R + gapR), top: 0, bottom: SB },
+      // Near an event dot, the tap or the mouse picks its month.
+      nearest: (px, py) => {
+        const ev = events.find((e) => Math.hypot(x(e.i) - px, y(valueAt("Total", e.i)) - py) <= 14);
+        if (ev) return ev.i;
+        return months[Math.max(0, Math.min(n - 1, Math.round(x.invert(px)) - i0))];
+      },
+      label: fill(B.chart_label, { start: fmt.month(i0), end: fmt.month(i1) }),
+      render: reading,
+      mark: (i, st) => {
+        SERIES.forEach((s, k) => {
+          focus[k].setAttribute("cx", x(i));
+          focus[k].setAttribute("cy", y(valueAt(s.key, i)));
+          focus[k].style.display = st === "active" ? "" : "none";
+        });
+      },
+      state,
+    });
+    // Labels stay over the crosshair, so it never crosses text.
+    sv.querySelectorAll("[data-k='event'], [data-k^='end-'], [data-k='ref'], [data-k='ma-note'], [data-k='ma-gap'], [data-k='peak'], [data-k^='strip-']").forEach((t) => sv.append(t));
+    sv.dataset.smooth = smoothOn ? "1" : "0";
+  };
+
+  smoothOn = !!toggle?.checked;
+  toggle?.addEventListener("change", () => { smoothOn = toggle.checked; draw(); });
   draw();
-  onResize(el, draw);
+  ready(el0);
+  onResize(el0, draw);
 }

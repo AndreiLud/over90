@@ -1,0 +1,56 @@
+/* Chapter 3, indice: the small multiples of site/js/charts/index.js (one red type of credit, the others in thin
+   ink, the client type in light grey behind, the 1x line dashed; the 1x and grey lines labelled at their ends
+   in the red panel, the new rule marked only in the period ruler) and the smoothing switch, on the readout row
+   on a wide screen and under the chart on a phone. Tokens and k- classes come from styles/base.css. */
+#indice {
+  --idx-line-hi: 2.5px;        /* the red type of credit */
+  --idx-line: 1.25px;          /* the other types */
+  --idx-line-all: 2.25px;      /* the client type as a whole, light grey behind */
+}
+
+/* ---------- Marks of the small multiples ---------- */
+#indice .k-svg .idx-line { fill: none; stroke: var(--ink); stroke-width: var(--idx-line); stroke-linejoin: round; }
+#indice .k-svg .idx-line-hi { stroke: var(--red); stroke-width: var(--idx-line-hi); stroke-linecap: round; }
+#indice .k-svg .idx-all { fill: none; stroke: var(--context); stroke-width: var(--idx-line-all); stroke-linejoin: round;
+  stroke-linecap: round; }
+#indice .k-svg .idx-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+#indice .k-svg .idx-ref { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+#indice .k-svg .idx-title { font-weight: 600; fill: var(--ink); }
+#indice .k-svg .idx-tick-ref { fill: var(--ink); }
+#indice .k-svg .idx-dot { fill: var(--ink); }
+#indice .k-svg .idx-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#indice .k-svg .idx-cross { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.55; }
+#indice .k-svg .idx-focus { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+#indice .k-svg .idx-focus-hi { fill: var(--red); stroke-width: 2; }
+#indice .k-svg .idx-focus-all { fill: var(--context); stroke: var(--paper); stroke-width: 1; }
+
+/* ---------- Wide screens: the smoothing switch on the readout's first line, at its right end ----------
+   The figure becomes a one-column grid whose readout row also holds the switch; the readout keeps the
+   room of the switch on its first line (--idx-switch-w, measured by the chart module). */
+@media (min-width: 600px) {
+  #indice .k-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  #indice .k-figure > * { grid-column: 1 / -1; min-width: 0; }
+  #indice .k-figure > .k-controls:not(.k-controls-below) { grid-row: 1; }
+  #indice .k-figure > .k-chart { grid-row: 2; }
+  #indice .k-figure > .k-readout { grid-row: 3; }
+  #indice .k-figure > .k-controls-below { grid-row: 3; grid-column: 2; align-self: start; position: relative; z-index: 1;
+    /* centred on the readout's first line: its margin, its padding and half of the 20 px line */
+    margin: calc(var(--gap-caption) + var(--s1) + 10px - var(--target) / 2) 0 0 var(--s3); }
+  #indice .k-figure > .k-caption { grid-row: 4; }
+  #indice .k-readout .k-ro-head { padding-right: calc(var(--idx-switch-w, 0px) + var(--s3)); }
+}
+
+/* ---------- Readout: the type's row first, the client type under it ---------- */
+@media (max-width: 599px) {
+  #indice .k-readout .k-ro-item .k-ro-note { flex-basis: 100%; padding-left: 24px; }
+}
+
+/* ---------- Table: five columns on a phone (short names come from the chart module) ---------- */
+@media (max-width: 599px) {
+  #indice [data-table-for="index"] :is(th, td):not(:last-child) { padding-right: 8px; }
+}
+/* Narrow phones: the table may use the page's right margin, so the five columns still fit 360 px. */
+@media (max-width: 400px) {
+  #indice [data-table-for="index"] { margin-right: calc(-1 * var(--pad) + 6px); }
+  #indice [data-table-for="index"] :is(th, td):not(:last-child) { padding-right: 6px; }
+}

@@ -1,0 +1,51 @@
+{
+  "title": {
+    "record": "A inadimplência está no maior nível desde {start_year}",
+    "since": "A inadimplência está no maior nível desde {higher_short}",
+    "up": "A inadimplência subiu para {rate} em 12 meses",
+    "down": "A inadimplência caiu para {rate} em 12 meses",
+    "steady": "A inadimplência ficou em {rate}, o mesmo nível de 12 meses antes"
+  },
+  "hero_label": "De cada R$\u00a01.000 emprestados, {per_1000} estão em contratos com parcela atrasada há mais de 90 dias.",
+  "hero_delta": "{move}, de {prev_rate} em {prev_month_short} para {rate} em {month_short}.",
+  "in_12": "em 12 meses",
+  "support": "Parte da alta desde {break_month} vem de uma regra contábil nova.",
+  "caption": "Saldo com parcela atrasada há mais de 90 dias, em % da carteira, de {start} a {end}.",
+  "note_1590": "A fatia com atraso de 15 a 90 dias, que a regra não altera, {change}.",
+  "ref": "média pré-pandemia: {rate}",
+  "macro_title": "Juros básicos e desemprego, em %",
+  "selic": "Selic",
+  "unemployment": "Desemprego",
+  "ma_gap": "média recomeça em {restart} (regra nova)",
+  "event_foot": "Evento: {events}",
+  "chart_label": "Inadimplência de {start} a {end}: Brasil em vermelho, pessoas físicas e empresas em cinza, a média de antes da pandemia tracejada, os períodos e os eventos marcados; embaixo, num painel à parte com escala própria, os juros básicos (Selic) em degraus e o desemprego.",
+  "table_caption": "Em %, do mês mais recente ao mais antigo.",
+  "table_cols": {
+    "month": "Mês",
+    "total": "Brasil",
+    "pf": "Pessoas físicas",
+    "pj": "Empresas",
+    "selic": "Selic",
+    "unemployment": "Desemprego"
+  },
+  "read": {
+    "lines": "A linha vermelha é o Brasil, com pessoas físicas e empresas juntas; as cinza mostram cada um dos dois em separado. A linha tracejada marca a média de antes da pandemia, {pre_rate}.",
+    "strip": "Embaixo, num painel à parte, com escala própria e a mesma linha do tempo, a Selic (a taxa básica de juros, que o Copom define) em degraus e o desemprego (a taxa de desocupação do IBGE).",
+    "ruler": "A faixa sob os anos mostra os períodos do site; o hachurado marca os meses desde {break_month}, quando passou a valer a regra contábil nova. Os pontos na linha vermelha marcam eventos.",
+    "smooth": "Suavizar a curva troca cada mês pela média dos 12 meses até ele: o vaivém de cada mês some e a tendência fica mais clara. A média não mistura meses de antes e de depois de {break_month}, por isso a linha suavizada recomeça em {restart}.",
+    "touch": "Passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico."
+  },
+  "rule": {
+    "button": "Ver os valores e a regra contábil",
+    "amounts": "Em {month_short}, eram {delinquent} com parcela atrasada há mais de 90 dias numa carteira de {portfolio}: {rate}.",
+    "what": "Desde {break_month}, uma regra contábil nova mantém os atrasos mais tempo na carteira, e isso eleva a taxa medida.",
+    "two_numbers": "O Banco Central associa à regra cerca de {h1_share} da alta do primeiro semestre de {break_year} e {dec_share} da alta de {dec_from} a {dec_to}. Os dois números medem o mesmo efeito em períodos diferentes: no mais longo, outros motivos da alta pesam mais.",
+    "jump": "De {dec} para {jan}, a taxa {move}, como na virada em que a regra começou ({pp_break}); antes da regra, nenhuma virada de ano tinha passado de {pp_max}.",
+    "before": "Antes da regra, o maior nível da série tinha sido {pre_max}, em {pre_max_month}. Como a regra eleva a taxa medida, a comparação com os {rate} de {month_short} não é exata.",
+    "pf_1590_now": "A regra não altera a fatia com atraso de 15 a 90 dias; nas pessoas físicas, essa fatia está no maior nível da série.",
+    "pf_1590_peak": "A regra não altera a fatia com atraso de 15 a 90 dias; nas pessoas físicas, o maior nível dessa fatia na série foi {pf_rate}, em {pf_month}.",
+    "sources": "Estimativas do Banco Central:",
+    "source_h1": "primeiro semestre de {break_year}",
+    "source_dec": "{dec_from} a {dec_to}"
+  }
+}

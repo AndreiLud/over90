@@ -1,0 +1,65 @@
+/* Chapter 1, brasil: the opening and the long curve. The shared hero classes (.k-hero-*) and the switch
+   under the chart (.k-controls-below) are in styles/base.css; this file sets the opening's columns, where the
+   switch goes on a wide screen, and the marks of site/js/charts/long.js. */
+#brasil {
+  --brasil-line-hi: 3px;         /* Brasil, the red line */
+  --brasil-line: 1.25px;         /* individuals and businesses */
+  --brasil-macro: 1.5px;         /* Selic and unemployment, in the panel under the main one */
+  --brasil-figure-col: 312px;    /* the big number's column on a wide screen: the title keeps two lines */
+}
+@media (max-width: 599px) {
+  #brasil { --brasil-line-hi: 2.5px; --brasil-line: 1.25px; }
+}
+
+/* ---------- Opening on a wide screen: a narrower number column, so the title takes two lines and the
+   sentence under the number three ---------- */
+@media (min-width: 900px) {
+  #brasil .k-hero-band { grid-template-columns: minmax(0, 1fr) var(--brasil-figure-col); column-gap: var(--s4); }
+  #brasil .k-hero-label, #brasil .k-hero-delta { max-width: none; }
+}
+/* Phone: the number 16 px under the title, so the title and the curve share the first window. */
+@media (max-width: 599px) {
+  #brasil .k-hero-figure { margin-top: var(--s2); }
+}
+
+/* ---------- Under the chart on a wide screen: the readout, then the caption and the note with the
+   smoothing switch beside them (the switch keeps its 44 px target and its place after the chart in the
+   reading order) ---------- */
+@media (min-width: 900px) {
+  #brasil .k-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); align-items: start; }
+  #brasil .k-figure > .k-chart { grid-area: 1 / 1 / 2 / 3; }
+  #brasil .k-figure > .k-readout { grid-area: 2 / 1 / 3 / 3; }
+  #brasil .k-figure > .k-caption { grid-area: 3 / 1 / 4 / 2; }
+  #brasil .k-figure > .k-note { grid-area: 4 / 1 / 5 / 2; max-width: none; }
+  #brasil .k-figure > .k-controls-below { grid-area: 3 / 2 / 5 / 3; margin-top: calc(var(--gap-caption) - 12px); }
+}
+
+/* ---------- Marks of the long curve ---------- */
+#brasil .k-svg .k-line { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-line); stroke-linejoin: round; }
+#brasil .k-svg .k-line-hi { stroke: var(--red); stroke-width: var(--brasil-line-hi); stroke-linecap: round; }
+#brasil .k-svg .k-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+/* The dashed line means one thing only: the pre-pandemic average. */
+#brasil .k-svg .k-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
+/* Selic (stepped) and unemployment (solid), both grey and solid. */
+#brasil .k-svg .k-macro { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-macro); stroke-linejoin: round; }
+#brasil .k-svg .k-dot { fill: var(--ink-2); }
+#brasil .k-svg .k-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#brasil .k-svg .k-event { fill: var(--ink); }
+/* Event dots sit on the red line without a paper ring, so the line has no gaps. */
+#brasil .k-svg .k-event-dot { fill: var(--ink); }
+#brasil .k-svg .k-leader { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 1 3; }
+#brasil .k-svg .k-focus-hi { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+#brasil .k-svg .k-focus { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
+
+/* ---------- Readout on the phone: Brasil (with its change) on its own row, then two columns:
+   individuals and businesses, Selic and unemployment ---------- */
+@media (max-width: 599px) {
+  #brasil .k-readout .k-ro-rows { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: 4px 16px; }
+  /* Its long note must not widen the two columns (size containment: the row takes the columns' width). */
+  #brasil .k-readout .k-ro-item:first-child { grid-column: 1 / -1; contain: inline-size; }
+}
+
+/* ---------- Table: six columns, tighter on the phone; a wider table scrolls with the shared cue ---------- */
+@media (max-width: 599px) {
+  #brasil [data-table-for="long"] th, #brasil [data-table-for="long"] td { padding-right: 8px; }
+}

@@ -1,0 +1,40 @@
+{
+  "title": {
+    "pf": "The worsening since before the pandemic is mostly among individuals",
+    "pf_only": "The worsening since before the pandemic is among individuals",
+    "pj": "The worsening since before the pandemic is mostly among businesses",
+    "pj_only": "The worsening since before the pandemic is among businesses",
+    "both": "Individuals and businesses both got worse since before the pandemic",
+    "none": "Neither individuals nor businesses got worse since before the pandemic"
+  },
+  "support": "Average delinquency: individuals, from {pf_from} to {pf_to} ({pf_change}); businesses, from {pj_from} to {pj_to} ({pj_change}).",
+  "caption": "Average delinquency of each period, in %: {first_range} and {last_range}.",
+  "read": {
+    "rate": "Delinquency is the balance of loans with an instalment more than 90 days late, over the active portfolio.",
+    "lines": "Each line joins the average before the pandemic, {first_range}, to the average now, {last_range}. The more a line climbs, the more delinquency worsened.",
+    "middle_one": "The period in between is in the table; the monthly curve is in {chapter}.",
+    "middle_many": "The {n_middle} periods in between are in the table; the monthly curve is in {chapter}.",
+    "chapter": "chapter {n}",
+    "average": "The rate of each period adds up the late balance and the portfolio of all its months, so each point is the average of the whole period. That is why individuals show {pf_to} here, the average of {last_range}, and {pf_month} in {month_short} alone.",
+    "rule_all": "The current period is entirely under the new accounting rule, in force since {break_month} (hatched strip); part of the rise since before the pandemic may come from it.",
+    "rule_part": "The current period falls under the new accounting rule from {break_month} (hatched strip); part of the rise since before the pandemic may come from it.",
+    "rounding": "The changes in points use the rates before rounding; that is why {from} to {to} gives {change}.",
+    "touch": "Hover to see each period; click, tap or use the arrow keys to fix it in the line under the chart. The line shows the dates, the number of months, the event that opened the period and the three rates.",
+    "method": "The rule that splits the periods is in"
+  },
+  "now": "Now",
+  "avg_range": "average, {range}",
+  "reading": "Each point is the average of the whole period.",
+  "months_n": "{n} months",
+  "month_one": "1 month",
+  "opened_by": "Event that opened the period: {event}.",
+  "no_event": "The series starts here; this period does not open with an event.",
+  "rule_all": "The whole period is under the new accounting rule, which raises the measured rate.",
+  "rule_from": "The new accounting rule, which raises the measured rate, applies from {month}.",
+  "chart_label": "Average delinquency before the pandemic and now, for individuals, businesses and Brazil.",
+  "keys": "Use the arrow keys to read each period.",
+  "hint_fine": "Hover or use the arrow keys to see the other period",
+  "hint_touch": "Tap a column to see its period",
+  "table_caption": "Average delinquency of each period, in %. The chart shows the one before the pandemic and the current one.",
+  "col_period": "Period"
+}

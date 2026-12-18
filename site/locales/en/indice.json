@@ -1,0 +1,43 @@
+{
+  "title": "{group} to {client_lc}: {times} {times_word} the pre-pandemic level",
+  "times_one": "times",
+  "times_many": "times",
+  "group_other": "Other types of credit",
+  "support": {
+    "some": "{n_above} of the {n_groups} types of credit to {client_lc} are above their own average before the pandemic, the {one} line.",
+    "one": "{n_above} of the {n_groups} types of credit to {client_lc} is above its own average before the pandemic, the {one} line.",
+    "all": "All {n_groups} types of credit to {client_lc} are above their own average before the pandemic, the {one} line.",
+    "none": "None of the {n_groups} types of credit to {client_lc} is above its own average before the pandemic, the {one} line."
+  },
+  "caption": "Each month's rate divided by the average of the same type of credit from {base_start} to {base_end}, {start} to {end}. The same axis, {zero} to {top}, in every panel; the highlighted panel is larger.",
+  "x": "{v}x",
+  "ref_label": "{one}: before the pandemic",
+  "ref_short": "{one}: before",
+  "all_label": "all types",
+  "all_label_short": "total",
+  "all_short": "All types",
+  "all_table_short": "Total",
+  "end_rates": "{rate} now, {base} before",
+  "end_one": "{x} ({rates})",
+  "ma_label": "12-month average",
+  "ro_value": "{times} {times_word} the level before",
+  "ro_note": "{rate} vs. {base} before the pandemic ({diff})",
+  "ro_ma": "12-month average: {times} {times_word}",
+  "chart_label": "Delinquency of each type of credit to {client_lc}, {start} to {end}, in times the average before the pandemic. Highlighted: {group}.",
+  "keys": "Use the left and right arrow keys to read each month, and the up and down arrow keys to change panel.",
+  "table_caption": "{client} in {month}. Rates in %; the average before the pandemic runs from {base_start} to {base_end}; the difference between the two rates is in points.",
+  "col_group": "Type of credit",
+  "col_times": "Times the average",
+  "col_rate": "Rate in {month}",
+  "col_base": "Average before",
+  "col_diff": "Difference",
+  "how_to_read": [
+    "Each panel is a type of credit of the chosen client type. The line shows each month's delinquency divided by the average of the same type of credit before the pandemic, from {base_start} to {base_end}. At {one} it is where it was; at {two}, at double; below {one}, better than before.",
+    "Every panel runs from {zero} to {top}; compare them by the {one} and {top} marks, because the highlighted panel is larger. In red, the type of credit furthest above its own level before; the light grey line, the same in every panel, is the client type as a whole.",
+    "Times do not show the size of the rate: a small rate doubles with little. That is why the label at the end of the red line also gives the rate now, in {month_short}, and the one before the pandemic, and the line under the chart gives both rates for any month.",
+    "The rate is the balance of loans with an instalment more than 90 days late, over the active portfolio. The types of credit are the same as in the rest of the site: the {n_named} largest of each client type by portfolio in {month_short}, and Other, with everything else.",
+    "The hatched band under the highlighted panel marks the new accounting rule, in force since {break_month}: it keeps late loans longer on the books and raises the measured rate.",
+    "Smoothing the curve replaces each month with the average of the 12 months up to it. The average never mixes months from before and after {break_month}, so the smoothed line starts again in {restart}.",
+    "Hover to see any month of any panel; click, tap or use the arrow keys to fix it in the line under the chart. The up and down arrow keys change the panel."
+  ]
+}

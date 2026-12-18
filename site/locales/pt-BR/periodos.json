@@ -1,0 +1,40 @@
+{
+  "title": {
+    "pf": "A piora desde antes da pandemia é sobretudo das pessoas físicas",
+    "pf_only": "A piora desde antes da pandemia é das pessoas físicas",
+    "pj": "A piora desde antes da pandemia é sobretudo das empresas",
+    "pj_only": "A piora desde antes da pandemia é das empresas",
+    "both": "Pessoas físicas e empresas pioraram desde antes da pandemia",
+    "none": "Pessoas físicas e empresas não pioraram desde antes da pandemia"
+  },
+  "support": "Inadimplência média: pessoas físicas, de {pf_from} para {pf_to} ({pf_change}); empresas, de {pj_from} para {pj_to} ({pj_change}).",
+  "caption": "Inadimplência média de cada período, em %: {first_range} e {last_range}.",
+  "read": {
+    "rate": "A inadimplência é o saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira.",
+    "lines": "Cada linha liga a média de antes da pandemia, de {first_range}, à média de agora, de {last_range}. Quanto mais a linha sobe, mais a inadimplência piorou.",
+    "middle_one": "O período entre os dois está na tabela; a curva mês a mês está no {chapter}.",
+    "middle_many": "Os {n_middle} períodos entre os dois estão na tabela; a curva mês a mês está no {chapter}.",
+    "chapter": "capítulo {n}",
+    "average": "A taxa de cada período soma o saldo atrasado e a carteira de todos os seus meses, então cada ponto é a média do período inteiro. Por isso as pessoas físicas aparecem aqui com {pf_to}, a média de {last_range}, e com {pf_month} quando se olha só {month_short}.",
+    "rule_all": "O período de agora está todo sob a regra contábil nova, em vigor desde {break_month} (faixa hachurada); parte da alta desde antes da pandemia pode vir dela.",
+    "rule_part": "O período de agora entra na regra contábil nova a partir de {break_month} (faixa hachurada); parte da alta desde antes da pandemia pode vir dela.",
+    "rounding": "As diferenças em pontos usam as taxas antes do arredondamento; por isso de {from} para {to} dá {change}.",
+    "touch": "Passe o mouse para ver cada período; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico. A linha mostra as datas, o número de meses, o evento que abriu o período e as três taxas.",
+    "method": "A regra que separa os períodos está em"
+  },
+  "now": "Agora",
+  "avg_range": "média de {range}",
+  "reading": "Cada ponto é a média do período inteiro.",
+  "months_n": "{n} meses",
+  "month_one": "1 mês",
+  "opened_by": "Evento que abriu o período: {event}.",
+  "no_event": "A série começa aqui; este período não abre com um evento.",
+  "rule_all": "Todo o período está sob a regra contábil nova, que eleva a taxa medida.",
+  "rule_from": "A regra contábil nova, que eleva a taxa medida, vale a partir de {month}.",
+  "chart_label": "Inadimplência média antes da pandemia e agora, para pessoas físicas, empresas e Brasil.",
+  "keys": "Use as setas para ler cada período.",
+  "hint_fine": "Passe o mouse ou use as setas para ver o outro período",
+  "hint_touch": "Toque numa coluna para ver o período dela",
+  "table_caption": "Inadimplência média de cada período, em %. O gráfico mostra o de antes da pandemia e o de agora.",
+  "col_period": "Período"
+}

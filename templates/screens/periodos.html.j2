@@ -1,0 +1,42 @@
+{% import "macros.html.j2" as m with context %}
+{#- Chapter 2: a two-column slope chart of the average before the pandemic and now (site/js/charts/periods.js),
+    its readout line, the caption and the shared note on the accounting rule (the latest column is all under
+    it), then Como ler, the table of every period (written here from facts.json, so it also shows without
+    JavaScript) and Fonte. The support links its first "pontos" and "inadimplência" to the glossary. -#}
+{% call m.screen(s.title, s.support | term('ponto') | term('over90')) %}
+{{ m.figure('periods', caption=s.caption, gradual=true, readout=true) }}
+{% call(item) m.details(['ler', 'tabela', 'fonte']) %}
+{% if item == 'ler' %}
+{% for p in s.read %}
+<p>{{ p | term('regra_nova') }}</p>
+{% endfor %}
+<p>{{ s.method }} <a href="#metodo">{{ L.common.questions.metodo }}</a>.</p>
+{% elif item == 'tabela' %}
+<p class="k-table-cap" id="periodos-table-cap">{{ s.table_caption }}</p>
+<div class="k-table-scroll" data-table-for="periods" tabindex="0" role="region" aria-labelledby="periodos-table-cap">
+  <table class="k-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ L.periodos.col_period }}</th>
+        <th scope="col" class="k-n">{{ L.common.pf }}</th>
+        <th scope="col" class="k-n">{{ L.common.pj }}</th>
+        <th scope="col" class="k-n">{{ L.common.series_total }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in s.table_rows %}
+      <tr>
+        <th scope="row">{{ r.name }}<span class="pd-sub">{{ r.dates }}<span class="pd-sep"> · </span><span class="pd-nw pd-months">{{ r.months }}</span></span></th>
+        <td class="k-n">{{ r.pf }}</td>
+        <td class="k-n">{{ r.pj }}</td>
+        <td class="k-n">{{ r.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif item == 'fonte' %}
+{{ m.source_panel() }}
+{% endif %}
+{% endcall %}
+{% endcall %}
