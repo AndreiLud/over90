@@ -1,0 +1,94 @@
+{
+  "name": "Over90",
+  "dataColors": [
+    "#11957C",
+    "#7F42A6",
+    "#1C1B18",
+    "#C75530",
+    "#2F6BA4",
+    "#9B9488",
+    "#B03B0F",
+    "#6B98C6"
+  ],
+  "background": "#F5F2EB",
+  "foreground": "#1C1B18",
+  "tableAccent": "#C75530",
+  "good": "#11957C",
+  "neutral": "#D9D4CA",
+  "bad": "#B03B0F",
+  "maximum": "#912A00",
+  "center": "#D9D4CA",
+  "minimum": "#1B558A",
+  "textClasses": {
+    "callout": {
+      "fontSize": 32,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C1B18"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C1B18"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C1B18"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#57534B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#F5F2EB"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F2EB"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F2EB"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
