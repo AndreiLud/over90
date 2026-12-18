@@ -3,6 +3,13 @@
 Twelve-month outcomes of consecutive signal months overlap, so months are not independent.
 Resampling blocks of 12 consecutive months keeps that dependence. The seed is fixed so the
 intervals are reproducible.
+
+Each criterion is compared with two references:
+* the pooled base rate: cuts that worsened over eligible cuts, all signal months added together;
+* the same-month draw of the criterion: for each signal month, the share of eligible cuts that
+  worsened in that month, weighted by how many cuts the criterion flagged in it. It is the hit rate
+  of a criterion that, in the same months and in the same numbers, picked cuts at random. A
+  criterion that flags mostly in months when many cuts worsened is not rewarded for the timing.
 """
 
 from __future__ import annotations
@@ -13,10 +20,23 @@ BLOCK = 12
 REPS = 2000
 SEED = 90
 
+# Cuts flagged by each criterion in a month. The baseline takes as many cuts as the rule flagged.
+FLAGGED = {"rule": "n_rule", "baseline": "n_rule", "leading": "n_leading"}
+MONTH_COLUMNS = ["signal_month", "n_eligible", "n_worsened", "n_rule", "n_rule_hits",
+                 "n_baseline_hits", "n_leading", "n_leading_hits"]
+
 
 def _ratio(rows, num, den):
     d = sum(r[den] for r in rows)
     return sum(r[num] for r in rows) / d if d else float("nan")
+
+
+def same_month_draw(rows, flagged: str) -> float:
+    """Sum over signal months of flagged × worsened / eligible, over the sum of flagged."""
+    n = sum(r[flagged] for r in rows)
+    if not n:
+        return float("nan")
+    return sum(r[flagged] * r["n_worsened"] / r["n_eligible"] for r in rows if r["n_eligible"]) / n
 
 
 def metrics(rows: list[dict]) -> dict:
@@ -24,6 +44,7 @@ def metrics(rows: list[dict]) -> dict:
     rule = _ratio(rows, "n_rule_hits", "n_rule")
     baseline = _ratio(rows, "n_baseline_hits", "n_rule")
     leading = _ratio(rows, "n_leading_hits", "n_leading")
+    draw = {k: same_month_draw(rows, col) for k, col in FLAGGED.items()}
     return {
         "base_rate": base,
         "precision_rule": rule,
@@ -33,6 +54,12 @@ def metrics(rows: list[dict]) -> dict:
         "baseline_minus_base": baseline - base,
         "leading_minus_base": leading - base,
         "leading_minus_rule": leading - rule,
+        "draw_rule": draw["rule"],
+        "draw_baseline": draw["baseline"],
+        "draw_leading": draw["leading"],
+        "rule_minus_draw": rule - draw["rule"],
+        "baseline_minus_draw": baseline - draw["baseline"],
+        "leading_minus_draw": leading - draw["leading"],
     }
 
 
@@ -64,12 +91,14 @@ def bootstrap(rows: list[dict], reps: int = REPS, block: int = BLOCK, seed: int 
     return {"level": level, "block_months": block, "replications": reps, "metrics": out}
 
 
-def from_db(con, start, end) -> dict:
-    cols = ["signal_month", "n_eligible", "n_worsened", "n_rule", "n_rule_hits",
-            "n_baseline_hits", "n_leading", "n_leading_hits"]
+def months(con, start, end) -> list[dict]:
+    """The rows of q6_months (one per signal month) from start to end."""
     data = con.execute(
-        f"SELECT {', '.join(cols)} FROM q6_months WHERE signal_month BETWEEN ? AND ? ORDER BY signal_month",
+        f"SELECT {', '.join(MONTH_COLUMNS)} FROM q6_months WHERE signal_month BETWEEN ? AND ? ORDER BY signal_month",
         [start, end],
     ).fetchall()
-    rows = [dict(zip(cols, r)) for r in data]
-    return bootstrap(rows)
+    return [dict(zip(MONTH_COLUMNS, r)) for r in data]
+
+
+def from_db(con, start, end) -> dict:
+    return bootstrap(months(con, start, end))
