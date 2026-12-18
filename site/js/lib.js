@@ -78,7 +78,7 @@ export const scaleLegend = ({ dot, hatch, extra } = {}) => {
   scale.className = "leg-scale";
   const cap = document.createElement("p");
   cap.className = "leg-text";
-  cap.textContent = S.s1.legend_scale;
+  cap.textContent = S.estados.legend_scale;
   scale.append(bar, cap);
   box.append(scale);
   const key = (cls, text) => {
@@ -152,10 +152,76 @@ export const tip = {
     if (tipOwner && tipOwner.removeAttribute) tipOwner.removeAttribute("aria-describedby");
     tipOwner = null;
   },
+  // A chart that redraws closes only its own tooltip, never one that belongs to another chart.
+  hideWithin(container) {
+    if (!tipEl.hidden && tipOwner && container.contains(tipOwner)) this.hide();
+  },
   get el() { return tipEl; },
 };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") tip.hide(); });
-tipEl.addEventListener("pointerleave", () => tip.hide());
+tipEl.addEventListener("pointerleave", (e) => { if (!isTouch(e)) tip.hide(); });
+
+// Touch: a tap shows the tooltip and it stays until the next tap outside a chart; a finger
+// leaving the mark does not hide it. Mouse keeps the hover behaviour.
+export const isTouch = (ev) => ev && (ev.pointerType === "touch" || ev.pointerType === "pen");
+document.addEventListener("pointerdown", (e) => {
+  if (!tipEl.hidden && !tipEl.contains(e.target) && !e.target.closest("svg, .tile")) tip.hide();
+});
+export const hoverable = (selection, show) => selection
+  .on("pointerenter pointermove", (ev, d) => show(ev, d))
+  .on("pointerdown", (ev, d) => { if (isTouch(ev)) show(ev, d); })
+  .on("pointerleave", (ev) => { if (!isTouch(ev)) tip.hide(); });
+
+// Time helpers shared by the charts that run over the whole window.
+export const monthDate = (key) => new Date(+key.slice(0, 4), +key.slice(5, 7) - 1, 1);
+export const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+export const movingAverage = (values, n = 12) => values.map((v, i) => {
+  if (i < n - 1) return null;
+  const win = values.slice(i - n + 1, i + 1);
+  return win.some((w) => w == null) ? null : win.reduce((a, b) => a + b, 0) / n;
+});
+export const periodLabel = (p) => (LANG === "pt" ? p.label_pt : p.label_en);
+export const eventLabel = (e) => (LANG === "pt" ? e.label_pt : e.label_en);
+export const eventDetail = (e) => (LANG === "pt" ? e.detail_pt : e.detail_en);
+
+export const periodShort = (p) => (LANG === "pt" ? p.short_pt || p.label_pt : p.short_en || p.label_en);
+
+// Soft bands for the periods after the first one (the first is the neutral background), one tone
+// with a thin gap between neighbours, and every short name on top in two staggered rows.
+export const periodBands = (g, x, top, bottom, periods, { labels = true, from = 1 } = {}) => {
+  periods.forEach((p, i) => {
+    const x0 = Math.max(x.range()[0], x(monthDate(p.start)));
+    const end = monthDate(p.end);
+    const x1 = Math.min(x.range()[1], x(new Date(end.getFullYear(), end.getMonth() + 1, 1)));
+    if (x1 <= x0) return;
+    if (i >= from) {
+      g.append("rect").attr("class", "period-band").attr("x", x0 + 1).attr("y", top).attr("width", Math.max(0, x1 - x0 - 2))
+        .attr("height", bottom - top).attr("fill", "#EEE8DC");
+    }
+    if (labels) {
+      g.append("text").attr("class", "period-label").attr("x", x0 + 3).attr("y", top + 10 + (i % 2) * 11).text(periodShort(p));
+    }
+  });
+};
+
+// Up to `max` highlighted events: a thin line and a label of up to four words, staggered.
+export const eventMarks = (g, x, top, bottom, events, { max = 5, narrow = false } = {}) => {
+  const shown = events.filter((e) => e.highlight).sort((a, b) => a.start_date.localeCompare(b.start_date)).slice(0, max);
+  shown.forEach((e, i) => {
+    const xe = x(monthDate(e.start_date.slice(0, 7)));
+    if (xe < x.range()[0] || xe > x.range()[1]) return;
+    const label = narrow ? String(i + 1) : eventLabel(e);
+    const y = narrow ? top + 34 : top + 26 + (i % 3) * 13;
+    g.append("line").attr("class", "event-line").attr("x1", xe).attr("x2", xe).attr("y1", y - 9).attr("y2", bottom);
+    const anchor = narrow ? "middle" : "start";
+    g.append("text").attr("class", "event-label").attr("x", narrow ? xe : xe + 4).attr("y", y)
+      .attr("text-anchor", anchor).text(label);
+  });
+  return shown;
+};
+
+// Events that start in a given month, for tooltips.
+export const eventsIn = (events, key) => events.filter((e) => e.start_date.slice(0, 7) === key);
 
 // Accessible table built from plain values (textContent only).
 export const table = (container, caption, headers, rows) => {

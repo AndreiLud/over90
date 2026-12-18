@@ -1,103 +1,90 @@
-// Screen 8: pick a state and compare it with Brazil: the 36-month curve, the change by modality
-// and how many of its segments are on the attention list.
-import { S, fmt, fill, classFill, COLORS, load, tip, table, onResize, ready } from "../lib.js";
+// Screen: pick a state and compare it with Brazil over the whole window, with the periods behind.
+// Only the last value of each line is labelled; the 12-month change is written between the two
+// last points of the state line.
+import { S, fmt, fill, COLORS, load, tip, table, onResize, ready, hoverable, monthDate, movingAverage,
+  periodBands, periodLabel } from "../lib.js";
 
 export async function render(el, d3) {
-  const [national, states, labels] = await Promise.all([load("national.json"), load("states.json"), load("labels.json")]);
+  const [hist, per, states, labels] = await Promise.all([load("history.json"), load("periods.json"), load("states.json"), load("labels.json")]);
   const select = document.querySelector("[data-uf-select]");
   const title = document.querySelector("[data-uf-title]");
-  const cutsLine = document.querySelector("[data-uf-cuts]");
-  const caption = document.querySelector('[data-caption="state"]');
-  const full = S.lang === "pt" ? "label_pt" : "label_en";
+  const support = document.querySelector("[data-uf-support]");
+  const toggle = document.querySelector('[data-ma="state"]');
   const byName = Object.fromEntries(Object.entries(labels.uf).map(([uf, v]) => [v.name, uf]));
   [...select.options].forEach((o) => { o.value = byName[o.textContent]; });
   select.value = "SP";
-  const br = national.series.Total.map((r) => ({ m: r[0], date: new Date(`${r[0]}-01T12:00:00`), rate: r[1] }));
-  let data = null;
+  const brAll = new Map(hist.national.Total.map((r) => [r[0], r[1]]));
+  const periodOf = (key) => per.periods.find((p) => p.start <= key && key <= p.end);
+  let data = null, uf = "SP", smooth = false;
 
-  async function choose(uf) {
-    data = await load(`uf/${uf}.json`);
-    const s = states.states[uf].Total;
+  async function choose(code) {
+    uf = code;
+    data = await load(`uf/${code}.json`);
+    const s = states.states[code].Total;
     const dir = s.d > 0.005 ? "up" : s.d < -0.005 ? "down" : "flat";
-    title.textContent = fill(S.s8.title[dir], { name: labels.uf[uf].name, change: fmt.pp(Math.abs(s.d)).replace(/^[+−]/, "") });
-    const n = data.cuts.length;
-    cutsLine.textContent = fill(S.s8.cuts[n === 0 ? "none" : n === 1 ? "one" : "some"], { n: fmt.num(n, 0) });
+    title.textContent = fill(S.estado.title[dir], { name: labels.uf[code].name, change: fmt.pp(Math.abs(s.d)).replace(/^[+−]/, "") });
+    const br = states.states;
+    if (support) support.textContent = fill(S.estado.support, { rate: fmt.pct(s.rate), br: fmt.pct([...brAll.values()].at(-1)) });
     draw();
   }
 
   function draw() {
     if (!data) return;
-    tip.hide();
+    tip.hideWithin(el);
     const W = el.clientWidth;
-    const narrow = W < 640;
-    const series = data.series.Total.map((r) => ({ m: r[0], date: new Date(`${r[0]}-01T12:00:00`), rate: r[1] }));
-    const name = labels.uf[data.uf].name;
-    const lineW = narrow ? W : Math.round(W * 0.58);
+    const narrow = W < 560;
+    const m = { t: 36, r: narrow ? 112 : 150, b: 24, l: 34 };
     const H = 300;
-    const m = { t: 16, r: 96, b: 30, l: 36 };
-    const x = d3.scaleTime().domain(d3.extent(series, (d) => d.date)).range([m.l, lineW - m.r]);
-    const y = d3.scaleLinear().domain([0, d3.max([...series, ...br], (d) => d.rate) * 1.08]).nice().range([H - m.b, m.t]);
-    const pick = (cl) => data.modalities.filter((d) => d.big_enough && d.client === cl).sort((a, b) => b.portfolio - a.portfolio).slice(0, 4).sort((a, b) => b.d - a.d);
-    const groups = [["PF", pick("PF")], ["PJ", pick("PJ")]].filter(([, list]) => list.length);
-    const mods = groups.flatMap(([, list]) => list);
-    const barsH = 26 + mods.length * 26 + groups.length * 22;
-    const totalH = narrow ? H + 24 + barsH : Math.max(H, barsH);
-    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${totalH}`).attr("role", "img").attr("aria-label", S.s8.chart_label);
-    const g1 = svg.append("g");
-    g1.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(5).tickSize(-(lineW - m.l - m.r)).tickFormat(""));
-    g1.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => fmt.num(v, 0) + "%")).call((g) => g.select(".domain").remove());
-    g1.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`)
-      .call(d3.axisBottom(x).ticks(4).tickFormat((d) => fmt.monthShort(d3.timeFormat("%Y-%m")(d))));
-    const line = d3.line().x((d) => x(d.date)).y((d) => y(d.rate)).curve(d3.curveMonotoneX);
-    g1.append("path").attr("fill", "none").attr("stroke", "#9B9488").attr("stroke-width", 1.5).attr("d", line(br));
-    g1.append("path").attr("fill", "none").attr("stroke", COLORS.trace).attr("stroke-width", 2.5).attr("d", line(series));
-    const lastU = series.at(-1), lastB = br.at(-1);
-    let yu = y(lastU.rate), yb = y(lastB.rate);
-    if (Math.abs(yu - yb) < 14) { if (yu <= yb) yb = yu + 14; else yu = yb + 14; }
-    g1.append("text").attr("class", "lbl-strong").attr("x", lineW - m.r + 8).attr("y", yu + 4).text(`${data.uf} ${fmt.pct(lastU.rate)}`);
-    g1.append("text").attr("class", "lbl-muted").attr("x", lineW - m.r + 8).attr("y", yb + 4).text(`${S.s8.brasil} ${fmt.pct(lastB.rate)}`);
-    // Modality bars.
-    const bx0 = narrow ? 0 : lineW + 24;
-    const bw = narrow ? W : W - bx0;
-    const by0 = narrow ? H + 24 : 0;
-    const g2 = svg.append("g").attr("transform", `translate(${bx0},${by0})`);
-    g2.append("text").attr("class", "lbl-muted").attr("x", 0).attr("y", 12).text(S.s8.mods);
-    const ext = d3.extent([0, ...mods.map((d) => d.d)]);
-    const lw = Math.min(150, bw * 0.45);
-    const bxs = d3.scaleLinear().domain(ext).nice().range([lw, bw - 56]);
-    let yy = 20;
-    const place = [];
-    for (const [cl, list] of groups) {
-      g2.append("text").attr("class", "lbl-strong").attr("x", 0).attr("y", yy + 16).text(cl === "PF" ? S.common.pf : S.common.pj);
-      yy += 22;
-      for (const d of list) { place.push([d, yy]); yy += 26; }
+    const months = data.series.Total.map((r) => r[0]);
+    const rawU = data.series.Total.map((r) => r[1]);
+    const rawB = months.map((k) => brAll.get(k) ?? null);
+    const u = smooth ? movingAverage(rawU, 12) : rawU;
+    const b = smooth ? movingAverage(rawB, 12) : rawB;
+    const x = d3.scaleTime().domain([monthDate(months[0]), monthDate(months.at(-1))]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max([...u, ...b], (v) => v ?? 0) * 1.1]).nice(4).range([H - m.b, m.t]);
+    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", S.estado.chart_label);
+    periodBands(svg.append("g"), x, m.t - 14, H - m.b, per.periods);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickFormat((v) => fmt.num(v, 0) + "%")).call((g) => g.select(".domain").remove());
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(d3.timeYear.every(narrow ? 2 : 1)).tickFormat(d3.timeFormat("%Y"))).call((g) => g.select(".domain").remove());
+    const line = (vals) => d3.line().defined((d, i) => vals[i] != null).x((d, i) => x(monthDate(months[i]))).y((d, i) => y(vals[i]))(months);
+    svg.append("path").attr("fill", "none").attr("stroke", "#9A9284").attr("stroke-width", 1.75).attr("d", line(b));
+    svg.append("path").attr("fill", "none").attr("stroke", COLORS.trace).attr("stroke-width", 2.5).attr("d", line(u));
+    let yu = y(u.at(-1)), yb = y(b.at(-1));
+    if (Math.abs(yu - yb) < 26) { if (yu <= yb) yb = yu + 26; else yu = yb + 26; }
+    if (Math.abs(yu - yb) < 40) { if (yu <= yb) yb = yu + 40; else yu = yb + 28; }
+    const d12 = states.states[uf].Total.d;
+    for (const [yy, name, v, cls, extra] of [[yu, uf, u.at(-1), "lbl-strong", fill(S.estado.change_tag, { change: fmt.pp(d12) })],
+      [yb, S.estado.brasil, b.at(-1), "lbl-muted", null]]) {
+      const t = svg.append("text").attr("class", cls).attr("x", W - m.r + 8).attr("y", yy - 2);
+      t.append("tspan").text(`${name} ${fmt.pct(v)}`);
+      if (extra && !smooth) t.append("tspan").attr("class", "lbl-muted").attr("x", W - m.r + 8).attr("dy", 13).text(extra);
     }
-    place.forEach(([d, yy]) => {
-      g2.append("text").attr("class", "lbl").attr("x", lw - 8).attr("y", yy + 13).attr("text-anchor", "end")
-        .text(labels.modality[d.modality][S.lang === "pt" ? "short_pt" : "short_en"]);
-      const a = bxs(0), b = bxs(d.d);
-      g2.append("rect").attr("x", Math.min(a, b)).attr("y", yy + 3).attr("width", Math.max(1, Math.abs(b - a))).attr("height", 14)
-        .attr("fill", classFill(d.d))
-        .on("pointerenter", (ev) => tip.show(null, [
-          { cls: "tip-value", text: `${fmt.pct(d.rate)}  (${fmt.pp(d.d)})` },
-          { cls: "tip-name", text: `${name} · ${labels.modality[d.modality][full]} · ${d.client === "PF" ? S.common.pf : S.common.pj}` },
-          { text: fill(S.common.range, { lo: fmt.signed(d.band_lo_pp), hi: fmt.signed(d.band_hi_pp) }) },
-          { text: fill(S.common.portfolio, { value: fmt.money(d.portfolio) }) },
-        ], { x: ev.clientX, y: ev.clientY })).on("pointerleave", () => tip.hide());
-      g2.append("text").attr("class", "lbl").attr("x", bw - 50).attr("y", yy + 14).text(fmt.signed(d.d));
+    const yearAgo = months.length - 13;
+    if (yearAgo >= 0 && u[yearAgo] != null) {
+      svg.append("circle").attr("cx", x(monthDate(months[yearAgo]))).attr("cy", y(u[yearAgo])).attr("r", 3.5)
+        .attr("fill", "#F5F2EB").attr("stroke", COLORS.trace).attr("stroke-width", 1.5);
+    }
+    const lastX = x(monthDate(months.at(-1)));
+    svg.append("circle").attr("cx", lastX).attr("cy", y(u.at(-1))).attr("r", 3.5).attr("fill", COLORS.trace);
+    const hit = svg.append("rect").attr("class", "hit").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b);
+    hoverable(hit, (ev) => {
+      const [mx] = d3.pointer(ev, svg.node());
+      const i = d3.bisector((k) => monthDate(k)).center(months, x.invert(mx));
+      const p = periodOf(months[i]);
+      tip.show(ev.currentTarget, [{ cls: "tip-name", text: `${fmt.monthLong(months[i])}${p ? " · " + periodLabel(p) : ""}` },
+        { text: `${labels.uf[uf].name}: ${u[i] == null ? "" : fmt.pct(u[i])}`, color: COLORS.trace },
+        { text: `${S.estado.brasil}: ${b[i] == null ? "" : fmt.pct(b[i])}`, color: "#B9B1A2" }], { x: ev.clientX, y: ev.clientY });
     });
-    g2.append("line").attr("x1", bxs(0)).attr("x2", bxs(0)).attr("y1", 20).attr("y2", yy).attr("stroke", "#1C1B18");
     el.replaceChildren(svg.node());
     ready(el);
-    if (caption) caption.textContent = fill(S.s8.caption, { start: fmt.monthShort(series[0].m), end: fmt.monthShort(lastU.m) });
-    table(document.querySelector('[data-table-for="state"]'), null,
-      [S.s2.col_month, name, S.s8.brasil],
-      series.map((d, i) => [fmt.monthShort(d.m), fmt.pct(d.rate, 2), fmt.pct(br[i] ? br[i].rate : NaN, 2)]));
+    table(document.querySelector('[data-table-for="state"]'), null, [S.common.month, labels.uf[uf].name, S.estado.brasil],
+      months.map((k, i) => [fmt.monthShort(k), rawU[i] == null ? "" : fmt.pct(rawU[i]), rawB[i] == null ? "" : fmt.pct(rawB[i])]).reverse());
   }
 
   select.addEventListener("change", () => choose(select.value));
+  if (toggle) toggle.addEventListener("change", () => { smooth = toggle.checked; draw(); });
   await choose(select.value);
   onResize(el, draw);
 }

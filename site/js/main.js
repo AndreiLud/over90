@@ -65,11 +65,24 @@ if (map) {
       t.style.setProperty("--fill", color);
       t.style.setProperty("--tile-ink", inkOn(color));
       t.querySelector(".tile-val").textContent = fmt.signed(s.d);
-      t.classList.toggle("is-above", !!s.above_range);
       const name = t.getAttribute("aria-label").split(":")[0];
-      t.setAttribute("aria-label", fill(S.s1.tile_label, { name, rate: fmt.pct(s.rate), change: fmt.pp(s.d) })
-        + (s.above_range ? `, ${S.s1.tile_above}` : ""));
+      t.setAttribute("aria-label", fill(S.estados.tile_label, { name, rate: fmt.pct(s.rate), change: fmt.pp(s.d) }));
     }
+    // Title and support follow the filter, so they never contradict the map.
+    const vals = Object.entries(st.states).map(([uf, v]) => ({ uf, d: v[g].d }));
+    const n = vals.length, nUp = vals.filter((v) => v.d > 0.05).length, nDown = vals.filter((v) => v.d < -0.05).length;
+    const variant = nUp === n ? "all_up" : nDown === n ? "all_down" : nUp >= nDown ? "most_up" : "most_down";
+    const titleEl = document.querySelector("[data-map-title]");
+    const tileNames = Object.fromEntries([...map.querySelectorAll(".tile")].map((t) => [t.dataset.uf, t.getAttribute("aria-label").split(":")[0]]));
+    if (titleEl) titleEl.textContent = fill(S.estados.retitle[variant], { n, n_up: nUp, n_down: nDown });
+    const sorted = [...vals].sort((a, b) => b.d - a.d);
+    const up = sorted[0] && sorted[0].d > 0;
+    const topUfs = (up ? sorted : [...sorted].reverse()).slice(0, 3).map((v) => v.uf);
+    map.querySelectorAll(".tile").forEach((t) => t.classList.toggle("is-top", topUfs.includes(t.dataset.uf)));
+    const tops = topUfs.map((uf) => tileNames[uf]);
+    const joined = tops.length > 1 ? `${tops.slice(0, -1).join(", ")} ${S.lang === "pt" ? "e" : "and"} ${tops.at(-1)}` : tops.join("");
+    const supportEl = document.querySelector("[data-map-support]");
+    if (supportEl) supportEl.textContent = fill(S.estados.support[up ? "up" : "down"], { tops: joined });
     const body = document.querySelector('[data-table="states"] tbody');
     if (body) {
       body.replaceChildren();
@@ -82,7 +95,7 @@ if (map) {
         body.append(tr);
       }
       const cap = document.querySelector('[data-table="states"] caption');
-      if (cap) cap.textContent = fill(S.s1.table_caption, { group: groupLabel(g).toLowerCase(), month_short: fmt.monthShort(st.month) });
+      if (cap) cap.textContent = fill(S.estados.table_caption, { group: groupLabel(g).toLowerCase(), month_short: fmt.monthShort(st.month) });
     }
   });
 }

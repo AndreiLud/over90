@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://over90.andreiludescher.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Over90">
-<meta property="og:title" content="Delinquency rose in all 27 states in a year">
+<meta property="og:title" content="Delinquency is at the highest level of a series that starts in 2016">
 <meta property="og:description" content="Where credit delinquency is rising in Brazil: by state, client type, credit modality and size, with data from the Banco Central&#39;s credit registry.">
 <meta property="og:url" content="https://over90.andreiludescher.com/en/">
 <meta property="og:image" content="https://over90.andreiludescher.com/img/og-en.png">
@@ -45,21 +45,82 @@
 <section class="screen screen-open" id="brasil" aria-labelledby="t-brasil">
   <div class="intro">
     <p class="kicker">Data for October 2026</p>
-    <h1 id="t-brasil">Delinquency rose in all 27 states in a year</h1>
+    <h1 id="t-brasil">Delinquency is at the highest level of a series that starts in 2016</h1>
     <div class="hero">
       <p class="hero-num">5.1%</p>
       <p class="hero-label">of credit in Brazil has a payment more than 90 days late</p>
-      <p class="hero-delta"><span class="delta-mark delta-up" aria-hidden="true"></span>+0.9 pp in 12 months. It was 4.2% in Oct 2025.</p>
+      <p class="hero-delta">+0.9 pp in 12 months. It was 4.2% in Oct 2025.</p>
     </div>
-    <figure class="spark-fig">
-      <svg class="spark" viewBox="0 0 320 64" role="img" aria-label="National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked">
-<line class="spark-break" x1="128.8" x2="128.8" y1="0" y2="64"/>        <path class="spark-line" d="M4.0,52.7L12.9,57.0L21.8,55.0L30.7,54.8L39.7,56.0L48.6,55.4L57.5,53.9L66.4,57.0L75.3,56.4L84.2,55.7L93.1,56.0L102.1,57.2L111.0,58.1L119.9,60.0L128.8,52.0L137.7,49.0L146.6,49.0L155.5,43.1L164.5,40.9L173.4,40.3L182.3,35.2L191.2,30.6L200.1,33.4L209.0,28.9L217.9,28.2L226.9,30.6L235.8,22.0L244.7,16.0L253.6,19.1L262.5,13.4L271.4,11.1L280.3,16.8L289.3,11.1L298.2,6.4L307.1,6.8L316.0,4.0"/>
-        <circle class="spark-end" cx="316.0" cy="4.0" r="3.5"/>
-      </svg>
-      <figcaption><span>Nov 2023</span><span>Jan 2025: new accounting rule</span><span>Oct 2026</span></figcaption>
-    </figure>
-    <p class="support">In 16 states, the rise went beyond what is normal for each.</p>
+    <p class="support">Before the pandemic, the average rate was 3.3%. Since Jan 2025, a new accounting rule keeps late loans longer on the books: the Banco Central associates 51% of the 2025 rise with it.</p>
   </div>
+  <figure class="chart-fig chart-wide">
+    <figcaption class="fig-head">
+      <span class="fig-title">Monthly delinquency rate, in %, from Jun 2016 to Oct 2026. Bands: periods. Below: Selic and unemployment.</span>
+      <label class="check"><input type="checkbox" data-ma="long"><span>12-month moving average</span></label>
+    </figcaption>
+    <div class="chart chart-hero" data-chart="long" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="long"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026. Selic: SGS series 432 (Copom). Unemployment: SGS series 24369 (IBGE, PNAD Contínua).</p>
+  </figure>
+</section>
+
+<section class="screen" id="periodos" aria-labelledby="t-periodos">
+  <header class="screen-head">
+    <p class="screen-no">02 · Periods</p>
+    <h2 id="t-periodos">Individuals: from 3.8% before the pandemic to 6.0% in the latest period</h2>
+<p class="support">The one that worsened most was rural credit for individuals: from 1.8% before the pandemic to 7.6% in the latest period.</p>  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">Rate of each period, in %: loans more than 90 days late over the portfolio, summed over all months of the period. The periods change at the start of the pandemic (Mar 2020) and, since then, at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. In red, the modality that worsened most; in blue, the one that improved most. The number at the end of each line is the latest period, already under the accounting rule of Jan 2025.</span>
+      
+    </figcaption>
+    <div class="chart" data-chart="periods" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="periods"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="indice" aria-labelledby="t-indice">
+  <header class="screen-head">
+    <p class="screen-no">03 · Index</p>
+    <h2 id="t-indice">Rural credit, individuals: 4.8 times the level before the pandemic in Oct 2026</h2>
+<p class="support">4 of the 5 largest modalities for individuals are above their level before the pandemic.</p>  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">Index: the month&#39;s rate divided by the rate before the pandemic, times 100. Same scale in every panel. The line marks Jan 2025: since then a new accounting rule keeps late loans longer on the books.</span>
+      <div class="seg" role="group" aria-label="Client type" data-seg="index-client">
+        <button type="button" data-client="PF" aria-pressed="true">Individuals</button>
+        <button type="button" data-client="PJ" aria-pressed="false">Businesses</button>
+      </div><label class="check"><input type="checkbox" data-ma="index"><span>12-month moving average</span></label>
+    </figcaption>
+    <div class="chart" data-chart="index" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="index"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="juros" aria-labelledby="t-juros">
+  <header class="screen-head">
+    <p class="screen-no">04 · Rates and jobs</p>
+    <h2 id="t-juros">Delinquency rises and falls about 9 months after interest rates</h2>
+<p class="support">With unemployment, the link changes from one side of the pandemic to the other: the two cannot be tied.</p>  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">Correlation between the 12-month change of delinquency and the 12-month change of the Selic rate or unemployment 0 to 18 months earlier. Dot: the lag with the largest association; line: 90% interval. 101 months, from Jun 2017 to Oct 2026, leaving out the changes that cross the accounting rule of Jan 2025. Only what a test with the series shifted in time tells apart from chance counts as an association.</span>
+      
+    </figcaption>
+    <div class="chart" data-chart="lags" aria-busy="true"><p class="loading">Loading the chart</p></div>
+<p class="note">Association in time does not show cause.</p>    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="lags"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026. Selic: SGS series 432 (Copom). Unemployment: SGS series 24369 (IBGE, PNAD Contínua).</p>
+  </figure>
+</section>
+
+<section class="screen" id="estados" aria-labelledby="t-estados">
+  <header class="screen-head">
+    <p class="screen-no">05 · States</p>
+    <h2 id="t-estados" data-map-title>Delinquency rose in all 27 states in a year</h2>
+    <p class="support" data-map-support>Tocantins, Maranhão and Acre had the largest rises.</p>
+  </header>
   <figure class="map-fig" aria-labelledby="map-cap">
     <figcaption class="fig-head">
       <span class="fig-title" id="map-cap">Change in the rate over 12 months, in percentage points, by state</span>
@@ -69,38 +130,39 @@
         <button type="button" data-group="PJ" aria-pressed="false">Businesses</button>
       </div>
     </figcaption>
-    <div class="map" data-map role="group" aria-label="Map of the states as squares. Use the arrow keys to move between states.">
-      <button type="button" class="tile is-above" data-uf="RR" data-x="2" data-y="1" style="grid-column:2;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:0" aria-label="Roraima: 6.8%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RR</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="AP" data-x="3" data-y="1" style="grid-column:3;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:1" aria-label="Amapá: 6.3%, +1.1 pp in 12 months"><span class="tile-uf">AP</span><span class="tile-val">+1.1</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="AM" data-x="2" data-y="2" style="grid-column:2;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:2" aria-label="Amazonas: 6.0%, +0.8 pp in 12 months"><span class="tile-uf">AM</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="PA" data-x="3" data-y="2" style="grid-column:3;grid-row:2;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:3" aria-label="Pará: 7.1%, +1.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PA</span><span class="tile-val">+1.7</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="MA" data-x="4" data-y="2" style="grid-column:4;grid-row:2;--fill:#912A00;--tile-ink:#FFFFFF;--i:4" aria-label="Maranhão: 9.6%, +2.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MA</span><span class="tile-val">+2.2</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="CE" data-x="5" data-y="2" style="grid-column:5;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:5" aria-label="Ceará: 5.4%, +0.6 pp in 12 months"><span class="tile-uf">CE</span><span class="tile-val">+0.6</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="RN" data-x="6" data-y="2" style="grid-column:6;grid-row:2;--fill:#E2947C;--tile-ink:#000000;--i:6" aria-label="Rio Grande do Norte: 5.7%, +0.4 pp in 12 months"><span class="tile-uf">RN</span><span class="tile-val">+0.4</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="AC" data-x="1" data-y="3" style="grid-column:1;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:7" aria-label="Acre: 7.3%, +2.1 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">AC</span><span class="tile-val">+2.1</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="RO" data-x="2" data-y="3" style="grid-column:2;grid-row:3;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:8" aria-label="Rondônia: 7.3%, +1.8 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RO</span><span class="tile-val">+1.8</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="TO" data-x="3" data-y="3" style="grid-column:3;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:9" aria-label="Tocantins: 9.5%, +2.3 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">TO</span><span class="tile-val">+2.3</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="PI" data-x="4" data-y="3" style="grid-column:4;grid-row:3;--fill:#C75530;--tile-ink:#000000;--i:10" aria-label="Piauí: 5.5%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PI</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="PE" data-x="5" data-y="3" style="grid-column:5;grid-row:3;--fill:#D67556;--tile-ink:#000000;--i:11" aria-label="Pernambuco: 5.7%, +0.6 pp in 12 months"><span class="tile-uf">PE</span><span class="tile-val">+0.6</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="PB" data-x="6" data-y="3" style="grid-column:6;grid-row:3;--fill:#E2947C;--tile-ink:#000000;--i:12" aria-label="Paraíba: 5.8%, +0.2 pp in 12 months"><span class="tile-uf">PB</span><span class="tile-val">+0.2</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="MT" data-x="2" data-y="4" style="grid-column:2;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:13" aria-label="Mato Grosso: 6.3%, +0.8 pp in 12 months"><span class="tile-uf">MT</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="GO" data-x="3" data-y="4" style="grid-column:3;grid-row:4;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:14" aria-label="Goiás: 7.5%, +1.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">GO</span><span class="tile-val">+1.7</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="BA" data-x="4" data-y="4" style="grid-column:4;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:15" aria-label="Bahia: 6.3%, +1.4 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">BA</span><span class="tile-val">+1.4</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="SE" data-x="5" data-y="4" style="grid-column:5;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:16" aria-label="Sergipe: 6.1%, +0.9 pp in 12 months"><span class="tile-uf">SE</span><span class="tile-val">+0.9</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="AL" data-x="6" data-y="4" style="grid-column:6;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:17" aria-label="Alagoas: 6.3%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">AL</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="MS" data-x="2" data-y="5" style="grid-column:2;grid-row:5;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:18" aria-label="Mato Grosso do Sul: 7.7%, +1.9 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MS</span><span class="tile-val">+1.9</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="DF" data-x="3" data-y="5" style="grid-column:3;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:19" aria-label="Distrito Federal: 3.6%, +0.3 pp in 12 months"><span class="tile-uf">DF</span><span class="tile-val">+0.3</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="MG" data-x="4" data-y="5" style="grid-column:4;grid-row:5;--fill:#C75530;--tile-ink:#000000;--i:20" aria-label="Minas Gerais: 5.1%, +1.0 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MG</span><span class="tile-val">+1.0</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="ES" data-x="5" data-y="5" style="grid-column:5;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:21" aria-label="Espírito Santo: 4.4%, +0.3 pp in 12 months"><span class="tile-uf">ES</span><span class="tile-val">+0.3</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="PR" data-x="2" data-y="6" style="grid-column:2;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:22" aria-label="Paraná: 4.7%, +0.8 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PR</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="SP" data-x="3" data-y="6" style="grid-column:3;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:23" aria-label="São Paulo: 4.0%, +0.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">SP</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile" data-uf="RJ" data-x="4" data-y="6" style="grid-column:4;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:24" aria-label="Rio de Janeiro: 4.6%, +0.7 pp in 12 months"><span class="tile-uf">RJ</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="SC" data-x="2" data-y="7" style="grid-column:2;grid-row:7;--fill:#D67556;--tile-ink:#000000;--i:25" aria-label="Santa Catarina: 4.0%, +0.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">SC</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <button type="button" class="tile is-above" data-uf="RS" data-x="2" data-y="8" style="grid-column:2;grid-row:8;--fill:#C75530;--tile-ink:#000000;--i:26" aria-label="Rio Grande do Sul: 5.4%, +1.4 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RS</span><span class="tile-val">+1.4</span><span class="tile-mark" aria-hidden="true"></span></button>
-      <div class="legend" aria-hidden="true">
-        <div class="leg-bar"><span class="leg-step" style="background:#1B558A"><span class="leg-label">−2</span></span><span class="leg-step" style="background:#2F6BA4"></span><span class="leg-step" style="background:#4C81B6"></span><span class="leg-step" style="background:#6B98C6"></span><span class="leg-step" style="background:#8FAED0"></span><span class="leg-step" style="background:#D9D4CA"><span class="leg-label">0</span></span><span class="leg-step" style="background:#E2947C"></span><span class="leg-step" style="background:#D67556"></span><span class="leg-step" style="background:#C75530"></span><span class="leg-step" style="background:#B03B0F"></span><span class="leg-step" style="background:#912A00"><span class="leg-label">+2</span></span></div>
-        <p class="leg-text">Fall to the left, rise to the right, in pp</p>
-        <p class="leg-text"><span class="leg-mark"></span>Rise above the state&#39;s normal</p>
+    <div class="map-wrap">
+      <div class="map" data-map role="group" aria-label="Map of the states as squares. Use the arrow keys to move between states.">
+        <button type="button" class="tile" data-uf="RR" data-x="2" data-y="1" style="grid-column:2;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:0" aria-label="Roraima: 6.8%, +1.2 pp in 12 months"><span class="tile-uf">RR</span><span class="tile-val">+1.2</span></button>
+        <button type="button" class="tile" data-uf="AP" data-x="3" data-y="1" style="grid-column:3;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:1" aria-label="Amapá: 6.3%, +1.1 pp in 12 months"><span class="tile-uf">AP</span><span class="tile-val">+1.1</span></button>
+        <button type="button" class="tile" data-uf="AM" data-x="2" data-y="2" style="grid-column:2;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:2" aria-label="Amazonas: 6.0%, +0.8 pp in 12 months"><span class="tile-uf">AM</span><span class="tile-val">+0.8</span></button>
+        <button type="button" class="tile" data-uf="PA" data-x="3" data-y="2" style="grid-column:3;grid-row:2;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:3" aria-label="Pará: 7.1%, +1.7 pp in 12 months"><span class="tile-uf">PA</span><span class="tile-val">+1.7</span></button>
+        <button type="button" class="tile is-top" data-uf="MA" data-x="4" data-y="2" style="grid-column:4;grid-row:2;--fill:#912A00;--tile-ink:#FFFFFF;--i:4" aria-label="Maranhão: 9.6%, +2.2 pp in 12 months"><span class="tile-uf">MA</span><span class="tile-val">+2.2</span></button>
+        <button type="button" class="tile" data-uf="CE" data-x="5" data-y="2" style="grid-column:5;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:5" aria-label="Ceará: 5.4%, +0.6 pp in 12 months"><span class="tile-uf">CE</span><span class="tile-val">+0.6</span></button>
+        <button type="button" class="tile" data-uf="RN" data-x="6" data-y="2" style="grid-column:6;grid-row:2;--fill:#E2947C;--tile-ink:#000000;--i:6" aria-label="Rio Grande do Norte: 5.7%, +0.4 pp in 12 months"><span class="tile-uf">RN</span><span class="tile-val">+0.4</span></button>
+        <button type="button" class="tile is-top" data-uf="AC" data-x="1" data-y="3" style="grid-column:1;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:7" aria-label="Acre: 7.3%, +2.1 pp in 12 months"><span class="tile-uf">AC</span><span class="tile-val">+2.1</span></button>
+        <button type="button" class="tile" data-uf="RO" data-x="2" data-y="3" style="grid-column:2;grid-row:3;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:8" aria-label="Rondônia: 7.3%, +1.8 pp in 12 months"><span class="tile-uf">RO</span><span class="tile-val">+1.8</span></button>
+        <button type="button" class="tile is-top" data-uf="TO" data-x="3" data-y="3" style="grid-column:3;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:9" aria-label="Tocantins: 9.5%, +2.3 pp in 12 months"><span class="tile-uf">TO</span><span class="tile-val">+2.3</span></button>
+        <button type="button" class="tile" data-uf="PI" data-x="4" data-y="3" style="grid-column:4;grid-row:3;--fill:#C75530;--tile-ink:#000000;--i:10" aria-label="Piauí: 5.5%, +1.2 pp in 12 months"><span class="tile-uf">PI</span><span class="tile-val">+1.2</span></button>
+        <button type="button" class="tile" data-uf="PE" data-x="5" data-y="3" style="grid-column:5;grid-row:3;--fill:#D67556;--tile-ink:#000000;--i:11" aria-label="Pernambuco: 5.7%, +0.6 pp in 12 months"><span class="tile-uf">PE</span><span class="tile-val">+0.6</span></button>
+        <button type="button" class="tile" data-uf="PB" data-x="6" data-y="3" style="grid-column:6;grid-row:3;--fill:#E2947C;--tile-ink:#000000;--i:12" aria-label="Paraíba: 5.8%, +0.2 pp in 12 months"><span class="tile-uf">PB</span><span class="tile-val">+0.2</span></button>
+        <button type="button" class="tile" data-uf="MT" data-x="2" data-y="4" style="grid-column:2;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:13" aria-label="Mato Grosso: 6.3%, +0.8 pp in 12 months"><span class="tile-uf">MT</span><span class="tile-val">+0.8</span></button>
+        <button type="button" class="tile" data-uf="GO" data-x="3" data-y="4" style="grid-column:3;grid-row:4;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:14" aria-label="Goiás: 7.5%, +1.7 pp in 12 months"><span class="tile-uf">GO</span><span class="tile-val">+1.7</span></button>
+        <button type="button" class="tile" data-uf="BA" data-x="4" data-y="4" style="grid-column:4;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:15" aria-label="Bahia: 6.3%, +1.4 pp in 12 months"><span class="tile-uf">BA</span><span class="tile-val">+1.4</span></button>
+        <button type="button" class="tile" data-uf="SE" data-x="5" data-y="4" style="grid-column:5;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:16" aria-label="Sergipe: 6.1%, +0.9 pp in 12 months"><span class="tile-uf">SE</span><span class="tile-val">+0.9</span></button>
+        <button type="button" class="tile" data-uf="AL" data-x="6" data-y="4" style="grid-column:6;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:17" aria-label="Alagoas: 6.3%, +1.2 pp in 12 months"><span class="tile-uf">AL</span><span class="tile-val">+1.2</span></button>
+        <button type="button" class="tile" data-uf="MS" data-x="2" data-y="5" style="grid-column:2;grid-row:5;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:18" aria-label="Mato Grosso do Sul: 7.7%, +1.9 pp in 12 months"><span class="tile-uf">MS</span><span class="tile-val">+1.9</span></button>
+        <button type="button" class="tile" data-uf="DF" data-x="3" data-y="5" style="grid-column:3;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:19" aria-label="Distrito Federal: 3.6%, +0.3 pp in 12 months"><span class="tile-uf">DF</span><span class="tile-val">+0.3</span></button>
+        <button type="button" class="tile" data-uf="MG" data-x="4" data-y="5" style="grid-column:4;grid-row:5;--fill:#C75530;--tile-ink:#000000;--i:20" aria-label="Minas Gerais: 5.1%, +1.0 pp in 12 months"><span class="tile-uf">MG</span><span class="tile-val">+1.0</span></button>
+        <button type="button" class="tile" data-uf="ES" data-x="5" data-y="5" style="grid-column:5;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:21" aria-label="Espírito Santo: 4.4%, +0.3 pp in 12 months"><span class="tile-uf">ES</span><span class="tile-val">+0.3</span></button>
+        <button type="button" class="tile" data-uf="PR" data-x="2" data-y="6" style="grid-column:2;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:22" aria-label="Paraná: 4.7%, +0.8 pp in 12 months"><span class="tile-uf">PR</span><span class="tile-val">+0.8</span></button>
+        <button type="button" class="tile" data-uf="SP" data-x="3" data-y="6" style="grid-column:3;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:23" aria-label="São Paulo: 4.0%, +0.7 pp in 12 months"><span class="tile-uf">SP</span><span class="tile-val">+0.7</span></button>
+        <button type="button" class="tile" data-uf="RJ" data-x="4" data-y="6" style="grid-column:4;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:24" aria-label="Rio de Janeiro: 4.6%, +0.7 pp in 12 months"><span class="tile-uf">RJ</span><span class="tile-val">+0.7</span></button>
+        <button type="button" class="tile" data-uf="SC" data-x="2" data-y="7" style="grid-column:2;grid-row:7;--fill:#D67556;--tile-ink:#000000;--i:25" aria-label="Santa Catarina: 4.0%, +0.7 pp in 12 months"><span class="tile-uf">SC</span><span class="tile-val">+0.7</span></button>
+        <button type="button" class="tile" data-uf="RS" data-x="2" data-y="8" style="grid-column:2;grid-row:8;--fill:#C75530;--tile-ink:#000000;--i:26" aria-label="Rio Grande do Sul: 5.4%, +1.4 pp in 12 months"><span class="tile-uf">RS</span><span class="tile-val">+1.4</span></button>
+        <div class="legend" aria-hidden="true">
+          <div class="leg-bar"><span class="leg-step" style="background:#1B558A"><span class="leg-label">−2</span></span><span class="leg-step" style="background:#2F6BA4"></span><span class="leg-step" style="background:#4C81B6"></span><span class="leg-step" style="background:#6B98C6"></span><span class="leg-step" style="background:#8FAED0"></span><span class="leg-step" style="background:#D9D4CA"><span class="leg-label">0</span></span><span class="leg-step" style="background:#E2947C"></span><span class="leg-step" style="background:#D67556"></span><span class="leg-step" style="background:#C75530"></span><span class="leg-step" style="background:#B03B0F"></span><span class="leg-step" style="background:#912A00"><span class="leg-label">+2</span></span></div>
+          <p class="leg-text">Blue is a fall, orange a rise, in pp; each shade is 0.5 pp.</p>
+        </div>
       </div>
     </div>
     <details class="table-view">
@@ -143,65 +205,36 @@
   </figure>
 </section>
 
-<section class="screen" id="curva" aria-labelledby="t-curva">
-  <header class="screen-head">
-    <p class="screen-no">02 · The curve</p>
-    <h2 id="t-curva">Individuals: 6.3%, the highest rate in three years</h2>
-    <p class="support">Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes 51% of the 2025 rise to it.</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head">
-      <span class="fig-title" data-caption="curve">Monthly delinquency rate, in %, from Nov 2023 to Oct 2026. The light band shows where each line would be with a normal 12-month change.</span>
-      <div class="seg" role="group" aria-label="Measure" data-seg="curve">
-        <button type="button" data-measure="over90" aria-pressed="true">Over 90 days</button>
-        <button type="button" data-measure="early" aria-pressed="false">15 to 90 days</button>
-      </div>
-    </figcaption>
-    <div class="chart" data-chart="curve" aria-busy="true"><p class="loading">Loading the chart</p></div>
-    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="curve"></div></details>
-    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
-  </figure>
-</section>
-
-<section class="screen" id="estados" aria-labelledby="t-estados">
-  <header class="screen-head">
-    <p class="screen-no">03 · States</p>
-    <h2 id="t-estados">Tocantins, Maranhão and Acre had the largest rises</h2>
-    <p class="support">São Paulo, with 30% of the country&#39;s credit, accounts for 22% of the national rise.</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head">
-      <span class="fig-title">Rate in Oct 2025 and in Oct 2026, in %, by state. Dot size shows the loan book.</span>
-      <div class="seg" role="group" aria-label="Client type" data-seg="states">
-        <button type="button" data-group="Total" aria-pressed="true">All</button>
-        <button type="button" data-group="PF" aria-pressed="false">Individuals</button>
-        <button type="button" data-group="PJ" aria-pressed="false">Businesses</button>
-      </div>
-    </figcaption>
-    <div class="chart chart-tall" data-chart="states" aria-busy="true"><p class="loading">Loading the chart</p></div>
-    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="states"></div></details>
-    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
-  </figure>
-</section>
-
 <section class="screen" id="modalidades" aria-labelledby="t-modalidades">
   <header class="screen-head">
-    <p class="screen-no">04 · Modalities</p>
+    <p class="screen-no">06 · Modalities</p>
     <h2 id="t-modalidades">Loans and rural credit drive the rise among individuals</h2>
-    <p class="support">Among businesses, the largest weight in the change comes from loans.</p>
-  </header>
+<p class="support">Together, the two add +1.00 pp of the +1.23 pp change in the rate for individuals.</p>  </header>
   <figure class="chart-fig">
     <figcaption class="fig-head">
-      <span class="fig-title" data-caption="heatmap">Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below R$ 500 million.</span>
-      <div class="seg-row">
-        <div class="seg" role="group" aria-label="Client type" data-seg="heat-client">
-          <button type="button" data-client="PF" aria-pressed="true">Individuals</button>
-          <button type="button" data-client="PJ" aria-pressed="false">Businesses</button>
-        </div>
-        <div class="seg" role="group" aria-label="Rows" data-seg="heat-rows">
-          <button type="button" data-rows="uf" aria-pressed="true">States</button>
-          <button type="button" data-rows="size" aria-pressed="false">Size or income</button>
-        </div>
+      <span class="fig-title">How much each modality added to the 12-month change of the rate, in pp, from Oct 2025 to Oct 2026.</span>
+      <div class="seg" role="group" aria-label="Client type" data-seg="contrib-client">
+        <button type="button" data-client="PF" aria-pressed="true">Individuals</button>
+        <button type="button" data-client="PJ" aria-pressed="false">Businesses</button>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="contrib" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="contrib"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="calor" aria-labelledby="t-calor">
+  <header class="screen-head">
+    <p class="screen-no">07 · State and modality</p>
+    <h2 id="t-calor">Loans: up in 27 of 27 states, for individuals</h2>
+<p class="support">States in order of the change in loans, the first column. Hatched cells have too small a portfolio to compare.</p>  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">12-month change of the rate, in pp, by state and modality, from Oct 2025 to Oct 2026.</span>
+      <div class="seg" role="group" aria-label="Client type" data-seg="heat-client">
+        <button type="button" data-client="PF" aria-pressed="true">Individuals</button>
+        <button type="button" data-client="PJ" aria-pressed="false">Businesses</button>
       </div>
     </figcaption>
     <div class="chart" data-chart="heatmap" aria-busy="true"><p class="loading">Loading the chart</p></div>
@@ -212,12 +245,14 @@
 
 <section class="screen" id="mistura" aria-labelledby="t-mistura">
   <header class="screen-head">
-    <p class="screen-no">05 · Worse or mix</p>
+    <p class="screen-no">08 · Worse or mix</p>
     <h2 id="t-mistura">The rise comes from worse rates, not portfolio mix</h2>
-    <p class="support">Of the +0.9 pp national change, +1.04 pp comes from rates within segments and −0.10 pp from the portfolio mix.</p>
-  </header>
+<p class="support">Of the +0.9 pp national change, +1.04 pp comes from rates within segments and −0.10 pp from the portfolio mix.</p>  </header>
   <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">Change in the rate over 12 months, in pp, split into rate effect and mix effect.</span></figcaption>
+    <figcaption class="fig-head">
+      <span class="fig-title">12-month change of the rate, from Oct 2025 to Oct 2026, in pp, split into worse rates inside the segments and a change in the portfolio mix. A segment is a state, client type, modality and size.</span>
+      
+    </figcaption>
     <div class="chart" data-chart="mix" aria-busy="true"><p class="loading">Loading the chart</p></div>
     <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="mix"></div></details>
     <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
@@ -226,98 +261,35 @@
 
 <section class="screen" id="lista" aria-labelledby="t-lista">
   <header class="screen-head">
-    <p class="screen-no">06 · Watch list</p>
-    <h2 id="t-lista">275 credit segments rose beyond their normal range</h2>
+    <p class="screen-no">09 · Watch list</p>
+    <h2 id="t-lista">Today 27% of eligible segments are on the list; at the peak, in Apr 2020, it was 51%</h2>
     <p class="support">A segment enters the list with at least R$ 500 million in stable loans and a 12-month change above the 90th percentile of its own past 12-month changes (and above zero).</p>
   </header>
   <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">The 6 segments with the most money above their normal range, in Oct 2026. A segment is a state, client type, modality and size.</span></figcaption>
-    <ol class="cards">
-      <li class="card">
-        <p class="card-where"><strong>Minas Gerais</strong> · Loans</p>
-        <p class="card-who">Individuals · Over 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">12.7%</span> <span class="card-was">was 7.0%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:5.8%;width:37.2%"></span>
-          <span class="strip-zero" style="left:28.5%"></span>
-          <span class="strip-mark" style="left:94.2%"></span>
-        </div>
-        <p class="card-change">+5.7 pp in 12 months · Normal range: −2.0 to +1.3 pp</p>
-        <p class="card-excess">R$ 853 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 8.3% or less</p>
-<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span></p>      </li>
-      <li class="card">
-        <p class="card-where"><strong>Goiás</strong> · Rural credit</p>
-        <p class="card-who">Individuals · Over 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">10.8%</span> <span class="card-was">was 7.1%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:10.1%;width:50.9%"></span>
-          <span class="strip-zero" style="left:16.3%"></span>
-          <span class="strip-mark" style="left:89.9%"></span>
-        </div>
-        <p class="card-change">+3.6 pp in 12 months · Normal range: −0.3 to +2.2 pp</p>
-        <p class="card-excess">R$ 847 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 9.4% or less</p>
-      </li>
-      <li class="card">
-        <p class="card-where"><strong>Maranhão</strong> · Rural credit</p>
-        <p class="card-who">Individuals · Over 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">25.3%</span> <span class="card-was">was 16.0%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:4.4%;width:31.7%"></span>
-          <span class="strip-zero" style="left:14.7%"></span>
-          <span class="strip-mark" style="left:95.6%"></span>
-        </div>
-        <p class="card-change">+9.3 pp in 12 months · Normal range: −1.2 to +2.4 pp</p>
-        <p class="card-excess">R$ 666 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 18.5% or less</p>
-      </li>
-      <li class="card">
-        <p class="card-where"><strong>Rio Grande do Sul</strong> · Loans</p>
-        <p class="card-who">Individuals · Over 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">12.0%</span> <span class="card-was">was 6.4%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:6.3%;width:33.1%"></span>
-          <span class="strip-zero" style="left:23.6%"></span>
-          <span class="strip-mark" style="left:93.7%"></span>
-        </div>
-        <p class="card-change">+5.5 pp in 12 months · Normal range: −1.4 to +1.3 pp</p>
-        <p class="card-excess">R$ 641 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 7.7% or less</p>
-<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span></p>      </li>
-      <li class="card">
-        <p class="card-where"><strong>Mato Grosso</strong> · Rural credit</p>
-        <p class="card-who">Individuals · 10 to 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">18.2%</span> <span class="card-was">was 5.0%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:3.3%;width:14.3%"></span>
-          <span class="strip-zero" style="left:9.2%"></span>
-          <span class="strip-mark" style="left:96.7%"></span>
-        </div>
-        <p class="card-change">+13.1 pp in 12 months · Normal range: −0.9 to +1.3 pp</p>
-        <p class="card-excess">R$ 589 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 6.3% or less</p>
-<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span><span class="tag tag-warn">Clients moved between bands</span></p>      </li>
-      <li class="card">
-        <p class="card-where"><strong>Goiás</strong> · Rural credit</p>
-        <p class="card-who">Individuals · 10 to 20 minimum wages</p>
-        <p class="card-rate"><span class="card-num">21.4%</span> <span class="card-was">was 9.5%</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:3.7%;width:22.3%"></span>
-          <span class="strip-zero" style="left:8.8%"></span>
-          <span class="strip-mark" style="left:96.3%"></span>
-        </div>
-        <p class="card-change">+11.9 pp in 12 months · Normal range: −0.7 to +2.3 pp</p>
-        <p class="card-excess">R$ 487 mn above normal</p>
-        <p class="card-exit">Leaves the list at a rate of 11.8% or less</p>
-<p class="card-tags"><span class="tag tag-warn">Clients moved between bands</span></p>      </li>
-    </ol>
-    <p class="note">With the minimum loan book and the threshold 50% lower or higher, the list would have 139 to 526 segments.</p>
-    <details class="table-view">
-      <summary>Show all 275 segments on the list</summary>
-      <div class="table-scroll"><table>
-        <thead><tr><th scope="col">Segment</th><th scope="col">Rate</th><th scope="col">A year earlier</th><th scope="col">Change (pp)</th><th scope="col">Above normal</th><th scope="col">Loans</th></tr></thead>
-        <tbody>
+    <figcaption class="fig-head"><span class="fig-title">Share of eligible segments on the list, month by month, from Jun 2019 to Oct 2026. A segment is a state, client type, modality and size. Dashed: the months of 2025, when the 12-month change compares two accounting rules; they are left out of the peak.</span></figcaption>
+    <div class="chart" data-chart="watchlist" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="watchlist"></div></details>
+  </figure>
+  <div class="top-table">
+    <table>
+      <caption>The 6 segments with the most money above normal, in Oct 2026</caption>
+      <thead><tr><th scope="col">Segment</th><th scope="col">Rate</th><th scope="col">Change (pp)</th><th scope="col">Above normal</th><th scope="col">Leaves the list at</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Minas Gerais · Individuals · Loans · Over 20 minimum wages<span class="cut-note">Also flagged by the 15-to-90-day signal</span></th><td>12.7%</td><td>+5.7</td><td>R$ 853 mn</td><td>8.3%</td></tr>
+<tr><th scope="row">Goiás · Individuals · Rural credit · Over 20 minimum wages</th><td>10.8%</td><td>+3.6</td><td>R$ 847 mn</td><td>9.4%</td></tr>
+<tr><th scope="row">Maranhão · Individuals · Rural credit · Over 20 minimum wages</th><td>25.3%</td><td>+9.3</td><td>R$ 666 mn</td><td>18.5%</td></tr>
+<tr><th scope="row">Rio Grande do Sul · Individuals · Loans · Over 20 minimum wages<span class="cut-note">Also flagged by the 15-to-90-day signal</span></th><td>12.0%</td><td>+5.5</td><td>R$ 641 mn</td><td>7.7%</td></tr>
+<tr><th scope="row">Mato Grosso · Individuals · Rural credit · 10 to 20 minimum wages<span class="cut-note">Also flagged by the 15-to-90-day signal; Clients moved between bands</span></th><td>18.2%</td><td>+13.1</td><td>R$ 589 mn</td><td>6.3%</td></tr>
+<tr><th scope="row">Goiás · Individuals · Rural credit · 10 to 20 minimum wages<span class="cut-note">Clients moved between bands</span></th><td>21.4%</td><td>+11.9</td><td>R$ 487 mn</td><td>11.8%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">With the minimum loan book and the threshold 50% lower or higher, the list would have 139 to 526 segments.</p>
+  <details class="table-view">
+    <summary>Show all 275 segments on the list</summary>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Segment</th><th scope="col">Rate</th><th scope="col">A year earlier</th><th scope="col">Change (pp)</th><th scope="col">Above normal</th><th scope="col">Loans</th></tr></thead>
+      <tbody>
 <tr><th scope="row">MG · Individuals · Loans · Over 20 minimum wages</th><td>12.7%</td><td>7.0%</td><td>+5.7</td><td>R$ 853 mn</td><td>R$ 19 bn</td></tr>
 <tr><th scope="row">GO · Individuals · Rural credit · Over 20 minimum wages</th><td>10.8%</td><td>7.1%</td><td>+3.6</td><td>R$ 847 mn</td><td>R$ 59 bn</td></tr>
 <tr><th scope="row">MA · Individuals · Rural credit · Over 20 minimum wages</th><td>25.3%</td><td>16.0%</td><td>+9.3</td><td>R$ 666 mn</td><td>R$ 9.8 bn</td></tr>
@@ -593,41 +565,42 @@
 <tr><th scope="row">RN · Businesses · Financing · Large business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 114,684</td><td>R$ 4.4 bn</td></tr>
 <tr><th scope="row">SC · Businesses · Export financing · Large business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 63,898</td><td>R$ 12 bn</td></tr>
 <tr><th scope="row">PR · Businesses · Infrastructure and development · Medium business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 525</td><td>R$ 1.8 bn</td></tr>
-        </tbody>
-      </table></div>
-    </details>
-    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
-  </figure>
+      </tbody>
+    </table></div>
+  </details>
+  <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
 </section>
 
 <section class="screen" id="teste" aria-labelledby="t-teste">
   <header class="screen-head">
-    <p class="screen-no">07 · Test on the past</p>
-    <h2 id="t-teste">Tested on the past, the rule did no better than chance</h2>
-    <p class="support">Arrears of 15 to 90 days did better: 65% of flagged segments worsened, against 48% of all.</p>
-  </header>
+    <p class="screen-no">10 · Test on the past</p>
+    <h2 id="t-teste">Tested on the past, only arrears of 15 to 90 days beat chance</h2>
+<p class="support">By period (with at least 6 months of signals), the over 90 rule&#39;s difference against chance went from −29.5 pp (Pandemic) to +8.3 pp (Rate hikes).</p>  </header>
   <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">Of the segments flagged from Jun 2019 to Dec 2023, how many had a higher rate 12 months later. Bars: 90% interval.</span></figcaption>
+    <figcaption class="fig-head">
+      <span class="fig-title">Hit rate of each signal minus chance (the share of all segments that worsened), in pp, with signals from Jun 2019 to Dec 2023. Lines: 90% interval. By period, the dots describe the months of each period and have no interval.</span>
+      
+    </figcaption>
     <div class="chart" data-chart="backtest" aria-busy="true"><p class="loading">Loading the chart</p></div>
-    <p class="note">Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.</p>
-    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="backtest"></div></details>
+<p class="note">Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.</p>    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="backtest"></div></details>
     <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
   </figure>
 </section>
 
 <section class="screen" id="estado" aria-labelledby="t-estado">
   <header class="screen-head">
-    <p class="screen-no">08 · Your state</p>
+    <p class="screen-no">11 · Your state</p>
     <h2 id="t-estado" data-uf-title>Choose a state</h2>
-    <p class="support" data-uf-cuts></p>
+    <p class="support" data-uf-support></p>
   </header>
   <figure class="chart-fig">
     <figcaption class="fig-head">
-      <span class="fig-title" data-caption="state"></span>
+      <span class="fig-title">Monthly delinquency rate of the state and of Brazil, in %, from Jun 2016 to Oct 2026. Bands: periods.</span>
       <label class="pick"><span>Choose a state</span>
         <select data-uf-select>
 <option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option><option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option><option>Minas Gerais</option><option>Paraná</option><option>Paraíba</option><option>Pará</option><option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option><option>Sergipe</option><option>São Paulo</option><option>Tocantins</option>        </select>
       </label>
+      <label class="check"><input type="checkbox" data-ma="state"><span>12-month moving average</span></label>
     </figcaption>
     <div class="chart" data-chart="state" aria-busy="true"><p class="loading">Loading the chart</p></div>
     <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="state"></div></details>
@@ -637,7 +610,7 @@
 
 <section class="screen" id="metodo" aria-labelledby="t-metodo">
   <header class="screen-head">
-    <p class="screen-no">09 · How it was made</p>
+    <p class="screen-no">12 · How it was made</p>
     <h2 id="t-metodo">Open data from the Banco Central, open method</h2>
   </header>
   <ul class="method">
@@ -645,12 +618,54 @@
 <li><strong>Rate.</strong> Balance of operations with a payment more than 90 days late divided by the active loan book, always summing before dividing.</li>
 <li><strong>Comparison.</strong> Always with the same month of the previous year, in percentage points.</li>
 <li><strong>Normal range.</strong> Between the 10th and 90th percentiles of the segment's own past 12-month changes, using only data before the month.</li>
+<li><strong>Periods.</strong> The periods change at the start of the pandemic (Mar 2020) and, since then, at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. The Pandemic period runs from the first credit measures to the first Selic hike; the health emergency lasts until May 2022. The rate of each period sums the late loans and the portfolio of all its months.</li>
+<li><strong>Rates and jobs.</strong> Correlation between 12-month changes, never levels, with lags of 0 to 18 months. Interval from a circular block bootstrap with 12-month blocks that repeats the choice of lag, and a test with the series shifted in time. It shows association, not cause.</li>
 <li><strong>Accounting change.</strong> Since Jan 2025, late operations stay longer on the books. Changes that cross that date are left out of the normal range calculation and of the main test.</li>
 <li><strong>Test on the past.</strong> The rule was applied month by month using only data up to each month, in the current version of the files, and checked 12 months later.</li>
 <li><strong>Limits.</strong> The numbers show association, not cause. The Banco Central revises past months, and each update redoes everything.</li>
 <li><strong>Validation.</strong> The national total stays close to SGS series 21082; the mean gap is −0.10 pp.</li>
 <li><strong>Updates.</strong> Every week the code checks whether the Banco Central published new data and redoes the numbers.</li>
   </ul>
+  <details class="table-view events-list">
+    <summary>Events marked on the charts, with their source</summary>
+    <p class="note">Only events with a primary source or reference press are listed; each date was read on the cited page and checked by a second reading, and the event text only says what the page says.</p>
+    <ul>
+<li><span class="ev-when">Jun 2016</span> <a href="https://agenciabrasil.ebc.com.br/geral/noticia/2016-06/oi-recorre-justica-do-rio-com-pedido-de-recuperacao">Oi enters reorganisation</a>. The operator files for court reorganisation with R$ 65.4 billion of debt.</li>
+<li><span class="ev-when">Jun 2016</span> <a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Circular&amp;p2=3786">SCR threshold lowered</a>. The minimum size of loans reported one by one to the SCR falls from R$ 1,000 to R$ 200 from June 2016.</li>
+<li><span class="ev-when">Oct 2016 to Mar 2018</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2015&amp;dataFinal=31/12/2024">Selic cuts in 2016</a>. The Copom cuts the Selic rate from 14.25% to 14.00% a year and starts an easing cycle that takes it to 6.50% in March 2018.</li>
+<li><span class="ev-when">Apr 2017</span> <a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o&amp;p2=4549">Revolving until next bill</a>. Credit card revolving credit is allowed only until the next bill; after that, the balance can only be paid in instalments.</li>
+<li><span class="ev-when">Jun 2019</span> <a href="https://agenciabrasil.ebc.com.br/justica/noticia/2019-06/odebrecht-entra-com-pedido-de-recuperacao-judicial">Odebrecht enters reorganisation</a>. The group files for court reorganisation, with R$ 51 billion of claims under the process.</li>
+<li><span class="ev-when">Jul 2019</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2019-07/cadastro-positivo-compulsorio-entra-em-vigor-nesta-terca-feira">Automatic positive registry</a>. Complementary Law 166 makes inclusion in the positive credit registry automatic.</li>
+<li><span class="ev-when">Jan 2020</span> <a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o&amp;p2=4765">Overdraft rate cap</a>. The CMN caps overdraft interest at 8% a month for individuals and individual micro entrepreneurs.</li>
+<li><span class="ev-when">Feb 2020 to May 2022</span> <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2020/prt0188_04_02_2020.html">Health emergency declared</a>. The Ministry of Health declares a national public health emergency over the new coronavirus.</li>
+<li><span class="ev-when">Mar 2020 to Dec 2020</span> <a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o&amp;p2=4782">CMN eases loan restructuring</a>. The CMN exempts banks from raising provisions when they renegotiate loans of households and firms that were current.</li>
+<li><span class="ev-when">Mar 2020 to Dec 2020</span> <a href="https://www.planalto.gov.br/ccivil_03/portaria/DLG6-2020.htm">Public calamity recognised</a>. Congress recognises a state of public calamity, with effects until 31 December 2020.</li>
+<li><span class="ev-when">Apr 2020 to Oct 2020</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/mpv/mpv944.htm">Payroll support credit line</a>. MP 944 creates the emergency employment support programme, with credit at 3.75% a year for firms to pay wages if they do not lay off workers without cause.</li>
+<li><span class="ev-when">Apr 2020 to Dec 2020</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2020-04/auxilio-emergencial-foi-pago-hoje-para-25-milhoes-de-pessoas">Emergency aid</a>. The first R$ 600 instalment is paid to about 2.5 million people in the CadÚnico on the first day, 2 million through Caixa and 500 thousand through Banco do Brasil.</li>
+<li><span class="ev-when">Jun 2020 to Dec 2020</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/mpv/mpv975.htm">Guaranteed loans for businesses</a>. MP 975 creates the emergency credit access programme, with up to R$ 20 billion of federal money in the BNDES guarantee fund for loans to firms with revenue from R$ 360 thousand to R$ 300 million.</li>
+<li><span class="ev-when">Jun 2020</span> <a href="https://www.gov.br/pt-br/noticias/financas-impostos-e-gestao-publica/2020/06/caixa-comeca-a-operar-linha-de-credito-emergencial-para-micro-e-pequenos-empresarios">Pronampe lending begins</a>. Caixa starts lending under Pronampe to micro and small firms, with an initial deadline for new loans of 19 August.</li>
+<li><span class="ev-when">Nov 2020</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2020-11/pix-novo-sistema-de-pagamento-instantaneo-entra-em-funcionamento">Pix launches</a>. The Banco Central&#39;s instant payment system opens to all customers, around the clock.</li>
+<li><span class="ev-when">Mar 2021 to Aug 2022</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2015&amp;dataFinal=31/12/2024">Selic hikes in 2021</a>. The Copom raises the Selic rate from 2.00% to 2.75% a year and starts the hiking cycle that takes it to 13.75% in August 2022.</li>
+<li><span class="ev-when">Apr 2021 to Oct 2021</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2021-04/nova-rodada-do-auxilio-emergencial-comeca-ser-paga-hoje">Emergency aid returns</a>. A new round of emergency aid, with instalments of R$ 150 to R$ 375, starts for those who received it in December 2020.</li>
+<li><span class="ev-when">Jul 2021</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm">Overindebtedness law</a>. Law 14,181 amends the Consumer Protection Code to regulate consumer credit and deal with over indebtedness.</li>
+<li><span class="ev-when">May 2022</span> <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2022/prt0913_22_04_2022.html">Health emergency ends</a>. A Ministry of Health ordinance ends the national covid health emergency, 30 days after its publication.</li>
+<li><span class="ev-when">Aug 2022</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2015&amp;dataFinal=31/12/2024">Selic peaks at 13.75%</a>. The Selic rate rises to 13.75% a year, the last hike of the cycle, and stays there for a year.</li>
+<li><span class="ev-when">Jan 2023</span> <a href="https://www.bcb.gov.br/content/publicacoes/ref/202304/RELESTAB202304-refPub.pdf">Americanas enters reorganisation</a>. The retailer files for court reorganisation, and the Banco Central associates the case with the rise in provisions and problem assets of large firms.</li>
+<li><span class="ev-when">Jul 2023 to Dec 2023</span> <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2023/julho/governo-federal-lanca-o-desenrola-brasil-e-deve-beneficiar-mais-de-30-milhoes-de-pessoas">Desenrola Brasil</a>. Desenrola Brasil starts, with renegotiation of bank debts directly at the banks for those earning up to R$ 20 thousand and removal of negative records of up to R$ 100.</li>
+<li><span class="ev-when">Aug 2023 to May 2024</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2015&amp;dataFinal=31/12/2024">Selic cuts in 2023</a>. The Copom cuts the Selic rate from 13.75% to 13.25% a year and starts a gradual easing cycle.</li>
+<li><span class="ev-when">Oct 2023</span> <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2023/outubro/programa-lanca-plataforma-para-renegociacao-de-dividas">Desenrola low income phase</a>. The Desenrola platform opens for people earning up to two minimum wages or registered in the CadÚnico, with bank and non bank debts of up to R$ 20 thousand.</li>
+<li><span class="ev-when">Jan 2024</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2024-01/bc-diz-que-teto-para-o-rotativo-so-vale-partir-desta-quarta-feira">Card revolving rate cap</a>. Interest and charges on card revolving and bill instalments are capped at 100% of the original debt on new operations.</li>
+<li><span class="ev-when">Sep 2024 to Jun 2025</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2015&amp;dataFinal=31/12/2025">Selic hikes in 2024</a>. The Copom raises the Selic rate from 10.50% to 10.75% a year and starts a new hiking cycle that reaches 15.00%.</li>
+<li><span class="ev-when">Jan 2025</span> <a href="https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf">New accounting rule</a>. New accounting rules change provisions and write offs; the Banco Central estimates that about 70% of the rise in delinquency up to June 2025 is associated with this change.</li>
+<li><span class="ev-when">Mar 2025</span> <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2025-03/consignado-clt-recebe-36-milhoes-de-simulacoes-em-tres-dias">Worker payroll loans begin</a>. Workers with a formal contract can take payroll loans through the digital work card, using up to 10% of their FGTS as collateral.</li>
+<li><span class="ev-when">Jun 2025</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2025&amp;dataFinal=18/12/2026">Selic peaks at 15%</a>. The Selic rate rises to 15.00% a year and holds until March 2026.</li>
+<li><span class="ev-when">Sep 2025</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/mpv/mpv1314.htm">Rural debt relief</a>. A provisional measure authorises up to R$ 12 billion to pay off or reduce overdue rural debts of producers hit by adverse events.</li>
+<li><span class="ev-when">Mar 2026</span> <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2025&amp;dataFinal=18/12/2026">Selic cuts in 2026</a>. The Copom cuts the Selic rate from 15.00% to 14.75% a year.</li>
+<li><span class="ev-when">May 2026</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1355.htm">New Desenrola</a>. MP 1,355 creates the New Desenrola, which renegotiates card, overdraft and personal loans 91 to 720 days late for those earning up to five minimum wages, and also eases Pronampe.</li>
+<li><span class="ev-when">Jun 2026 to Oct 2026</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1373.htm">Desenrola for current borrowers</a>. MP 1,373 creates Desenrola Adimplentes, which swaps personal loans of workers without a formal contract, current or up to 90 days late, for loans at up to 1.99% a month.</li>
+<li><span class="ev-when">Sep 2026 to Jun 2028</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1393.htm">Desenrola 3.0</a>. MP 1,393 creates Desenrola Brasil 3.0: the federal government buys at auction portfolios of individuals&#39; debts 720 to 1,645 days late with an original value below R$ 10 thousand, at a discount of at least 90%, and passes a discount of up to the same share to the debtor.</li>
+    </ul>
+  </details>
   <p class="code-link"><a href="https://github.com/AndreiLud/over90">Code, derived data and documentation on GitHub</a></p>
   <aside class="powerbi" id="powerbi" hidden>
     <h3>Also in Power BI</h3>
@@ -666,7 +681,7 @@
 </footer>
 </div>
 <div id="tip" role="tooltip" hidden></div>
-<script type="application/json" id="strings">{"common":{"pp":"pp","table":"Show the data as a table","source":"Source: SCR.data, Banco Central do Brasil. Data through {month_short}.","independent":"An independent project built with the Banco Central's open data, with no link to it.","odbl":"Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL).","all":"All","pf":"Individuals","pj":"Businesses","client_label":"Client type","small":"small portfolio","above_mark":"Rise above normal","range":"Normal range of the change: {lo} to {hi} pp","portfolio":"Loans: {value}","share":"{value} of the total","year_before":"A year earlier: {value}","loading":"Loading the chart","no_js":"The charts need JavaScript. The tables under each one have the same numbers.","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"months_short":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"small_key":"Portfolio below the minimum"},"s1":{"kicker":"Data for {month_long}","title":{"all_up":"Delinquency rose in all {n} states in a year","most_up":"Delinquency rose in {n_up} of {n} states in a year","most_down":"Delinquency fell in {n_down} of {n} states in a year","all_down":"Delinquency fell in all {n} states in a year"},"hero_label":"of credit in Brazil has a payment more than 90 days late","hero_delta":"{change} in 12 months. It was {prev_rate} in {prev_month_short}.","support":{"some":"In {n_above} states, the rise went beyond what is normal for each.","one":"In one state, the rise went beyond what is normal for it.","none":"In no state did the change leave its normal range."},"spark_label":"National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked","spark_break":"Jan 2025: new accounting rule","map_caption":"Change in the rate over 12 months, in percentage points, by state","map_label":"Map of the states as squares. Use the arrow keys to move between states.","legend_scale":"Fall to the left, rise to the right, in pp","legend_mark":"Rise above the state's normal","tile_label":"{name}: {rate}, {change} in 12 months","tile_above":"above the state's normal range","table_caption":"Delinquency rate by state, {group}, {month_short}","col_state":"State","col_rate":"Rate","col_prev":"A year earlier","col_change":"Change (pp)","col_range":"Normal range (pp)","col_portfolio":"Loans"},"s2":{"nav":"The curve","title":{"pf_high":"Individuals: {pf_rate}, the highest rate in three years","pf_below":"Individuals: {pf_rate}, below the {pf_high} peak"},"support":"Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes {bcb_share} of the 2025 rise to it.","caption":"Monthly delinquency rate, in %, from {start} to {end}. The light band shows where each line would be with a normal 12-month change.","toggle_label":"Measure","over90":"Over 90 days","early":"15 to 90 days","caption_early":"Payments 15 to 90 days late, in % of loans, from {start} to {end}.","break":"New accounting rule","chart_label":"Lines of the delinquency rate of individuals and businesses over the last 36 months","col_month":"Month"},"s3":{"nav":"States","title":{"up":"{tops} had the largest rises","down":"{tops} had the smallest falls"},"support":{"up":"{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national rise.","down":"{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national fall."},"caption":"Rate in {prev_month_short} and in {month_short}, in %, by state. Dot size shows the loan book.","before":"12 months ago","now":"Now","chart_label":"Rate of each state 12 months ago and now, sorted by the change"},"s4":{"nav":"Modalities","title":{"up":"{mod1} and {mod2_lc} drive the rise among individuals","down":"{mod1} and {mod2_lc} drive the fall among individuals","up_one":"{mod1} drives the rise among individuals","down_one":"{mod1} drives the fall among individuals"},"support":"Among businesses, the largest weight in the change comes from {mod_pj1_lc}.","caption":"Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below {min_portfolio}.","caption_size":"Change in the rate over 12 months, in pp, by modality and {size_word}. Bands marked ◆ had clients moving between bands.","rows_label":"Rows","rows_states":"States","rows_size":"Size or income","size_word_pf":"income band","size_word_pj":"business size","brasil":"Brazil","reclass":"Part of the change comes from clients moving between bands","chart_label":"Heat map of the change by state and modality","reclass_key":"◆ Band with clients who moved between bands"},"s5":{"nav":"Worse or mix","title":{"rate":"The rise comes from worse rates, not portfolio mix","mix":"The rise comes from a change in portfolio mix","rate_down":"The fall comes from better rates, not portfolio mix","mix_down":"The fall comes from a change in portfolio mix"},"support":"Of the {change} national change, {rate_effect} comes from rates within segments and {mix_effect} from the portfolio mix.","caption":"Change in the rate over 12 months, in pp, split into rate effect and mix effect.","rate_effect":"Rate effect","mix_effect":"Mix effect","total":"Total change","by_modality":"Contribution by modality, in pp","chart_label":"Bars of the rate effect and the mix effect for Brazil, individuals and businesses"},"s7":{"nav":"Test on the past","title":{"includes_zero":"Tested on the past, the rule did no better than chance","above_zero":"Tested on the past, the rule beat chance","below_zero":"Tested on the past, the rule did worse than chance"},"support":{"lead_better":"Arrears of 15 to 90 days did better: {lead_prec} of flagged segments worsened, against {base_rate} of all.","lead_same":"Arrears of 15 to 90 days were no better than chance either."},"caption":"Of the segments flagged from {bt_start} to {bt_end}, how many had a higher rate 12 months later. Bars: 90% interval.","base":"All segments (chance)","rule":"Over 90 rule","baseline":"Highest rates of the month","leading":"15-to-90-day signal","precision":"worsened afterwards","coverage":"Coverage: {value} of those that worsened","note":"Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.","chart_label":"Dots with the precision of each method and the base rate"},"s8":{"nav":"Your state","title":{"up":"In {name}, the rate rose {change} in a year","down":"In {name}, the rate fell {change} in a year","flat":"In {name}, the rate held steady in a year"},"pick":"Choose a state","caption":"Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}.","mods":"Change by modality, in pp","cuts":{"some":"{n} segments of the state are on the watch list.","one":"One segment of the state is on the watch list.","none":"No segment of the state is on the watch list."},"brasil":"Brazil","chart_label":"Line of the chosen state compared with Brazil"},"lang":"en","locale":"en","s6":{"leading":"Also flagged by the 15-to-90-day signal","reclass":"Clients moved between bands"}}</script>
+<script type="application/json" id="strings">{"common":{"pp":"pp","table":"Show the data as a table","source":"Source: SCR.data, Banco Central do Brasil. Data through {month_short}.","independent":"An independent project built with the Banco Central's open data, with no link to it.","odbl":"Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL).","all":"All","pf":"Individuals","pj":"Businesses","client_label":"Client type","small":"small portfolio","range":"Normal range of the change: {lo} to {hi} pp","portfolio":"Loans: {value}","share":"{value} of the total","year_before":"A year earlier: {value}","loading":"Loading the chart","no_js":"The charts need JavaScript. The tables under each one have the same numbers.","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"months_short":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"small_key":"Portfolio below the minimum","month":"Month","peak":"peak","to":"to","state":"State","ma":"12-month moving average","above_mark":"Rise above the state's normal","macro_source":"Selic: SGS series 432 (Copom). Unemployment: SGS series 24369 (IBGE, PNAD Contínua)."},"brasil":{"nav":"Brazil","kicker":"Data for {month_long}","title":{"record":"Delinquency is at the highest level of a series that starts in {start_year}","since":"Delinquency is at its highest since {higher_short}","up":"Delinquency rose to {rate} in 12 months","down":"Delinquency fell to {rate} in 12 months"},"hero_label":"of credit in Brazil has a payment more than 90 days late","hero_delta":"{change} in 12 months. It was {prev_rate} in {prev_month_short}.","support":"Before the pandemic, the average rate was {pre_rate}. Since {break_month}, a new accounting rule keeps late loans longer on the books: the Banco Central associates {bcb_share} of the 2025 rise with it.","caption":"Monthly delinquency rate, in %, from {start} to {end}. Bands: periods. Below: Selic and unemployment.","series_total":"Brazil","selic":"Selic","unemployment":"Unemployment","macro_title":"Selic and unemployment, in %","chart_label":"Lines of delinquency for Brazil, individuals and businesses over the whole series, with the periods and the main events, and below the Selic rate and unemployment","cross_hint":"Chart of the history. Use the arrow keys to move through the months.","record_tag":"series high"},"periodos":{"nav":"Periods","title":{"rises":"The average for individuals rose in each period since the pandemic","up":"Individuals: from {pf_first} before the pandemic to {pf_last} in the latest period","down":"Individuals: from {pf_first} before the pandemic to {pf_last} in the latest period"},"support":{"worse":"The one that worsened most was {worst_lc} for individuals: from {worst_first} before the pandemic to {worst_last} in the latest period.","none_worse":"No modality for individuals worsened; the one that improved least was {worst_lc}: from {worst_first} before the pandemic to {worst_last} in the latest period."},"caption":"Rate of each period, in %: loans more than 90 days late over the portfolio, summed over all months of the period. The periods change at the start of the pandemic ({pandemic_start}) and, since then, at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. In red, the modality that worsened most; in blue, the one that improved most. The number at the end of each line is the latest period, already under the accounting rule of {break_month}.","panel_clients":"Client type","panel_pf":"Individuals, by modality","panel_pj":"Businesses, by modality","other":"Other modalities","all_modalities":"All modalities","col_series":"Series","chart_label":"Average rate of each period for individuals, businesses and the largest modalities"},"indice":{"nav":"Index","title":{"times":"{group}, {client_lc}: {times} times the level before the pandemic in {month_short}","points":"{group}, {client_lc}: {index} points in {month_short}, with before the pandemic equal to 100"},"support":"{n_above} of the {n_groups} largest modalities for {client_lc} are above their level before the pandemic.","caption":"Index: the month's rate divided by the rate before the pandemic, times 100. Same scale in every panel. The line marks {break_month}: since then a new accounting rule keeps late loans longer on the books.","col_group":"Modality","col_index":"Index in the last month","col_rate":"Rate","chart_label":"Delinquency index of each modality, with before the pandemic equal to 100","base":"before the pandemic = 100","break":"accounting rule"},"juros":{"nav":"Rates and jobs","title":{"strong":"Delinquency rises and falls about {lag} months after interest rates","moderate":"Delinquency rises and falls about {lag} months after interest rates","weak":"Delinquency follows interest rates only loosely","indistinct":"Delinquency does not clearly follow interest rates","none":"Delinquency does not clearly follow interest rates","opposite":"Delinquency moves against interest rates about {lag} months later"},"support":{"unstable":"With unemployment, the link changes from one side of the pandemic to the other: the two cannot be tied.","stable":"With unemployment, the link repeats before and after the pandemic."},"caption":"Correlation between the 12-month change of delinquency and the 12-month change of the Selic rate or unemployment 0 to {max_lag} months earlier. Dot: the lag with the largest association; line: 90% interval. {n} months, from {first} to {last}, leaving out the changes that cross the accounting rule of {break_month}. Only what a test with the series shifted in time tells apart from chance counts as an association.","note":"Association in time does not show cause.","panel_selic":"Selic rate","panel_unemployment":"Unemployment","axis_lag":"Months between the change and delinquency","tip_lag":"Lag: {lag} months","tip_ci":"90% interval: {lo} to {hi}","tip_months":"{n} months","label_lag":"{lag} months","stable":"The same link before and after the pandemic","unstable":"The link changes before and after the pandemic","stable_short":"yes","unstable_short":"no","col_pair":"Series","col_lag":"Lag (months)","col_r":"Correlation","col_ci":"90% interval","col_n":"Months","col_stable":"Same before and after the pandemic","chart_label":"Correlation between delinquency and the Selic rate or unemployment months earlier, by lag","axis_r":"correlation","unstable_panel":"Changes with the pandemic","tip_chance_yes":"Told apart from chance (p = {p})","tip_chance_no":"Not told apart from chance (p = {p})"},"estados":{"nav":"States","title":{"all_up":"Delinquency rose in all {n} states in a year","most_up":"Delinquency rose in {n_up} of {n} states in a year","most_down":"Delinquency fell in {n_down} of {n} states in a year","all_down":"Delinquency fell in all {n} states in a year"},"support":{"up":"{tops} had the largest rises.","down":"{tops} had the smallest falls."},"map_caption":"Change in the rate over 12 months, in percentage points, by state","map_label":"Map of the states as squares. Use the arrow keys to move between states.","legend_scale":"Blue is a fall, orange a rise, in pp; each shade is 0.5 pp.","tile_label":"{name}: {rate}, {change} in 12 months","table_caption":"Delinquency rate by state, {group}, {month_short}","col_state":"State","col_rate":"Rate","col_prev":"A year earlier","col_change":"Change (pp)","col_range":"Normal range (pp)","col_portfolio":"Loans","retitle":{"all_up":"Delinquency rose in all {n} states in a year","most_up":"Delinquency rose in {n_up} of {n} states in a year","most_down":"Delinquency fell in {n_down} of {n} states in a year","all_down":"Delinquency fell in all {n} states in a year"}},"modalidades":{"nav":"Modalities","title":{"up":"{mod1} and {mod2_lc} drive the rise among individuals","down":"{mod1} and {mod2_lc} drive the fall among individuals","up_one":"{mod1} drives the rise among individuals","down_one":"{mod1} drives the fall among individuals"},"support":"Together, the two add {pf_two} of the {pf_change} change in the rate for individuals.","caption":"How much each modality added to the 12-month change of the rate, in pp, from {prev_month_short} to {month_short}.","other":"Other modalities","col_modality":"Modality","col_total":"Contribution","chart_label":"Contribution of each modality to the 12-month change of the rate"},"calor":{"nav":"State and modality","title":{"up":"{mod}: up in {n_up} of {n_states} states, for individuals","down":"{mod}: down in {n_down} of {n_states} states, for individuals"},"support":"States in order of the change in {mod_lc}, the first column. Hatched cells have too small a portfolio to compare.","caption":"12-month change of the rate, in pp, by state and modality, from {prev_month_short} to {month_short}.","other":"Other","brasil":"Brazil","chart_label":"Heatmap of the change of the rate by state and modality"},"mistura":{"nav":"Worse or mix","title":{"rate":"The rise comes from worse rates, not portfolio mix","mix":"The rise comes from a change in portfolio mix","rate_down":"The fall comes from better rates, not portfolio mix","mix_down":"The fall comes from a change in portfolio mix"},"support":"Of the {change} national change, {rate_effect} comes from rates within segments and {mix_effect} from the portfolio mix.","caption":"12-month change of the rate, from {prev_month_short} to {month_short}, in pp, split into worse rates inside the segments and a change in the portfolio mix. A segment is a state, client type, modality and size.","rate_effect":"Worse rates inside segments","mix_effect":"Change in the mix","total":"Total change","col_group":"Group","chart_label":"Bars of worse rates, mix and total change for Brazil, individuals and businesses"},"lista":{"nav":"Watch list","title":{"lower":"Today {last_share} of eligible segments are on the list; at the peak, in {peak_month}, it was {peak_share}","peak":"The list is at its highest: {last_share} of eligible segments"},"support":"A segment enters the list with at least {min_portfolio} in stable loans and a 12-month change above the {band_hi_pct}th percentile of its own past 12-month changes (and above zero).","caption":"Share of eligible segments on the list, month by month, from {first} to {last}. A segment is a state, client type, modality and size. Dashed: the months of {break_year}, when the 12-month change compares two accounting rules; they are left out of the peak.","peak":"Peak","now":"Now","tip_count":"{flagged} of {eligible} segments","col_flagged":"On the list","col_eligible":"Eligible","col_share":"Share","top_caption":"The {n_cards} segments with the most money above normal, in {month_short}","col_cut":"Segment","col_excess":"Above normal","col_rate":"Rate","col_change":"Change (pp)","col_exit":"Leaves the list at","leading":"Also flagged by the 15-to-90-day signal","reclass":"Clients moved between bands","all_table":"Show all {n} segments on the list","sensitivity":"With the minimum loan book and the threshold 50% lower or higher, the list would have {min_n} to {max_n} segments.","chart_label":"Line of the share of segments on the watch list, month by month","axis_unit":"of eligible segments on the list"},"teste":{"nav":"Test on the past","title":{"lead_only":"Tested on the past, only arrears of 15 to 90 days beat chance","both":"Tested on the past, the rule and arrears of 15 to 90 days beat chance","rule_only":"Tested on the past, only the over 90 rule beat chance","none":"Tested on the past, no signal beat chance"},"support":"By period (with at least {min_months} months of signals), the over 90 rule's difference against chance went from {worst_value} ({worst_period}) to {best_value} ({best_period}).","caption":"Hit rate of each signal minus chance (the share of all segments that worsened), in pp, with signals from {bt_start} to {bt_end}. Lines: 90% interval. By period, the dots describe the months of each period and have no interval.","note":"Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.","leading":"Arrears of 15 to 90 days","rule":"Over 90 rule","baseline":"Highest rates of the month","chance":"chance","by_period":"By period","months":"months","tip_ci":"90% interval: {lo} to {hi} pp","tip_hits":"Hit {prec}, against {base} for chance","tip_period":"{n} months of signals","col_signal":"Signal","col_diff":"Difference against chance","col_ci":"90% interval","col_prec":"Hit rate","chart_label":"Dots of each signal's hit rate minus chance, with intervals","rule_short":"over 90","leading_short":"15 to 90"},"estado":{"nav":"Your state","title":{"up":"In {name}, delinquency rose {change} in a year","down":"In {name}, delinquency fell {change} in a year","flat":"In {name}, delinquency held steady in a year"},"pick":"Choose a state","support":"Rate of {rate}, against {br} for Brazil.","caption":"Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}. Bands: periods.","brasil":"Brazil","chart_label":"Line of the chosen state compared with Brazil","change_tag":"{change} in 12 months"},"lang":"en","locale":"en"}</script>
 <script type="module" src="/js/main.js"></script>
 </body>
 </html>

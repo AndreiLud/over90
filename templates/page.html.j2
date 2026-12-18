@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ site_url }}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Over90">
-<meta property="og:title" content="{{ t.s1_title }}">
+<meta property="og:title" content="{{ t.brasil_title }}">
 <meta property="og:description" content="{{ L.meta.description }}">
 <meta property="og:url" content="{{ site_url }}{{ base }}">
 <meta property="og:image" content="{{ site_url }}/img/og-{{ lang }}.png">
@@ -39,52 +39,92 @@
   </nav>
 </header>
 
+{% macro screen(id, no, nav, title, support, caption, chart, note='', tall=false, extra_source='') %}
+<section class="screen" id="{{ id }}" aria-labelledby="t-{{ id }}">
+  <header class="screen-head">
+    <p class="screen-no">{{ '%02d' % no }} · {{ nav }}</p>
+    <h2 id="t-{{ id }}">{{ title }}</h2>
+    {% if support %}<p class="support">{{ support }}</p>{% endif %}
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">{{ caption }}</span>
+      {{ caller() }}
+    </figcaption>
+    <div class="chart{{ ' chart-tall' if tall }}" data-chart="{{ chart }}" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    {% if note %}<p class="note">{{ note }}</p>{% endif %}
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="{{ chart }}"></div></details>
+    <p class="src">{{ t.source }}{{ ' ' ~ extra_source if extra_source }}</p>
+  </figure>
+</section>
+{% endmacro %}
+{% macro ma(name) %}<label class="check"><input type="checkbox" data-ma="{{ name }}"><span>{{ L.common.ma }}</span></label>{% endmacro %}
+{% macro clients(name) %}<div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="{{ name }}">
+        <button type="button" data-client="PF" aria-pressed="true">{{ L.common.pf }}</button>
+        <button type="button" data-client="PJ" aria-pressed="false">{{ L.common.pj }}</button>
+      </div>{% endmacro %}
 <main id="conteudo">
 <noscript><p class="nojs">{{ L.common.no_js }}</p></noscript>
 
 <section class="screen screen-open" id="brasil" aria-labelledby="t-brasil">
   <div class="intro">
-    <p class="kicker">{{ t.s1_kicker }}</p>
-    <h1 id="t-brasil">{{ t.s1_title }}</h1>
+    <p class="kicker">{{ t.brasil_kicker }}</p>
+    <h1 id="t-brasil">{{ t.brasil_title }}</h1>
     <div class="hero">
       <p class="hero-num">{{ ctx.rate }}</p>
-      <p class="hero-label">{{ L.s1.hero_label }}</p>
-      <p class="hero-delta"><span class="delta-mark delta-{{ t.s1_dir }}" aria-hidden="true"></span>{{ t.s1_delta }}</p>
+      <p class="hero-label">{{ L.brasil.hero_label }}</p>
+      <p class="hero-delta">{{ t.brasil_delta }}</p>
     </div>
-    <figure class="spark-fig">
-      <svg class="spark" viewBox="0 0 {{ spark.w }} {{ spark.h }}" role="img" aria-label="{{ L.s1.spark_label }}">
-        {% if spark.break_x %}<line class="spark-break" x1="{{ spark.break_x }}" x2="{{ spark.break_x }}" y1="0" y2="{{ spark.h }}"/>{% endif %}
-        <path class="spark-line" d="{{ spark.path }}"/>
-        <circle class="spark-end" cx="{{ spark.end_x }}" cy="{{ spark.end_y }}" r="3.5"/>
-      </svg>
-      <figcaption><span>{{ spark_start }}</span><span>{{ L.s1.spark_break }}</span><span>{{ spark_end }}</span></figcaption>
-    </figure>
-    <p class="support">{{ t.s1_support }}</p>
+    <p class="support">{{ t.brasil_support }}</p>
   </div>
+  <figure class="chart-fig chart-wide">
+    <figcaption class="fig-head">
+      <span class="fig-title">{{ t.brasil_caption }}</span>
+      {{ ma('long') }}
+    </figcaption>
+    <div class="chart chart-hero" data-chart="long" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="long"></div></details>
+    <p class="src">{{ t.source }} {{ L.common.macro_source }}</p>
+  </figure>
+</section>
+
+{% call screen('periodos', 2, L.periodos.nav, t.periodos_title, t.periodos_support, t.periodos_caption, 'periods') %}{% endcall %}
+
+{% call screen('indice', 3, L.indice.nav, t.indice_title, t.indice_support, t.indice_caption, 'index') %}{{ clients('index-client') }}{{ ma('index') }}{% endcall %}
+
+{% call screen('juros', 4, L.juros.nav, t.juros_title, t.juros_support, t.juros_caption, 'lags', note=t.juros_note, extra_source=L.common.macro_source) %}{% endcall %}
+
+<section class="screen" id="estados" aria-labelledby="t-estados">
+  <header class="screen-head">
+    <p class="screen-no">05 · {{ L.estados.nav }}</p>
+    <h2 id="t-estados" data-map-title>{{ t.estados_title }}</h2>
+    <p class="support" data-map-support>{{ t.estados_support }}</p>
+  </header>
   <figure class="map-fig" aria-labelledby="map-cap">
     <figcaption class="fig-head">
-      <span class="fig-title" id="map-cap">{{ L.s1.map_caption }}</span>
+      <span class="fig-title" id="map-cap">{{ L.estados.map_caption }}</span>
       <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="map">
         <button type="button" data-group="Total" aria-pressed="true">{{ L.common.all }}</button>
         <button type="button" data-group="PF" aria-pressed="false">{{ L.common.pf }}</button>
         <button type="button" data-group="PJ" aria-pressed="false">{{ L.common.pj }}</button>
       </div>
     </figcaption>
-    <div class="map" data-map role="group" aria-label="{{ L.s1.map_label }}">
-      {% for tile in tiles %}
-      <button type="button" class="tile{{ ' is-above' if tile.above }}" data-uf="{{ tile.uf }}" data-x="{{ tile.x }}" data-y="{{ tile.y }}" style="grid-column:{{ tile.x }};grid-row:{{ tile.y }};--fill:{{ tile.fill }};--tile-ink:{{ tile.ink }};--i:{{ loop.index0 }}" aria-label="{{ tile.label }}"><span class="tile-uf">{{ tile.uf }}</span><span class="tile-val">{{ tile.value }}</span><span class="tile-mark" aria-hidden="true"></span></button>
-      {% endfor %}
-      <div class="legend" aria-hidden="true">
-        <div class="leg-bar">{% for c in legend %}<span class="leg-step" style="background:{{ c }}">{% if loop.first %}<span class="leg-label">{{ minus }}2</span>{% elif loop.index == 6 %}<span class="leg-label">0</span>{% elif loop.last %}<span class="leg-label">+2</span>{% endif %}</span>{% endfor %}</div>
-        <p class="leg-text">{{ L.s1.legend_scale }}</p>
-        <p class="leg-text"><span class="leg-mark"></span>{{ L.s1.legend_mark }}</p>
+    <div class="map-wrap">
+      <div class="map" data-map role="group" aria-label="{{ L.estados.map_label }}">
+        {% for tile in tiles %}
+        <button type="button" class="tile{{ ' is-top' if tile.top }}" data-uf="{{ tile.uf }}" data-x="{{ tile.x }}" data-y="{{ tile.y }}" style="grid-column:{{ tile.x }};grid-row:{{ tile.y }};--fill:{{ tile.fill }};--tile-ink:{{ tile.ink }};--i:{{ loop.index0 }}" aria-label="{{ tile.label }}"><span class="tile-uf">{{ tile.uf }}</span><span class="tile-val">{{ tile.value }}</span></button>
+        {% endfor %}
+        <div class="legend" aria-hidden="true">
+          <div class="leg-bar">{% for c in legend %}<span class="leg-step" style="background:{{ c }}">{% if loop.first %}<span class="leg-label">{{ minus }}2</span>{% elif loop.index == 6 %}<span class="leg-label">0</span>{% elif loop.last %}<span class="leg-label">+2</span>{% endif %}</span>{% endfor %}</div>
+          <p class="leg-text">{{ L.estados.legend_scale }}</p>
+        </div>
       </div>
     </div>
     <details class="table-view">
       <summary>{{ L.common.table }}</summary>
       <div class="table-scroll"><table data-table="states">
-        <caption>{{ L.s1.table_caption | replace('{group}', L.common.all | lower) | replace('{month_short}', ctx.month_short) }}</caption>
-        <thead><tr><th scope="col">{{ L.s1.col_state }}</th><th scope="col">{{ L.s1.col_rate }}</th><th scope="col">{{ L.s1.col_prev }}</th><th scope="col">{{ L.s1.col_change }}</th><th scope="col">{{ L.s1.col_range }}</th><th scope="col">{{ L.s1.col_portfolio }}</th></tr></thead>
+        <caption>{{ L.estados.table_caption | replace('{group}', L.common.all | lower) | replace('{month_short}', ctx.month_short) }}</caption>
+        <thead><tr><th scope="col">{{ L.estados.col_state }}</th><th scope="col">{{ L.estados.col_rate }}</th><th scope="col">{{ L.estados.col_prev }}</th><th scope="col">{{ L.estados.col_change }}</th><th scope="col">{{ L.estados.col_range }}</th><th scope="col">{{ L.estados.col_portfolio }}</th></tr></thead>
         <tbody>
         {% for r in rows %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.rate }}</td><td>{{ r.prev }}</td><td>{{ r.d }}</td><td>{{ r.range }}</td><td>{{ r.portfolio }}</td></tr>
         {% endfor %}
@@ -95,157 +135,64 @@
   </figure>
 </section>
 
-<section class="screen" id="curva" aria-labelledby="t-curva">
-  <header class="screen-head">
-    <p class="screen-no">02 · {{ L.s2.nav }}</p>
-    <h2 id="t-curva">{{ t.s2_title }}</h2>
-    <p class="support">{{ t.s2_support }}</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head">
-      <span class="fig-title" data-caption="curve">{{ t.s2_caption }}</span>
-      <div class="seg" role="group" aria-label="{{ L.s2.toggle_label }}" data-seg="curve">
-        <button type="button" data-measure="over90" aria-pressed="true">{{ L.s2.over90 }}</button>
-        <button type="button" data-measure="early" aria-pressed="false">{{ L.s2.early }}</button>
-      </div>
-    </figcaption>
-    <div class="chart" data-chart="curve" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
-    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="curve"></div></details>
-    <p class="src">{{ t.source }}</p>
-  </figure>
-</section>
+{% call screen('modalidades', 6, L.modalidades.nav, t.modalidades_title, t.modalidades_support, t.modalidades_caption, 'contrib') %}{{ clients('contrib-client') }}{% endcall %}
 
-<section class="screen" id="estados" aria-labelledby="t-estados">
-  <header class="screen-head">
-    <p class="screen-no">03 · {{ L.s3.nav }}</p>
-    <h2 id="t-estados">{{ t.s3_title }}</h2>
-    <p class="support">{{ t.s3_support }}</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head">
-      <span class="fig-title">{{ t.s3_caption }}</span>
-      <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="states">
-        <button type="button" data-group="Total" aria-pressed="true">{{ L.common.all }}</button>
-        <button type="button" data-group="PF" aria-pressed="false">{{ L.common.pf }}</button>
-        <button type="button" data-group="PJ" aria-pressed="false">{{ L.common.pj }}</button>
-      </div>
-    </figcaption>
-    <div class="chart chart-tall" data-chart="states" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
-    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="states"></div></details>
-    <p class="src">{{ t.source }}</p>
-  </figure>
-</section>
+{% call screen('calor', 7, L.calor.nav, t.calor_title, t.calor_support, t.calor_caption, 'heatmap') %}{{ clients('heat-client') }}{% endcall %}
 
-<section class="screen" id="modalidades" aria-labelledby="t-modalidades">
-  <header class="screen-head">
-    <p class="screen-no">04 · {{ L.s4.nav }}</p>
-    <h2 id="t-modalidades">{{ t.s4_title }}</h2>
-    <p class="support">{{ t.s4_support }}</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head">
-      <span class="fig-title" data-caption="heatmap">{{ t.s4_caption }}</span>
-      <div class="seg-row">
-        <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="heat-client">
-          <button type="button" data-client="PF" aria-pressed="true">{{ L.common.pf }}</button>
-          <button type="button" data-client="PJ" aria-pressed="false">{{ L.common.pj }}</button>
-        </div>
-        <div class="seg" role="group" aria-label="{{ L.s4.rows_label }}" data-seg="heat-rows">
-          <button type="button" data-rows="uf" aria-pressed="true">{{ L.s4.rows_states }}</button>
-          <button type="button" data-rows="size" aria-pressed="false">{{ L.s4.rows_size }}</button>
-        </div>
-      </div>
-    </figcaption>
-    <div class="chart" data-chart="heatmap" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
-    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="heatmap"></div></details>
-    <p class="src">{{ t.source }}</p>
-  </figure>
-</section>
-
-<section class="screen" id="mistura" aria-labelledby="t-mistura">
-  <header class="screen-head">
-    <p class="screen-no">05 · {{ L.s5.nav }}</p>
-    <h2 id="t-mistura">{{ t.s5_title }}</h2>
-    <p class="support">{{ t.s5_support }}</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">{{ L.s5.caption }}</span></figcaption>
-    <div class="chart" data-chart="mix" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
-    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="mix"></div></details>
-    <p class="src">{{ t.source }}</p>
-  </figure>
-</section>
+{% call screen('mistura', 8, L.mistura.nav, t.mistura_title, t.mistura_support, t.mistura_caption, 'mix') %}{% endcall %}
 
 <section class="screen" id="lista" aria-labelledby="t-lista">
   <header class="screen-head">
-    <p class="screen-no">06 · {{ L.s6.nav }}</p>
-    <h2 id="t-lista">{{ t.s6_title }}</h2>
-    <p class="support">{{ t.s6_support }}</p>
+    <p class="screen-no">09 · {{ L.lista.nav }}</p>
+    <h2 id="t-lista">{{ t.lista_title }}</h2>
+    <p class="support">{{ t.lista_support }}</p>
   </header>
   <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">{{ t.s6_caption }}</span></figcaption>
-    <ol class="cards">
-      {% for c in cards %}
-      <li class="card">
-        <p class="card-where"><strong>{{ c.state }}</strong> · {{ c.modality }}</p>
-        <p class="card-who">{{ c.client }} · {{ c.size }}</p>
-        <p class="card-rate"><span class="card-num">{{ c.rate }}</span> <span class="card-was">{{ c.was }}</span></p>
-        <div class="strip" aria-hidden="true">
-          <span class="strip-band" style="left:{{ c.band_left }}%;width:{{ c.band_width }}%"></span>
-          <span class="strip-zero" style="left:{{ c.zero }}%"></span>
-          <span class="strip-mark" style="left:{{ c.marker }}%"></span>
-        </div>
-        <p class="card-change">{{ c.change }} · {{ c.normal }}</p>
-        <p class="card-excess">{{ c.excess }}</p>
-        <p class="card-exit">{{ c.exit }}</p>
-        {% if c.leading or c.reclass %}<p class="card-tags">{% if c.leading %}<span class="tag">{{ L.s6.leading }}</span>{% endif %}{% if c.reclass %}<span class="tag tag-warn">{{ L.s6.reclass }}</span>{% endif %}</p>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-    <p class="note">{{ t.s6_sensitivity }}</p>
-    <details class="table-view">
-      <summary>{{ t.s6_all }}</summary>
-      <div class="table-scroll"><table>
-        <thead><tr><th scope="col">{{ L.s6.col_cut }}</th><th scope="col">{{ L.s1.col_rate }}</th><th scope="col">{{ L.s1.col_prev }}</th><th scope="col">{{ L.s1.col_change }}</th><th scope="col">{{ L.s6.col_excess }}</th><th scope="col">{{ L.s1.col_portfolio }}</th></tr></thead>
-        <tbody>
-        {% for r in cuts %}<tr><th scope="row">{{ r.cut }}</th><td>{{ r.rate }}</td><td>{{ r.prev }}</td><td>{{ r.d }}</td><td>{{ r.excess }}</td><td>{{ r.portfolio }}</td></tr>
-        {% endfor %}
-        </tbody>
-      </table></div>
-    </details>
-    <p class="src">{{ t.source }}</p>
+    <figcaption class="fig-head"><span class="fig-title">{{ t.lista_caption }}</span></figcaption>
+    <div class="chart" data-chart="watchlist" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="watchlist"></div></details>
   </figure>
+  <div class="top-table">
+    <table>
+      <caption>{{ t.lista_top }}</caption>
+      <thead><tr><th scope="col">{{ L.lista.col_cut }}</th><th scope="col">{{ L.lista.col_rate }}</th><th scope="col">{{ L.lista.col_change }}</th><th scope="col">{{ L.lista.col_excess }}</th><th scope="col">{{ L.lista.col_exit }}</th></tr></thead>
+      <tbody>
+      {% for c in top %}<tr><th scope="row">{{ c.cut }}{% if c.notes %}<span class="cut-note">{{ c.notes }}</span>{% endif %}</th><td>{{ c.rate }}</td><td>{{ c.d }}</td><td>{{ c.excess }}</td><td>{{ c.exit }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{{ t.lista_sensitivity }}</p>
+  <details class="table-view">
+    <summary>{{ t.lista_all }}</summary>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">{{ L.lista.col_cut }}</th><th scope="col">{{ L.estados.col_rate }}</th><th scope="col">{{ L.estados.col_prev }}</th><th scope="col">{{ L.estados.col_change }}</th><th scope="col">{{ L.lista.col_excess }}</th><th scope="col">{{ L.estados.col_portfolio }}</th></tr></thead>
+      <tbody>
+      {% for c in cuts %}<tr><th scope="row">{{ c.cut }}</th><td>{{ c.rate }}</td><td>{{ c.prev }}</td><td>{{ c.d }}</td><td>{{ c.excess }}</td><td>{{ c.portfolio }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </details>
+  <p class="src">{{ t.source }}</p>
 </section>
 
-<section class="screen" id="teste" aria-labelledby="t-teste">
-  <header class="screen-head">
-    <p class="screen-no">07 · {{ L.s7.nav }}</p>
-    <h2 id="t-teste">{{ t.s7_title }}</h2>
-    <p class="support">{{ t.s7_support }}</p>
-  </header>
-  <figure class="chart-fig">
-    <figcaption class="fig-head"><span class="fig-title">{{ t.s7_caption }}</span></figcaption>
-    <div class="chart" data-chart="backtest" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
-    <p class="note">{{ L.s7.note }}</p>
-    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="backtest"></div></details>
-    <p class="src">{{ t.source }}</p>
-  </figure>
-</section>
+{% call screen('teste', 10, L.teste.nav, t.teste_title, t.teste_support, t.teste_caption, 'backtest', note=t.teste_note) %}{% endcall %}
 
 <section class="screen" id="estado" aria-labelledby="t-estado">
   <header class="screen-head">
-    <p class="screen-no">08 · {{ L.s8.nav }}</p>
-    <h2 id="t-estado" data-uf-title>{{ L.s8.pick }}</h2>
-    <p class="support" data-uf-cuts></p>
+    <p class="screen-no">11 · {{ L.estado.nav }}</p>
+    <h2 id="t-estado" data-uf-title>{{ L.estado.pick }}</h2>
+    <p class="support" data-uf-support></p>
   </header>
   <figure class="chart-fig">
     <figcaption class="fig-head">
-      <span class="fig-title" data-caption="state"></span>
-      <label class="pick"><span>{{ L.s8.pick }}</span>
+      <span class="fig-title">{{ t.estado_caption }}</span>
+      <label class="pick"><span>{{ L.estado.pick }}</span>
         <select data-uf-select>
           {% for r in rows | sort(attribute='name') %}<option>{{ r.name }}</option>{% endfor %}
         </select>
       </label>
+      {{ ma('state') }}
     </figcaption>
     <div class="chart" data-chart="state" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
     <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="state"></div></details>
@@ -255,17 +202,25 @@
 
 <section class="screen" id="metodo" aria-labelledby="t-metodo">
   <header class="screen-head">
-    <p class="screen-no">09 · {{ L.s9.nav }}</p>
-    <h2 id="t-metodo">{{ L.s9.title }}</h2>
+    <p class="screen-no">12 · {{ L.metodo.nav }}</p>
+    <h2 id="t-metodo">{{ L.metodo.title }}</h2>
   </header>
   <ul class="method">
-    {% for item in t.s9_items %}<li>{{ item | safe }}</li>
+    {% for item in t.metodo_items %}<li>{{ item | safe }}</li>
     {% endfor %}
   </ul>
-  <p class="code-link"><a href="https://github.com/AndreiLud/over90">{{ L.s9.code }}</a></p>
+  <details class="table-view events-list">
+    <summary>{{ L.metodo.events_title }}</summary>
+    <p class="note">{{ L.metodo.events_note }}</p>
+    <ul>
+      {% for e in events %}<li><span class="ev-when">{{ e.when }}</span> <a href="{{ e.url }}">{{ e.label }}</a>. {{ e.detail }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  <p class="code-link"><a href="https://github.com/AndreiLud/over90">{{ L.metodo.code }}</a></p>
   <aside class="powerbi" id="powerbi" hidden>
-    <h3>{{ L.s9.powerbi_title }}</h3>
-    <p>{{ L.s9.powerbi_text }}</p>
+    <h3>{{ L.metodo.powerbi_title }}</h3>
+    <p>{{ L.metodo.powerbi_text }}</p>
   </aside>
 </section>
 </main>
@@ -273,7 +228,7 @@
 <footer class="foot">
   <p>{{ t.source }}</p>
   <p>{{ L.common.independent }}</p>
-  <p>{{ L.common.odbl }} {{ L.s9.licenses }}</p>
+  <p>{{ L.common.odbl }} {{ L.metodo.licenses }}</p>
 </footer>
 </div>
 <div id="tip" role="tooltip" hidden></div>

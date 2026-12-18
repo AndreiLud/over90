@@ -24,7 +24,6 @@
     "pj": "Businesses",
     "client_label": "Client type",
     "small": "small portfolio",
-    "above_mark": "Rise above normal",
     "range": "Normal range of the change: {lo} to {hi} pp",
     "portfolio": "Loans: {value}",
     "share": "{value} of the total",
@@ -59,71 +58,141 @@
       "Nov",
       "Dec"
     ],
-    "small_key": "Portfolio below the minimum"
+    "small_key": "Portfolio below the minimum",
+    "month": "Month",
+    "peak": "peak",
+    "to": "to",
+    "state": "State",
+    "ma": "12-month moving average",
+    "above_mark": "Rise above the state's normal",
+    "macro_source": "Selic: SGS series 432 (Copom). Unemployment: SGS series 24369 (IBGE, PNAD Contínua)."
   },
-  "s1": {
+  "brasil": {
+    "nav": "Brazil",
     "kicker": "Data for {month_long}",
+    "title": {
+      "record": "Delinquency is at the highest level of a series that starts in {start_year}",
+      "since": "Delinquency is at its highest since {higher_short}",
+      "up": "Delinquency rose to {rate} in 12 months",
+      "down": "Delinquency fell to {rate} in 12 months"
+    },
+    "hero_label": "of credit in Brazil has a payment more than 90 days late",
+    "hero_delta": "{change} in 12 months. It was {prev_rate} in {prev_month_short}.",
+    "support": "Before the pandemic, the average rate was {pre_rate}. Since {break_month}, a new accounting rule keeps late loans longer on the books: the Banco Central associates {bcb_share} of the 2025 rise with it.",
+    "caption": "Monthly delinquency rate, in %, from {start} to {end}. Bands: periods. Below: Selic and unemployment.",
+    "series_total": "Brazil",
+    "selic": "Selic",
+    "unemployment": "Unemployment",
+    "macro_title": "Selic and unemployment, in %",
+    "chart_label": "Lines of delinquency for Brazil, individuals and businesses over the whole series, with the periods and the main events, and below the Selic rate and unemployment",
+    "cross_hint": "Chart of the history. Use the arrow keys to move through the months.",
+    "record_tag": "series high"
+  },
+  "periodos": {
+    "nav": "Periods",
+    "title": {
+      "rises": "The average for individuals rose in each period since the pandemic",
+      "up": "Individuals: from {pf_first} before the pandemic to {pf_last} in the latest period",
+      "down": "Individuals: from {pf_first} before the pandemic to {pf_last} in the latest period"
+    },
+    "support": {
+      "worse": "The one that worsened most was {worst_lc} for individuals: from {worst_first} before the pandemic to {worst_last} in the latest period.",
+      "none_worse": "No modality for individuals worsened; the one that improved least was {worst_lc}: from {worst_first} before the pandemic to {worst_last} in the latest period."
+    },
+    "caption": "Rate of each period, in %: loans more than 90 days late over the portfolio, summed over all months of the period. The periods change at the start of the pandemic ({pandemic_start}) and, since then, at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. In red, the modality that worsened most; in blue, the one that improved most. The number at the end of each line is the latest period, already under the accounting rule of {break_month}.",
+    "panel_clients": "Client type",
+    "panel_pf": "Individuals, by modality",
+    "panel_pj": "Businesses, by modality",
+    "other": "Other modalities",
+    "all_modalities": "All modalities",
+    "col_series": "Series",
+    "chart_label": "Average rate of each period for individuals, businesses and the largest modalities"
+  },
+  "indice": {
+    "nav": "Index",
+    "title": {
+      "times": "{group}, {client_lc}: {times} times the level before the pandemic in {month_short}",
+      "points": "{group}, {client_lc}: {index} points in {month_short}, with before the pandemic equal to 100"
+    },
+    "support": "{n_above} of the {n_groups} largest modalities for {client_lc} are above their level before the pandemic.",
+    "caption": "Index: the month's rate divided by the rate before the pandemic, times 100. Same scale in every panel. The line marks {break_month}: since then a new accounting rule keeps late loans longer on the books.",
+    "col_group": "Modality",
+    "col_index": "Index in the last month",
+    "col_rate": "Rate",
+    "chart_label": "Delinquency index of each modality, with before the pandemic equal to 100",
+    "base": "before the pandemic = 100",
+    "break": "accounting rule"
+  },
+  "juros": {
+    "nav": "Rates and jobs",
+    "title": {
+      "strong": "Delinquency rises and falls about {lag} months after interest rates",
+      "moderate": "Delinquency rises and falls about {lag} months after interest rates",
+      "weak": "Delinquency follows interest rates only loosely",
+      "indistinct": "Delinquency does not clearly follow interest rates",
+      "none": "Delinquency does not clearly follow interest rates",
+      "opposite": "Delinquency moves against interest rates about {lag} months later"
+    },
+    "support": {
+      "unstable": "With unemployment, the link changes from one side of the pandemic to the other: the two cannot be tied.",
+      "stable": "With unemployment, the link repeats before and after the pandemic."
+    },
+    "caption": "Correlation between the 12-month change of delinquency and the 12-month change of the Selic rate or unemployment 0 to {max_lag} months earlier. Dot: the lag with the largest association; line: 90% interval. {n} months, from {first} to {last}, leaving out the changes that cross the accounting rule of {break_month}. Only what a test with the series shifted in time tells apart from chance counts as an association.",
+    "note": "Association in time does not show cause.",
+    "panel_selic": "Selic rate",
+    "panel_unemployment": "Unemployment",
+    "axis_lag": "Months between the change and delinquency",
+    "tip_lag": "Lag: {lag} months",
+    "tip_ci": "90% interval: {lo} to {hi}",
+    "tip_months": "{n} months",
+    "label_lag": "{lag} months",
+    "stable": "The same link before and after the pandemic",
+    "unstable": "The link changes before and after the pandemic",
+    "stable_short": "yes",
+    "unstable_short": "no",
+    "col_pair": "Series",
+    "col_lag": "Lag (months)",
+    "col_r": "Correlation",
+    "col_ci": "90% interval",
+    "col_n": "Months",
+    "col_stable": "Same before and after the pandemic",
+    "chart_label": "Correlation between delinquency and the Selic rate or unemployment months earlier, by lag",
+    "axis_r": "correlation",
+    "unstable_panel": "Changes with the pandemic",
+    "tip_chance_yes": "Told apart from chance (p = {p})",
+    "tip_chance_no": "Not told apart from chance (p = {p})"
+  },
+  "estados": {
+    "nav": "States",
     "title": {
       "all_up": "Delinquency rose in all {n} states in a year",
       "most_up": "Delinquency rose in {n_up} of {n} states in a year",
       "most_down": "Delinquency fell in {n_down} of {n} states in a year",
       "all_down": "Delinquency fell in all {n} states in a year"
     },
-    "hero_label": "of credit in Brazil has a payment more than 90 days late",
-    "hero_delta": "{change} in 12 months. It was {prev_rate} in {prev_month_short}.",
     "support": {
-      "some": "In {n_above} states, the rise went beyond what is normal for each.",
-      "one": "In one state, the rise went beyond what is normal for it.",
-      "none": "In no state did the change leave its normal range."
+      "up": "{tops} had the largest rises.",
+      "down": "{tops} had the smallest falls."
     },
-    "spark_label": "National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked",
-    "spark_break": "Jan 2025: new accounting rule",
     "map_caption": "Change in the rate over 12 months, in percentage points, by state",
     "map_label": "Map of the states as squares. Use the arrow keys to move between states.",
-    "legend_scale": "Fall to the left, rise to the right, in pp",
-    "legend_mark": "Rise above the state's normal",
+    "legend_scale": "Blue is a fall, orange a rise, in pp; each shade is 0.5 pp.",
     "tile_label": "{name}: {rate}, {change} in 12 months",
-    "tile_above": "above the state's normal range",
     "table_caption": "Delinquency rate by state, {group}, {month_short}",
     "col_state": "State",
     "col_rate": "Rate",
     "col_prev": "A year earlier",
     "col_change": "Change (pp)",
     "col_range": "Normal range (pp)",
-    "col_portfolio": "Loans"
+    "col_portfolio": "Loans",
+    "retitle": {
+      "all_up": "Delinquency rose in all {n} states in a year",
+      "most_up": "Delinquency rose in {n_up} of {n} states in a year",
+      "most_down": "Delinquency fell in {n_down} of {n} states in a year",
+      "all_down": "Delinquency fell in all {n} states in a year"
+    }
   },
-  "s2": {
-    "nav": "The curve",
-    "title": {
-      "pf_high": "Individuals: {pf_rate}, the highest rate in three years",
-      "pf_below": "Individuals: {pf_rate}, below the {pf_high} peak"
-    },
-    "support": "Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes {bcb_share} of the 2025 rise to it.",
-    "caption": "Monthly delinquency rate, in %, from {start} to {end}. The light band shows where each line would be with a normal 12-month change.",
-    "toggle_label": "Measure",
-    "over90": "Over 90 days",
-    "early": "15 to 90 days",
-    "caption_early": "Payments 15 to 90 days late, in % of loans, from {start} to {end}.",
-    "break": "New accounting rule",
-    "chart_label": "Lines of the delinquency rate of individuals and businesses over the last 36 months",
-    "col_month": "Month"
-  },
-  "s3": {
-    "nav": "States",
-    "title": {
-      "up": "{tops} had the largest rises",
-      "down": "{tops} had the smallest falls"
-    },
-    "support": {
-      "up": "{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national rise.",
-      "down": "{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national fall."
-    },
-    "caption": "Rate in {prev_month_short} and in {month_short}, in %, by state. Dot size shows the loan book.",
-    "before": "12 months ago",
-    "now": "Now",
-    "chart_label": "Rate of each state 12 months ago and now, sorted by the change"
-  },
-  "s4": {
+  "modalidades": {
     "nav": "Modalities",
     "title": {
       "up": "{mod1} and {mod2_lc} drive the rise among individuals",
@@ -131,20 +200,26 @@
       "up_one": "{mod1} drives the rise among individuals",
       "down_one": "{mod1} drives the fall among individuals"
     },
-    "support": "Among businesses, the largest weight in the change comes from {mod_pj1_lc}.",
-    "caption": "Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below {min_portfolio}.",
-    "caption_size": "Change in the rate over 12 months, in pp, by modality and {size_word}. Bands marked ◆ had clients moving between bands.",
-    "rows_label": "Rows",
-    "rows_states": "States",
-    "rows_size": "Size or income",
-    "size_word_pf": "income band",
-    "size_word_pj": "business size",
-    "brasil": "Brazil",
-    "reclass": "Part of the change comes from clients moving between bands",
-    "chart_label": "Heat map of the change by state and modality",
-    "reclass_key": "◆ Band with clients who moved between bands"
+    "support": "Together, the two add {pf_two} of the {pf_change} change in the rate for individuals.",
+    "caption": "How much each modality added to the 12-month change of the rate, in pp, from {prev_month_short} to {month_short}.",
+    "other": "Other modalities",
+    "col_modality": "Modality",
+    "col_total": "Contribution",
+    "chart_label": "Contribution of each modality to the 12-month change of the rate"
   },
-  "s5": {
+  "calor": {
+    "nav": "State and modality",
+    "title": {
+      "up": "{mod}: up in {n_up} of {n_states} states, for individuals",
+      "down": "{mod}: down in {n_down} of {n_states} states, for individuals"
+    },
+    "support": "States in order of the change in {mod_lc}, the first column. Hatched cells have too small a portfolio to compare.",
+    "caption": "12-month change of the rate, in pp, by state and modality, from {prev_month_short} to {month_short}.",
+    "other": "Other",
+    "brasil": "Brazil",
+    "chart_label": "Heatmap of the change of the rate by state and modality"
+  },
+  "mistura": {
     "nav": "Worse or mix",
     "title": {
       "rate": "The rise comes from worse rates, not portfolio mix",
@@ -153,87 +228,103 @@
       "mix_down": "The fall comes from a change in portfolio mix"
     },
     "support": "Of the {change} national change, {rate_effect} comes from rates within segments and {mix_effect} from the portfolio mix.",
-    "caption": "Change in the rate over 12 months, in pp, split into rate effect and mix effect.",
-    "rate_effect": "Rate effect",
-    "mix_effect": "Mix effect",
+    "caption": "12-month change of the rate, from {prev_month_short} to {month_short}, in pp, split into worse rates inside the segments and a change in the portfolio mix. A segment is a state, client type, modality and size.",
+    "rate_effect": "Worse rates inside segments",
+    "mix_effect": "Change in the mix",
     "total": "Total change",
-    "by_modality": "Contribution by modality, in pp",
-    "chart_label": "Bars of the rate effect and the mix effect for Brazil, individuals and businesses"
+    "col_group": "Group",
+    "chart_label": "Bars of worse rates, mix and total change for Brazil, individuals and businesses"
   },
-  "s6": {
+  "lista": {
     "nav": "Watch list",
-    "title": "{n_flagged} credit segments rose beyond their normal range",
+    "title": {
+      "lower": "Today {last_share} of eligible segments are on the list; at the peak, in {peak_month}, it was {peak_share}",
+      "peak": "The list is at its highest: {last_share} of eligible segments"
+    },
     "support": "A segment enters the list with at least {min_portfolio} in stable loans and a 12-month change above the {band_hi_pct}th percentile of its own past 12-month changes (and above zero).",
-    "caption": "The {n_cards} segments with the most money above their normal range, in {month_short}. A segment is a state, client type, modality and size.",
-    "rate_now": "Rate",
-    "was": "was {value}",
-    "excess": "{value} above normal",
-    "change": "{value} in 12 months",
-    "normal": "Normal range: {lo} to {hi} pp",
-    "exit": "Leaves the list at a rate of {value} or less",
+    "caption": "Share of eligible segments on the list, month by month, from {first} to {last}. A segment is a state, client type, modality and size. Dashed: the months of {break_year}, when the 12-month change compares two accounting rules; they are left out of the peak.",
+    "peak": "Peak",
+    "now": "Now",
+    "tip_count": "{flagged} of {eligible} segments",
+    "col_flagged": "On the list",
+    "col_eligible": "Eligible",
+    "col_share": "Share",
+    "top_caption": "The {n_cards} segments with the most money above normal, in {month_short}",
+    "col_cut": "Segment",
+    "col_excess": "Above normal",
+    "col_rate": "Rate",
+    "col_change": "Change (pp)",
+    "col_exit": "Leaves the list at",
     "leading": "Also flagged by the 15-to-90-day signal",
     "reclass": "Clients moved between bands",
     "all_table": "Show all {n} segments on the list",
-    "col_cut": "Segment",
-    "col_excess": "Above normal",
-    "sensitivity": "With the minimum loan book and the threshold 50% lower or higher, the list would have {min_n} to {max_n} segments."
+    "sensitivity": "With the minimum loan book and the threshold 50% lower or higher, the list would have {min_n} to {max_n} segments.",
+    "chart_label": "Line of the share of segments on the watch list, month by month",
+    "axis_unit": "of eligible segments on the list"
   },
-  "s7": {
+  "teste": {
     "nav": "Test on the past",
     "title": {
-      "includes_zero": "Tested on the past, the rule did no better than chance",
-      "above_zero": "Tested on the past, the rule beat chance",
-      "below_zero": "Tested on the past, the rule did worse than chance"
+      "lead_only": "Tested on the past, only arrears of 15 to 90 days beat chance",
+      "both": "Tested on the past, the rule and arrears of 15 to 90 days beat chance",
+      "rule_only": "Tested on the past, only the over 90 rule beat chance",
+      "none": "Tested on the past, no signal beat chance"
     },
-    "support": {
-      "lead_better": "Arrears of 15 to 90 days did better: {lead_prec} of flagged segments worsened, against {base_rate} of all.",
-      "lead_same": "Arrears of 15 to 90 days were no better than chance either."
-    },
-    "caption": "Of the segments flagged from {bt_start} to {bt_end}, how many had a higher rate 12 months later. Bars: 90% interval.",
-    "base": "All segments (chance)",
+    "support": "By period (with at least {min_months} months of signals), the over 90 rule's difference against chance went from {worst_value} ({worst_period}) to {best_value} ({best_period}).",
+    "caption": "Hit rate of each signal minus chance (the share of all segments that worsened), in pp, with signals from {bt_start} to {bt_end}. Lines: 90% interval. By period, the dots describe the months of each period and have no interval.",
+    "note": "Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.",
+    "leading": "Arrears of 15 to 90 days",
     "rule": "Over 90 rule",
     "baseline": "Highest rates of the month",
-    "leading": "15-to-90-day signal",
-    "precision": "worsened afterwards",
-    "coverage": "Coverage: {value} of those that worsened",
-    "note": "Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.",
-    "chart_label": "Dots with the precision of each method and the base rate"
+    "chance": "chance",
+    "by_period": "By period",
+    "months": "months",
+    "tip_ci": "90% interval: {lo} to {hi} pp",
+    "tip_hits": "Hit {prec}, against {base} for chance",
+    "tip_period": "{n} months of signals",
+    "col_signal": "Signal",
+    "col_diff": "Difference against chance",
+    "col_ci": "90% interval",
+    "col_prec": "Hit rate",
+    "chart_label": "Dots of each signal's hit rate minus chance, with intervals",
+    "rule_short": "over 90",
+    "leading_short": "15 to 90"
   },
-  "s8": {
+  "estado": {
     "nav": "Your state",
     "title": {
-      "up": "In {name}, the rate rose {change} in a year",
-      "down": "In {name}, the rate fell {change} in a year",
-      "flat": "In {name}, the rate held steady in a year"
+      "up": "In {name}, delinquency rose {change} in a year",
+      "down": "In {name}, delinquency fell {change} in a year",
+      "flat": "In {name}, delinquency held steady in a year"
     },
     "pick": "Choose a state",
-    "caption": "Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}.",
-    "mods": "Change by modality, in pp",
-    "cuts": {
-      "some": "{n} segments of the state are on the watch list.",
-      "one": "One segment of the state is on the watch list.",
-      "none": "No segment of the state is on the watch list."
-    },
+    "support": "Rate of {rate}, against {br} for Brazil.",
+    "caption": "Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}. Bands: periods.",
     "brasil": "Brazil",
-    "chart_label": "Line of the chosen state compared with Brazil"
+    "chart_label": "Line of the chosen state compared with Brazil",
+    "change_tag": "{change} in 12 months"
   },
-  "s9": {
+  "metodo": {
     "nav": "How it was made",
     "title": "Open data from the Banco Central, open method",
     "items": [
-      "<strong>Source.</strong> SCR.data, from the Banco Central do Brasil: the whole financial system, not one bank. Data from Jun 2016 to {month_short}, operations above R$ 200.",
+      "<strong>Source.</strong> SCR.data, from the Banco Central do Brasil: the whole financial system, not one bank. Data from {start} to {month_short}, operations above R$ 200.",
       "<strong>Rate.</strong> Balance of operations with a payment more than 90 days late divided by the active loan book, always summing before dividing.",
       "<strong>Comparison.</strong> Always with the same month of the previous year, in percentage points.",
       "<strong>Normal range.</strong> Between the {band_lo_pct}th and {band_hi_pct}th percentiles of the segment's own past 12-month changes, using only data before the month.",
-      "<strong>Accounting change.</strong> Since Jan 2025, late operations stay longer on the books. Changes that cross that date are left out of the normal range calculation and of the main test.",
+      "<strong>Periods.</strong> The periods change at the start of the pandemic ({pandemic_start}) and, since then, at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. The Pandemic period runs from the first credit measures to the first Selic hike; the health emergency lasts until {health_end}. The rate of each period sums the late loans and the portfolio of all its months.",
+      "<strong>Rates and jobs.</strong> Correlation between 12-month changes, never levels, with lags of 0 to {max_lag} months. Interval from a circular block bootstrap with 12-month blocks that repeats the choice of lag, and a test with the series shifted in time. It shows association, not cause.",
+      "<strong>Accounting change.</strong> Since {break_month}, late operations stay longer on the books. Changes that cross that date are left out of the normal range calculation and of the main test.",
       "<strong>Test on the past.</strong> The rule was applied month by month using only data up to each month, in the current version of the files, and checked 12 months later.",
       "<strong>Limits.</strong> The numbers show association, not cause. The Banco Central revises past months, and each update redoes everything.",
       "<strong>Validation.</strong> The national total stays close to SGS series 21082; the mean gap is {sgs_mean} pp.",
       "<strong>Updates.</strong> Every week the code checks whether the Banco Central published new data and redoes the numbers."
     ],
+    "events_title": "Events marked on the charts, with their source",
+    "events_note": "Only events with a primary source or reference press are listed; each date was read on the cited page and checked by a second reading, and the event text only says what the page says.",
+    "powerbi_text": "The same data in a three-page Power BI dashboard.",
     "code": "Code, derived data and documentation on GitHub",
     "powerbi_title": "Also in Power BI",
-    "powerbi_text": "The same data in a three-page Power BI dashboard.",
     "licenses": "Code under the MIT license. Derived data under the Open Database License (ODbL)."
   },
   "notfound": {

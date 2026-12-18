@@ -6,7 +6,7 @@ const PAGES = [
   { lang: "pt", path: "/", htmlLang: "pt-BR", other: "/en/" },
   { lang: "en", path: "/en/", htmlLang: "en", other: "/" },
 ];
-const CHARTS = ["curve", "states", "heatmap", "mix", "backtest", "state"];
+const CHARTS = ["long", "periods", "index", "lags", "contrib", "heatmap", "mix", "watchlist", "backtest", "state"];
 
 function watch(page) {
   const problems = [];
@@ -85,6 +85,36 @@ for (const p of PAGES) {
     test("language link keeps the section", async ({ page }) => {
       await page.goto(`${p.path}#teste`, { waitUntil: "networkidle" });
       await expect(page.locator("[data-lang-switch]")).toHaveAttribute("href", `${p.other}#teste`);
+    });
+
+    test("moving average is off at first and redraws the curve when switched on", async ({ page }) => {
+      await page.goto(p.path, { waitUntil: "networkidle" });
+      const chart = page.locator('[data-chart="long"]');
+      await expect(chart).not.toHaveAttribute("aria-busy", "true", { timeout: 15_000 });
+      const box = page.locator('[data-ma="long"]');
+      await expect(box).not.toBeChecked();
+      const before = await chart.locator("path.series").first().getAttribute("d");
+      await box.check();
+      await expect.poll(async () => chart.locator("path.series").first().getAttribute("d")).not.toBe(before);
+    });
+
+    test("map title follows the client filter", async ({ page }) => {
+      await page.goto(p.path, { waitUntil: "networkidle" });
+      const support = page.locator("[data-map-support]");
+      const before = await support.textContent();
+      await page.locator('[data-seg="map"] button[data-group="PJ"]').click();
+      await expect.poll(async () => support.textContent()).not.toBe(before);
+    });
+
+    test("a tap shows the tooltip on touch screens", async ({ page, isMobile }) => {
+      test.skip(!isMobile, "touch only");
+      await page.goto(`${p.path}#calor`, { waitUntil: "networkidle" });
+      const chart = page.locator('[data-chart="heatmap"]');
+      await chart.scrollIntoViewIfNeeded();
+      await expect(chart).not.toHaveAttribute("aria-busy", "true", { timeout: 15_000 });
+      const box = await chart.locator("svg rect[fill^='#']").nth(12).boundingBox();
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page.locator("#tip")).toBeVisible();
     });
 
     test("missing page answers 404 in the right language", async ({ page }) => {
