@@ -1,0 +1,50 @@
+# Credit memo: three segments to watch
+
+Data through {{ month }}. Source: SCR.data, Banco Central do Brasil. Segment = state, client type, modality and size.
+
+## Context
+
+The national over 90 rate is {{ rate }} ({{ change }} in 12 months, {{ range }}). Individuals: {{ pf_rate }} ({{ pf_change }}). Businesses: {{ pj_rate }} ({{ pj_change }}). The watch list has {{ flagged }} segments with {{ flagged_portfolio }} in loans, {{ flagged_share }} of all credit.
+
+## The three segments with the most money above their normal range
+
+| | Segment | Rate now | A year before | Change | Normal range of the change | Amount above normal | Leaves the list at |
+|---|---|---:|---:|---:|---|---:|---:|
+{% for s in segments %}
+| {{ loop.index }} | {{ s.name }} | {{ s.rate }} | {{ s.prev_rate }} | {{ s.change }} | {{ s.band }} pp | {{ s.excess }} | {{ s.exit_rate }} |
+{% endfor %}
+
+{% for s in segments %}
+* **{{ loop.index }}. {{ s.uf }}.** Loans of {{ s.portfolio }}.{% if s.leading %} Also flagged by the 15 to 90 day signal{{ ", the one that did better in the backtest" if leading_minus_rule == "above_zero" else "" }}.{% else %} Not flagged by the 15 to 90 day signal.{% endif %}{% if s.reclassified %} Clients moved between bands in the last 12 months, so part of the change may come from that.{% endif %}{{ "" }}
+{% endfor %}
+
+## Exit trigger
+
+A segment leaves the list when its rate falls to the rate a year earlier plus the top of its normal range (last column, at this month's values). It also leaves if its loans fall below {{ min_portfolio }} or swing more than {{ max_jump }} times from one month to the next.
+
+## How far to trust the signal
+
+Backtest with signals from {{ bt_start }} to {{ bt_end }}; a hit is a rate higher 12 months later.
+
+* Base rate, every eligible segment: {{ base_rate }} ({{ base_ci }}).
+* Over 90 rule: {{ rule_precision }} ({{ rule_ci }}).
+* Highest rates, same list size: {{ baseline_precision }} ({{ baseline_ci }}).
+* Same rule on the 15 to 90 day ratio: {{ leading_precision }} ({{ leading_ci }}).
+
+{% if rule_minus_base == "above_zero" %}
+The over 90 rule beats the base rate by {{ rule_gain }}.
+{% else %}
+The over 90 rule alone does not beat the base rate ({{ rule_gain }}, interval {{ rule_gain_ci }}).
+{% endif %}
+{% if leading_minus_rule == "above_zero" %}
+The 15 to 90 day version adds {{ leading_gain }} over it (interval {{ leading_gain_ci }}). {{ flagged_both }} of the {{ flagged }} segments on the list are flagged by both.
+{% endif %}
+
+## Recommendation
+
+* Use the list to choose which portfolios to review first, not to price or cut credit on its own.
+{% if segments and leading_minus_rule == "above_zero" %}
+* Start with segments flagged by both signals; segment 1 {{ "is one of them" if segments[0].leading else "is not one of them" }}.
+{% endif %}
+* Review each segment monthly against its exit trigger.
+* Read rises that cross {{ break_month }} with care: the new accounting rule (Res. CMN 4.966) keeps late loans longer on the books.

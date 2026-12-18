@@ -1,0 +1,89 @@
+# Over90
+
+Monitor da inadimplência do crédito no Brasil. Mostra onde sobem as operações com atraso acima de 90 dias, por estado, tipo de cliente, modalidade e porte, com dados abertos mensais do Banco Central (SCR.data).
+
+**Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Read in English](README.md)
+
+![Tela de abertura do site: a taxa nacional e um mapa dos 27 estados colorido pela variação em 12 meses](project_docs/img/over90-pt.gif)
+
+## Pergunta e resposta
+
+**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em {{ month }}, {{ rate }} do crédito tinha parcela com mais de 90 dias de atraso, {{ change }} em 12 meses, {{ range }}. {% if n_up == n_states %}A taxa subiu nos {{ n_states }} estados.{% elif n_down == n_states %}A taxa caiu nos {{ n_states }} estados.{% else %}A taxa subiu em {{ n_up }} e caiu em {{ n_down }} dos {{ n_states }} estados.{% endif %}
+
+## Três achados
+
+{% if pf_leads %}
+* **As pessoas físicas puxam a variação.** Pessoas físicas: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}. Empresas: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}.
+{% else %}
+* **As empresas puxam a variação.** Empresas: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}. Pessoas físicas: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}.
+{% endif %}
+{% if rate_leads %}
+* **Mudou a taxa, não a mistura.** Da variação nacional de {{ change }}, {{ rate_effect }} vêm da taxa dentro dos recortes e {{ mix_effect }} da composição da carteira.
+{% else %}
+* **Pesou mais a mistura que a taxa.** Da variação nacional de {{ change }}, {{ mix_effect }} vêm da composição da carteira e {{ rate_effect }} da taxa dentro dos recortes.
+{% endif %}
+* **Onde.** {{ top_states }} tiveram as {{ "maiores altas" if top_first_up else "menores quedas" }}. {{ lc_name }}, com {{ lc_share_credit }} do crédito, responde por {{ lc_share_change }} da variação nacional.
+
+## Regra de alerta e teste com o passado
+
+Um recorte (estado, tipo de cliente, modalidade e porte) entra na lista de atenção quando tem pelo menos {{ min_portfolio }} de carteira estável e variação em 12 meses acima do percentil {{ band_hi_pct }} das suas próprias variações passadas (e acima de zero), usando só meses anteriores. Em {{ month }}: {{ flagged }} de {{ eligible }} recortes elegíveis, com {{ flagged_portfolio }} de carteira.
+
+Teste com sinais mensais de {{ bt_start }} a {{ bt_end }} ({{ bt_eligible }} recortes-mês). Acerto é taxa maior 12 meses depois.
+
+| Sinal | Precisão | Intervalo de {{ ci_level }} |
+|---|---:|---|
+| Todos os recortes elegíveis (taxa base) | {{ base_rate }} | {{ base_ci }} |
+| Regra do over 90 | {{ rule_precision }} | {{ rule_ci }} |
+| Maiores taxas, mesmo tamanho de lista | {{ baseline_precision }} | {{ baseline_ci }} |
+| Mesma regra no atraso de 15 a 90 dias | {{ leading_precision }} | {{ leading_ci }} |
+
+{% if rule_minus_base == "above_zero" %}
+A regra do over 90 supera a taxa base em {{ rule_gain }} (intervalo de {{ rule_gain_ci }}).
+{% else %}
+A regra do over 90 não supera a taxa base: diferença de {{ rule_gain }} (intervalo de {{ rule_gain_ci }}).
+{% endif %}
+{% if leading_minus_rule == "above_zero" %}
+A mesma regra no atraso de 15 a 90 dias acerta mais, {{ leading_gain }} acima da regra do over 90 (intervalo de {{ leading_gain_ci }}).
+{% endif %}
+Os intervalos vêm de um bootstrap de blocos móveis de {{ ci_block }} meses.
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  zip[Zips do SCR.data] --> duck[DuckDB: checagens, modelo, regra, teste]
+  sgs[Séries do SGS] --> duck
+  duck --> json[JSON em site/data]
+  duck --> pq[Parquet em powerbi/data]
+  json --> site[Site estático no Cloudflare Workers]
+  pq --> pbi[Projeto do Power BI]
+```
+
+Mais: [modelo](project_docs/model.md), [decisões](project_docs/decisions.md), [registro de qualidade](project_docs/quality_log.md), [dicionário de dados](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md) (documentos em inglês).
+
+## Como reproduzir
+
+Python 3.14 e Node 22.19 ou mais novo.
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python run_all.py      # baixa {{ download_gb }} de zips e refaz todas as saídas
+.venv/bin/python -m pytest -q    # CSV sintético, sem download
+npm ci
+npx playwright install chromium  # navegador dos testes do site
+npx wrangler dev                 # site em http://127.0.0.1:8787
+npx playwright test              # testes no navegador, com o wrangler dev rodando
+```
+
+## Limites
+
+* Os números mostram associação, não causa.
+* Desde {{ break_month }}, uma regra contábil nova (Res. CMN 4.966) mantém as operações atrasadas mais tempo na carteira. O Banco Central atribui a ela {{ bcb_share }} da alta de 2025. Variações que cruzam esse mês ficam fora do cálculo da faixa normal e do teste principal.
+* O SCR.data conta operações acima de R$ 200 e localiza cada uma pelo endereço do cliente. A série 21082 do SGS usa outros critérios: a diferença média é de {{ sgs_mean }} e varia {{ sgs_range }} ao longo do período{{ " (acima do alerta de " ~ sgs_alert_pp ~ ", ver o registro de qualidade)" if sgs_alert else "" }}.
+* Faixas de renda e de porte são reclassificadas: {{ reclass_12m }} mudanças grandes nos últimos 12 meses. Os recortes afetados ficam marcados, não escondidos.
+* O Banco Central revisa meses passados, então cada atualização refaz tudo.
+
+## Licença e crédito
+
+Código sob a [licença MIT](LICENSE). Dados do SCR.data, Banco Central do Brasil, sob a Open Database License (ODbL) 1.0. Os dados derivados em `site/data/` e `powerbi/data/` ficam sob a mesma licença (ver o `LICENSE.txt` de cada pasta).

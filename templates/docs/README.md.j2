@@ -1,0 +1,89 @@
+# Over90
+
+Brazil credit delinquency monitor. It shows where loans more than 90 days late are rising, by state, client type, modality and size, with monthly open data from the Banco Central do Brasil (SCR.data).
+
+**Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Leia em português](README.pt-BR.md)
+
+![Opening screen of the site: the national rate and a map of the 27 states coloured by the 12-month change](project_docs/img/over90-en.gif)
+
+## Question and answer
+
+**Where is credit delinquency in Brazil rising faster than normal?** In {{ month }}, {{ rate }} of all credit had a payment more than 90 days late, {{ change }} in 12 months and {{ range }}. {% if n_up == n_states %}The rate rose in all {{ n_states }} states.{% elif n_down == n_states %}The rate fell in all {{ n_states }} states.{% else %}The rate rose in {{ n_up }} and fell in {{ n_down }} of the {{ n_states }} states.{% endif %}
+
+## Three findings
+
+{% if pf_leads %}
+* **Individuals drive the change.** Individuals: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}. Businesses: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}.
+{% else %}
+* **Businesses drive the change.** Businesses: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}. Individuals: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}.
+{% endif %}
+{% if rate_leads %}
+* **Rates moved, not the mix.** Of the {{ change }} national change, {{ rate_effect }} comes from rates within segments and {{ mix_effect }} from the portfolio mix.
+{% else %}
+* **The mix moved more than rates.** Of the {{ change }} national change, {{ mix_effect }} comes from the portfolio mix and {{ rate_effect }} from rates within segments.
+{% endif %}
+* **Where.** {{ top_states }} had the {{ "largest rises" if top_first_up else "smallest falls" }}. {{ lc_name }}, with {{ lc_share_credit }} of the credit, accounts for {{ lc_share_change }} of the national change.
+
+## Alert rule and backtest
+
+A segment (state, client type, modality and size) goes on the watch list when it has at least {{ min_portfolio }} in stable loans and its 12-month change is above the {{ band_hi_pct }}th percentile of its own past 12-month changes (and above zero), using only earlier months. In {{ month }}: {{ flagged }} of {{ eligible }} eligible segments, with {{ flagged_portfolio }} in loans.
+
+Backtest with monthly signals from {{ bt_start }} to {{ bt_end }} ({{ bt_eligible }} segment-months). A hit is a rate higher 12 months later.
+
+| Signal | Precision | {{ ci_level }} interval |
+|---|---:|---|
+| Every eligible segment (base rate) | {{ base_rate }} | {{ base_ci }} |
+| Over 90 rule | {{ rule_precision }} | {{ rule_ci }} |
+| Highest rates, same list size | {{ baseline_precision }} | {{ baseline_ci }} |
+| Same rule on the 15 to 90 day ratio | {{ leading_precision }} | {{ leading_ci }} |
+
+{% if rule_minus_base == "above_zero" %}
+The over 90 rule beats the base rate by {{ rule_gain }} (interval {{ rule_gain_ci }}).
+{% else %}
+The over 90 rule does not beat the base rate: the gap is {{ rule_gain }} (interval {{ rule_gain_ci }}).
+{% endif %}
+{% if leading_minus_rule == "above_zero" %}
+The same rule on loans 15 to 90 days late does better, by {{ leading_gain }} over the over 90 rule (interval {{ leading_gain_ci }}).
+{% endif %}
+Intervals come from a moving block bootstrap with {{ ci_block }}-month blocks.
+
+## How it works
+
+```mermaid
+flowchart LR
+  zip[SCR.data zips] --> duck[DuckDB: checks, model, rule, backtest]
+  sgs[SGS series] --> duck
+  duck --> json[site/data JSON]
+  duck --> pq[powerbi/data Parquet]
+  json --> site[Static site on Cloudflare Workers]
+  pq --> pbi[Power BI project]
+```
+
+More: [model](project_docs/model.md), [decisions](project_docs/decisions.md), [quality log](project_docs/quality_log.md), [data dictionary](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md).
+
+## Reproduce
+
+Python 3.14 and Node 22.19 or later.
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python run_all.py      # downloads {{ download_gb }} of zips and rebuilds every output
+.venv/bin/python -m pytest -q    # synthetic CSV, no download
+npm ci
+npx playwright install chromium  # browser for the site tests
+npx wrangler dev                 # site on http://127.0.0.1:8787
+npx playwright test              # browser tests, with wrangler dev running
+```
+
+## Limitations
+
+* The numbers show association, not cause.
+* Since {{ break_month }}, a new accounting rule (Res. CMN 4.966) keeps late loans longer on the books. The Banco Central attributes {{ bcb_share }} of the 2025 rise to it. Changes that cross that month are left out of the normal range calculation and of the main backtest.
+* SCR.data counts operations above R$ 200 and places each one by the borrower's address. SGS series 21082 uses other criteria: the mean gap is {{ sgs_mean }}, and it varies by {{ sgs_range }} over the period{{ " (above the " ~ sgs_alert_pp ~ " alert, see the quality log)" if sgs_alert else "" }}.
+* Income and size bands get reclassified: {{ reclass_12m }} large moves in the last 12 months. Segments touched by them are marked, not hidden.
+* The Banco Central revises past months, so each update recomputes everything.
+
+## License and credit
+
+Code under the [MIT license](LICENSE). Data from SCR.data, Banco Central do Brasil, under the Open Database License (ODbL) 1.0. The derived data in `site/data/` and `powerbi/data/` are under the same license (see `LICENSE.txt` in each folder).
