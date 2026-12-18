@@ -1,0 +1,95 @@
+{% import "macros.html.j2" as m with context %}
+{#- Outside the count, "Como fizemos": one reading column. Title and support (the check against the
+    official series; "ponto" links to its entry right below), the glossary (anchors #glossario-<term>, the
+    targets of the k-term links of every screen), the
+    periods and events on the same ruler as the time charts (site/js/charts/timeline.js) with the list of
+    periods, the limits in plain words and what the test showed, then the method step by step and every
+    event with its source (closed), the source line with the date of the data and the code link.
+    Everything but the ruler is written here from src/over90/screens/metodo.py, so it shows without
+    JavaScript. -#}
+{% call m.screen(s.title, s.support | term('ponto')) %}
+<div class="mt-block">
+  <h3 class="mt-h" id="metodo-glossario">{{ s.glossary.h }}</h3>
+  <dl class="mt-gloss" aria-labelledby="metodo-glossario">
+    {% for g in s.glossary.terms %}
+    <div class="mt-term" id="{{ g.id }}">
+      <dt>{{ g.term }}</dt>
+      <dd>{{ g.text }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div>
+<div class="mt-block">
+  <h3 class="mt-h" id="metodo-periodos">{{ s.periods.h }}</h3>
+  <p class="mt-lead">{{ s.periods.lead }}</p>
+  <script type="application/json" data-timeline-strings>{{ s.periods.js | tojson }}</script>
+  {{ m.figure('timeline', caption=s.periods.caption, readout=true, class='mt-figure') }}
+  <ol class="mt-periods" aria-label="{{ s.periods.list_label }}">
+    {% for p in s.periods.entries %}
+    <li class="mt-period" data-period="{{ p.id }}">
+      <span class="mt-sw mt-sw-{{ p.tone }}" aria-hidden="true"></span>
+      <span class="mt-pname">{{ p.name }}</span>
+      <span class="mt-pdates">{{ p.dates }}</span>
+      <span class="mt-pstart">{% if p.start %}{{ s.periods.starts }} {{ p.start.label }}{% elif p.first %}{{ s.periods.first_tag }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+<div class="mt-block">
+  <h3 class="mt-h" id="metodo-limites">{{ s.limits.h }}</h3>
+  <ul class="mt-limits" aria-labelledby="metodo-limites">
+    {% for x in s.limits.entries %}
+    <li><strong>{{ x.lead }}</strong> {{ x.text }}</li>
+    {% endfor %}
+  </ul>
+  {% if s.test %}
+  <p class="mt-test"><strong>{{ s.test.lead }}</strong> {{ s.test.text | term('sorteio') }} <a href="#teste">{{ s.test.link }}</a></p>
+  {% endif %}
+</div>
+{% call(item) m.details([{'id': 'passos', 'label': s.steps_button, 'wide': false}, {'id': 'eventos', 'label': s.events_button, 'wide': false}]) %}
+{% if item == 'passos' %}
+<dl class="mt-steps">
+  {% for x in s.steps %}
+  <div class="mt-step">
+    <dt>{{ x.lead }}</dt>
+    <dd>{{ x.text }}{% if x.get('link') %} <a href="{{ x.link.url }}">{{ x.link.text }}</a>{% endif %}
+    {% if x.get('table') %}
+    {% set V = x.table %}
+    <p class="k-table-cap" id="metodo-sgs-cap">{{ V.caption }}</p>
+    <div class="k-table-scroll mt-sgs" tabindex="0" role="region" aria-label="{{ V.label }}">
+      <table class="k-table" aria-labelledby="metodo-sgs-cap">
+        <thead><tr>{% for c in V.cols %}<th scope="col"{% if not loop.first %} class="k-n"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for r in V.rows %}
+          <tr><th scope="row">{{ r.name }}</th><td class="k-n">{{ r.min }}</td><td class="k-n">{{ r.max }}</td><td class="k-n">{{ r.mean }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    </dd>
+  </div>
+  {% endfor %}
+</dl>
+{% elif item == 'eventos' %}
+<p class="k-src">{{ s.events_note }}</p>
+{% for g in s.events %}
+<h3 class="mt-ev-h">{{ g.name }} <span class="mt-ev-dates">{{ g.dates }}</span></h3>
+<ul class="mt-events">
+  {% for e in g.events %}
+  <li><span class="mt-ev-when">{{ e.when }}</span> <span class="mt-ev-label">{{ e.label }}.</span> {{ e.detail }} <a class="mt-ev-src" href="{{ e.url }}">{{ e.host }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endif %}
+{% endcall %}
+<div class="mt-source">
+  <p>{{ s.source_line }} {{ s.updated }}</p>
+  <p>{{ L.common.independent }}</p>
+  <p class="mt-code"><a href="https://github.com/AndreiLud/over90">{{ s.code }}</a></p>
+</div>
+<aside class="powerbi" id="powerbi" hidden>
+  <h3>{{ s.powerbi_title }}</h3>
+  <p>{{ s.powerbi_text }}</p>
+</aside>
+{% endcall %}

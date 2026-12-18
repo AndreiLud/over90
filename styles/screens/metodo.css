@@ -1,0 +1,92 @@
+/* Outside the count, metodo: where the numbers come from and how far they go. One reading column on
+   desktop and phone: glossary, the periods and events (timeline.js), the limits, what the test showed,
+   two closed details and the source line. Every selector is scoped under #metodo. */
+#metodo {
+  --mt-block: var(--s6);          /* between the blocks of the screen */
+  --mt-first: var(--gap-chart);   /* support to the first block */
+  --mt-rule: 1px solid var(--context);
+  --mt-sw-w: 16px;                /* period swatch, as wide as the ruler's hatch key */
+  --mt-sw-h: 10px;                /* as tall as the ruler band */
+  --mt-name-col: 11.5em;          /* period name column of the list */
+  --mt-date-col: 10.5em;          /* period dates column of the list */
+}
+@media (max-width: 599px) { #metodo { --mt-block: var(--s5); } }
+
+#metodo .mt-h { font-size: var(--fs-support); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em;
+  margin: var(--mt-block) 0 var(--s2); max-width: var(--read); text-wrap: balance; }
+#metodo .mt-block:first-of-type .mt-h { margin-top: var(--mt-first); }
+#metodo .mt-lead { margin: 0; font-size: var(--fs-body); max-width: var(--read); text-wrap: pretty; }
+
+/* Glossary: the term in bold at the start of its paragraph; a jump to #glossario-<term> marks it. */
+#metodo .mt-gloss { margin: 0; max-width: var(--read); }
+#metodo .mt-term { padding: 12px 0; border-top: var(--mt-rule); }
+#metodo .mt-term:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-term dt { display: inline; font-weight: 600; }
+#metodo .mt-term dt::after { content: " "; }
+#metodo .mt-term dd { display: inline; margin: 0; text-wrap: pretty; }
+#metodo .mt-term:target { background: var(--band-a); box-shadow: -12px 0 0 var(--band-a), 12px 0 0 var(--band-a); }
+
+/* Timeline: the ruler of the charts with the events above it. */
+#metodo .mt-figure { margin-top: var(--s3); }
+#metodo .mt-svg .mt-dot { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+#metodo .mt-svg .mt-dot-hi { fill: var(--ink); stroke: var(--ink); }
+#metodo .mt-svg .mt-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; pointer-events: none; }
+#metodo .mt-svg .mt-lead { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 1 2; }
+#metodo .mt-svg .mt-name { font-size: var(--fs-small); fill: var(--ink); }
+#metodo .mt-svg .mt-name-on { font-weight: 600; }
+#metodo .mt-ro-src { white-space: nowrap; }
+#metodo .k-readout .k-ro-foot { color: var(--ink); max-width: var(--read); text-wrap: pretty; }
+
+/* The six periods with their dates and the event that opened each one. */
+#metodo .mt-periods { list-style: none; margin: var(--s3) 0 0; padding: 0; max-width: var(--read);
+  font-size: var(--fs-small); line-height: 1.45; }
+#metodo .mt-period { display: grid; grid-template-columns: var(--mt-sw-w) var(--mt-name-col) var(--mt-date-col) minmax(0, 1fr);
+  column-gap: 12px; align-items: baseline; padding: 8px 0; border-top: var(--mt-rule); }
+#metodo .mt-period:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-sw { width: var(--mt-sw-w); height: var(--mt-sw-h); align-self: center; box-shadow: inset 0 0 0 1px var(--context); }
+#metodo .mt-sw-0 { background: var(--band-a); }
+#metodo .mt-sw-1 { background: var(--band-b); }
+#metodo .mt-pname { font-weight: 600; }
+#metodo .mt-pdates { font-variant-numeric: tabular-nums; }
+#metodo .mt-pstart { color: var(--ink-2); }
+@media (max-width: 599px) {
+  #metodo .mt-period { grid-template-columns: var(--mt-sw-w) minmax(0, 1fr) auto; row-gap: 2px; }
+  #metodo .mt-pdates { text-align: right; }
+  #metodo .mt-pstart { grid-column: 2 / -1; }
+  #metodo .mt-pstart:empty { display: none; }
+}
+
+/* Limits and the test, in plain words. */
+#metodo .mt-limits { list-style: none; margin: 0; padding: 0; max-width: var(--read); }
+#metodo .mt-limits li { padding: 12px 0; border-top: var(--mt-rule); text-wrap: pretty; }
+#metodo .mt-limits li:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-limits strong, #metodo .mt-test strong { font-weight: 600; }
+#metodo .mt-test { margin: var(--s3) 0 0; padding: 4px 0 4px var(--s2); border-left: 3px solid var(--ink);
+  max-width: var(--read); text-wrap: pretty; }
+#metodo .mt-test a { white-space: nowrap; }
+
+/* Closed details: the method step by step (with the table of the check against the SGS) and the events. */
+#metodo .mt-steps { margin: 0; }
+#metodo .mt-step { padding: 12px 0; border-top: var(--mt-rule); }
+#metodo .mt-step:first-child { border-top: 0; padding-top: 0; }
+#metodo .mt-step dt { display: inline; font-weight: 600; }
+#metodo .mt-step dt::after { content: " "; }
+#metodo .mt-step dd { display: inline; margin: 0; text-wrap: pretty; }
+#metodo .mt-step .k-table-cap { margin-top: var(--s2); }
+#metodo .mt-sgs { max-width: 30rem; }
+#metodo .mt-ev-h { margin: var(--s3) 0 var(--s1); }
+#metodo .mt-ev-dates { font-weight: 400; color: var(--ink-2); margin-left: 4px; }
+#metodo .mt-events { list-style: none; margin: 0; padding: 0; font-size: var(--fs-small); line-height: 1.45; }
+#metodo .mt-events li { padding: 8px 0; border-top: var(--mt-rule); text-wrap: pretty; }
+#metodo .mt-ev-when { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 4px; }
+#metodo .mt-ev-label { font-weight: 600; }
+#metodo .mt-ev-src { white-space: nowrap; }
+
+/* Source line, independence and the code link. */
+#metodo .mt-source { margin-top: var(--s5); padding-top: var(--s2); border-top: var(--mt-rule); max-width: var(--read);
+  font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+#metodo .mt-source p { margin: 0 0 var(--s1); }
+#metodo .mt-code { margin: var(--s1) 0 0 !important; }
+#metodo .mt-code a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); font-weight: 600; }
+#metodo .powerbi { margin-top: var(--s4); border: var(--mt-rule); padding: var(--s2); max-width: var(--read); }
+

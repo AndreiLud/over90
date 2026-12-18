@@ -1,0 +1,214 @@
+{
+  "title": {
+    "all": "The numbers come from the Banco Central's open data and follow the official series, with gaps we explain below",
+    "some": "The numbers come from the Banco Central's open data and follow the official series; {groups}, the gaps passed the alert limit and are explained below",
+    "none": "The numbers come from the Banco Central's open data and closely follow the official series"
+  },
+  "support": "Month by month, against the official series, the rate computed here stayed {bands}; {verdict}.",
+  "support_verdict": {
+    "all": "in all three groups, the difference between the two ends passed {sgs_alert}, the project's alert limit",
+    "some": "{groups}, the difference between the two ends passed {sgs_alert}, the project's alert limit",
+    "none": "in all three groups, the difference between the two ends did not pass {sgs_alert}, the project's alert limit"
+  },
+  "sgs": {
+    "range": {
+      "both": "between {below} below and {above} above",
+      "below": "up to {far} below",
+      "above": "up to {far} above",
+      "same": "practically level"
+    },
+    "groups_in": {
+      "total": "for Brazil as a whole",
+      "pf": "for individuals",
+      "pj": "for businesses"
+    },
+    "over": "more than {size}",
+    "at_most": "at most {size}"
+  },
+  "date": "{m} {d}, {y}",
+  "glossary": {
+    "h": "Glossary",
+    "terms": {
+      "over90": {
+        "term": "Over 90 (delinquency)",
+        "text": "The rate the site is named after: balance of loans with an instalment more than 90 days late, over the portfolio. In {month_short} it was {rate} in Brazil: of every R$ 1,000 lent, R$ {per1000} were in such loans."
+      },
+      "ponto": {
+        "term": "Point (percentage point)",
+        "text": "The difference between two percentages. In 12 months, Brazil's delinquency rate {change_example}."
+      },
+      "carteira": {
+        "term": "Portfolio",
+        "text": "All the money lent that is still to be repaid, current or late; it is the base of the rate. In {month_short}, Brazil's portfolio was {portfolio}."
+      },
+      "grupo": {
+        "term": "Credit group",
+        "text": "A slice of the portfolio with the same state, client type, type of credit and income or size band. There are {cuts} groups; the list follows the {eligible} with at least {min_portfolio} lent and a stable portfolio."
+      },
+      "atraso_15_90": {
+        "term": "Arrears of 15 to 90 days",
+        "text": "Balance of loans with an instalment 15 to 90 days late, over the portfolio. Part of it passes 90 days later on, so it can warn earlier. In {month_short} it was {rate_1590} in Brazil."
+      },
+      "sorteio": {
+        "term": "Random draw",
+        "text": "The yardstick of the test on the past: how many groups got worse among all those tracked in the same months in which the criterion flagged, as if they were picked at random. A criterion only helps if it does better than that."
+      },
+      "regra_nova": {
+        "term": "New accounting rule",
+        "text": "Since {break_month}, late loans stay on the books longer before they are written off, which pushes the rate up gradually without credit getting worse to the same extent. The Banco Central associates about {bcb_share} of the rise from {dec_from} to {dec_to} with it. On the charts, it is the hatch under the years."
+      }
+    }
+  },
+  "periods": {
+    "h": "The periods and the events",
+    "lead": "Every time chart uses this same ruler under the years. It changes at the start of the pandemic and then at each turn of interest rates: the first Selic hike after cuts, or the first cut after hikes.",
+    "caption": "Each dot is one of the {n_events} events with a source, from {start} to {end}; the dark ones are named, and the ring marks the event read in the line below.",
+    "chart_label": "Timeline from {start} to {end}: the periods on the ruler under the years and {n_events} events with a source, one dot each.",
+    "hint_fine": "Hover over a dot; click or use the arrow keys to fix it in this line",
+    "hint_touch": "Tap a dot to read another event",
+    "keys": "Use the arrow keys to read each event.",
+    "source_at": "Source: {host}",
+    "on_charts": "on the charts",
+    "since": "since {start}",
+    "first_tag": "start of the data",
+    "starts": "Starts with",
+    "list_label": "The periods, with their dates"
+  },
+  "limits": {
+    "h": "How far the numbers go",
+    "sgs": {
+      "lead": {
+        "all": "The gap to the official series moved more than the alert limit.",
+        "some": "In some groups, the gap to the official series moved more than the alert limit."
+      },
+      "text": "The project's alert limit, {sgs_alert}, applies to the difference between the month in which the rate computed here was furthest above the official series and the month in which it was furthest below. That difference was {ranges}. The alert is recorded, but it does not stop the update.",
+      "series": "The official series comes from the banks' accounts; the one here, from loans reported one by one."
+    },
+    "gradual": {
+      "lead": "The new accounting rule acts gradually.",
+      "text": "Since {break_month}, late loans stay longer on the books, and the effect builds month after month. Part of the recent rise may still come from the rule rather than from worse credit.",
+      "jump": "From {dec} to {jan} the rate {move}, as at the turn of the year when the rule began ({pp_break}); before the rule no turn of the year had passed {pp_max}."
+    },
+    "revised": {
+      "lead": "The data change backwards.",
+      "text": "The Banco Central corrects past months, and each update redoes every number. The test on the past uses today's data, not what a lender saw at the time."
+    },
+    "head_office": {
+      "lead": "Businesses count in the state of their head office.",
+      "text": "A business is placed in the state of its head office, even if it borrows in other states; a person, in the state where they live."
+    },
+    "reclass": {
+      "lead": "Clients change bands.",
+      "text": "When many clients move to another income or size band, a band's rate can rise from the move, not from new arrears. In the last 12 months there were {reclass_12m} large moves; the groups touched are marked.",
+      "text_none": "When many clients move to another income or size band, a band's rate can rise from the move, not from new arrears. The groups touched are marked."
+    },
+    "renegotiation": {
+      "lead": "Renegotiations lower the stock.",
+      "text": "Programmes such as {first} ({first_month}) and {second} ({second_month}) renegotiate or buy overdue debts. They can lower the overdue balance without credit getting better.",
+      "text_plain": "Renegotiation programmes can lower the overdue balance without credit getting better."
+    },
+    "sensitivity": {
+      "lead": "The list depends on two cut-offs.",
+      "text": "Moving the minimum portfolio and the rise limit down or up by as much as {sens_delta}, the list of {month_short} would have {min_n} to {max_n} groups instead of {n_flagged}."
+    },
+    "association": {
+      "lead": "Moving together is not cause.",
+      "text": "The numbers show what happens at the same time or later, not what causes what."
+    }
+  },
+  "test": {
+    "lead": "What the test showed.",
+    "sentence": "For signals from {bt_start} to {bt_end}, {lead}; {rule}.",
+    "sentence_one": "For signals from {bt_start} to {bt_end}, {lead}.",
+    "leading": {
+      "above_zero": "arrears of 15 to 90 days were best at flagging who would get worse: {lead100} of every 100 groups flagged had a higher delinquency rate a year later, against {lead_draw100} in a draw in the same months",
+      "includes_zero": "arrears of 15 to 90 days got {lead100} of every 100 groups flagged right, against {lead_draw100} in a draw in the same months, and could not be told apart from it",
+      "below_zero": "arrears of 15 to 90 days got {lead100} of every 100 groups flagged right, below the {lead_draw100} of a draw in the same months"
+    },
+    "rule": {
+      "above_zero": "the list rule, at {rule100} against {rule_draw100}, was above the draw",
+      "includes_zero": "the list rule, at {rule100} against {rule_draw100}, could not be told apart from the draw",
+      "below_zero": "the list rule, at {rule100} against {rule_draw100}, was below the draw"
+    },
+    "link": "See the test"
+  },
+  "steps_button": "How we did it, step by step",
+  "events_button": "See the {n_events} events and sources",
+  "steps": {
+    "source": {
+      "lead": "Source.",
+      "text": "SCR.data, from the Banco Central do Brasil: credit across the whole financial system, not one bank, reported loan by loan and added up by state, client type, type of credit and income or size band. The series starts in {start}, when the minimum size of reported loans became today's, and runs to {end}."
+    },
+    "rate": {
+      "lead": "Rate.",
+      "text": "Balance of loans with an instalment more than 90 days late, divided by the active portfolio. Sums always come before the division, at every level (state, type of credit, period), so large groups weigh more than small ones."
+    },
+    "change": {
+      "lead": "12-month change.",
+      "text": "Rate of the month minus the rate of the same month a year earlier, in points. The month it is compared with is found by its date, never by its position in the table."
+    },
+    "range": {
+      "lead": "Normal range.",
+      "text": "For each group, the normal range runs from percentile {band_lo_pct} to percentile {band_hi_pct} of its own past 12-month changes: the top is a rise that only {over_in_10} in 10 past changes exceeded. It uses only months before the month judged and needs at least {min_obs} changes."
+    },
+    "periods": {
+      "lead": "Periods.",
+      "text": "The ruler changes at the start of the pandemic ({pandemic_start}) and then at each turn of the Selic rate: the first hike after cuts or the first cut after hikes. The Pandemic period runs from the first credit measures to the first Selic hike; the health emergency lasted until {health_end}. The rate of each period adds up the overdue balance and the portfolio of all its months, and only then divides."
+    },
+    "lags": {
+      "lead": "Interest rates and unemployment.",
+      "text": "Correlation between 12-month changes, never between levels, with lags from zero to {max_lag} months. The interval comes from a circular block bootstrap of consecutive months that repeats the choice of lag; the test against a random draw shifts the series in time ({shifts} shifts) and counts how many reach the same correlation. It shows association, not cause."
+    },
+    "accounting": {
+      "lead": "New accounting rule.",
+      "text": "Since {break_month}, late loans stay longer on the books before they are written off. 12-month changes that cross that month are left out of the normal range, the lags and the main test, and the charts mark the period with the hatch.",
+      "link": "Banco Central note on the rule"
+    },
+    "test": {
+      "lead": "Test on the past.",
+      "text": "The rule was applied month by month, from {bt_start} to {bt_end}, using only data up to each month, and checked 12 months later: a group got worse if its rate was higher. The hit rate of each criterion is compared with its own draw: the share of all tracked groups that got worse in the same months in which the criterion flagged, weighted by the number of groups it flagged in each month. Intervals of {ci_level} from a block bootstrap with blocks of {ci_block} months and {ci_reps} resamples, because neighbouring months are not independent."
+    },
+    "list": {
+      "lead": "List.",
+      "text": "A group enters with at least {min_portfolio} lent in the month and a year earlier, a stable portfolio and a 12-month rise above the top of its normal range. It leaves when the rise falls back to that top."
+    },
+    "update": {
+      "lead": "Updates.",
+      "text": "Every week the code checks whether the Banco Central published new data. If it did, it redoes every number from scratch and publishes only if the quality checks pass. One of them stops the update when, in the new month, the gap to the official series moves more than {sgs_alert} away from its average of the previous 12 months: the same value as the alert limit, applied to one month only."
+    },
+    "validation": {
+      "lead": "Check against the official series.",
+      "text": "The rate computed here was compared, month by month, with series {sgs_total} (Brazil), {sgs_pf} (individuals) and {sgs_pj} (businesses) of the Banco Central's SGS. Those come from the banks' accounts, without loans already written off, while SCR.data comes from loans reported one by one, so some gap is expected. {tail}",
+      "tail": {
+        "moved": "The difference between the month in which the rate here was furthest above the official one and the month in which it was furthest below passed the project's alert limit, {sgs_alert}, {groups}.",
+        "steady": "The difference between the month in which the rate here was furthest above the official one and the month in which it was furthest below did not pass the project's alert limit, {sgs_alert}, in any of the three groups."
+      },
+      "caption": "Rate computed here minus the official series, in points, month by month.",
+      "cols": [
+        "Group",
+        "Lowest",
+        "Highest",
+        "Average"
+      ],
+      "groups": {
+        "total": "Brazil",
+        "pf": "Individuals",
+        "pj": "Businesses"
+      },
+      "label": "Table of the gap to the official series"
+    }
+  },
+  "events_note": "Only events with a primary source or reference press are listed. Each date was read on the cited page and checked by a second reading, and the text of each event only says what the page says.",
+  "source": {
+    "line": "Source: SCR.data, Banco Central do Brasil, from {start} to {end}.",
+    "updated_on": "Last updated on {date}.",
+    "updated_month": "Last updated with the data for {last_long}."
+  },
+  "code": "Code, derived data and documentation on GitHub",
+  "powerbi_title": "Also in Power BI",
+  "powerbi_text": "The same data in a three-page Power BI dashboard.",
+  "support_simple": {
+    "band": "The rate here adds up the loans one by one; the official one comes from the banks' accounts. For Brazil as a whole, month by month, ours stayed {brasil} the official one; the other groups are under “{limits_h}”.",
+    "same": "The rate here adds up the loans one by one; the official one comes from the banks' accounts. For Brazil as a whole, month by month, ours stayed practically level with the official one; the other groups are under “{limits_h}”."
+  }
+}

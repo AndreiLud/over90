@@ -1,0 +1,214 @@
+{
+  "title": {
+    "all": "Os números vêm dos dados abertos do Banco Central e seguem a série oficial, com diferenças que explicamos abaixo",
+    "some": "Os números vêm dos dados abertos do Banco Central e seguem a série oficial; {groups}, as diferenças passaram do limite de alerta e estão explicadas abaixo",
+    "none": "Os números vêm dos dados abertos do Banco Central e seguem de perto a série oficial"
+  },
+  "support": "Mês a mês, em relação à série oficial, a taxa calculada aqui ficou {bands}; {verdict}.",
+  "support_verdict": {
+    "all": "nos três grupos, a diferença entre os dois extremos passou de {sgs_alert}, o limite de alerta do projeto",
+    "some": "{groups}, a diferença entre os dois extremos passou de {sgs_alert}, o limite de alerta do projeto",
+    "none": "nos três grupos, a diferença entre os dois extremos não passou de {sgs_alert}, o limite de alerta do projeto"
+  },
+  "sgs": {
+    "range": {
+      "both": "de {below} abaixo a {above} acima",
+      "below": "até {far} abaixo",
+      "above": "até {far} acima",
+      "same": "praticamente igual"
+    },
+    "groups_in": {
+      "total": "no Brasil",
+      "pf": "nas pessoas físicas",
+      "pj": "nas empresas"
+    },
+    "over": "mais de {size}",
+    "at_most": "no máximo {size}"
+  },
+  "date": "{d} de {m} de {y}",
+  "glossary": {
+    "h": "Glossário",
+    "terms": {
+      "over90": {
+        "term": "Over 90 (inadimplência)",
+        "text": "A taxa que dá nome ao site: saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira. Em {month_short}, foi {rate} no Brasil: de cada R$ 1.000 emprestados, R$ {per1000} estavam em contratos assim."
+      },
+      "ponto": {
+        "term": "Ponto (ponto percentual)",
+        "text": "A diferença entre duas porcentagens. Em 12 meses, a inadimplência do Brasil {change_example}."
+      },
+      "carteira": {
+        "term": "Carteira",
+        "text": "Todo o dinheiro emprestado que ainda falta pagar, em dia ou atrasado; é a base da taxa. Em {month_short}, a carteira do Brasil era de {portfolio}."
+      },
+      "grupo": {
+        "term": "Grupo de crédito",
+        "text": "Uma parte da carteira com o mesmo estado, tipo de cliente, tipo de crédito e faixa de renda ou porte. São {cuts} grupos; a lista acompanha os {eligible} com pelo menos {min_portfolio} emprestados e carteira estável."
+      },
+      "atraso_15_90": {
+        "term": "Atraso de 15 a 90 dias",
+        "text": "Saldo das operações com parcela atrasada de 15 a 90 dias, sobre a carteira. Parte desse atraso passa dos 90 dias depois, por isso ele pode avisar antes. Em {month_short}, foi {rate_1590} no Brasil."
+      },
+      "sorteio": {
+        "term": "Sorteio",
+        "text": "A régua do teste com o passado: quantos grupos pioraram entre todos os acompanhados nos mesmos meses em que o critério apontou, como numa escolha sem critério. Um critério só ajuda se acerta mais que isso."
+      },
+      "regra_nova": {
+        "term": "Regra contábil nova",
+        "text": "Desde {break_month}, as operações atrasadas ficam mais tempo na carteira antes da baixa, o que empurra a taxa para cima aos poucos sem que o crédito piore na mesma medida. O Banco Central associa a ela cerca de {bcb_share} da alta de {dec_from} a {dec_to}. Nos gráficos, é o hachurado sob os anos."
+      }
+    }
+  },
+  "periods": {
+    "h": "Os períodos e os eventos",
+    "lead": "Todos os gráficos de tempo usam esta mesma régua sob os anos. Ela muda no início da pandemia e, depois, a cada virada dos juros: a primeira alta da Selic depois de cortes, ou o primeiro corte depois de altas.",
+    "caption": "Cada círculo é um dos {n_events} eventos com fonte, de {start} a {end}; os escuros têm nome, e o anel marca o evento lido na linha abaixo.",
+    "chart_label": "Linha do tempo de {start} a {end}: os períodos na régua sob os anos e {n_events} eventos com fonte, um círculo cada.",
+    "hint_fine": "Passe o mouse num círculo; clique ou use as setas para fixá-lo nesta linha",
+    "hint_touch": "Toque num círculo para ler outro evento",
+    "keys": "Use as setas para ler cada evento.",
+    "source_at": "Fonte: {host}",
+    "on_charts": "nos gráficos",
+    "since": "desde {start}",
+    "first_tag": "começo dos dados",
+    "starts": "Começa com",
+    "list_label": "Os períodos, com as datas"
+  },
+  "limits": {
+    "h": "Até onde os números vão",
+    "sgs": {
+      "lead": {
+        "all": "A distância para a série oficial variou mais que o limite de alerta.",
+        "some": "Em parte dos grupos, a distância para a série oficial variou mais que o limite de alerta."
+      },
+      "text": "O limite de alerta do projeto, {sgs_alert}, vale para a diferença entre o mês em que a taxa calculada aqui ficou mais acima da série oficial e o mês em que ficou mais abaixo. Essa diferença foi de {ranges}. O alerta fica registrado, mas não para a atualização.",
+      "series": "A série oficial vem da contabilidade dos bancos; a daqui, dos contratos informados um a um."
+    },
+    "gradual": {
+      "lead": "A regra contábil nova age aos poucos.",
+      "text": "Desde {break_month}, as operações atrasadas ficam mais tempo na carteira, e esse efeito cresce mês a mês. Parte da alta recente ainda pode vir da regra, e não de crédito pior.",
+      "jump": "De {dec} para {jan}, a taxa {move}, como na virada em que a regra começou ({pp_break}); antes da regra, nenhuma virada de ano tinha passado de {pp_max}."
+    },
+    "revised": {
+      "lead": "Os dados mudam para trás.",
+      "text": "O Banco Central corrige meses passados, e cada atualização refaz todas as contas. O teste com o passado usa os dados de hoje, não os que um banco via na época."
+    },
+    "head_office": {
+      "lead": "Empresas contam no estado da sede.",
+      "text": "Uma empresa entra no estado do endereço da sede, mesmo que tome crédito em outros estados; uma pessoa, no estado onde mora."
+    },
+    "reclass": {
+      "lead": "Clientes trocam de faixa.",
+      "text": "Quando muitos clientes mudam de faixa de renda ou de porte, a taxa de uma faixa pode subir pela troca, e não por atraso novo. Nos últimos 12 meses houve {reclass_12m} trocas grandes; os grupos afetados ficam marcados.",
+      "text_none": "Quando muitos clientes mudam de faixa de renda ou de porte, a taxa de uma faixa pode subir pela troca, e não por atraso novo. Os grupos afetados ficam marcados."
+    },
+    "renegotiation": {
+      "lead": "Renegociações baixam o estoque.",
+      "text": "Programas como o {first} ({first_month}) e o {second} ({second_month}) renegociam ou compram dívidas atrasadas. Eles podem baixar o saldo em atraso sem que o crédito tenha melhorado.",
+      "text_plain": "Programas de renegociação podem baixar o saldo em atraso sem que o crédito tenha melhorado."
+    },
+    "sensitivity": {
+      "lead": "A lista depende de dois cortes.",
+      "text": "Mudando a carteira mínima e o limite de alta em até {sens_delta} para menos ou para mais, a lista de {month_short} teria de {min_n} a {max_n} grupos, em vez de {n_flagged}."
+    },
+    "association": {
+      "lead": "Andar junto não é causa.",
+      "text": "Os números mostram o que acontece ao mesmo tempo ou depois, não o que causa o quê."
+    }
+  },
+  "test": {
+    "lead": "O que o teste mostrou.",
+    "sentence": "Nos sinais de {bt_start} a {bt_end}, {lead}; {rule}.",
+    "sentence_one": "Nos sinais de {bt_start} a {bt_end}, {lead}.",
+    "leading": {
+      "above_zero": "o atraso de 15 a 90 dias apontou melhor quem ia piorar: {lead100} de cada 100 grupos apontados tinham inadimplência maior um ano depois, contra {lead_draw100} num sorteio nos mesmos meses",
+      "includes_zero": "o atraso de 15 a 90 dias acertou {lead100} de cada 100 grupos apontados, contra {lead_draw100} num sorteio nos mesmos meses, e não se separou dele",
+      "below_zero": "o atraso de 15 a 90 dias acertou {lead100} de cada 100 grupos apontados, abaixo dos {lead_draw100} de um sorteio nos mesmos meses"
+    },
+    "rule": {
+      "above_zero": "a regra da lista, com {rule100} contra {rule_draw100}, ficou acima do sorteio",
+      "includes_zero": "a regra da lista, com {rule100} contra {rule_draw100}, não se separou do sorteio",
+      "below_zero": "a regra da lista, com {rule100} contra {rule_draw100}, ficou abaixo do sorteio"
+    },
+    "link": "Ver o teste"
+  },
+  "steps_button": "Como fizemos, passo a passo",
+  "events_button": "Ver os {n_events} eventos e as fontes",
+  "steps": {
+    "source": {
+      "lead": "Fonte.",
+      "text": "SCR.data, do Banco Central do Brasil: o crédito de todo o sistema financeiro, não de um banco só, informado contrato a contrato e somado por estado, tipo de cliente, tipo de crédito e faixa de renda ou porte. A série começa em {start}, quando o valor mínimo das operações informadas passou a ser o de hoje, e vai até {end}."
+    },
+    "rate": {
+      "lead": "Taxa.",
+      "text": "Saldo das operações com parcela atrasada há mais de 90 dias, dividido pela carteira ativa. As somas vêm sempre antes da divisão, em qualquer nível (estado, tipo de crédito, período), para que grupos grandes pesem mais que os pequenos."
+    },
+    "change": {
+      "lead": "Variação em 12 meses.",
+      "text": "Taxa do mês menos a taxa do mesmo mês um ano antes, em pontos. O mês de comparação é achado pela data, nunca pela posição na tabela."
+    },
+    "range": {
+      "lead": "Faixa normal.",
+      "text": "Para cada grupo, a faixa normal vai do percentil {band_lo_pct} ao percentil {band_hi_pct} das variações em 12 meses do próprio passado: o topo é a alta que só {over_in_10} em cada 10 variações passadas superou. Usa só meses anteriores ao mês julgado e pede pelo menos {min_obs} variações."
+    },
+    "periods": {
+      "lead": "Períodos.",
+      "text": "A régua muda no início da pandemia ({pandemic_start}) e, desde então, a cada virada da Selic: a primeira alta depois de cortes ou o primeiro corte depois de altas. O período Pandemia vai das primeiras medidas de crédito até a primeira alta da Selic; a emergência sanitária seguiu até {health_end}. A taxa de cada período soma o saldo em atraso e a carteira de todos os seus meses e só então divide."
+    },
+    "lags": {
+      "lead": "Juros e desemprego.",
+      "text": "Correlação entre as variações em 12 meses, nunca entre os níveis, com defasagens de zero a {max_lag} meses. O intervalo vem de um bootstrap circular em blocos de meses seguidos, que refaz a escolha da defasagem; o teste contra o sorteio desloca as séries no tempo ({shifts} deslocamentos) e conta quantos chegam à mesma correlação. Mostra associação, não causa."
+    },
+    "accounting": {
+      "lead": "Regra contábil nova.",
+      "text": "Desde {break_month}, as operações atrasadas ficam mais tempo na carteira antes da baixa. As variações em 12 meses que cruzam esse mês ficam fora da faixa normal, das defasagens e do teste principal, e os gráficos marcam o período com o hachurado.",
+      "link": "Nota do Banco Central sobre a regra"
+    },
+    "test": {
+      "lead": "Teste com o passado.",
+      "text": "A regra foi aplicada mês a mês, de {bt_start} a {bt_end}, só com os dados até cada mês, e conferida 12 meses depois: o grupo piorou se a taxa ficou maior. O acerto de cada critério é comparado com o seu sorteio: a parcela de todos os grupos acompanhados que piorou nos mesmos meses em que o critério apontou, pesada pelo número de grupos que ele apontou em cada mês. Intervalos de {ci_level} por bootstrap em blocos de {ci_block} meses, com {ci_reps} reamostragens, porque meses vizinhos não são independentes."
+    },
+    "list": {
+      "lead": "Lista.",
+      "text": "Entra o grupo com pelo menos {min_portfolio} emprestados no mês e um ano antes, carteira estável e alta em 12 meses acima do topo da faixa normal. Ele sai quando a alta volta a esse topo."
+    },
+    "update": {
+      "lead": "Atualização.",
+      "text": "Toda semana o código confere se o Banco Central publicou dados novos. Se publicou, refaz todas as contas do zero e só publica se passar nas checagens de qualidade. Uma delas para a atualização se, no mês novo, a distância para a série oficial se afastar mais de {sgs_alert} da média dos 12 meses anteriores: é o mesmo valor do limite de alerta, aplicado a um mês só."
+    },
+    "validation": {
+      "lead": "Comparação com a série oficial.",
+      "text": "A taxa calculada aqui foi comparada, mês a mês, com as séries {sgs_total} (Brasil), {sgs_pf} (pessoas físicas) e {sgs_pj} (empresas) do SGS, do Banco Central. Elas vêm da contabilidade dos bancos, sem as operações já baixadas, e o SCR.data vem dos contratos informados um a um; por isso alguma distância é esperada. {tail}",
+      "tail": {
+        "moved": "A diferença entre o mês em que a taxa daqui ficou mais acima da oficial e o mês em que ficou mais abaixo passou do limite de alerta do projeto, {sgs_alert}, {groups}.",
+        "steady": "A diferença entre o mês em que a taxa daqui ficou mais acima da oficial e o mês em que ficou mais abaixo não passou do limite de alerta do projeto, {sgs_alert}, nos três grupos."
+      },
+      "caption": "Taxa calculada aqui menos a série oficial, em pontos, mês a mês.",
+      "cols": [
+        "Grupo",
+        "Menor",
+        "Maior",
+        "Média"
+      ],
+      "groups": {
+        "total": "Brasil",
+        "pf": "Pessoas físicas",
+        "pj": "Empresas"
+      },
+      "label": "Tabela da distância para a série oficial"
+    }
+  },
+  "events_note": "Só entra evento com fonte primária ou imprensa de referência. Cada data foi lida na página citada e conferida numa segunda leitura, e o texto de cada evento só traz o que a página diz.",
+  "source": {
+    "line": "Fonte: SCR.data, Banco Central do Brasil, de {start} a {end}.",
+    "updated_on": "Última atualização em {date}.",
+    "updated_month": "Última atualização com os dados de {last_long}."
+  },
+  "code": "Código, dados derivados e documentação no GitHub",
+  "powerbi_title": "Também em Power BI",
+  "powerbi_text": "Os mesmos dados em um painel do Power BI, com três páginas.",
+  "support_simple": {
+    "band": "A taxa daqui soma os contratos um a um; a oficial vem da contabilidade dos bancos. No Brasil, mês a mês, a daqui ficou {brasil} da oficial; os outros grupos estão em “{limits_h}”.",
+    "same": "A taxa daqui soma os contratos um a um; a oficial vem da contabilidade dos bancos. No Brasil, mês a mês, a daqui ficou praticamente igual à oficial; os outros grupos estão em “{limits_h}”."
+  }
+}
