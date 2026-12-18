@@ -1,0 +1,76 @@
+# Every Monday, checks whether the Banco Central published new SCR.data zips. If something
+# changed, rebuilds every output, runs the tests and the gates, and commits to main, which
+# makes Workers Builds publish the site. If any step fails, nothing is committed and GitHub
+# emails the repository owner.
+name: monthly-update
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check the Banco Central for new data
+        id: check
+        run: |
+          set +e
+          python run_all.py --check-remote
+          code=$?
+          set -e
+          case "$code" in
+            0) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+
+      - name: Restore the downloaded zips
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/cache@v6
+        with:
+          path: data/raw
+          key: scrdata-${{ hashFiles('data/manifest.json') }}
+          restore-keys: scrdata-
+
+      - name: Rebuild every output (quality gates stop here if a check fails)
+        if: steps.check.outputs.changed == 'true'
+        run: python run_all.py
+
+      - name: Run the tests
+        if: steps.check.outputs.changed == 'true'
+        run: python -m pytest -q
+
+      - name: Commit the new outputs
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json site powerbi/data README.md README.pt-BR.md project_docs
+          if git diff --cached --quiet; then
+            echo "Nothing changed in the outputs."
+            exit 0
+          fi
+          month=$(python -c "import json; print(json.load(open('site/data/facts.json'))['meta']['last_month'])")
+          git commit -m "Update data through ${month}"
+          # Someone may have pushed while the job ran: replay the robot commit on top.
+          git pull --rebase origin main
+          git push origin HEAD:main
