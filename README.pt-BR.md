@@ -4,11 +4,11 @@ Monitor da inadimplência do crédito no Brasil. Mostra onde sobem as operaçõe
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Read in English](README.md)
 
-![Tela de abertura do site: a taxa nacional e um mapa dos 27 estados colorido pela variação em 12 meses](project_docs/img/over90-pt.gif)
+![Gráfico de abertura do site: a inadimplência do Brasil, das pessoas físicas e das empresas desde 2016, com os períodos, os principais eventos, a Selic e a desocupação](project_docs/img/over90-pt.gif)
 
 ## Pergunta e resposta
 
-**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em outubro de 2026, 5,1% do crédito tinha parcela com mais de 90 dias de atraso, +0,9 p.p. em 12 meses, acima da faixa normal. A taxa subiu nos 27 estados.
+**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em outubro de 2026, 5,1% do crédito tinha parcela com mais de 90 dias de atraso, o maior nível de uma série que começa em 2016: +0,9 p.p. em 12 meses, acima da faixa normal. A taxa subiu nos 27 estados.
 ## Três achados
 
 * **As pessoas físicas puxam a variação.** Pessoas físicas: 6,3% (+1,2 p.p.), acima da faixa normal. Empresas: 3,1% (+0,4 p.p.), dentro da faixa normal.

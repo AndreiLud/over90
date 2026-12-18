@@ -21,7 +21,12 @@ flowchart LR
     Q1 --> BR[13_break_check]
     R --> Q3
     R --> Q5
-    Q1 & V & Q2 & Q3 & Q4 & Q5 & Q6 & BR --> X[export.py]
+    M[SGS API<br/>432 Selic target<br/>24369 unemployment] --> CTX[context.py and lags.py<br/>history, lagged association]
+    Q1 --> CTX
+    PE[data/periods.csv<br/>data/events.csv] --> PER[periods.py<br/>period rates, index,<br/>list history]
+    F --> PER
+    Q6 --> PER
+    Q1 & V & Q2 & Q3 & Q4 & Q5 & Q6 & BR & CTX & PER --> X[export.py]
     X --> J[site/data/*.json<br/>facts.json]
     X --> P[powerbi/data/*.parquet]
     D & V & BR --> L[project_docs/quality_log.md]

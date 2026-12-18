@@ -4,11 +4,11 @@ Monitor da inadimplência do crédito no Brasil. Mostra onde sobem as operaçõe
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Read in English](README.md)
 
-![Tela de abertura do site: a taxa nacional e um mapa dos 27 estados colorido pela variação em 12 meses](project_docs/img/over90-pt.gif)
+![Gráfico de abertura do site: a inadimplência do Brasil, das pessoas físicas e das empresas desde {{ start_year }}, com os períodos, os principais eventos, a Selic e a desocupação](project_docs/img/over90-pt.gif)
 
 ## Pergunta e resposta
 
-**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em {{ month }}, {{ rate }} do crédito tinha parcela com mais de 90 dias de atraso, {{ change }} em 12 meses, {{ range }}. {% if n_up == n_states %}A taxa subiu nos {{ n_states }} estados.{% elif n_down == n_states %}A taxa caiu nos {{ n_states }} estados.{% else %}A taxa subiu em {{ n_up }} e caiu em {{ n_down }} dos {{ n_states }} estados.{% endif %}
+**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em {{ month }}, {{ rate }} do crédito tinha parcela com mais de 90 dias de atraso{{ ", o maior nível de uma série que começa em " ~ start_year if record else "" }}: {{ change }} em 12 meses, {{ range }}. {% if n_up == n_states %}A taxa subiu nos {{ n_states }} estados.{% elif n_down == n_states %}A taxa caiu nos {{ n_states }} estados.{% else %}A taxa subiu em {{ n_up }} e caiu em {{ n_down }} dos {{ n_states }} estados.{% endif %}
 
 ## Três achados
 

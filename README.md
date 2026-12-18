@@ -4,11 +4,11 @@ Brazil credit delinquency monitor. It shows where loans more than 90 days late a
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Leia em português](README.pt-BR.md)
 
-![Opening screen of the site: the national rate and a map of the 27 states coloured by the 12-month change](project_docs/img/over90-en.gif)
+![Opening chart of the site: delinquency for Brazil, individuals and businesses since 2016, with the periods, the main events, the Selic rate and unemployment](project_docs/img/over90-en.gif)
 
 ## Question and answer
 
-**Where is credit delinquency in Brazil rising faster than normal?** In October 2026, 5.1% of all credit had a payment more than 90 days late, +0.9 pp in 12 months and above its normal range. The rate rose in all 27 states.
+**Where is credit delinquency in Brazil rising faster than normal?** In October 2026, 5.1% of all credit had a payment more than 90 days late, the highest level of a series that starts in 2016: +0.9 pp in 12 months and above its normal range. The rate rose in all 27 states.
 ## Three findings
 
 * **Individuals drive the change.** Individuals: 6.3% (+1.2 pp), above their normal range. Businesses: 3.1% (+0.4 pp), within their normal range.

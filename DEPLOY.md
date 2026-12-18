@@ -74,7 +74,7 @@ Caching and security headers come from `site/_headers`. HTML gets Cloudflare's d
 1. Asks the Banco Central for the size and date of each SCR.data zip and compares them with `data/manifest.json`.
 2. If nothing changed, stops.
 3. If something changed, runs `run_all.py`. The quality gates in `project_docs/quality_log.md` stop the run if a check fails, if a new label is missing from the dictionary, if the latest month goes backwards, or if the SGS check fails: for the newest month, the total, individuals and businesses must each have a value in SGS series 21082, 21084 and 21083, and the gap to it may not move more than 0.3 pp from its mean of the previous 12 months. When the SGS has not published the month yet, the run fails and the next Monday tries again.
-4. Runs the tests, which also compare the READMEs, the credit memo and the pages with `facts.json`.
+4. Runs the tests, which also compare the READMEs, the credit memo and the pages with `facts.json`. The run also stops if SGS series 432 or 24369 changed name in the SGS metadata service, or if the Selic started a new cycle after the last row of `data/periods.csv`: then add the new period and its event (with a primary source) to `data/periods.csv` and `data/events.csv` and run the update by hand.
 5. Commits the new outputs to `main`. Workers Builds publishes them.
 
 If any step fails, nothing is committed and GitHub emails you.

@@ -4,11 +4,11 @@ Brazil credit delinquency monitor. It shows where loans more than 90 days late a
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Leia em português](README.pt-BR.md)
 
-![Opening screen of the site: the national rate and a map of the 27 states coloured by the 12-month change](project_docs/img/over90-en.gif)
+![Opening chart of the site: delinquency for Brazil, individuals and businesses since {{ start_year }}, with the periods, the main events, the Selic rate and unemployment](project_docs/img/over90-en.gif)
 
 ## Question and answer
 
-**Where is credit delinquency in Brazil rising faster than normal?** In {{ month }}, {{ rate }} of all credit had a payment more than 90 days late, {{ change }} in 12 months and {{ range }}. {% if n_up == n_states %}The rate rose in all {{ n_states }} states.{% elif n_down == n_states %}The rate fell in all {{ n_states }} states.{% else %}The rate rose in {{ n_up }} and fell in {{ n_down }} of the {{ n_states }} states.{% endif %}
+**Where is credit delinquency in Brazil rising faster than normal?** In {{ month }}, {{ rate }} of all credit had a payment more than 90 days late{{ ", the highest level of a series that starts in " ~ start_year if record else "" }}: {{ change }} in 12 months and {{ range }}. {% if n_up == n_states %}The rate rose in all {{ n_states }} states.{% elif n_down == n_states %}The rate fell in all {{ n_states }} states.{% else %}The rate rose in {{ n_up }} and fell in {{ n_down }} of the {{ n_states }} states.{% endif %}
 
 ## Three findings
 

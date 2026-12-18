@@ -110,6 +110,7 @@ def context(D: dict, lang: str) -> dict:
         "month_short": short(f["meta"]["last_month"]),
         "first_month": short(f["meta"]["first_month"]),
         "rate": pct(T["rate"]), "prev_rate": pct(T["prev_rate"]), "change": pp(T["change_pp"]),
+        "record": bool(T.get("record", {}).get("is_series_high")), "start_year": f["meta"]["first_month"][:4],
         "rose": W["rose"][T["direction"]],
         "range": W["range"][range_position(T)],
         "n_states": st["n"], "n_up": st["n_up"], "n_down": st["n_down"], "n_above": st["n_above_range"],
