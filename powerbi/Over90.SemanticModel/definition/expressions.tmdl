@@ -1,0 +1,39 @@
+/// Endereço da pasta powerbi/data do repositório público no GitHub, de onde vêm os
+/// arquivos Parquet. Para usar outro ramo ou uma cópia local servida por HTTP, troque só
+/// este parâmetro.
+expression BaseUrl = "https://raw.githubusercontent.com/AndreiLud/over90/main/powerbi/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+
+/// Endereço do site/data/facts.json, a fonte única dos números citados no site. Alimenta
+/// as tabelas Checagem e Regra da lista.
+expression FactsUrl = "https://raw.githubusercontent.com/AndreiLud/over90/main/site/data/facts.json" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+
+/// dim_date.parquet, sem carregar no modelo: serve de base para a tabela Calendário.
+expression dim_date =
+		let
+		    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_date.parquet"]))),
+		    Tipos = Table.TransformColumnTypes(
+		        Fonte,
+		        {
+		            {"month", type date}, {"year", Int64.Type}, {"month_num", Int64.Type},
+		            {"month_key", type text}, {"after_break", type logical},
+		            {"has_yoy", type logical}, {"band_valid", type logical}
+		        }
+		    )
+		in
+		    Tipos
+
+	annotation PBI_ResultType = Table
+
+/// facts.json lido uma vez, sem carregar no modelo: serve de base para Checagem e Regra da
+/// lista.
+expression facts_json =
+		let
+		    Fonte = Json.Document(Web.Contents(FactsUrl))
+		in
+		    Fonte
+
+	annotation PBI_ResultType = Record

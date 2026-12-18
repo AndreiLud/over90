@@ -1,0 +1,107 @@
+/// Eventos do país com fonte (dim_event.parquet, de data/events.csv). Liga com o
+/// Calendário pelo mês de início, só para que os filtros de data e de período escolham
+/// os eventos de uma tabela; nenhuma medida usa esta tabela.
+table Evento
+
+	column 'Código do evento'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column 'Data de início'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Vazia quando o evento não tem fim definido.
+	column 'Data de fim'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Primeiro dia do mês de início. Liga com Calendário[Data].
+	column 'Mês de início'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: start_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// health (saúde), interest_rates (juros), credit_program (programa de
+	/// crédito), regulation (regulação) ou market (mercado).
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type
+
+	/// Nome curto do evento, de até quatro palavras.
+	column Evento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label_pt
+
+	column Detalhe
+		dataType: string
+		summarizeBy: none
+		sourceColumn: detail_pt
+
+	/// PF, PJ ou both (os dois).
+	column Afeta
+		dataType: string
+		summarizeBy: none
+		sourceColumn: affects
+
+	/// Peso editorial: 3 principal, 2 secundário, 1 contexto.
+	column Importância
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: importance
+
+	/// Verdadeiro nos eventos desenhados nos gráficos de tempo do site.
+	column Destaque
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: highlight
+
+	/// Fonte primária ou imprensa de referência.
+	column Fonte
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: source_url
+
+	partition Evento = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_event.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"event_id", type text},
+				            {"start_date", type date},
+				            {"end_date", type date},
+				            {"start_month", type date},
+				            {"type", type text},
+				            {"label_pt", type text},
+				            {"detail_pt", type text},
+				            {"affects", type text},
+				            {"importance", Int64.Type},
+				            {"highlight", type logical},
+				            {"source_url", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

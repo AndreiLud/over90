@@ -1,0 +1,89 @@
+/// Meta Selic e desemprego por mês (fact_macro.parquet, séries 432 e 24369 do SGS), do
+/// primeiro mês da série macro do pipeline (macro_start em src/over90/config.py) ao último
+/// mês do SCR.data. Liga com Calendário[Data] pelo primeiro dia do mês. Os meses antes do
+/// primeiro mês do SCR.data ficam fora do Calendário: o site usa esses meses nas variações
+/// em 12 meses e nas defasagens, e as medidas daqui os deixam de fora. Por causa deles, o
+/// Calendário, Mês e período e Período ganham uma linha em branco (veja Calendário).
+/// Colunas ocultas; use as medidas.
+table 'Selic e desemprego'
+
+	/// Meta Selic definida pelo Copom em vigor no último dia do mês (série 432 do SGS), em
+	/// fração, para usar o formato de porcentagem. Num visual por mês, é a meta do fim de
+	/// cada mês; num cartão, num ano ou num período, é a do último mês da seleção. Só conta
+	/// meses que estão no Calendário.
+	measure 'Selic (fim do mês)' =
+			VAR _ultimoMes =
+			    CALCULATE (
+			        MAX ( 'Selic e desemprego'[Mês] ),
+			        KEEPFILTERS ( 'Calendário'[Tem dados] = TRUE () )
+			    )
+			VAR _selic =
+			    CALCULATE (
+			        MAX ( 'Selic e desemprego'[Meta Selic (% ao ano)] ),
+			        'Selic e desemprego'[Mês] = _ultimoMes
+			    )
+			RETURN
+			    DIVIDE ( _selic, 100 )
+		formatString: 0.00%
+
+	/// Taxa de desocupação da PNAD Contínua (IBGE, série 24369 do SGS), no trimestre móvel
+	/// que termina no mês, em fração. Num cartão, num ano ou num período, é a do último mês
+	/// da seleção. Só conta meses que estão no Calendário.
+	measure Desemprego =
+			VAR _ultimoMes =
+			    CALCULATE (
+			        MAX ( 'Selic e desemprego'[Mês] ),
+			        KEEPFILTERS ( 'Calendário'[Tem dados] = TRUE () )
+			    )
+			VAR _desemprego =
+			    CALCULATE (
+			        MAX ( 'Selic e desemprego'[Taxa de desemprego (%)] ),
+			        'Selic e desemprego'[Mês] = _ultimoMes
+			    )
+			RETURN
+			    DIVIDE ( _desemprego, 100 )
+		formatString: 0.0%
+
+	/// Primeiro dia do mês. Liga com Calendário[Data].
+	column Mês
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Meta Selic em vigor no último dia do mês, em % ao ano.
+	column 'Meta Selic (% ao ano)'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: selic
+
+	/// Taxa de desocupação da PNAD Contínua, em %.
+	column 'Taxa de desemprego (%)'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: unemployment
+
+	partition 'Selic e desemprego' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "fact_macro.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"month", type date},
+				            {"selic", type number},
+				            {"unemployment", type number}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

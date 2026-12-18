@@ -1,0 +1,130 @@
+/// Tipos de crédito do site (dim_modality_group.parquet): para cada tipo de cliente, as
+/// quatro maiores modalidades pela carteira no último mês, sem Outros créditos, e o
+/// grupo Outras com todo o resto. Uma linha por tipo de cliente e modalidade; liga com
+/// Crédito pela chave Código do cliente e modalidade. A ordem muda de PF para PJ, e uma
+/// coluna só pode ter uma ordem: Tipo de crédito usa uma ordem geral (Outras no fim) e
+/// serve para segmentações; Tipo de crédito (com PF ou PJ) segue a ordem do site dentro
+/// de cada tipo de cliente e serve para colunas de matriz e eixos.
+table 'Tipo de crédito'
+
+	/// Chave, por exemplo PF|emprestimos. Lado um da ligação com Crédito.
+	column 'Código do cliente e modalidade'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client_modality
+
+	/// PF ou PJ.
+	column 'Código do cliente'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client
+
+	/// Modalidade do SCR.data que pertence ao tipo de crédito.
+	column 'Código da modalidade'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: modality_id
+
+	/// Identificador do grupo no site (emprestimos, rural, outras e assim por
+	/// diante), como em labels.json modality_groups.
+	column 'Código do tipo de crédito'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: group_id
+
+	/// Posição do tipo de crédito dentro do tipo de cliente, como no site;
+	/// Outras é sempre a última.
+	column 'Ordem no tipo de cliente'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: group_sort
+
+	/// Nome do tipo de crédito no site. O mesmo nome vale para PF e PJ (Crédito
+	/// rural, Empréstimos); uma escolha filtra os dois tipos de cliente.
+	column 'Tipo de crédito'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: group_label_pt
+		sortByColumn: 'Ordem geral'
+
+	column 'Tipo de crédito (nome curto)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: group_short_pt
+		sortByColumn: 'Ordem geral'
+
+	/// Ordem dos nomes quando PF e PJ aparecem juntos: a menor posição do
+	/// grupo em PF ou PJ (PF primeiro no empate). Outras fica no fim porque é
+	/// o último grupo nos dois tipos de cliente.
+	column 'Ordem geral'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ordem geral
+
+	/// Nome do tipo de crédito com a sigla do tipo de cliente, por exemplo
+	/// Empréstimos (PF). Fica na ordem do site dentro de PF e dentro de PJ.
+	column 'Tipo de crédito (com PF ou PJ)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo de crédito (com PF ou PJ)
+		sortByColumn: 'Ordem com PF ou PJ'
+
+	/// 100 mais a posição em PF, 200 mais a posição em PJ.
+	column 'Ordem com PF ou PJ'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ordem com PF ou PJ
+
+	partition 'Tipo de crédito' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_modality_group.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"client_modality", type text},
+				            {"client", type text},
+				            {"modality_id", type text},
+				            {"group_id", type text},
+				            {"group_sort", Int64.Type},
+				            {"group_label_pt", type text},
+				            {"group_short_pt", type text}
+				        }
+				    ),
+				    ChaveDeOrdem = Table.AddColumn(
+				        Tipos, "Chave de ordem",
+				        each [group_sort] * 10 + (if [client] = "PF" then 1 else 2),
+				        Int64.Type
+				    ),
+				    OrdemGeral = Table.Group(
+				        ChaveDeOrdem, {"group_id"},
+				        {{"Ordem geral", each List.Min([Chave de ordem]), Int64.Type}}
+				    ),
+				    Juntar = Table.NestedJoin(ChaveDeOrdem, {"group_id"}, OrdemGeral, {"group_id"}, "OrdemGeral", JoinKind.LeftOuter),
+				    Expandir = Table.ExpandTableColumn(Juntar, "OrdemGeral", {"Ordem geral"}, {"Ordem geral"}),
+				    ComCliente = Table.AddColumn(
+				        Expandir, "Tipo de crédito (com PF ou PJ)",
+				        each [group_label_pt] & " (" & [client] & ")",
+				        type text
+				    ),
+				    OrdemComCliente = Table.AddColumn(
+				        ComCliente, "Ordem com PF ou PJ",
+				        each (if [client] = "PF" then 100 else 200) + [group_sort],
+				        Int64.Type
+				    ),
+				    Resultado = Table.RemoveColumns(OrdemComCliente, {"Chave de ordem"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,125 @@
+/// Grupos de crédito na lista de atenção no último mês, como calculados pelo pipeline
+/// (attention_list.parquet), na ordem do site: dinheiro acima da faixa normal. Fica ao
+/// lado do modelo, sem relacionamentos, como em project_docs/model.md. Taxas em %,
+/// variações em pontos percentuais.
+table 'Lista de atenção'
+
+	column Posição
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: position
+
+	column Mês
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: uf
+
+	column 'Código do cliente'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: client
+
+	column 'Código da modalidade'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: modality_id
+
+	column 'Código do porte'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: size_id
+
+	column Carteira
+		dataType: double
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: portfolio
+
+	column 'Taxa (%)'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: rate
+
+	column 'Taxa 12 meses antes (%)'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: prev_rate
+
+	column 'Variação (pontos)'
+		dataType: double
+		formatString: +0.0;\−0.0;0.0
+		summarizeBy: none
+		sourceColumn: d_rate
+
+	column 'Faixa normal, piso (pontos)'
+		dataType: double
+		formatString: +0.0;\−0.0;0.0
+		summarizeBy: none
+		sourceColumn: band_lo
+
+	column 'Faixa normal, teto (pontos)'
+		dataType: double
+		formatString: +0.0;\−0.0;0.0
+		summarizeBy: none
+		sourceColumn: band_hi
+
+	/// O maior entre zero e o teto da faixa normal.
+	column 'Limite (pontos)'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: threshold
+
+	column 'Excesso (pontos)'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: excess_pp
+
+	/// Excesso em pontos percentuais vezes a carteira.
+	column 'Excesso (R$)'
+		dataType: double
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: excess_reais
+
+	partition 'Lista de atenção' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "attention_list.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"position", Int64.Type},
+				            {"month", type date},
+				            {"uf", type text},
+				            {"client", type text},
+				            {"modality_id", type text},
+				            {"size_id", type text},
+				            {"portfolio", type number},
+				            {"rate", type number},
+				            {"prev_rate", type number},
+				            {"d_rate", type number},
+				            {"band_lo", type number},
+				            {"band_hi", type number},
+				            {"threshold", type number},
+				            {"excess_pp", type number},
+				            {"excess_reais", type number}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

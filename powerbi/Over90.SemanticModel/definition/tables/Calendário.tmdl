@@ -1,0 +1,127 @@
+/// Calendário diário montado no Power Query a partir de dim_date.parquet, do primeiro dia
+/// do primeiro mês ao último dia do último mês do SCR.data, sem buracos. Marcado como
+/// tabela de datas (dataCategory Time, chave Data). Cobre só a janela dos dados, para que
+/// todo mês do calendário tenha um período em Mês e período. Os meses de Selic e
+/// desemprego anteriores ao SCR.data ficam de fora e fazem o Power BI criar uma linha em
+/// branco aqui, que segue a cadeia até Mês e período e Período: as medidas a deixam de
+/// fora pela coluna Tem dados, e uma segmentação de Período precisa do filtro não está em
+/// branco. Ano, Número do mês e Chave do mês saem da própria data; as marcas after_break,
+/// has_yoy e band_valid vêm de dim_date.
+table Calendário
+	dataCategory: Time
+
+	/// Um dia por linha, do primeiro dia do primeiro mês ao último dia do último
+	/// mês de dim_date, sem buracos. Chave da tabela marcada como de datas.
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Primeiro dia do mês da data; é o mês dos dados do SCR.data. Liga com Mês e
+	/// período, que dá o período de cada mês.
+	column 'Início do mês'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Início do mês
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'Número do mês'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Número do mês
+
+	column 'Mês e ano'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mês e ano
+		sortByColumn: 'Início do mês'
+
+	/// Mês no formato AAAA-MM, como month_key de dim_date.
+	column 'Chave do mês'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave do mês
+
+	/// after_break de dim_date: mês igual ou posterior a janeiro de 2025 (Res. CMN
+	/// 4.966).
+	column 'Depois da mudança contábil'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: after_break
+
+	/// has_yoy de dim_date: existe o mês de 12 meses antes na janela dos dados.
+	column 'Tem mês 12 meses antes'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: has_yoy
+
+	/// band_valid de dim_date: a variação em 12 meses que termina neste mês pode
+	/// entrar na faixa normal (falso nas que terminam de janeiro a dezembro de
+	/// 2025). Usada pela medida Na lista de atenção.
+	column 'Variação entra na faixa'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: band_valid
+
+	/// Verdadeiro nos dias de meses que existem em dim_date, isto é, em todo o
+	/// calendário. As medidas filtram por ela para deixar de fora a linha em branco
+	/// que o Power BI cria quando outra tabela (Selic e desemprego) tem meses fora
+	/// do calendário; essa linha em branco chega também a Mês e período e a Período.
+	column 'Tem dados'
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Tem dados
+
+	partition Calendário = m
+		mode: import
+		source =
+				let
+				    Datas = dim_date,
+				    Inicio = List.Min(Datas[month]),
+				    Fim = Date.EndOfMonth(List.Max(Datas[month])),
+				    Dias = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromColumns({Dias}, type table [Data = date]),
+				    InicioDoMes = Table.AddColumn(Tabela, "Início do mês", each Date.StartOfMonth([Data]), type date),
+				    Ano = Table.AddColumn(InicioDoMes, "Ano", each Date.Year([Data]), Int64.Type),
+				    NumeroDoMes = Table.AddColumn(Ano, "Número do mês", each Date.Month([Data]), Int64.Type),
+				    MesEAno = Table.AddColumn(
+				        NumeroDoMes, "Mês e ano",
+				        each Date.ToText([Data], [Format = "MMM yyyy", Culture = "pt-BR"]),
+				        type text
+				    ),
+				    ChaveDoMes = Table.AddColumn(
+				        MesEAno, "Chave do mês",
+				        each Date.ToText([Data], [Format = "yyyy-MM", Culture = "pt-BR"]),
+				        type text
+				    ),
+				    Juntar = Table.NestedJoin(ChaveDoMes, {"Início do mês"}, Datas, {"month"}, "dim_date", JoinKind.LeftOuter),
+				    Expandir = Table.ExpandTableColumn(
+				        Juntar, "dim_date",
+				        {"month", "after_break", "has_yoy", "band_valid"},
+				        {"month_dim", "after_break", "has_yoy", "band_valid"}
+				    ),
+				    TemDados = Table.AddColumn(Expandir, "Tem dados", each [month_dim] <> null, type logical),
+				    SemAuxiliar = Table.RemoveColumns(TemDados, {"month_dim"}),
+				    Tipos = Table.TransformColumnTypes(
+				        SemAuxiliar,
+				        {{"after_break", type logical}, {"has_yoy", type logical}, {"band_valid", type logical}}
+				    ),
+				    Ordenada = Table.Sort(Tipos, {{"Data", Order.Ascending}})
+				in
+				    Ordenada
+
+	annotation PBI_ResultType = Table

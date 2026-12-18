@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "checagemVariacao",
+  "position": {
+    "x": 1240,
+    "y": 280,
+    "z": 4,
+    "height": 200,
+    "width": 600,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Indicador"
+                }
+              },
+              "queryRef": "Checagem.Indicador",
+              "nativeQueryRef": "Indicador",
+              "displayName": "Indicador"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Variação esperada (pontos)"
+                }
+              },
+              "queryRef": "Checagem.Variação esperada (pontos)",
+              "nativeQueryRef": "Variação esperada (pontos)",
+              "displayName": "Esperado (facts.json)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Variação no modelo (pontos)"
+                }
+              },
+              "queryRef": "Checagem.Variação no modelo (pontos)",
+              "nativeQueryRef": "Variação no modelo (pontos)",
+              "displayName": "No modelo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Diferença na variação (pontos)"
+                }
+              },
+              "queryRef": "Checagem.Diferença na variação (pontos)",
+              "nativeQueryRef": "Diferença na variação (pontos)",
+              "displayName": "Diferença"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Checagem"
+                  }
+                },
+                "Property": "Indicador"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Variação desde antes da pandemia (pontos): facts.json e modelo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

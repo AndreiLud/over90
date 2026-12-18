@@ -1,0 +1,61 @@
+/// Unidades da Federação (dim_uf.parquet).
+table Estado
+
+	/// Sigla da UF.
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: uf
+
+	column Estado
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+
+	column 'Código da região'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region_id
+
+	column Região
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region_pt
+
+	/// Coluna do estado no mapa de quadrados do site.
+	column 'Coluna no mapa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: grid_x
+
+	/// Linha do estado no mapa de quadrados do site.
+	column 'Linha no mapa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: grid_y
+
+	partition Estado = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_uf.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"uf", type text},
+				            {"name", type text},
+				            {"region_id", type text},
+				            {"region_pt", type text},
+				            {"grid_x", Int64.Type},
+				            {"grid_y", Int64.Type}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

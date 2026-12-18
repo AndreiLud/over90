@@ -1,0 +1,492 @@
+/// Fato do SCR.data (fact_credit.parquet): uma linha por mês, UF, tipo de cliente,
+/// modalidade e porte ou renda, com valores em reais. O Power Query acrescenta a chave
+/// client_modality, que liga com Tipo de crédito. As colunas ficam ocultas; use as
+/// medidas.
+table Crédito
+
+	/// Saldo da carteira ativa, em reais, somado no contexto atual (mês, UF, tipo de
+	/// cliente, modalidade e porte ou renda). Coluna de origem: portfolio, que vem de
+	/// carteira_ativa no SCR.data.
+	measure 'Carteira ativa' =
+			VAR _carteira = SUM ( 'Crédito'[Valor da carteira] )
+			RETURN
+			    _carteira
+		formatString: \R$ #,0
+
+	/// Saldo das operações com alguma parcela vencida há mais de 90 dias, em reais, somado
+	/// no contexto atual. Coluna de origem: delinquent, que vem de carteira_inadimplencia
+	/// no SCR.data.
+	measure 'Carteira inadimplente' =
+			VAR _inadimplente = SUM ( 'Crédito'[Valor inadimplente] )
+			RETURN
+			    _inadimplente
+		formatString: \R$ #,0
+
+	/// Taxa de inadimplência (over 90): carteira inadimplente dividida pela carteira ativa.
+	/// É sempre a razão das somas, nunca a média de taxas, como em decisions.md. Num visual
+	/// por mês, é a taxa de cada mês; sem filtro de mês, junta todos os meses do contexto.
+	/// DIVIDE devolve vazio quando a carteira é zero ou vazia.
+	measure 'Taxa de inadimplência' =
+			VAR _inadimplente = [Carteira inadimplente]
+			VAR _carteira = [Carteira ativa]
+			RETURN
+			    DIVIDE ( _inadimplente, _carteira )
+		formatString: 0.0%
+
+	/// Mês usado pelas medidas que comparam com 12 meses antes: o último mês com dados
+	/// dentro da seleção de datas. Sem filtro de data, é o último mês do SCR.data no
+	/// modelo; num visual por mês, é o próprio mês da linha; num visual por período, é o
+	/// último mês do período.
+	measure 'Mês de referência' =
+			VAR _mes =
+			    CALCULATE (
+			        MAX ( 'Calendário'[Início do mês] ),
+			        KEEPFILTERS ( 'Calendário'[Tem dados] = TRUE () )
+			    )
+			RETURN
+			    _mes
+		formatString: mmm yyyy
+
+	/// Taxa de inadimplência só no Mês de referência. Num cartão sem filtro de data, é a
+	/// taxa do último mês do SCR.data; num visual por mês, é a taxa do próprio mês. Serve
+	/// para cartões e tabelas que mostram o mês mais recente sem filtro de data.
+	measure 'Taxa no mês de referência' =
+			VAR _mes = [Mês de referência]
+			VAR _taxa =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _mes ), _taxa )
+		formatString: 0.0%
+
+	/// Carteira ativa só no Mês de referência, em reais. Sem filtro de data, é a carteira do
+	/// último mês do SCR.data (somar todos os meses, como faz Carteira ativa sem filtro,
+	/// não tem sentido para um saldo).
+	measure 'Carteira no mês de referência' =
+			VAR _mes = [Mês de referência]
+			VAR _carteira =
+			    CALCULATE (
+			        [Carteira ativa],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _mes ), _carteira )
+		formatString: \R$ #,0
+
+	/// Taxa de inadimplência no mesmo mês do ano anterior ao Mês de referência (EDATE com
+	/// menos 12 meses). O mês de comparação é achado pela data, nunca pela posição da
+	/// linha: se ele não existe, o resultado fica vazio em vez de errado.
+	measure 'Taxa 12 meses antes' =
+			VAR _mes = [Mês de referência]
+			VAR _mes12 = EDATE ( _mes, -12 )
+			VAR _taxa12 =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes12
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _mes ), _taxa12 )
+		formatString: 0.0%
+
+	/// Taxa no Mês de referência menos a Taxa 12 meses antes, em pontos percentuais. As
+	/// duas taxas são razões de somas com os mesmos filtros. Fica vazia quando falta um dos
+	/// dois meses.
+	measure 'Variação em 12 meses (pontos)' =
+			VAR _mes = [Mês de referência]
+			VAR _taxa =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes
+			    )
+			VAR _taxa12 = [Taxa 12 meses antes]
+			VAR _variacao = ( _taxa - _taxa12 ) * 100
+			RETURN
+			    IF ( NOT ISBLANK ( _taxa ) && NOT ISBLANK ( _taxa12 ), _variacao )
+		formatString: +0.0;\−0.0;0.0
+
+	/// Cor de fundo, em código hexadecimal, da célula que mostra a Variação em 12 meses
+	/// (pontos), na mesma escala divergente dos mapas do site (RISE, FALL, FLAT e BREAKS em
+	/// src/over90/render.py): degraus de 0,5 ponto, do mais claro ao mais escuro, que param de
+	/// escurecer em 2 pontos; tons quentes para alta, azuis só para queda e a cor neutra
+	/// quando a variação arredondada a uma casa é zero (o site chama de estável). Fica vazia,
+	/// e a célula sem cor, quando a carteira está abaixo da Carteira mínima no mês ou 12
+	/// meses antes, como os quadrados hachurados do site. Use em Formatação condicional,
+	/// estilo Valor do campo.
+	measure 'Cor da variação em 12 meses' =
+			VAR _variacao = [Variação em 12 meses (pontos)]
+			VAR _mes = [Mês de referência]
+			VAR _mes12 = EDATE ( _mes, -12 )
+			VAR _carteiraMinima = MAX ( 'Regra da lista'[Carteira mínima] )
+			VAR _carteiraMes = [Carteira no mês de referência]
+			VAR _carteira12 =
+			    CALCULATE (
+			        [Carteira ativa],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes12
+			    )
+			VAR _comparavel =
+			    _carteiraMes >= _carteiraMinima
+			        && _carteira12 >= _carteiraMinima
+			VAR _tamanho = ABS ( _variacao )
+			VAR _degrau =
+			    SWITCH (
+			        TRUE (),
+			        _tamanho >= 2, 4,
+			        _tamanho >= 1.5, 3,
+			        _tamanho >= 1, 2,
+			        _tamanho >= 0.5, 1,
+			        0
+			    )
+			VAR _alta =
+			    SWITCH (
+			        _degrau,
+			        0, "#E2947C",
+			        1, "#D67556",
+			        2, "#C75530",
+			        3, "#B03B0F",
+			        "#912A00"
+			    )
+			VAR _queda =
+			    SWITCH (
+			        _degrau,
+			        0, "#8FAED0",
+			        1, "#6B98C6",
+			        2, "#4C81B6",
+			        3, "#2F6BA4",
+			        "#1B558A"
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _variacao ), BLANK (),
+			        NOT _comparavel, BLANK (),
+			        ROUND ( _variacao, 1 ) = 0, "#D9D4CA",
+			        _variacao > 0, _alta,
+			        _queda
+			    )
+
+	/// Cor do número sobre a Cor da variação em 12 meses: branco nos fundos escuros e preto
+	/// nos claros, a cor que contrasta mais com o fundo, como a função inkOn de
+	/// site/js/lib.js escolhe. Fica vazia quando a célula não tem cor de fundo. Use em
+	/// Formatação condicional, Cor da fonte, estilo Valor do campo.
+	measure 'Cor do texto da variação em 12 meses' =
+			VAR _fundo = [Cor da variação em 12 meses]
+			RETURN
+			    SWITCH (
+			        _fundo,
+			        "#B03B0F", "#FFFFFF",
+			        "#912A00", "#FFFFFF",
+			        "#2F6BA4", "#FFFFFF",
+			        "#1B558A", "#FFFFFF",
+			        IF ( NOT ISBLANK ( _fundo ), "#000000" )
+			    )
+
+	/// Valor vencido de 15 a 90 dias dividido pela carteira ativa (razão das somas). É o
+	/// atraso curto, que costuma vir antes do over 90, e a regra contábil de janeiro de
+	/// 2025 (Res. CMN 4.966) não mexe nele diretamente.
+	measure 'Atraso de 15 a 90 dias' =
+			VAR _vencido = SUM ( 'Crédito'[Vencido de 15 a 90 dias] )
+			VAR _carteira = [Carteira ativa]
+			RETURN
+			    DIVIDE ( _vencido, _carteira )
+		formatString: 0.0%
+
+	/// Taxa de inadimplência do período inteiro a que pertence o Mês de referência: soma da
+	/// carteira inadimplente de todos os meses do período dividida pela soma da carteira
+	/// ativa desses meses (razão das somas, a mesma conta de periods.json no site). Num
+	/// visual por período, é a taxa de cada período; num visual por mês, repete a taxa do
+	/// período do mês, o que desenha um degrau atrás da linha mensal; sem filtro de data, é
+	/// a taxa do período atual. Os filtros de estado, tipo de cliente, tipo de crédito,
+	/// modalidade e porte continuam valendo.
+	measure 'Taxa do período' =
+			VAR _mes = [Mês de referência]
+			VAR _periodo =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Mês e período'[Código do período] ),
+			        'Mês e período'[Mês] = _mes
+			    )
+			VAR _taxa =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Período'[Código do período] = _periodo
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _periodo ), _taxa )
+		formatString: 0.0%
+
+	/// Taxa do período menos a taxa do primeiro período da tabela Período (Antes da
+	/// pandemia), em pontos percentuais, com os mesmos filtros de estado, tipo de cliente e
+	/// tipo de crédito. Sem filtro de data, compara o período atual com o primeiro, como
+	/// periods.change_pf_pp e periods.change_pj_pp no facts.json.
+	measure 'Variação desde antes da pandemia (pontos)' =
+			VAR _taxa = [Taxa do período]
+			VAR _primeiraOrdem =
+			    CALCULATE (
+			        MIN ( 'Período'[Ordem] ),
+			        REMOVEFILTERS ( 'Período' )
+			    )
+			VAR _taxaInicial =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Período'[Ordem] = _primeiraOrdem
+			    )
+			VAR _variacao = ( _taxa - _taxaInicial ) * 100
+			RETURN
+			    IF ( NOT ISBLANK ( _taxa ) && NOT ISBLANK ( _taxaInicial ), _variacao )
+		formatString: +0.0;\−0.0;0.0
+
+	/// Quantos grupos de crédito (UF, tipo de cliente, modalidade e porte ou renda) entram na
+	/// lista de atenção no Mês de referência; num grupo só, dá 1 ou vazio. Segue a regra de
+	/// decisions.md e de sql/04_series.sql, com os parâmetros da tabela Regra da lista
+	/// (lidos de facts.json, nenhum número digitado):
+	/// 1. o grupo tem dados no mês e porte ou renda informado;
+	/// 2. carteira de pelo menos a Carteira mínima no mês e 12 meses antes;
+	/// 3. carteira estável: em nenhum mês da janela de 12 meses que termina no mês a
+	/// carteira mudou mais que o Salto mensal máximo em relação ao mês anterior, nos dois
+	/// sentidos; mês anterior faltando ou carteira zero contam como salto, e o primeiro mês
+	/// da série não tem salto;
+	/// 4. pelo menos o Mínimo de variações passadas válidas: variações em 12 meses do
+	/// próprio grupo que terminam antes do mês, com carteira positiva nas duas pontas e
+	/// com Variação entra na faixa verdadeira (isso deixa de fora as variações que terminam
+	/// de janeiro a dezembro de 2025, por causa da mudança contábil);
+	/// 5. variação em 12 meses no mês acima do maior entre zero e o percentil Quantil do
+	/// limite dessas variações passadas (PERCENTILEX.INC, interpolação linear igual à
+	/// quantile_cont do DuckDB).
+	/// O mês de 12 meses antes é achado pela data (EDATE); se ele falta, o par fica de fora.
+	/// Conferida contra o pipeline: a mesma lógica, refeita em Python sobre os Parquet, dá
+	/// a mesma lista do attention_list.parquet e as mesmas contagens mês a mês de
+	/// periods.json. Num cartão sem filtros, percorre todos os grupos do mês; pode levar
+	/// alguns segundos.
+	measure 'Na lista de atenção' =
+			VAR _mes = [Mês de referência]
+			VAR _mes12 = EDATE ( _mes, -12 )
+			VAR _inicioJanela = EDATE ( _mes, -11 )
+			VAR _primeiroMes =
+			    CALCULATE (
+			        MIN ( 'Calendário'[Início do mês] ),
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Tem dados] = TRUE ()
+			    )
+			VAR _carteiraMinima = MAX ( 'Regra da lista'[Carteira mínima] )
+			VAR _quantil = MAX ( 'Regra da lista'[Quantil do limite] )
+			VAR _minimoVariacoes = MAX ( 'Regra da lista'[Mínimo de variações] )
+			VAR _saltoMaximo = MAX ( 'Regra da lista'[Salto mensal máximo] )
+			// Passo 1: grupos de crédito com dados no mês e porte ou renda informado
+			VAR _grupos =
+			    CALCULATETABLE (
+			        SUMMARIZE (
+			            'Crédito',
+			            'Crédito'[UF],
+			            'Crédito'[Código do cliente],
+			            'Crédito'[Código da modalidade],
+			            'Crédito'[Código do porte]
+			        ),
+			        REMOVEFILTERS ( 'Calendário' ),
+			        'Calendário'[Início do mês] = _mes,
+			        KEEPFILTERS ( 'Porte ou renda'[Porte não informado] = FALSE () )
+			    )
+			// Passo 2: carteira mínima no mês e 12 meses antes
+			VAR _candidatos =
+			    FILTER (
+			        ADDCOLUMNS (
+			            _grupos,
+			            "@carteiraMes",
+			                CALCULATE (
+			                    SUM ( 'Crédito'[Valor da carteira] ),
+			                    REMOVEFILTERS ( 'Calendário' ),
+			                    'Calendário'[Início do mês] = _mes
+			                ),
+			            "@carteira12",
+			                CALCULATE (
+			                    SUM ( 'Crédito'[Valor da carteira] ),
+			                    REMOVEFILTERS ( 'Calendário' ),
+			                    'Calendário'[Início do mês] = _mes12
+			                )
+			        ),
+			        [@carteiraMes] >= _carteiraMinima
+			            && [@carteira12] >= _carteiraMinima
+			    )
+			// Passos 3 a 5, grupo a grupo, sobre as linhas do grupo até o mês
+			VAR _marcados =
+			    FILTER (
+			        _candidatos,
+			        VAR _linhas =
+			            CALCULATETABLE (
+			                SELECTCOLUMNS (
+			                    'Crédito',
+			                    "@m", 'Crédito'[Mês],
+			                    "@cart", 'Crédito'[Valor da carteira],
+			                    "@inad", 'Crédito'[Valor inadimplente],
+			                    "@faixa", RELATED ( 'Calendário'[Variação entra na faixa] )
+			                ),
+			                REMOVEFILTERS ( 'Calendário' ),
+			                'Calendário'[Início do mês] <= _mes
+			            )
+			        // Passo 3: carteira estável nos 12 meses que levam ao mês
+			        VAR _janela =
+			            FILTER ( _linhas, [@m] >= _inicioJanela && [@m] <> _primeiroMes )
+			        VAR _saltosAltos =
+			            COUNTROWS (
+			                FILTER (
+			                    _janela,
+			                    VAR _m1 = EDATE ( [@m], -1 )
+			                    VAR _cart1 = MAXX ( FILTER ( _linhas, [@m] = _m1 ), [@cart] )
+			                    RETURN
+			                        ISBLANK ( _cart1 )
+			                            || _cart1 = 0
+			                            || [@cart] = 0
+			                            || DIVIDE ( [@cart], _cart1 ) > _saltoMaximo
+			                            || DIVIDE ( _cart1, [@cart] ) > _saltoMaximo
+			                )
+			            )
+			        // Passo 4: variações em 12 meses passadas que entram na faixa normal
+			        VAR _passadas =
+			            FILTER ( _linhas, [@m] < _mes && [@faixa] = TRUE () && [@cart] > 0 )
+			        VAR _variacoes =
+			            FILTER (
+			                ADDCOLUMNS (
+			                    _passadas,
+			                    "@var",
+			                        VAR _m12 = EDATE ( [@m], -12 )
+			                        VAR _anterior = FILTER ( _linhas, [@m] = _m12 )
+			                        VAR _cart12 = MAXX ( _anterior, [@cart] )
+			                        VAR _inad12 = MAXX ( _anterior, [@inad] )
+			                        RETURN
+			                            IF (
+			                                _cart12 > 0,
+			                                DIVIDE ( 100 * [@inad], [@cart] ) - DIVIDE ( 100 * _inad12, _cart12 )
+			                            )
+			                ),
+			                NOT ISBLANK ( [@var] )
+			            )
+			        VAR _n = COUNTROWS ( _variacoes )
+			        VAR _limite =
+			            IF (
+			                _n >= _minimoVariacoes,
+			                MAX ( PERCENTILEX.INC ( _variacoes, [@var], _quantil ), 0 )
+			            )
+			        // Passo 5: variação em 12 meses no mês contra o limite
+			        VAR _agora = FILTER ( _linhas, [@m] = _mes )
+			        VAR _antes = FILTER ( _linhas, [@m] = _mes12 )
+			        VAR _variacaoMes =
+			            DIVIDE ( 100 * MAXX ( _agora, [@inad] ), MAXX ( _agora, [@cart] ) )
+			                - DIVIDE ( 100 * MAXX ( _antes, [@inad] ), MAXX ( _antes, [@cart] ) )
+			        RETURN
+			            ISBLANK ( _saltosAltos )
+			                && NOT ISBLANK ( _limite )
+			                && _variacaoMes > _limite
+			    )
+			RETURN
+			    COUNTROWS ( _marcados )
+		formatString: #,0
+
+	/// Primeiro dia do mês (data_base do SCR.data). Liga com Calendário[Data].
+	column Mês
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sigla da UF. Liga com Estado[UF].
+	column UF
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: uf
+
+	/// PF ou PJ. Liga com Tipo de cliente.
+	column 'Código do cliente'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client
+
+	/// Código da modalidade. Liga com Modalidade.
+	column 'Código da modalidade'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: modality_id
+
+	/// Código do porte (PJ) ou da faixa de renda (PF). Liga com Porte ou renda.
+	column 'Código do porte'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: size_id
+
+	/// Tipo de cliente e modalidade juntos (por exemplo PF|emprestimos), montados no
+	/// Power Query como em data_dictionary.md. Liga com Tipo de crédito.
+	column 'Código do cliente e modalidade'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client_modality
+
+	/// Carteira ativa, em reais (carteira_ativa).
+	column 'Valor da carteira'
+		dataType: double
+		isHidden
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: portfolio
+
+	/// Carteira com parcela vencida há mais de 90 dias, em reais (carteira_inadimplencia).
+	column 'Valor inadimplente'
+		dataType: double
+		isHidden
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: delinquent
+
+	/// Valor vencido de 15 a 90 dias, em reais (vencido_de_15_ate_90_dias).
+	column 'Vencido de 15 a 90 dias'
+		dataType: double
+		isHidden
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: overdue_15_90
+
+	/// Valor vencido há mais de 90 dias, em reais (vencido_acima_de_90_dias).
+	column 'Vencido acima de 90 dias'
+		dataType: double
+		isHidden
+		formatString: \R$ #,0
+		summarizeBy: sum
+		sourceColumn: overdue_90
+
+	partition Crédito = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "fact_credit.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"month", type date},
+				            {"uf", type text},
+				            {"client", type text},
+				            {"modality_id", type text},
+				            {"size_id", type text},
+				            {"portfolio", type number},
+				            {"delinquent", type number},
+				            {"overdue_15_90", type number},
+				            {"overdue_90", type number}
+				        }
+				    ),
+				    Resultado = Table.AddColumn(Tipos, "client_modality", each [client] & "|" & [modality_id], type text)
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

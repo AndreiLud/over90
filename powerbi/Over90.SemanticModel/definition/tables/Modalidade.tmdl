@@ -1,0 +1,46 @@
+/// As 13 modalidades de crédito do SCR.data (dim_modality.parquet).
+table Modalidade
+
+	column 'Código da modalidade'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: modality_id
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	column Modalidade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label_pt
+		sortByColumn: Ordem
+
+	column 'Modalidade (nome curto)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: short_pt
+		sortByColumn: Ordem
+
+	partition Modalidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_modality.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"modality_id", type text},
+				            {"sort", Int64.Type},
+				            {"label_pt", type text},
+				            {"short_pt", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

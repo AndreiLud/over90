@@ -1,0 +1,28 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["BaseUrl","FactsUrl","dim_date","facts_json","Crédito","Calendário","Período","Mês e período","Estado","Tipo de cliente","Modalidade","Tipo de crédito","Porte ou renda","Selic e desemprego","Evento","Lista de atenção","Resumo do backtest","Checagem","Regra da lista"]
+
+ref table Crédito
+ref table Calendário
+ref table Período
+ref table 'Mês e período'
+ref table Estado
+ref table 'Tipo de cliente'
+ref table Modalidade
+ref table 'Tipo de crédito'
+ref table 'Porte ou renda'
+ref table 'Selic e desemprego'
+ref table Evento
+ref table 'Lista de atenção'
+ref table 'Resumo do backtest'
+ref table Checagem
+ref table 'Regra da lista'

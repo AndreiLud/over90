@@ -1,0 +1,283 @@
+/// Valores esperados, lidos de site/data/facts.json, para comparar com o que o modelo
+/// calcula (página Checagem): taxa do último mês (Total, PF e PJ), tamanho da lista de
+/// atenção, taxa de cada período para PF e PJ e variação do último período contra o
+/// primeiro. Taxas guardadas como fração (facts.json traz em %, aqui divididas por 100);
+/// a lista, como contagem; a variação, em pontos percentuais.
+table Checagem
+
+	/// Último mês segundo facts.json (meta.last_month).
+	measure 'Mês esperado' =
+			VAR _mes = MAX ( 'Checagem'[Mês] )
+			RETURN
+			    _mes
+		formatString: mmm yyyy
+
+	/// Último mês dos Parquet carregados. Deve ser igual ao Mês esperado; se não for, o
+	/// facts.json e os Parquet são de atualizações diferentes.
+	measure 'Último mês no modelo' =
+			VAR _mes = CALCULATE ( MAX ( 'Crédito'[Mês] ), REMOVEFILTERS () )
+			RETURN
+			    _mes
+		formatString: mmm yyyy
+
+	/// Taxa de inadimplência do último mês em facts.json (national.total, pf ou
+	/// pj.rate, divididos por 100). Só aparece em linhas do grupo Taxa.
+	measure 'Taxa esperada' =
+			VAR _esperado =
+			    CALCULATE (
+			        SUM ( 'Checagem'[Esperado] ),
+			        KEEPFILTERS ( 'Checagem'[Grupo] = "Taxa" )
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( 'Checagem'[Chave] ), _esperado )
+		formatString: 0.00%
+
+	/// Taxa de inadimplência calculada pelo modelo no Mês esperado, para o Brasil
+	/// (linha Total) ou para o tipo de cliente da linha, sem nenhum outro filtro.
+	measure 'Taxa no modelo' =
+			VAR _mes = [Mês esperado]
+			VAR _cliente = SELECTEDVALUE ( 'Checagem'[Cliente] )
+			VAR _ehTaxa = SELECTEDVALUE ( 'Checagem'[Grupo] ) = "Taxa"
+			VAR _total =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS (),
+			        'Calendário'[Início do mês] = _mes
+			    )
+			VAR _doCliente =
+			    CALCULATE (
+			        [Taxa de inadimplência],
+			        REMOVEFILTERS (),
+			        'Calendário'[Início do mês] = _mes,
+			        'Tipo de cliente'[Código do cliente] = _cliente
+			    )
+			RETURN
+			    IF (
+			        _ehTaxa && HASONEVALUE ( 'Checagem'[Chave] ),
+			        IF ( ISBLANK ( _cliente ), _total, _doCliente )
+			    )
+		formatString: 0.00%
+
+	/// Taxa no modelo menos Taxa esperada, em pontos percentuais. O facts.json
+	/// guarda as taxas com quatro casas decimais, então uma diferença menor que
+	/// meio décimo de milésimo de ponto é só arredondamento.
+	measure 'Diferença (pontos)' =
+			VAR _modelo = [Taxa no modelo]
+			VAR _esperado = [Taxa esperada]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _modelo ) && NOT ISBLANK ( _esperado ),
+			        ( _modelo - _esperado ) * 100
+			    )
+		formatString: +0.0000;\−0.0000;0.0000
+
+	/// Número de grupos de crédito na lista de atenção no último mês segundo facts.json
+	/// (attention.flagged).
+	measure 'Grupos esperados na lista' =
+			VAR _esperado =
+			    CALCULATE (
+			        SUM ( 'Checagem'[Esperado] ),
+			        KEEPFILTERS ( 'Checagem'[Grupo] = "Lista" )
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( 'Checagem'[Chave] ), _esperado )
+		formatString: #,0
+
+	/// Grupos de crédito que a medida Na lista de atenção põe na lista no Mês esperado,
+	/// no Brasil inteiro e sem outros filtros.
+	measure 'Grupos na lista no modelo' =
+			VAR _mes = [Mês esperado]
+			VAR _ehLista = SELECTEDVALUE ( 'Checagem'[Grupo] ) = "Lista"
+			VAR _contagem =
+			    CALCULATE (
+			        [Na lista de atenção],
+			        REMOVEFILTERS (),
+			        'Calendário'[Início do mês] = _mes
+			    )
+			RETURN
+			    IF ( _ehLista && HASONEVALUE ( 'Checagem'[Chave] ), COALESCE ( _contagem, 0 ) )
+		formatString: #,0
+
+	/// Grupos na lista no modelo menos Grupos esperados na lista. Zero quer dizer
+	/// que a medida e o pipeline concordam.
+	measure 'Diferença na lista' =
+			VAR _modelo = [Grupos na lista no modelo]
+			VAR _esperado = [Grupos esperados na lista]
+			RETURN
+			    IF ( NOT ISBLANK ( _modelo ) && NOT ISBLANK ( _esperado ), _modelo - _esperado )
+		formatString: +#,0;\−#,0;0
+
+	/// Taxa do período em facts.json (periods.list, campos pf e pj, divididos por 100).
+	/// Só aparece em linhas do grupo Período.
+	measure 'Taxa do período esperada' =
+			VAR _esperado =
+			    CALCULATE (
+			        SUM ( 'Checagem'[Esperado] ),
+			        KEEPFILTERS ( 'Checagem'[Grupo] = "Período" )
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( 'Checagem'[Chave] ), _esperado )
+		formatString: 0.00%
+
+	/// A medida Taxa do período calculada pelo modelo para o período e o tipo de cliente
+	/// da linha, sem nenhum outro filtro.
+	measure 'Taxa do período no modelo' =
+			VAR _periodo = SELECTEDVALUE ( 'Checagem'[Código do período] )
+			VAR _cliente = SELECTEDVALUE ( 'Checagem'[Cliente] )
+			VAR _ehPeriodo = SELECTEDVALUE ( 'Checagem'[Grupo] ) = "Período"
+			VAR _taxa =
+			    CALCULATE (
+			        [Taxa do período],
+			        REMOVEFILTERS (),
+			        'Período'[Código do período] = _periodo,
+			        'Tipo de cliente'[Código do cliente] = _cliente
+			    )
+			RETURN
+			    IF ( _ehPeriodo && HASONEVALUE ( 'Checagem'[Chave] ), _taxa )
+		formatString: 0.00%
+
+	/// Taxa do período no modelo menos Taxa do período esperada, em pontos
+	/// percentuais. Abaixo de meio décimo de milésimo de ponto é arredondamento
+	/// do facts.json.
+	measure 'Diferença no período (pontos)' =
+			VAR _modelo = [Taxa do período no modelo]
+			VAR _esperado = [Taxa do período esperada]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _modelo ) && NOT ISBLANK ( _esperado ),
+			        ( _modelo - _esperado ) * 100
+			    )
+		formatString: +0.0000;\−0.0000;0.0000
+
+	/// Variação do último período contra o primeiro em facts.json
+	/// (periods.change_pf_pp e periods.change_pj_pp), em pontos percentuais.
+	measure 'Variação esperada (pontos)' =
+			VAR _esperado =
+			    CALCULATE (
+			        SUM ( 'Checagem'[Esperado] ),
+			        KEEPFILTERS ( 'Checagem'[Grupo] = "Variação" )
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( 'Checagem'[Chave] ), _esperado )
+		formatString: +0.00;\−0.00;0.00
+
+	/// A medida Variação desde antes da pandemia calculada pelo modelo no último
+	/// período (periods.last) para o tipo de cliente da linha.
+	measure 'Variação no modelo (pontos)' =
+			VAR _periodo = SELECTEDVALUE ( 'Checagem'[Código do período] )
+			VAR _cliente = SELECTEDVALUE ( 'Checagem'[Cliente] )
+			VAR _ehVariacao = SELECTEDVALUE ( 'Checagem'[Grupo] ) = "Variação"
+			VAR _variacao =
+			    CALCULATE (
+			        [Variação desde antes da pandemia (pontos)],
+			        REMOVEFILTERS (),
+			        'Período'[Código do período] = _periodo,
+			        'Tipo de cliente'[Código do cliente] = _cliente
+			    )
+			RETURN
+			    IF ( _ehVariacao && HASONEVALUE ( 'Checagem'[Chave] ), _variacao )
+		formatString: +0.00;\−0.00;0.00
+
+	/// Variação no modelo menos Variação esperada, em pontos percentuais.
+	measure 'Diferença na variação (pontos)' =
+			VAR _modelo = [Variação no modelo (pontos)]
+			VAR _esperado = [Variação esperada (pontos)]
+			RETURN
+			    IF ( NOT ISBLANK ( _modelo ) && NOT ISBLANK ( _esperado ), _modelo - _esperado )
+		formatString: +0.0000;\−0.0000;0.0000
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	column Chave
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Indicador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicador
+		sortByColumn: Ordem
+
+	/// PF, PJ ou vazio (total). Filtra Tipo de cliente nas medidas do modelo.
+	column Cliente
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	/// Taxa, Lista, Período ou Variação: diz que medidas valem na linha.
+	column Grupo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Grupo
+
+	/// period_id da linha nos grupos Período e Variação. Filtra Período nas
+	/// medidas do modelo.
+	column 'Código do período'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código do período
+
+	/// Valor de facts.json: fração nas taxas, contagem na lista, pontos na
+	/// variação. Use as medidas.
+	column Esperado
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Esperado
+
+	column Mês
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Checagem = m
+		mode: import
+		source =
+				let
+				    Fatos = facts_json,
+				    UltimoMes = Fatos[meta][last_month],
+				    Mes = #date(Number.FromText(Text.Start(UltimoMes, 4)), Number.FromText(Text.End(UltimoMes, 2)), 1),
+				    Nacional = Fatos[national],
+				    Periodos = Fatos[periods][list],
+				    Primeiro = List.First(Periodos),
+				    Ultimo = List.Last(Periodos),
+				    Linhas = {
+				        [Ordem = 1, Chave = "total", Indicador = "Total", Cliente = null, Grupo = "Taxa", #"Código do período" = null, Esperado = Nacional[total][rate] / 100],
+				        [Ordem = 2, Chave = "pf", Indicador = "Pessoas físicas", Cliente = "PF", Grupo = "Taxa", #"Código do período" = null, Esperado = Nacional[pf][rate] / 100],
+				        [Ordem = 3, Chave = "pj", Indicador = "Empresas", Cliente = "PJ", Grupo = "Taxa", #"Código do período" = null, Esperado = Nacional[pj][rate] / 100],
+				        [Ordem = 4, Chave = "lista", Indicador = "Grupos de crédito na lista de atenção", Cliente = null, Grupo = "Lista", #"Código do período" = null, Esperado = Fatos[attention][flagged]]
+				    },
+				    LinhasPF = List.Transform(
+				        List.Positions(Periodos),
+				        each [Ordem = 100 + _, Chave = "pf_" & Periodos{_}[id], Indicador = "Pessoas físicas, " & Periodos{_}[start] & " a " & Periodos{_}[end], Cliente = "PF", Grupo = "Período", #"Código do período" = Periodos{_}[id], Esperado = Periodos{_}[pf] / 100]
+				    ),
+				    LinhasPJ = List.Transform(
+				        List.Positions(Periodos),
+				        each [Ordem = 200 + _, Chave = "pj_" & Periodos{_}[id], Indicador = "Empresas, " & Periodos{_}[start] & " a " & Periodos{_}[end], Cliente = "PJ", Grupo = "Período", #"Código do período" = Periodos{_}[id], Esperado = Periodos{_}[pj] / 100]
+				    ),
+				    Comparacao = Ultimo[start] & " a " & Ultimo[end] & " contra " & Primeiro[start] & " a " & Primeiro[end],
+				    LinhasVariacao = {
+				        [Ordem = 301, Chave = "variacao_pf", Indicador = "Pessoas físicas, " & Comparacao, Cliente = "PF", Grupo = "Variação", #"Código do período" = Ultimo[id], Esperado = Fatos[periods][change_pf_pp]],
+				        [Ordem = 302, Chave = "variacao_pj", Indicador = "Empresas, " & Comparacao, Cliente = "PJ", Grupo = "Variação", #"Código do período" = Ultimo[id], Esperado = Fatos[periods][change_pj_pp]]
+				    },
+				    Tabela = Table.FromRecords(
+				        Linhas & LinhasPF & LinhasPJ & LinhasVariacao,
+				        type table [Ordem = Int64.Type, Chave = text, Indicador = text, Cliente = nullable text, Grupo = text, #"Código do período" = nullable text, Esperado = number]
+				    ),
+				    ComMes = Table.AddColumn(Tabela, "Mês", each Mes, type date)
+				in
+				    ComMes
+
+	annotation PBI_ResultType = Table

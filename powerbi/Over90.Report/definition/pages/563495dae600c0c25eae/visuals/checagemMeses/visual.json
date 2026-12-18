@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "checagemMeses",
+  "position": {
+    "x": 1240,
+    "y": 80,
+    "z": 2,
+    "height": 160,
+    "width": 600,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Mês esperado"
+                }
+              },
+              "queryRef": "Checagem.Mês esperado",
+              "nativeQueryRef": "Mês esperado",
+              "displayName": "facts.json"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Último mês no modelo"
+                }
+              },
+              "queryRef": "Checagem.Último mês no modelo",
+              "nativeQueryRef": "Último mês no modelo",
+              "displayName": "Modelo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Último mês dos dados: facts.json e modelo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

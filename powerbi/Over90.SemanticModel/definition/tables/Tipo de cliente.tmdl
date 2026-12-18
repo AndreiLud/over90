@@ -1,0 +1,46 @@
+/// Pessoas físicas (PF) e empresas (PJ) (dim_client.parquet).
+table 'Tipo de cliente'
+
+	column 'Código do cliente'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	column 'Tipo de cliente'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label_pt
+		sortByColumn: Ordem
+
+	column Sigla
+		dataType: string
+		summarizeBy: none
+		sourceColumn: short_pt
+		sortByColumn: Ordem
+
+	partition 'Tipo de cliente' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_client.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"client", type text},
+				            {"sort", Int64.Type},
+				            {"label_pt", type text},
+				            {"short_pt", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

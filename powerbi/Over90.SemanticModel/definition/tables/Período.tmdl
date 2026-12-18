@@ -1,0 +1,101 @@
+/// Períodos do site (dim_period.parquet, de data/periods.csv): antes da pandemia,
+/// pandemia e, desde então, um período a cada virada da Selic. Filtra Crédito e Selic e
+/// desemprego por Mês e período e pelo Calendário. Os nomes seguem a coluna Ordem, que
+/// segue o início de cada período.
+table Período
+
+	/// period_id de data/periods.csv. Liga com Mês e período.
+	column 'Código do período'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: period_id
+
+	/// Posição do período, do mais antigo (1) ao mais novo.
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	/// Primeiro mês do período.
+	column Início
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: start_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Último mês do período; no período em aberto, o último mês dos dados.
+	column Fim
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: end_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Verdadeiro no período atual, que ainda não terminou.
+	column 'Em aberto'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_open
+
+	/// Nome do período no site (Antes da pandemia, Pandemia, Juros sobem e assim
+	/// por diante). Único em cada linha.
+	column Período
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label_pt
+		sortByColumn: Ordem
+
+	/// Nome curto do site para telas estreitas. Repete (Juros ↑ e Juros ↓
+	/// aparecem duas vezes cada), por isso fica oculto, sem ordem e fora de
+	/// eixos: num eixo, nomes iguais viram uma barra só.
+	column 'Nome curto do site'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: short_pt
+
+	/// Nome curto sem repetição: os nomes repetidos ganham o ano de início
+	/// (Juros ↑ 2021, Juros ↑ 2024). Bom para eixos estreitos.
+	column 'Período (nome curto)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: short_unique_pt
+		sortByColumn: Ordem
+
+	/// event_id do evento que abre o período (Evento[Código do evento]); vazio
+	/// no primeiro período.
+	column 'Evento de abertura'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: starts_with_event
+
+	partition Período = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_period.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"period_id", type text},
+				            {"sort", Int64.Type},
+				            {"start_month", type date},
+				            {"end_month", type date},
+				            {"is_open", type logical},
+				            {"label_pt", type text},
+				            {"short_pt", type text},
+				            {"short_unique_pt", type text},
+				            {"starts_with_event", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

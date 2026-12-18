@@ -1,0 +1,39 @@
+relationship cbc6826a-af19-5f88-8efd-045c8a7bc9ef
+	fromColumn: Crédito.Mês
+	toColumn: Calendário.Data
+
+relationship 8072931b-e42d-509a-a7eb-6c389d89781a
+	fromColumn: Crédito.UF
+	toColumn: Estado.UF
+
+relationship 16cf9304-e604-53e4-b650-6f7411515927
+	fromColumn: Crédito.'Código do cliente'
+	toColumn: 'Tipo de cliente'.'Código do cliente'
+
+relationship 85855994-e99c-556c-b9b7-c0be4980e17a
+	fromColumn: Crédito.'Código da modalidade'
+	toColumn: Modalidade.'Código da modalidade'
+
+relationship bea22216-b28d-5a0a-8a66-0b0630786ade
+	fromColumn: Crédito.'Código do porte'
+	toColumn: 'Porte ou renda'.'Código do porte'
+
+relationship f07c8129-baf1-5fdd-bb21-42814a3a060e
+	fromColumn: Crédito.'Código do cliente e modalidade'
+	toColumn: 'Tipo de crédito'.'Código do cliente e modalidade'
+
+relationship b9f97b2a-c79f-5970-a897-c8827ff4a8c5
+	fromColumn: Calendário.'Início do mês'
+	toColumn: 'Mês e período'.Mês
+
+relationship df925b7b-afbc-51b5-9eea-3856eb39c6e8
+	fromColumn: 'Mês e período'.'Código do período'
+	toColumn: Período.'Código do período'
+
+relationship fd0cc299-1690-5b9f-bcd3-4a0467b63c54
+	fromColumn: 'Selic e desemprego'.Mês
+	toColumn: Calendário.Data
+
+relationship 354044d0-105d-52e8-bf1c-66165117ccb1
+	fromColumn: Evento.'Mês de início'
+	toColumn: Calendário.Data

@@ -1,0 +1,63 @@
+/// Porte da empresa (PJ) ou faixa de renda (PF) (dim_size.parquet). A ordem vale dentro
+/// de cada tipo de cliente.
+table 'Porte ou renda'
+
+	column 'Código do porte'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: size_id
+
+	/// PF ou PJ: o tipo de cliente a que a faixa pertence.
+	column 'Código do cliente'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	/// Renda ou porte não informado. Fica nos totais, mas nunca na lista de
+	/// atenção, nos rankings por porte nem no backtest.
+	column 'Porte não informado'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: unavailable
+
+	column 'Porte ou renda'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label_pt
+		sortByColumn: Ordem
+
+	column 'Porte ou renda (nome curto)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: short_pt
+		sortByColumn: Ordem
+
+	partition 'Porte ou renda' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_size.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"size_id", type text},
+				            {"client", type text},
+				            {"sort", Int64.Type},
+				            {"unavailable", type logical},
+				            {"label_pt", type text},
+				            {"short_pt", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

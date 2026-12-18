@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "checagemTaxas",
+  "position": {
+    "x": 80,
+    "y": 80,
+    "z": 0,
+    "height": 220,
+    "width": 1100,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Indicador"
+                }
+              },
+              "queryRef": "Checagem.Indicador",
+              "nativeQueryRef": "Indicador",
+              "displayName": "Indicador"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Taxa esperada"
+                }
+              },
+              "queryRef": "Checagem.Taxa esperada",
+              "nativeQueryRef": "Taxa esperada",
+              "displayName": "Esperado (facts.json)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Taxa no modelo"
+                }
+              },
+              "queryRef": "Checagem.Taxa no modelo",
+              "nativeQueryRef": "Taxa no modelo",
+              "displayName": "No modelo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Diferença (pontos)"
+                }
+              },
+              "queryRef": "Checagem.Diferença (pontos)",
+              "nativeQueryRef": "Diferença (pontos)",
+              "displayName": "Diferença (pontos)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Checagem"
+                  }
+                },
+                "Property": "Indicador"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Taxa de inadimplência no último mês: facts.json e modelo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

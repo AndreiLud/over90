@@ -1,0 +1,169 @@
+/// Resumo do backtest por janela (main, recent_2024, recent_2025) e método (rule,
+/// baseline, leading), de backtest_summary.parquet. Sem relacionamentos. Precisão,
+/// cobertura e taxa de base vão de 0 a 1. A precisão é quantos de cada 100 grupos
+/// apontados pioraram no ano seguinte; a taxa de base é o mesmo para um sorteio.
+table 'Resumo do backtest'
+
+	/// main é o teste principal; recent_2024 e recent_2025 são descrição, porque
+	/// cruzam a mudança contábil de 2025.
+	column Janela
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bt_window
+
+	column 'Início da janela'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: w_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim da janela'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: w_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Método
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+
+	/// Nome do critério no site: Atraso de 15 a 90 dias (leading), Regra da lista
+	/// (rule) e Maiores taxas do mês (baseline).
+	column 'Método (nome)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Método (nome)
+		sortByColumn: 'Ordem do método'
+
+	column 'Ordem do método'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ordem do método
+
+	column Meses
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: n_months
+
+	column 'Grupos elegíveis'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_eligible
+
+	column 'Sem resultado'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_without_outcome
+
+	column Pioraram
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_worsened
+
+	column Marcados
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_flagged
+
+	column Acertos
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: n_hits
+
+	column Precisão
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: precision
+
+	column Cobertura
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: coverage
+
+	column 'Taxa de base'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: base_rate
+
+	column 'Precisão ponderada'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: precision_weighted
+
+	column 'Cobertura ponderada'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: coverage_weighted
+
+	column 'Taxa de base ponderada'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: base_rate_weighted
+
+	column 'Variação média depois dos marcados (pontos)'
+		dataType: double
+		formatString: +0.0;\−0.0;0.0
+		summarizeBy: none
+		sourceColumn: mean_change_after_flagged
+
+	column 'Variação média depois de todos (pontos)'
+		dataType: double
+		formatString: +0.0;\−0.0;0.0
+		summarizeBy: none
+		sourceColumn: mean_change_after_all
+
+	partition 'Resumo do backtest' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "backtest_summary.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"bt_window", type text},
+				            {"w_start", type date},
+				            {"w_end", type date},
+				            {"method", type text},
+				            {"n_months", Int64.Type},
+				            {"n_eligible", Int64.Type},
+				            {"n_without_outcome", Int64.Type},
+				            {"n_worsened", Int64.Type},
+				            {"n_flagged", Int64.Type},
+				            {"n_hits", Int64.Type},
+				            {"precision", type number},
+				            {"coverage", type number},
+				            {"base_rate", type number},
+				            {"precision_weighted", type number},
+				            {"coverage_weighted", type number},
+				            {"base_rate_weighted", type number},
+				            {"mean_change_after_flagged", type number},
+				            {"mean_change_after_all", type number}
+				        }
+				    ),
+				    Nomes = [leading = "Atraso de 15 a 90 dias", rule = "Regra da lista", baseline = "Maiores taxas do mês"],
+				    Ordens = [leading = 1, rule = 2, baseline = 3],
+				    ComNome = Table.AddColumn(Tipos, "Método (nome)", each Record.FieldOrDefault(Nomes, [method], [method]), type text),
+				    Resultado = Table.AddColumn(ComNome, "Ordem do método", each Record.FieldOrDefault(Ordens, [method], 9), Int64.Type)
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

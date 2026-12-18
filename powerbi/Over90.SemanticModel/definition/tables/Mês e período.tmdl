@@ -1,0 +1,48 @@
+/// Ponte entre mês e período (dim_month_period.parquet), uma linha por mês de dim_date.
+/// Oculta. Período filtra esta tabela pelo código do período, e ela filtra o Calendário
+/// pelo Início do mês; assim um período chega a Crédito e a Selic e desemprego.
+table 'Mês e período'
+	isHidden
+
+	/// Primeiro dia do mês. Lado um da ligação com Calendário[Início do mês].
+	column Mês
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Período do mês. Liga com Período.
+	column 'Código do período'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: period_id
+
+	/// Ordem do período do mês, igual a Período[Ordem].
+	column 'Ordem do período'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: period_sort
+
+	partition 'Mês e período' = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(Binary.Buffer(Web.Contents(BaseUrl, [RelativePath = "dim_month_period.parquet"]))),
+				    Tipos = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"month", type date},
+				            {"period_id", type text},
+				            {"period_sort", Int64.Type}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

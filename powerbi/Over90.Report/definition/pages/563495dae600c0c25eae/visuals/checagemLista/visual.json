@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "checagemLista",
+  "position": {
+    "x": 80,
+    "y": 330,
+    "z": 1,
+    "height": 150,
+    "width": 1100,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Indicador"
+                }
+              },
+              "queryRef": "Checagem.Indicador",
+              "nativeQueryRef": "Indicador",
+              "displayName": "Indicador"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Grupos esperados na lista"
+                }
+              },
+              "queryRef": "Checagem.Grupos esperados na lista",
+              "nativeQueryRef": "Grupos esperados na lista",
+              "displayName": "Esperado (facts.json)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Grupos na lista no modelo"
+                }
+              },
+              "queryRef": "Checagem.Grupos na lista no modelo",
+              "nativeQueryRef": "Grupos na lista no modelo",
+              "displayName": "No modelo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Checagem"
+                    }
+                  },
+                  "Property": "Diferença na lista"
+                }
+              },
+              "queryRef": "Checagem.Diferença na lista",
+              "nativeQueryRef": "Diferença na lista",
+              "displayName": "Diferença"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Checagem"
+                  }
+                },
+                "Property": "Indicador"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lista de atenção no último mês: facts.json e modelo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
