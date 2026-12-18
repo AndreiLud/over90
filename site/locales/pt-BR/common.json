@@ -1,0 +1,166 @@
+{
+  "table": "Ver os dados em tabela",
+  "source": "Fonte: SCR.data, Banco Central do Brasil. Dados até {month_short}.",
+  "independent": "Projeto independente, feito com dados abertos do Banco Central e sem vínculo com ele.",
+  "odbl": "Contém dados do SCR.data, do Banco Central do Brasil, disponibilizados aqui sob a Open Database License (ODbL).",
+  "series_total": "Brasil",
+  "pf": "Pessoas físicas",
+  "pj": "Empresas",
+  "client_label": "Tipo de cliente",
+  "loading": "Carregando o gráfico",
+  "no_js": "Os gráficos e a maior parte das tabelas precisam de JavaScript. Sem ele, ficam os textos com os números principais.",
+  "months": [
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro"
+  ],
+  "months_short": [
+    "jan",
+    "fev",
+    "mar",
+    "abr",
+    "mai",
+    "jun",
+    "jul",
+    "ago",
+    "set",
+    "out",
+    "nov",
+    "dez"
+  ],
+  "month": "Mês",
+  "peak": "pico",
+  "to": "a",
+  "state": "Estado",
+  "ma": "Suavizar a curva (média de 12 meses)",
+  "ma_label": "(média de 12 meses)",
+  "ma_head": "média de 12 meses",
+  "macro_source": "Selic: série 432 do SGS (Copom). Desemprego (taxa de desocupação da PNAD Contínua, do IBGE): série 24369 do SGS.",
+  "chapter_step": "capítulo {n} de {total}",
+  "chapters_label": "Capítulos",
+  "here": "você está aqui",
+  "index_label": "Nove perguntas",
+  "how_to_read": "Como ler",
+  "source_button": "Fonte",
+  "note_gradual": "Parte da alta ainda pode ser a regra contábil nova, cujo efeito é gradual.",
+  "note_gradual_change": "Parte da variação ainda pode ser a regra contábil nova, cujo efeito é gradual.",
+  "accounting_label": "regra contábil nova",
+  "across_rule": "compara regra antiga e nova",
+  "table_label": "Tabela dos dados do gráfico",
+  "scroll_more": "deslize para ver mais",
+  "chart_role": "gráfico",
+  "hints": {
+    "fine": "Passe o mouse ou use as setas para ver outro mês",
+    "touch": "Toque no gráfico para ler outro mês",
+    "keys": "Use as setas para ler cada mês."
+  },
+  "fmt": {
+    "point": "ponto",
+    "points": "pontos",
+    "rose": "subiu",
+    "fell": "caiu",
+    "change": "{verb} {size}{span}, de {from} para {to}",
+    "steady": "ficou estável em {to}",
+    "steady_span": "ficou igual{span}, em {to}",
+    "move": "{verb} {size}{span}",
+    "steady_move": "ficou estável",
+    "steady_move_span": "ficou igual{span}",
+    "month_short": "{m}/{y}",
+    "month_long": "{m} de {y}",
+    "range": "{a} a {b}",
+    "range_year": "{a} a {b}/{y}",
+    "money": [
+      "tri",
+      "bi",
+      "mi"
+    ],
+    "and": "e",
+    "with_note": "{text} ({note})"
+  },
+  "questions": {
+    "brasil": "Quanto?",
+    "periodos": "Quem piorou mais?",
+    "indice": "Que crédito piorou mais?",
+    "modalidades": "O que puxou a alta?",
+    "estados": "Onde?",
+    "estado": "E no seu estado?",
+    "juros": "Os juros explicam?",
+    "lista": "Quem olhar agora?",
+    "teste": "A lista funciona?",
+    "metodo": "Como fizemos"
+  },
+  "periods": {
+    "pre_pandemic": {
+      "name": "Antes da pandemia",
+      "short": "Antes"
+    },
+    "pandemic": {
+      "name": "Pandemia",
+      "short": "Pandemia"
+    },
+    "rate_hikes": {
+      "name": "Juros sobem",
+      "short": "Juros ↑"
+    },
+    "rate_cuts": {
+      "name": "Juros caem",
+      "short": "Juros ↓"
+    },
+    "new_hikes": {
+      "name": "Juros sobem de novo",
+      "short": "Juros ↑"
+    },
+    "new_cuts": {
+      "name": "Juros caem de novo",
+      "short": "Juros ↓"
+    }
+  },
+  "licenses": "Código sob licença MIT. Dados derivados sob a Open Database License (ODbL).",
+  "terms": {
+    "over90": "inadimplência|over 90",
+    "ponto": "pontos|ponto",
+    "carteira": "carteira",
+    "grupo": "grupos de crédito|grupo de crédito|grupos|grupo",
+    "atraso_15_90": "atraso de 15 a 90 dias|15 a 90 dias",
+    "sorteio": "sorteio",
+    "regra_nova": "regra contábil nova"
+  },
+  "uf_in": {
+    "AC": "no Acre",
+    "AL": "em Alagoas",
+    "AM": "no Amazonas",
+    "AP": "no Amapá",
+    "BA": "na Bahia",
+    "CE": "no Ceará",
+    "DF": "no Distrito Federal",
+    "ES": "no Espírito Santo",
+    "GO": "em Goiás",
+    "MA": "no Maranhão",
+    "MG": "em Minas Gerais",
+    "MS": "em Mato Grosso do Sul",
+    "MT": "em Mato Grosso",
+    "PA": "no Pará",
+    "PB": "na Paraíba",
+    "PE": "em Pernambuco",
+    "PI": "no Piauí",
+    "PR": "no Paraná",
+    "RJ": "no Rio de Janeiro",
+    "RN": "no Rio Grande do Norte",
+    "RO": "em Rondônia",
+    "RR": "em Roraima",
+    "RS": "no Rio Grande do Sul",
+    "SC": "em Santa Catarina",
+    "SE": "em Sergipe",
+    "SP": "em São Paulo",
+    "TO": "no Tocantins"
+  }
+}

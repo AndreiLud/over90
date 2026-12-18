@@ -1,0 +1,221 @@
+{#- Shared building blocks of the page. A screen template imports them with
+      {% import "macros.html.j2" as m with context %}
+    and has these variables: s (its texts from src/over90/screens/<id>.py), chapter (id, n, question,
+    step, total, details), L (all locale parts), ctx (shared formatted values), lang, base, other_base,
+    chapters, total, source, minus. Full reference: _local/revisao-2/impl/BASE.md. -#}
+
+{#- Screen frame: kicker (the chapter question), title with one finding, one support line, then the
+    body (figure, readout, caption, note, detail buttons) from the call block.
+    title_attrs / support_attrs add data hooks, e.g. {'data-uf-title': ''}. -#}
+{% macro screen(title, support='', kicker=none, title_attrs={}, support_attrs={}, class='') %}
+<section class="k-screen{{ ' ' ~ class if class }}" id="{{ chapter.id }}" data-chapter="{{ chapter.n or '' }}" aria-labelledby="{{ chapter.id }}-title">
+  <p class="k-kicker">{{ chapter.question if kicker is none else kicker }}</p>
+  <h2 class="k-title" id="{{ chapter.id }}-title" data-title{{ title_attrs | xmlattr }}>{{ title }}</h2>
+  {% if support or support_attrs %}
+  <p class="k-support" data-support{{ support_attrs | xmlattr }}>{{ support }}</p>
+  {% endif %}
+{{ caller() }}
+</section>
+{% endmacro %}
+
+{#- Opening (chapter 1): kicker, the page title (h1), the big number with its label, and the support
+    line. Desktop: title and number in one band (number on the right); phone: number right after the title. -#}
+{% macro hero(title, number, label, delta='', support='', date='') %}
+<section class="k-screen k-hero" id="{{ chapter.id }}" data-chapter="{{ chapter.n or '' }}" aria-labelledby="{{ chapter.id }}-title">
+  <div class="k-hero-band">
+    <p class="k-kicker">{{ chapter.question }}</p>
+    <h1 class="k-hero-title" id="{{ chapter.id }}-title" data-title>{{ title }}</h1>
+    <div class="k-hero-figure">
+      <p class="k-hero-num">{{ number }}</p>
+      <p class="k-hero-label">{{ label }}</p>
+      {% if delta %}<p class="k-hero-delta">{{ delta }}</p>{% endif %}
+      {% if date %}<p class="k-hero-date">{{ date }}</p>{% endif %}
+    </div>
+    {% if support %}<p class="k-support" data-support>{{ support }}</p>{% endif %}
+  </div>
+{{ caller() }}
+</section>
+{% endmacro %}
+
+{#- Figure: optional controls (call block) above the chart, the chart drawn by
+    site/js/charts/<chart>.js when it comes near the screen, optional controls under it (below, e.g. the
+    smoothing switch: below=m.check('long', L.common.ma)), an optional fixed readout line, the one-line
+    caption (unit and period), a screen note (note_attrs adds hooks, e.g. {'data-note': '1590'}) and the
+    shared note on the accounting rule on screens that show a 12-month change: gradual=true picks the
+    sentence by the national 12-month change (ctx.note_gradual: "Parte da alta..." when it rose, "Parte da
+    variação..." otherwise); gradual='rise' or gradual='change' forces one of the two.
+    size: '', 'tall' or 'hero'. -#}
+{% macro figure(chart, caption='', note='', gradual=false, readout=false, size='', class='', below='', note_attrs={}) %}
+<figure class="k-figure{{ ' ' ~ class if class }}">
+  {% if caller is defined %}
+  <div class="k-controls">{{ caller() }}</div>
+  {% endif %}
+  <div class="k-chart chart{{ ' chart-' ~ size if size }}" data-chart="{{ chart }}" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+  {% if below %}
+  <div class="k-controls k-controls-below" data-controls-for="{{ chart }}">{{ below }}</div>
+  {% endif %}
+  {% if readout %}
+  <div class="k-readout" data-readout-for="{{ chart }}"></div>
+  {% endif %}
+  {% if caption %}
+  <figcaption class="k-caption">{{ caption }}</figcaption>
+  {% endif %}
+  {% if note %}
+  <p class="k-note"{{ note_attrs | xmlattr }}>{{ note }}</p>
+  {% endif %}
+  {% if gradual %}
+  <p class="k-note" data-note="gradual">{{ L.common.note_gradual if gradual == 'rise' else L.common.note_gradual_change if gradual == 'change' else ctx.note_gradual }}</p>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{#- Detail buttons and their closed panels (one open at a time; site/js/lib.js wires them).
+    items: 'ler', 'tabela', 'fonte' for the standard ones, or {'id', 'label', 'wide'} for a
+    screen's own detail. The call block receives the item id and writes that panel:
+      {% call(item) m.details(['ler', 'tabela', {'id': 'calor', 'label': L.estados.calor.button, 'wide': true}, 'fonte']) %}
+        {% if item == 'ler' %}...{% elif item == 'tabela' %}{{ m.table('long') }}{% endif %}
+      {% endcall %}
+    A chart inside a panel (data-chart) is drawn when the panel opens. -#}
+{% macro details(items) %}
+{% set std = {
+  'ler': {'id': 'ler', 'label': L.common.how_to_read},
+  'tabela': {'id': 'tabela', 'label': L.common.table, 'wide': true},
+  'fonte': {'id': 'fonte', 'label': L.common.source_button},
+} %}
+{% set ns = namespace(items=[]) %}
+{% for it in items %}{% set ns.items = ns.items + [std[it] if it is string else it] %}{% endfor %}
+<div class="k-details" data-details>
+  <div class="k-more">
+    {% for it in ns.items %}
+    <button class="k-btn" type="button" id="{{ chapter.id }}-{{ it.id }}-btn" aria-expanded="false" aria-controls="{{ chapter.id }}-{{ it.id }}" data-detail="{{ it.id }}"><span class="k-plus" aria-hidden="true"></span><span class="k-btn-label">{{ it.label }}</span></button>
+    {% endfor %}
+  </div>
+  {% for it in ns.items %}
+  <div class="k-panel{{ ' k-wide' if it.get('wide') }}" id="{{ chapter.id }}-{{ it.id }}" role="region" aria-labelledby="{{ chapter.id }}-{{ it.id }}-btn" data-panel="{{ it.id }}" hidden>
+{{ caller(it.id) }}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#- Link to an entry of the method screen's glossary (#glossario-<id>; ids as in src/over90/screens/metodo.py
+    GLOSSARY, with "-" or "_": ponto, regra-nova, grupo, sorteio, atraso-15-90, carteira, over90), for a word
+    the template writes itself: {{ m.term('ponto', L.common.fmt.points) }}. For a word inside a sentence
+    from a screen module use the filter: {{ s.support | term('ponto') }} (links the first mention, words from
+    common.terms), or render.term / render.link_term in Python. -#}
+{% macro term(id, text) %}<a class="k-term" href="#glossario-{{ id | replace('_', '-') }}">{{ text }}</a>{% endmacro %}
+
+{#- Table container filled by a chart module (lib.js table() or dataTable()), with its caption. -#}
+{% macro table(chart, caption='') %}
+{% if caption %}<p class="k-table-cap">{{ caption }}</p>{% endif %}
+<div class="k-table-scroll" data-table-for="{{ chart }}" tabindex="0" role="region" aria-label="{{ caption or L.common.table_label }}"></div>
+{% endmacro %}
+
+{#- Source line for the "Fonte" panel; extra adds the macro series or another source. -#}
+{% macro source_panel(extra='') %}
+<p class="k-src">{{ source }}{{ ' ' ~ extra if extra }}</p>
+<p class="k-src">{{ L.common.independent }}</p>
+{% endmacro %}
+
+{#- Controls, next to the chart: segmented buttons and a checkbox. -#}
+{% macro segmented(name, attr, options, label) %}
+<div class="seg k-seg" role="group" aria-label="{{ label }}" data-seg="{{ name }}">
+  {% for value, text in options %}
+  <button type="button" data-{{ attr }}="{{ value }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ text }}</button>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro clients(name) %}{{ segmented(name, 'client', [('PF', L.common.pf), ('PJ', L.common.pj)], L.common.client_label) }}{% endmacro %}
+
+{% macro check(name, label) %}
+<label class="check k-check"><input type="checkbox" data-ma="{{ name }}"><span>{{ label }}</span></label>
+{% endmacro %}
+
+{#- Top bar, fixed on every page: brand, "capítulo N de 9", the chapter question, the other
+    language (keeps the section) and the chapters menu. site/js/lib.js topBar() keeps it in step
+    with the screen in view. where: a fixed label instead of the chapter (404 page, no menu).
+    The language link's accessible name starts with its visible label ("EN, English version"). -#}
+{% macro topbar(where=none, href_base='') %}
+{% set cur = chapters[0] %}
+<header class="k-bar" data-bar>
+  <div class="k-bar-in">
+    <a class="k-brand" href="{{ '#top' if where is none else base }}" aria-label="{{ L.meta.brand_label }}">Over90</a>
+    <span class="k-bar-text">
+      {% if where is none %}
+      <span class="k-step" data-bar-step>{{ cur.step }}</span>
+      <span class="k-where" data-bar-where>{{ cur.q }}</span>
+      {% else %}
+      <span class="k-where">{{ where }}</span>
+      {% endif %}
+    </span>
+    <div class="k-bar-tools">
+      <a class="k-bar-link" href="{{ other_base }}{{ '#' ~ cur.id if where is none }}" hreflang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" lang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" data-lang-switch aria-label="{{ L.meta.other_lang }}, {{ L.meta.other_lang_name }}">{{ L.meta.other_lang }}</a>
+      {% if where is none %}
+      <button class="k-bar-btn" type="button" aria-expanded="false" aria-controls="k-menu" aria-label="{{ L.common.chapters_label }}" data-bar-btn><svg class="k-ico-menu" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5"/></svg><span class="k-wide" aria-hidden="true">{{ L.common.chapters_label }}</span><svg class="k-ico-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      {% endif %}
+    </div>
+    {% if where is none %}
+    <nav class="k-menu-nav" id="k-menu" aria-label="{{ L.common.chapters_label }}" hidden>
+      <ol class="k-menu">
+        {% for c in chapters %}
+        <li{% if not c.n %} class="k-menu-method"{% endif %}><a href="{{ href_base }}#{{ c.id }}" data-chapter-link="{{ c.id }}"{% if c.id == cur.id %} aria-current="location"{% endif %}><span class="k-menu-n">{{ c.n or '' }}</span><span class="k-menu-q">{{ c.q }}</span><span class="k-menu-here">{{ L.common.here }}</span></a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    <span class="k-progress" aria-hidden="true"><span data-bar-progress style="width: {{ '%.4f' % (100 * cur.n / total) }}%"></span></span>
+    {% endif %}
+  </div>
+</header>
+{% endmacro %}
+
+{#- Chapter index, right after the opening: the nine questions as links, then the method. While it is
+    in view the top bar shows chapter 1 (data-bar-for). Under 600 px the questions run in two columns, top
+    to bottom (--k-index-rows rows); with an odd number of them the method link takes the free cell at the
+    bottom of the second column (k-index--odd). -#}
+{% macro chapter_index(href_base='') %}
+{%- set n_main = chapters | selectattr('n') | list | length %}
+<nav class="k-index{{ ' k-index--odd' if n_main is odd }}" style="--k-index-rows: {{ (n_main + 1) // 2 }}" aria-labelledby="k-index-label" data-bar-for="{{ chapters[0].id }}">
+  <p class="k-kicker" id="k-index-label">{{ L.common.index_label }}</p>
+  <ol class="k-index-list">
+    {% for c in chapters if c.n %}
+    <li><a href="{{ href_base }}#{{ c.id }}"><span class="k-index-n">{{ c.n }}</span><span class="k-index-q">{{ c.q }}</span></a></li>
+    {% endfor %}
+  </ol>
+  {% for c in chapters if not c.n %}
+  <p class="k-index-more"><a href="{{ href_base }}#{{ c.id }}">{{ c.q }}</a></p>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{#- Footer: what the site is, project links (source code, portfolio, other language), source and licences.
+    compact: without the source and independence lines, for the main page, whose last screen (the method)
+    ends with them right above the footer. -#}
+{% macro footer(compact=false) %}
+<footer class="k-foot">
+  <div class="k-foot-in">
+    <p class="k-foot-brand"><span class="k-foot-name">Over90</span> {{ L.meta.subtitle }}</p>
+    <nav class="k-foot-links" aria-label="{{ L.meta.footer_links }}">
+      <a href="https://github.com/AndreiLud/over90">{{ L.meta.source_code }}</a>
+      <a href="https://andreiludescher.com">{{ L.meta.portfolio }}</a>
+      <a href="{{ other_base }}" hreflang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" lang="{{ 'en' if lang == 'pt' else 'pt-BR' }}">{{ L.meta.other_lang_name }}</a>
+    </nav>
+    {% if not compact %}
+    <p>{{ source }}</p>
+    <p>{{ L.common.independent }}</p>
+    {% endif %}
+    <p>{{ L.common.odbl }} {{ L.common.licenses }}</p>
+  </div>
+</footer>
+{% endmacro %}
+
+{#- Head links shared by the page and the 404 page. -#}
+{% macro head_assets() %}
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/over90.css">
+<noscript><style>.k-panel[hidden] { display: block; } .k-more, .k-bar-btn { display: none; }
+[data-table-for]:empty, .k-table-cap:has(+ [data-table-for]:empty) { display: none; }</style></noscript>
+{% endmacro %}

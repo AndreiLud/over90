@@ -1,0 +1,2183 @@
+{
+ "about": "Number formats of the site: the same cases must give these texts in src/over90/render.py (tests/test_site_pages.py) and in site/js/lib.js fmt (tests/site/common.spec.mjs). SPAN stands for any span text such as 'em 12 meses'. Selic levels always take two decimals; move_year adds common.across_rule to a 12-month change that ends from the accounting month (acc) to 11 months after it.",
+ "cases": [
+  {
+   "fn": "num",
+   "v": 0.05,
+   "d": 1,
+   "pt": "0,1",
+   "en": "0.1"
+  },
+  {
+   "fn": "signed",
+   "v": 0.05,
+   "d": 1,
+   "pt": "+0,1",
+   "en": "+0.1"
+  },
+  {
+   "fn": "pct",
+   "v": 0.05,
+   "d": 1,
+   "pt": "0,1%",
+   "en": "0.1%"
+  },
+  {
+   "fn": "points",
+   "v": 0.05,
+   "d": 1,
+   "pt": "0,1 ponto",
+   "en": "0.1 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.05,
+   "d": 1,
+   "pt": "+0,1 ponto",
+   "en": "+0.1 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.15,
+   "d": 1,
+   "pt": "0,2",
+   "en": "0.2"
+  },
+  {
+   "fn": "signed",
+   "v": 0.15,
+   "d": 1,
+   "pt": "+0,2",
+   "en": "+0.2"
+  },
+  {
+   "fn": "pct",
+   "v": 0.15,
+   "d": 1,
+   "pt": "0,2%",
+   "en": "0.2%"
+  },
+  {
+   "fn": "points",
+   "v": 0.15,
+   "d": 1,
+   "pt": "0,2 ponto",
+   "en": "0.2 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.15,
+   "d": 1,
+   "pt": "+0,2 ponto",
+   "en": "+0.2 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.25,
+   "d": 1,
+   "pt": "0,3",
+   "en": "0.3"
+  },
+  {
+   "fn": "signed",
+   "v": 0.25,
+   "d": 1,
+   "pt": "+0,3",
+   "en": "+0.3"
+  },
+  {
+   "fn": "pct",
+   "v": 0.25,
+   "d": 1,
+   "pt": "0,3%",
+   "en": "0.3%"
+  },
+  {
+   "fn": "points",
+   "v": 0.25,
+   "d": 1,
+   "pt": "0,3 ponto",
+   "en": "0.3 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.25,
+   "d": 1,
+   "pt": "+0,3 ponto",
+   "en": "+0.3 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.35,
+   "d": 1,
+   "pt": "0,4",
+   "en": "0.4"
+  },
+  {
+   "fn": "signed",
+   "v": 0.35,
+   "d": 1,
+   "pt": "+0,4",
+   "en": "+0.4"
+  },
+  {
+   "fn": "pct",
+   "v": 0.35,
+   "d": 1,
+   "pt": "0,4%",
+   "en": "0.4%"
+  },
+  {
+   "fn": "points",
+   "v": 0.35,
+   "d": 1,
+   "pt": "0,4 ponto",
+   "en": "0.4 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.35,
+   "d": 1,
+   "pt": "+0,4 ponto",
+   "en": "+0.4 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.45,
+   "d": 1,
+   "pt": "0,5",
+   "en": "0.5"
+  },
+  {
+   "fn": "signed",
+   "v": 0.45,
+   "d": 1,
+   "pt": "+0,5",
+   "en": "+0.5"
+  },
+  {
+   "fn": "pct",
+   "v": 0.45,
+   "d": 1,
+   "pt": "0,5%",
+   "en": "0.5%"
+  },
+  {
+   "fn": "points",
+   "v": 0.45,
+   "d": 1,
+   "pt": "0,5 ponto",
+   "en": "0.5 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.45,
+   "d": 1,
+   "pt": "+0,5 ponto",
+   "en": "+0.5 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.55,
+   "d": 1,
+   "pt": "0,6",
+   "en": "0.6"
+  },
+  {
+   "fn": "signed",
+   "v": 0.55,
+   "d": 1,
+   "pt": "+0,6",
+   "en": "+0.6"
+  },
+  {
+   "fn": "pct",
+   "v": 0.55,
+   "d": 1,
+   "pt": "0,6%",
+   "en": "0.6%"
+  },
+  {
+   "fn": "points",
+   "v": 0.55,
+   "d": 1,
+   "pt": "0,6 ponto",
+   "en": "0.6 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.55,
+   "d": 1,
+   "pt": "+0,6 ponto",
+   "en": "+0.6 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.65,
+   "d": 1,
+   "pt": "0,7",
+   "en": "0.7"
+  },
+  {
+   "fn": "signed",
+   "v": 0.65,
+   "d": 1,
+   "pt": "+0,7",
+   "en": "+0.7"
+  },
+  {
+   "fn": "pct",
+   "v": 0.65,
+   "d": 1,
+   "pt": "0,7%",
+   "en": "0.7%"
+  },
+  {
+   "fn": "points",
+   "v": 0.65,
+   "d": 1,
+   "pt": "0,7 ponto",
+   "en": "0.7 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.65,
+   "d": 1,
+   "pt": "+0,7 ponto",
+   "en": "+0.7 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.75,
+   "d": 1,
+   "pt": "0,8",
+   "en": "0.8"
+  },
+  {
+   "fn": "signed",
+   "v": 0.75,
+   "d": 1,
+   "pt": "+0,8",
+   "en": "+0.8"
+  },
+  {
+   "fn": "pct",
+   "v": 0.75,
+   "d": 1,
+   "pt": "0,8%",
+   "en": "0.8%"
+  },
+  {
+   "fn": "points",
+   "v": 0.75,
+   "d": 1,
+   "pt": "0,8 ponto",
+   "en": "0.8 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.75,
+   "d": 1,
+   "pt": "+0,8 ponto",
+   "en": "+0.8 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.85,
+   "d": 1,
+   "pt": "0,9",
+   "en": "0.9"
+  },
+  {
+   "fn": "signed",
+   "v": 0.85,
+   "d": 1,
+   "pt": "+0,9",
+   "en": "+0.9"
+  },
+  {
+   "fn": "pct",
+   "v": 0.85,
+   "d": 1,
+   "pt": "0,9%",
+   "en": "0.9%"
+  },
+  {
+   "fn": "points",
+   "v": 0.85,
+   "d": 1,
+   "pt": "0,9 ponto",
+   "en": "0.9 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.85,
+   "d": 1,
+   "pt": "+0,9 ponto",
+   "en": "+0.9 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.95,
+   "d": 1,
+   "pt": "1,0",
+   "en": "1.0"
+  },
+  {
+   "fn": "signed",
+   "v": 0.95,
+   "d": 1,
+   "pt": "+1,0",
+   "en": "+1.0"
+  },
+  {
+   "fn": "pct",
+   "v": 0.95,
+   "d": 1,
+   "pt": "1,0%",
+   "en": "1.0%"
+  },
+  {
+   "fn": "points",
+   "v": 0.95,
+   "d": 1,
+   "pt": "1,0 ponto",
+   "en": "1.0 point"
+  },
+  {
+   "fn": "pp",
+   "v": 0.95,
+   "d": 1,
+   "pt": "+1,0 ponto",
+   "en": "+1.0 point"
+  },
+  {
+   "fn": "num",
+   "v": 1.05,
+   "d": 1,
+   "pt": "1,1",
+   "en": "1.1"
+  },
+  {
+   "fn": "signed",
+   "v": 1.05,
+   "d": 1,
+   "pt": "+1,1",
+   "en": "+1.1"
+  },
+  {
+   "fn": "pct",
+   "v": 1.05,
+   "d": 1,
+   "pt": "1,1%",
+   "en": "1.1%"
+  },
+  {
+   "fn": "points",
+   "v": 1.05,
+   "d": 1,
+   "pt": "1,1 ponto",
+   "en": "1.1 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.05,
+   "d": 1,
+   "pt": "+1,1 ponto",
+   "en": "+1.1 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.15,
+   "d": 1,
+   "pt": "1,2",
+   "en": "1.2"
+  },
+  {
+   "fn": "signed",
+   "v": 1.15,
+   "d": 1,
+   "pt": "+1,2",
+   "en": "+1.2"
+  },
+  {
+   "fn": "pct",
+   "v": 1.15,
+   "d": 1,
+   "pt": "1,2%",
+   "en": "1.2%"
+  },
+  {
+   "fn": "points",
+   "v": 1.15,
+   "d": 1,
+   "pt": "1,2 ponto",
+   "en": "1.2 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.15,
+   "d": 1,
+   "pt": "+1,2 ponto",
+   "en": "+1.2 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.25,
+   "d": 1,
+   "pt": "1,3",
+   "en": "1.3"
+  },
+  {
+   "fn": "signed",
+   "v": 1.25,
+   "d": 1,
+   "pt": "+1,3",
+   "en": "+1.3"
+  },
+  {
+   "fn": "pct",
+   "v": 1.25,
+   "d": 1,
+   "pt": "1,3%",
+   "en": "1.3%"
+  },
+  {
+   "fn": "points",
+   "v": 1.25,
+   "d": 1,
+   "pt": "1,3 ponto",
+   "en": "1.3 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.25,
+   "d": 1,
+   "pt": "+1,3 ponto",
+   "en": "+1.3 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.45,
+   "d": 1,
+   "pt": "1,5",
+   "en": "1.5"
+  },
+  {
+   "fn": "signed",
+   "v": 1.45,
+   "d": 1,
+   "pt": "+1,5",
+   "en": "+1.5"
+  },
+  {
+   "fn": "pct",
+   "v": 1.45,
+   "d": 1,
+   "pt": "1,5%",
+   "en": "1.5%"
+  },
+  {
+   "fn": "points",
+   "v": 1.45,
+   "d": 1,
+   "pt": "1,5 ponto",
+   "en": "1.5 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.45,
+   "d": 1,
+   "pt": "+1,5 ponto",
+   "en": "+1.5 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.95,
+   "d": 1,
+   "pt": "2,0",
+   "en": "2.0"
+  },
+  {
+   "fn": "signed",
+   "v": 1.95,
+   "d": 1,
+   "pt": "+2,0",
+   "en": "+2.0"
+  },
+  {
+   "fn": "pct",
+   "v": 1.95,
+   "d": 1,
+   "pt": "2,0%",
+   "en": "2.0%"
+  },
+  {
+   "fn": "points",
+   "v": 1.95,
+   "d": 1,
+   "pt": "2,0 pontos",
+   "en": "2.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.95,
+   "d": 1,
+   "pt": "+2,0 pontos",
+   "en": "+2.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 2.05,
+   "d": 1,
+   "pt": "2,1",
+   "en": "2.1"
+  },
+  {
+   "fn": "signed",
+   "v": 2.05,
+   "d": 1,
+   "pt": "+2,1",
+   "en": "+2.1"
+  },
+  {
+   "fn": "pct",
+   "v": 2.05,
+   "d": 1,
+   "pt": "2,1%",
+   "en": "2.1%"
+  },
+  {
+   "fn": "points",
+   "v": 2.05,
+   "d": 1,
+   "pt": "2,1 pontos",
+   "en": "2.1 points"
+  },
+  {
+   "fn": "pp",
+   "v": 2.05,
+   "d": 1,
+   "pt": "+2,1 pontos",
+   "en": "+2.1 points"
+  },
+  {
+   "fn": "num",
+   "v": 2.45,
+   "d": 1,
+   "pt": "2,5",
+   "en": "2.5"
+  },
+  {
+   "fn": "signed",
+   "v": 2.45,
+   "d": 1,
+   "pt": "+2,5",
+   "en": "+2.5"
+  },
+  {
+   "fn": "pct",
+   "v": 2.45,
+   "d": 1,
+   "pt": "2,5%",
+   "en": "2.5%"
+  },
+  {
+   "fn": "points",
+   "v": 2.45,
+   "d": 1,
+   "pt": "2,5 pontos",
+   "en": "2.5 points"
+  },
+  {
+   "fn": "pp",
+   "v": 2.45,
+   "d": 1,
+   "pt": "+2,5 pontos",
+   "en": "+2.5 points"
+  },
+  {
+   "fn": "num",
+   "v": 4.35,
+   "d": 1,
+   "pt": "4,4",
+   "en": "4.4"
+  },
+  {
+   "fn": "signed",
+   "v": 4.35,
+   "d": 1,
+   "pt": "+4,4",
+   "en": "+4.4"
+  },
+  {
+   "fn": "pct",
+   "v": 4.35,
+   "d": 1,
+   "pt": "4,4%",
+   "en": "4.4%"
+  },
+  {
+   "fn": "points",
+   "v": 4.35,
+   "d": 1,
+   "pt": "4,4 pontos",
+   "en": "4.4 points"
+  },
+  {
+   "fn": "pp",
+   "v": 4.35,
+   "d": 1,
+   "pt": "+4,4 pontos",
+   "en": "+4.4 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.05,
+   "d": 1,
+   "pt": "−0,1",
+   "en": "−0.1"
+  },
+  {
+   "fn": "signed",
+   "v": -0.05,
+   "d": 1,
+   "pt": "−0,1",
+   "en": "−0.1"
+  },
+  {
+   "fn": "pct",
+   "v": -0.05,
+   "d": 1,
+   "pt": "−0,1%",
+   "en": "−0.1%"
+  },
+  {
+   "fn": "points",
+   "v": -0.05,
+   "d": 1,
+   "pt": "0,1 ponto",
+   "en": "0.1 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.05,
+   "d": 1,
+   "pt": "−0,1 ponto",
+   "en": "−0.1 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.15,
+   "d": 1,
+   "pt": "−0,2",
+   "en": "−0.2"
+  },
+  {
+   "fn": "signed",
+   "v": -0.15,
+   "d": 1,
+   "pt": "−0,2",
+   "en": "−0.2"
+  },
+  {
+   "fn": "pct",
+   "v": -0.15,
+   "d": 1,
+   "pt": "−0,2%",
+   "en": "−0.2%"
+  },
+  {
+   "fn": "points",
+   "v": -0.15,
+   "d": 1,
+   "pt": "0,2 ponto",
+   "en": "0.2 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.15,
+   "d": 1,
+   "pt": "−0,2 ponto",
+   "en": "−0.2 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.25,
+   "d": 1,
+   "pt": "−0,3",
+   "en": "−0.3"
+  },
+  {
+   "fn": "signed",
+   "v": -0.25,
+   "d": 1,
+   "pt": "−0,3",
+   "en": "−0.3"
+  },
+  {
+   "fn": "pct",
+   "v": -0.25,
+   "d": 1,
+   "pt": "−0,3%",
+   "en": "−0.3%"
+  },
+  {
+   "fn": "points",
+   "v": -0.25,
+   "d": 1,
+   "pt": "0,3 ponto",
+   "en": "0.3 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.25,
+   "d": 1,
+   "pt": "−0,3 ponto",
+   "en": "−0.3 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.35,
+   "d": 1,
+   "pt": "−0,4",
+   "en": "−0.4"
+  },
+  {
+   "fn": "signed",
+   "v": -0.35,
+   "d": 1,
+   "pt": "−0,4",
+   "en": "−0.4"
+  },
+  {
+   "fn": "pct",
+   "v": -0.35,
+   "d": 1,
+   "pt": "−0,4%",
+   "en": "−0.4%"
+  },
+  {
+   "fn": "points",
+   "v": -0.35,
+   "d": 1,
+   "pt": "0,4 ponto",
+   "en": "0.4 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.35,
+   "d": 1,
+   "pt": "−0,4 ponto",
+   "en": "−0.4 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.85,
+   "d": 1,
+   "pt": "−0,9",
+   "en": "−0.9"
+  },
+  {
+   "fn": "signed",
+   "v": -0.85,
+   "d": 1,
+   "pt": "−0,9",
+   "en": "−0.9"
+  },
+  {
+   "fn": "pct",
+   "v": -0.85,
+   "d": 1,
+   "pt": "−0,9%",
+   "en": "−0.9%"
+  },
+  {
+   "fn": "points",
+   "v": -0.85,
+   "d": 1,
+   "pt": "0,9 ponto",
+   "en": "0.9 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.85,
+   "d": 1,
+   "pt": "−0,9 ponto",
+   "en": "−0.9 points"
+  },
+  {
+   "fn": "num",
+   "v": -1.95,
+   "d": 1,
+   "pt": "−2,0",
+   "en": "−2.0"
+  },
+  {
+   "fn": "signed",
+   "v": -1.95,
+   "d": 1,
+   "pt": "−2,0",
+   "en": "−2.0"
+  },
+  {
+   "fn": "pct",
+   "v": -1.95,
+   "d": 1,
+   "pt": "−2,0%",
+   "en": "−2.0%"
+  },
+  {
+   "fn": "points",
+   "v": -1.95,
+   "d": 1,
+   "pt": "2,0 pontos",
+   "en": "2.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": -1.95,
+   "d": 1,
+   "pt": "−2,0 pontos",
+   "en": "−2.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.049,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "signed",
+   "v": 0.049,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "pct",
+   "v": 0.049,
+   "d": 1,
+   "pt": "0,0%",
+   "en": "0.0%"
+  },
+  {
+   "fn": "points",
+   "v": 0.049,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.049,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.049,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "signed",
+   "v": -0.049,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "pct",
+   "v": -0.049,
+   "d": 1,
+   "pt": "0,0%",
+   "en": "0.0%"
+  },
+  {
+   "fn": "points",
+   "v": -0.049,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.049,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.0,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "signed",
+   "v": 0.0,
+   "d": 1,
+   "pt": "0,0",
+   "en": "0.0"
+  },
+  {
+   "fn": "pct",
+   "v": 0.0,
+   "d": 1,
+   "pt": "0,0%",
+   "en": "0.0%"
+  },
+  {
+   "fn": "points",
+   "v": 0.0,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.0,
+   "d": 1,
+   "pt": "0,0 ponto",
+   "en": "0.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 1234.55,
+   "d": 1,
+   "pt": "1.234,6",
+   "en": "1,234.6"
+  },
+  {
+   "fn": "signed",
+   "v": 1234.55,
+   "d": 1,
+   "pt": "+1.234,6",
+   "en": "+1,234.6"
+  },
+  {
+   "fn": "pct",
+   "v": 1234.55,
+   "d": 1,
+   "pt": "1.234,6%",
+   "en": "1,234.6%"
+  },
+  {
+   "fn": "points",
+   "v": 1234.55,
+   "d": 1,
+   "pt": "1.234,6 pontos",
+   "en": "1,234.6 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1234.55,
+   "d": 1,
+   "pt": "+1.234,6 pontos",
+   "en": "+1,234.6 points"
+  },
+  {
+   "fn": "num",
+   "v": 99.95,
+   "d": 1,
+   "pt": "100,0",
+   "en": "100.0"
+  },
+  {
+   "fn": "signed",
+   "v": 99.95,
+   "d": 1,
+   "pt": "+100,0",
+   "en": "+100.0"
+  },
+  {
+   "fn": "pct",
+   "v": 99.95,
+   "d": 1,
+   "pt": "100,0%",
+   "en": "100.0%"
+  },
+  {
+   "fn": "points",
+   "v": 99.95,
+   "d": 1,
+   "pt": "100,0 pontos",
+   "en": "100.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 99.95,
+   "d": 1,
+   "pt": "+100,0 pontos",
+   "en": "+100.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 5.1047,
+   "d": 1,
+   "pt": "5,1",
+   "en": "5.1"
+  },
+  {
+   "fn": "signed",
+   "v": 5.1047,
+   "d": 1,
+   "pt": "+5,1",
+   "en": "+5.1"
+  },
+  {
+   "fn": "pct",
+   "v": 5.1047,
+   "d": 1,
+   "pt": "5,1%",
+   "en": "5.1%"
+  },
+  {
+   "fn": "points",
+   "v": 5.1047,
+   "d": 1,
+   "pt": "5,1 pontos",
+   "en": "5.1 points"
+  },
+  {
+   "fn": "pp",
+   "v": 5.1047,
+   "d": 1,
+   "pt": "+5,1 pontos",
+   "en": "+5.1 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.94,
+   "d": 1,
+   "pt": "0,9",
+   "en": "0.9"
+  },
+  {
+   "fn": "signed",
+   "v": 0.94,
+   "d": 1,
+   "pt": "+0,9",
+   "en": "+0.9"
+  },
+  {
+   "fn": "pct",
+   "v": 0.94,
+   "d": 1,
+   "pt": "0,9%",
+   "en": "0.9%"
+  },
+  {
+   "fn": "points",
+   "v": 0.94,
+   "d": 1,
+   "pt": "0,9 ponto",
+   "en": "0.9 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.94,
+   "d": 1,
+   "pt": "+0,9 ponto",
+   "en": "+0.9 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.0,
+   "d": 1,
+   "pt": "1,0",
+   "en": "1.0"
+  },
+  {
+   "fn": "signed",
+   "v": 1.0,
+   "d": 1,
+   "pt": "+1,0",
+   "en": "+1.0"
+  },
+  {
+   "fn": "pct",
+   "v": 1.0,
+   "d": 1,
+   "pt": "1,0%",
+   "en": "1.0%"
+  },
+  {
+   "fn": "points",
+   "v": 1.0,
+   "d": 1,
+   "pt": "1,0 ponto",
+   "en": "1.0 point"
+  },
+  {
+   "fn": "pp",
+   "v": 1.0,
+   "d": 1,
+   "pt": "+1,0 ponto",
+   "en": "+1.0 point"
+  },
+  {
+   "fn": "num",
+   "v": 2.0,
+   "d": 1,
+   "pt": "2,0",
+   "en": "2.0"
+  },
+  {
+   "fn": "signed",
+   "v": 2.0,
+   "d": 1,
+   "pt": "+2,0",
+   "en": "+2.0"
+  },
+  {
+   "fn": "pct",
+   "v": 2.0,
+   "d": 1,
+   "pt": "2,0%",
+   "en": "2.0%"
+  },
+  {
+   "fn": "points",
+   "v": 2.0,
+   "d": 1,
+   "pt": "2,0 pontos",
+   "en": "2.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 2.0,
+   "d": 1,
+   "pt": "+2,0 pontos",
+   "en": "+2.0 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.96,
+   "d": 1,
+   "pt": "2,0",
+   "en": "2.0"
+  },
+  {
+   "fn": "signed",
+   "v": 1.96,
+   "d": 1,
+   "pt": "+2,0",
+   "en": "+2.0"
+  },
+  {
+   "fn": "pct",
+   "v": 1.96,
+   "d": 1,
+   "pt": "2,0%",
+   "en": "2.0%"
+  },
+  {
+   "fn": "points",
+   "v": 1.96,
+   "d": 1,
+   "pt": "2,0 pontos",
+   "en": "2.0 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.96,
+   "d": 1,
+   "pt": "+2,0 pontos",
+   "en": "+2.0 points"
+  },
+  {
+   "fn": "num",
+   "v": -1.5,
+   "d": 1,
+   "pt": "−1,5",
+   "en": "−1.5"
+  },
+  {
+   "fn": "signed",
+   "v": -1.5,
+   "d": 1,
+   "pt": "−1,5",
+   "en": "−1.5"
+  },
+  {
+   "fn": "pct",
+   "v": -1.5,
+   "d": 1,
+   "pt": "−1,5%",
+   "en": "−1.5%"
+  },
+  {
+   "fn": "points",
+   "v": -1.5,
+   "d": 1,
+   "pt": "1,5 ponto",
+   "en": "1.5 points"
+  },
+  {
+   "fn": "pp",
+   "v": -1.5,
+   "d": 1,
+   "pt": "−1,5 ponto",
+   "en": "−1.5 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.31,
+   "d": 1,
+   "pt": "0,3",
+   "en": "0.3"
+  },
+  {
+   "fn": "signed",
+   "v": 0.31,
+   "d": 1,
+   "pt": "+0,3",
+   "en": "+0.3"
+  },
+  {
+   "fn": "pct",
+   "v": 0.31,
+   "d": 1,
+   "pt": "0,3%",
+   "en": "0.3%"
+  },
+  {
+   "fn": "points",
+   "v": 0.31,
+   "d": 1,
+   "pt": "0,3 ponto",
+   "en": "0.3 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.31,
+   "d": 1,
+   "pt": "+0,3 ponto",
+   "en": "+0.3 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.125,
+   "d": 2,
+   "pt": "0,13",
+   "en": "0.13"
+  },
+  {
+   "fn": "signed",
+   "v": 0.125,
+   "d": 2,
+   "pt": "+0,13",
+   "en": "+0.13"
+  },
+  {
+   "fn": "points",
+   "v": 0.125,
+   "d": 2,
+   "pt": "0,13 ponto",
+   "en": "0.13 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.125,
+   "d": 2,
+   "pt": "+0,13 ponto",
+   "en": "+0.13 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.135,
+   "d": 2,
+   "pt": "0,14",
+   "en": "0.14"
+  },
+  {
+   "fn": "signed",
+   "v": 0.135,
+   "d": 2,
+   "pt": "+0,14",
+   "en": "+0.14"
+  },
+  {
+   "fn": "points",
+   "v": 0.135,
+   "d": 2,
+   "pt": "0,14 ponto",
+   "en": "0.14 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.135,
+   "d": 2,
+   "pt": "+0,14 ponto",
+   "en": "+0.14 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.005,
+   "d": 2,
+   "pt": "1,01",
+   "en": "1.01"
+  },
+  {
+   "fn": "signed",
+   "v": 1.005,
+   "d": 2,
+   "pt": "+1,01",
+   "en": "+1.01"
+  },
+  {
+   "fn": "points",
+   "v": 1.005,
+   "d": 2,
+   "pt": "1,01 ponto",
+   "en": "1.01 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.005,
+   "d": 2,
+   "pt": "+1,01 ponto",
+   "en": "+1.01 points"
+  },
+  {
+   "fn": "num",
+   "v": 2.675,
+   "d": 2,
+   "pt": "2,68",
+   "en": "2.68"
+  },
+  {
+   "fn": "signed",
+   "v": 2.675,
+   "d": 2,
+   "pt": "+2,68",
+   "en": "+2.68"
+  },
+  {
+   "fn": "points",
+   "v": 2.675,
+   "d": 2,
+   "pt": "2,68 pontos",
+   "en": "2.68 points"
+  },
+  {
+   "fn": "pp",
+   "v": 2.675,
+   "d": 2,
+   "pt": "+2,68 pontos",
+   "en": "+2.68 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.745,
+   "d": 2,
+   "pt": "1,75",
+   "en": "1.75"
+  },
+  {
+   "fn": "signed",
+   "v": 1.745,
+   "d": 2,
+   "pt": "+1,75",
+   "en": "+1.75"
+  },
+  {
+   "fn": "points",
+   "v": 1.745,
+   "d": 2,
+   "pt": "1,75 ponto",
+   "en": "1.75 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.745,
+   "d": 2,
+   "pt": "+1,75 ponto",
+   "en": "+1.75 points"
+  },
+  {
+   "fn": "num",
+   "v": 1.755,
+   "d": 2,
+   "pt": "1,76",
+   "en": "1.76"
+  },
+  {
+   "fn": "signed",
+   "v": 1.755,
+   "d": 2,
+   "pt": "+1,76",
+   "en": "+1.76"
+  },
+  {
+   "fn": "points",
+   "v": 1.755,
+   "d": 2,
+   "pt": "1,76 ponto",
+   "en": "1.76 points"
+  },
+  {
+   "fn": "pp",
+   "v": 1.755,
+   "d": 2,
+   "pt": "+1,76 ponto",
+   "en": "+1.76 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.015,
+   "d": 2,
+   "pt": "0,02",
+   "en": "0.02"
+  },
+  {
+   "fn": "signed",
+   "v": 0.015,
+   "d": 2,
+   "pt": "+0,02",
+   "en": "+0.02"
+  },
+  {
+   "fn": "points",
+   "v": 0.015,
+   "d": 2,
+   "pt": "0,02 ponto",
+   "en": "0.02 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.015,
+   "d": 2,
+   "pt": "+0,02 ponto",
+   "en": "+0.02 points"
+  },
+  {
+   "fn": "num",
+   "v": -0.015,
+   "d": 2,
+   "pt": "−0,02",
+   "en": "−0.02"
+  },
+  {
+   "fn": "signed",
+   "v": -0.015,
+   "d": 2,
+   "pt": "−0,02",
+   "en": "−0.02"
+  },
+  {
+   "fn": "points",
+   "v": -0.015,
+   "d": 2,
+   "pt": "0,02 ponto",
+   "en": "0.02 points"
+  },
+  {
+   "fn": "pp",
+   "v": -0.015,
+   "d": 2,
+   "pt": "−0,02 ponto",
+   "en": "−0.02 points"
+  },
+  {
+   "fn": "num",
+   "v": 0.004,
+   "d": 2,
+   "pt": "0,00",
+   "en": "0.00"
+  },
+  {
+   "fn": "signed",
+   "v": 0.004,
+   "d": 2,
+   "pt": "0,00",
+   "en": "0.00"
+  },
+  {
+   "fn": "points",
+   "v": 0.004,
+   "d": 2,
+   "pt": "0,00 ponto",
+   "en": "0.00 points"
+  },
+  {
+   "fn": "pp",
+   "v": 0.004,
+   "d": 2,
+   "pt": "0,00 ponto",
+   "en": "0.00 points"
+  },
+  {
+   "fn": "frac",
+   "v": 0.2714,
+   "d": 0,
+   "pt": "27%",
+   "en": "27%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.2714,
+   "d": 1,
+   "pt": "27,1%",
+   "en": "27.1%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.2715,
+   "d": 0,
+   "pt": "27%",
+   "en": "27%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.2715,
+   "d": 1,
+   "pt": "27,2%",
+   "en": "27.2%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.0805,
+   "d": 0,
+   "pt": "8%",
+   "en": "8%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.0805,
+   "d": 1,
+   "pt": "8,1%",
+   "en": "8.1%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.005,
+   "d": 0,
+   "pt": "1%",
+   "en": "1%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.005,
+   "d": 1,
+   "pt": "0,5%",
+   "en": "0.5%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.0049,
+   "d": 0,
+   "pt": "0%",
+   "en": "0%"
+  },
+  {
+   "fn": "frac",
+   "v": 0.0049,
+   "d": 1,
+   "pt": "0,5%",
+   "en": "0.5%"
+  },
+  {
+   "fn": "selic",
+   "v": 13.75,
+   "pt": "13,75%",
+   "en": "13.75%"
+  },
+  {
+   "fn": "selic",
+   "v": 14.25,
+   "pt": "14,25%",
+   "en": "14.25%"
+  },
+  {
+   "fn": "selic",
+   "v": 10.5,
+   "pt": "10,50%",
+   "en": "10.50%"
+  },
+  {
+   "fn": "selic",
+   "v": 15,
+   "pt": "15,00%",
+   "en": "15.00%"
+  },
+  {
+   "fn": "selic",
+   "v": 2.0,
+   "pt": "2,00%",
+   "en": "2.00%"
+  },
+  {
+   "fn": "selic",
+   "v": 6.5,
+   "pt": "6,50%",
+   "en": "6.50%"
+  },
+  {
+   "fn": "selic",
+   "v": 11.25,
+   "pt": "11,25%",
+   "en": "11.25%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 13.75,
+   "b": 15.5,
+   "span": "",
+   "pt": "subiu 1,75 ponto, de 13,75% para 15,50%",
+   "en": "rose 1.75 points, from 13.75% to 15.50%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 14.25,
+   "b": 14.75,
+   "span": "",
+   "pt": "subiu 0,5 ponto, de 14,25% para 14,75%",
+   "en": "rose 0.5 points, from 14.25% to 14.75%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 15,
+   "b": 15,
+   "span": "",
+   "pt": "ficou estável em 15,00%",
+   "en": "held steady at 15.00%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 10.5,
+   "b": 15.0,
+   "span": "",
+   "pt": "subiu 4,5 pontos, de 10,50% para 15,00%",
+   "en": "rose 4.5 points, from 10.50% to 15.00%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 15.0,
+   "b": 13.75,
+   "span": "",
+   "pt": "caiu 1,25 ponto, de 15,00% para 13,75%",
+   "en": "fell 1.25 points, from 15.00% to 13.75%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 2.0,
+   "b": 13.75,
+   "span": "",
+   "pt": "subiu 11,75 pontos, de 2,00% para 13,75%",
+   "en": "rose 11.75 points, from 2.00% to 13.75%"
+  },
+  {
+   "fn": "selic_change",
+   "a": 10.5,
+   "b": 15.0,
+   "span": "SPAN",
+   "pt": "subiu 4,5 pontos SPAN, de 10,50% para 15,00%",
+   "en": "rose 4.5 points SPAN, from 10.50% to 15.00%"
+  },
+  {
+   "fn": "money",
+   "v": 853000000.0,
+   "pt": "R$ 853 mi",
+   "en": "R$ 853 mn"
+  },
+  {
+   "fn": "money",
+   "v": 7800000000000.0,
+   "pt": "R$ 7,8 tri",
+   "en": "R$ 7.8 tn"
+  },
+  {
+   "fn": "money",
+   "v": 7850000000000.0,
+   "pt": "R$ 7,9 tri",
+   "en": "R$ 7.9 tn"
+  },
+  {
+   "fn": "money",
+   "v": 9950000000000.0,
+   "pt": "R$ 10 tri",
+   "en": "R$ 10 tn"
+  },
+  {
+   "fn": "money",
+   "v": 36400000000.0,
+   "pt": "R$ 36 bi",
+   "en": "R$ 36 bn"
+  },
+  {
+   "fn": "money",
+   "v": 999500000.0,
+   "pt": "R$ 1,0 bi",
+   "en": "R$ 1.0 bn"
+  },
+  {
+   "fn": "money",
+   "v": 9950000000.0,
+   "pt": "R$ 10 bi",
+   "en": "R$ 10 bn"
+  },
+  {
+   "fn": "money",
+   "v": 9960000000.0,
+   "pt": "R$ 10 bi",
+   "en": "R$ 10 bn"
+  },
+  {
+   "fn": "money",
+   "v": 1050000000.0,
+   "pt": "R$ 1,1 bi",
+   "en": "R$ 1.1 bn"
+  },
+  {
+   "fn": "money",
+   "v": 12345.6,
+   "pt": "R$ 12.346",
+   "en": "R$ 12,346"
+  },
+  {
+   "fn": "money",
+   "v": -853000000.0,
+   "pt": "R$ −853 mi",
+   "en": "R$ −853 mn"
+  },
+  {
+   "fn": "money",
+   "v": 999999.6,
+   "pt": "R$ 1,0 mi",
+   "en": "R$ 1.0 mn"
+  },
+  {
+   "fn": "money",
+   "v": 500000000.0,
+   "pt": "R$ 500 mi",
+   "en": "R$ 500 mn"
+  },
+  {
+   "fn": "money",
+   "v": 0.4,
+   "pt": "R$ 0",
+   "en": "R$ 0"
+  },
+  {
+   "fn": "change",
+   "a": 4.1673,
+   "b": 5.1047,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 0,9 ponto, de 4,2% para 5,1%",
+   "en": "rose 0.9 points, from 4.2% to 5.1%"
+  },
+  {
+   "fn": "change",
+   "a": 4.1673,
+   "b": 5.1047,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 0,9 ponto SPAN, de 4,2% para 5,1%",
+   "en": "rose 0.9 points SPAN, from 4.2% to 5.1%"
+  },
+  {
+   "fn": "move",
+   "v": 0.9374000000000002,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 0,9 ponto SPAN",
+   "en": "rose 0.9 points SPAN"
+  },
+  {
+   "fn": "move",
+   "v": 0.9374000000000002,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 0,9 ponto",
+   "en": "rose 0.9 points"
+  },
+  {
+   "fn": "change",
+   "a": 5.1,
+   "b": 5.12,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável em 5,1%",
+   "en": "held steady at 5.1%"
+  },
+  {
+   "fn": "change",
+   "a": 5.1,
+   "b": 5.12,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN, em 5,1%",
+   "en": "was unchanged SPAN, at 5.1%"
+  },
+  {
+   "fn": "move",
+   "v": 0.020000000000000462,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN",
+   "en": "was unchanged SPAN"
+  },
+  {
+   "fn": "move",
+   "v": 0.020000000000000462,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável",
+   "en": "held steady"
+  },
+  {
+   "fn": "change",
+   "a": 4.2,
+   "b": 4.15,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável em 4,2%",
+   "en": "held steady at 4.2%"
+  },
+  {
+   "fn": "change",
+   "a": 4.2,
+   "b": 4.15,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN, em 4,2%",
+   "en": "was unchanged SPAN, at 4.2%"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN",
+   "en": "was unchanged SPAN"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável",
+   "en": "held steady"
+  },
+  {
+   "fn": "change",
+   "a": 4.25,
+   "b": 4.2,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável em 4,2%",
+   "en": "held steady at 4.2%"
+  },
+  {
+   "fn": "change",
+   "a": 4.25,
+   "b": 4.2,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN, em 4,2%",
+   "en": "was unchanged SPAN, at 4.2%"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN",
+   "en": "was unchanged SPAN"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável",
+   "en": "held steady"
+  },
+  {
+   "fn": "change",
+   "a": 3.0,
+   "b": 4.95,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 2,0 pontos, de 3,0% para 5,0%",
+   "en": "rose 2.0 points, from 3.0% to 5.0%"
+  },
+  {
+   "fn": "change",
+   "a": 3.0,
+   "b": 4.95,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 2,0 pontos SPAN, de 3,0% para 5,0%",
+   "en": "rose 2.0 points SPAN, from 3.0% to 5.0%"
+  },
+  {
+   "fn": "move",
+   "v": 1.9500000000000002,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 2,0 pontos SPAN",
+   "en": "rose 2.0 points SPAN"
+  },
+  {
+   "fn": "move",
+   "v": 1.9500000000000002,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 2,0 pontos",
+   "en": "rose 2.0 points"
+  },
+  {
+   "fn": "change",
+   "a": 2.0,
+   "b": 3.0,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 1,0 ponto, de 2,0% para 3,0%",
+   "en": "rose 1.0 point, from 2.0% to 3.0%"
+  },
+  {
+   "fn": "change",
+   "a": 2.0,
+   "b": 3.0,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 1,0 ponto SPAN, de 2,0% para 3,0%",
+   "en": "rose 1.0 point SPAN, from 2.0% to 3.0%"
+  },
+  {
+   "fn": "move",
+   "v": 1.0,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "subiu 1,0 ponto SPAN",
+   "en": "rose 1.0 point SPAN"
+  },
+  {
+   "fn": "move",
+   "v": 1.0,
+   "d": 1,
+   "span": "",
+   "pt": "subiu 1,0 ponto",
+   "en": "rose 1.0 point"
+  },
+  {
+   "fn": "change",
+   "a": 5.05,
+   "b": 5.0,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável em 5,0%",
+   "en": "held steady at 5.0%"
+  },
+  {
+   "fn": "change",
+   "a": 5.05,
+   "b": 5.0,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN, em 5,0%",
+   "en": "was unchanged SPAN, at 5.0%"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "SPAN",
+   "pt": "ficou igual SPAN",
+   "en": "was unchanged SPAN"
+  },
+  {
+   "fn": "move",
+   "v": -0.04999999999999982,
+   "d": 1,
+   "span": "",
+   "pt": "ficou estável",
+   "en": "held steady"
+  },
+  {
+   "fn": "month_short",
+   "m": "2026-10",
+   "pt": "out/2026",
+   "en": "Oct 2026"
+  },
+  {
+   "fn": "month_long",
+   "m": "2026-10",
+   "pt": "outubro de 2026",
+   "en": "October 2026"
+  },
+  {
+   "fn": "month_short",
+   "m": "2016-06",
+   "pt": "jun/2016",
+   "en": "Jun 2016"
+  },
+  {
+   "fn": "month_long",
+   "m": "2016-06",
+   "pt": "junho de 2016",
+   "en": "June 2016"
+  },
+  {
+   "fn": "month_short",
+   "m": "2025-01",
+   "pt": "jan/2025",
+   "en": "Jan 2025"
+  },
+  {
+   "fn": "month_long",
+   "m": "2025-01",
+   "pt": "janeiro de 2025",
+   "en": "January 2025"
+  },
+  {
+   "fn": "month_short",
+   "m": "2024-12",
+   "pt": "dez/2024",
+   "en": "Dec 2024"
+  },
+  {
+   "fn": "month_long",
+   "m": "2024-12",
+   "pt": "dezembro de 2024",
+   "en": "December 2024"
+  },
+  {
+   "fn": "list",
+   "names": [
+    "Acre"
+   ],
+   "pt": "Acre",
+   "en": "Acre"
+  },
+  {
+   "fn": "list",
+   "names": [
+    "Acre",
+    "Bahia"
+   ],
+   "pt": "Acre e Bahia",
+   "en": "Acre and Bahia"
+  },
+  {
+   "fn": "list",
+   "names": [
+    "Acre",
+    "Bahia",
+    "Ceará"
+   ],
+   "pt": "Acre, Bahia e Ceará",
+   "en": "Acre, Bahia and Ceará"
+  },
+  {
+   "fn": "list",
+   "names": [],
+   "pt": "",
+   "en": ""
+  },
+  {
+   "fn": "month_range",
+   "a": "2026-03",
+   "b": "2026-10",
+   "pt": "mar a out/2026",
+   "en": "Mar to Oct 2026"
+  },
+  {
+   "fn": "month_range",
+   "a": "2016-06",
+   "b": "2020-02",
+   "pt": "jun/2016 a fev/2020",
+   "en": "Jun 2016 to Feb 2020"
+  },
+  {
+   "fn": "month_range",
+   "a": "2025-01",
+   "b": "2025-12",
+   "pt": "jan a dez/2025",
+   "en": "Jan to Dec 2025"
+  },
+  {
+   "fn": "month_range",
+   "a": "2024-12",
+   "b": "2025-01",
+   "pt": "dez/2024 a jan/2025",
+   "en": "Dec 2024 to Jan 2025"
+  },
+  {
+   "fn": "month_range",
+   "a": "2026-10",
+   "b": "2026-10",
+   "pt": "out/2026",
+   "en": "Oct 2026"
+  },
+  {
+   "fn": "move_year",
+   "m": "2024-12",
+   "v": 0.62,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "subiu 0,6 ponto SPAN",
+   "en": "rose 0.6 points SPAN"
+  },
+  {
+   "fn": "move_year",
+   "m": "2025-01",
+   "v": 0.62,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "subiu 0,6 ponto SPAN (compara regra antiga e nova)",
+   "en": "rose 0.6 points SPAN (compares old and new rule)"
+  },
+  {
+   "fn": "move_year",
+   "m": "2025-06",
+   "v": 1.04,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "subiu 1,0 ponto SPAN (compara regra antiga e nova)",
+   "en": "rose 1.0 point SPAN (compares old and new rule)"
+  },
+  {
+   "fn": "move_year",
+   "m": "2025-12",
+   "v": -0.31,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "caiu 0,3 ponto SPAN (compara regra antiga e nova)",
+   "en": "fell 0.3 points SPAN (compares old and new rule)"
+  },
+  {
+   "fn": "move_year",
+   "m": "2025-09",
+   "v": 0.04,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "ficou igual SPAN (compara regra antiga e nova)",
+   "en": "was unchanged SPAN (compares old and new rule)"
+  },
+  {
+   "fn": "move_year",
+   "m": "2026-01",
+   "v": 0.94,
+   "d": 1,
+   "span": "SPAN",
+   "acc": "2025-01",
+   "pt": "subiu 0,9 ponto SPAN",
+   "en": "rose 0.9 points SPAN"
+  }
+ ]
+}

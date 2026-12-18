@@ -1,0 +1,166 @@
+{
+  "table": "Show the data as a table",
+  "source": "Source: SCR.data, Banco Central do Brasil. Data through {month_short}.",
+  "independent": "An independent project built with the Banco Central's open data, with no link to it.",
+  "odbl": "Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL).",
+  "series_total": "Brazil",
+  "pf": "Individuals",
+  "pj": "Businesses",
+  "client_label": "Client type",
+  "loading": "Loading the chart",
+  "no_js": "The charts and most tables need JavaScript. Without it, the texts with the main numbers remain.",
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "months_short": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "month": "Month",
+  "peak": "peak",
+  "to": "to",
+  "state": "State",
+  "ma": "Smooth the curve (12-month average)",
+  "ma_label": "(12-month average)",
+  "ma_head": "12-month average",
+  "macro_source": "Selic: SGS series 432 (Copom). Unemployment (the unemployment rate of IBGE's PNAD Contínua): SGS series 24369.",
+  "chapter_step": "chapter {n} of {total}",
+  "chapters_label": "Chapters",
+  "here": "you are here",
+  "index_label": "Nine questions",
+  "how_to_read": "How to read",
+  "source_button": "Source",
+  "note_gradual": "Part of the rise may still be the new accounting rule, whose effect is gradual.",
+  "note_gradual_change": "Part of the change may still be the new accounting rule, whose effect is gradual.",
+  "accounting_label": "new accounting rule",
+  "across_rule": "compares old and new rule",
+  "table_label": "Table of the chart data",
+  "scroll_more": "swipe for more",
+  "chart_role": "chart",
+  "hints": {
+    "fine": "Hover or use the arrow keys to see another month",
+    "touch": "Tap the chart to read another month",
+    "keys": "Use the arrow keys to read each month."
+  },
+  "fmt": {
+    "point": "point",
+    "points": "points",
+    "rose": "rose",
+    "fell": "fell",
+    "change": "{verb} {size}{span}, from {from} to {to}",
+    "steady": "held steady at {to}",
+    "steady_span": "was unchanged{span}, at {to}",
+    "move": "{verb} {size}{span}",
+    "steady_move": "held steady",
+    "steady_move_span": "was unchanged{span}",
+    "month_short": "{m} {y}",
+    "month_long": "{m} {y}",
+    "range": "{a} to {b}",
+    "range_year": "{a} to {b} {y}",
+    "money": [
+      "tn",
+      "bn",
+      "mn"
+    ],
+    "and": "and",
+    "with_note": "{text} ({note})"
+  },
+  "questions": {
+    "brasil": "How much?",
+    "periodos": "Who got worse?",
+    "indice": "Which credit got worse?",
+    "modalidades": "What drove the rise?",
+    "estados": "Where?",
+    "estado": "And in your state?",
+    "juros": "Do interest rates explain it?",
+    "lista": "Who to watch now?",
+    "teste": "Does the list work?",
+    "metodo": "How we did it"
+  },
+  "periods": {
+    "pre_pandemic": {
+      "name": "Before the pandemic",
+      "short": "Before"
+    },
+    "pandemic": {
+      "name": "Pandemic",
+      "short": "Pandemic"
+    },
+    "rate_hikes": {
+      "name": "Rates rise",
+      "short": "Rates ↑"
+    },
+    "rate_cuts": {
+      "name": "Rates fall",
+      "short": "Rates ↓"
+    },
+    "new_hikes": {
+      "name": "Rates rise again",
+      "short": "Rates ↑"
+    },
+    "new_cuts": {
+      "name": "Rates fall again",
+      "short": "Rates ↓"
+    }
+  },
+  "licenses": "Code under the MIT license. Derived data under the Open Database License (ODbL).",
+  "terms": {
+    "over90": "delinquency|over 90",
+    "ponto": "points|point",
+    "carteira": "portfolio",
+    "grupo": "credit groups|credit group|groups|group",
+    "atraso_15_90": "arrears of 15 to 90 days|15 to 90 days late|15 to 90 days",
+    "sorteio": "random draw|draw",
+    "regra_nova": "new accounting rule"
+  },
+  "uf_in": {
+    "AC": "in Acre",
+    "AL": "in Alagoas",
+    "AM": "in Amazonas",
+    "AP": "in Amapá",
+    "BA": "in Bahia",
+    "CE": "in Ceará",
+    "DF": "in the Federal District",
+    "ES": "in Espírito Santo",
+    "GO": "in Goiás",
+    "MA": "in Maranhão",
+    "MG": "in Minas Gerais",
+    "MS": "in Mato Grosso do Sul",
+    "MT": "in Mato Grosso",
+    "PA": "in Pará",
+    "PB": "in Paraíba",
+    "PE": "in Pernambuco",
+    "PI": "in Piauí",
+    "PR": "in Paraná",
+    "RJ": "in Rio de Janeiro",
+    "RN": "in Rio Grande do Norte",
+    "RO": "in Rondônia",
+    "RR": "in Roraima",
+    "RS": "in Rio Grande do Sul",
+    "SC": "in Santa Catarina",
+    "SE": "in Sergipe",
+    "SP": "in São Paulo",
+    "TO": "in Tocantins"
+  }
+}

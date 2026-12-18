@@ -1,0 +1,408 @@
+/* Over90 base ("Sismógrafo": paper, ink and one red trace). Ported from the revision 2 kit
+   (_local/revisao-2/prototipos/shared/kit/kit.css). Tokens without prefix, classes with k-.
+   One type scale, one colour system, spacing on an 8 px base. Screen styles live in
+   styles/screens/<id>.css and only use the tokens and classes defined here. */
+
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  /* Colours: ink, secondary ink (no text lighter than it), context lines, one red, paper. */
+  --paper: #F5F2EB;
+  --ink: #1C1B18;
+  --ink-2: #57534B;
+  --context: #CFC8BA;
+  --red: #C75530;
+  --band-a: #EEE8DC;          /* period ruler, tone 1 */
+  --band-b: #E2DACB;          /* period ruler, tone 2 */
+  --hover: #ECE7DC;
+  --flat: #D9D4CA;            /* map: no change */
+  --margin-grid: rgb(28 27 24 / 0.045);
+
+  /* Type: Instrument Sans everywhere with tabular numbers; JetBrains Mono only for the brand and the kicker. */
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Sizes (desktop; the phone values are below). Nothing below 12 px. */
+  --fs-hero-num: 112px;
+  --fs-hero-title: 56px;
+  --fs-title: 40px;
+  --fs-support: 20px;
+  --fs-body: 18px;
+  --fs-small: 14px;           /* caption, notes, controls, tips, tables, chart labels */
+  --fs-axis: 12px;            /* axis ticks and period ruler */
+  --fs-kicker: 12px;
+
+  /* Spacing on an 8 px base. */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --gap-kicker: 8px;          /* kicker to title */
+  --gap-support: 16px;        /* title to support */
+  --gap-chart: 32px;          /* support to chart */
+  --gap-caption: 16px;        /* chart to caption */
+  --gap-screens: 96px;        /* between screens */
+  --read: 640px;              /* text column */
+  --content: 960px;           /* one width for every chart */
+  --pad: 40px;
+  --bar-h: 48px;
+  --target: 44px;             /* touch target */
+}
+@media (max-width: 599px) {
+  :root {
+    --fs-hero-num: 72px; --fs-hero-title: 36px; --fs-title: 28px; --fs-support: 18px; --fs-body: 17px;
+    --gap-screens: 64px; --pad: 20px;
+  }
+}
+
+/* ---------- Page: plain paper under the content, graph paper only in the margins ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 16px); }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.5;
+  font-variant-numeric: tabular-nums; font-kerning: normal;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--margin-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--margin-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+a { color: inherit; text-underline-offset: 0.18em; }
+/* Glossary link (macros term(), render.term): a dotted underline in ink, and a 44 px tap area through
+   vertical padding, which does not change the line height. */
+.k-term { --term-pad: max(0px, calc((44px - 1.25em) / 2)); color: var(--ink); text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; padding-block: var(--term-pad);
+  -webkit-tap-highlight-color: transparent; }
+.k-term:hover { text-decoration-style: solid; }
+.k-term:focus-visible { outline-offset: calc(2px - var(--term-pad)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+.k-page { max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad);
+  padding-bottom: var(--gap-screens); background: var(--paper); min-height: calc(100vh - var(--bar-h)); }
+.k-num { font-variant-numeric: tabular-nums; }
+.k-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -64px; z-index: 50; background: var(--ink); color: var(--paper);
+  padding: 8px 12px; font-size: var(--fs-small); text-decoration: none; }
+.skip:focus { top: 8px; }
+.k-nojs { margin: var(--s3) 0 0; padding: 12px var(--s2); border: 1px solid var(--ink); font-size: var(--fs-small);
+  max-width: var(--read); }
+
+/* ---------- Top bar ---------- */
+.k-bar { position: sticky; top: 0; z-index: 30; height: var(--bar-h); background: var(--paper);
+  border-bottom: 1px solid var(--context); font-size: var(--fs-small); line-height: 1.2; }
+.k-bar-in { position: relative; height: 100%; max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto;
+  padding-inline: var(--pad); display: flex; align-items: center; }
+.k-brand { font: 600 var(--fs-small)/1 var(--mono); letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: var(--target); margin-right: 16px; white-space: nowrap; flex: none; }
+.k-bar-text { display: flex; align-items: baseline; min-width: 0; flex: 0 1 auto; }
+.k-step { color: var(--ink-2); white-space: nowrap; margin-right: 12px; flex: none; }
+.k-where { font-weight: 600; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-bar-tools { margin-left: auto; padding-left: 8px; display: flex; align-items: center; flex: none; }
+.k-bar-link, .k-bar-btn { min-height: var(--target); min-width: var(--target); padding: 0 10px; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-small); color: var(--ink); background: none;
+  border: 0; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.k-bar-link { font-weight: 600; }
+.k-bar-link:hover, .k-bar-btn:hover { text-decoration: underline; }
+.k-bar-tools > :last-child { margin-right: -10px; }
+.k-bar-btn svg { flex: none; }
+.k-bar-btn .k-ico-menu { display: none; }
+.k-bar-btn[aria-expanded="true"] .k-ico-chev { transform: rotate(180deg); }
+.k-progress { position: absolute; left: var(--pad); right: var(--pad); bottom: -1px; height: 2px; pointer-events: none;
+  background: var(--context); }
+.k-progress > span { display: block; height: 100%; background: var(--ink); }
+/* The menu box is the nav landmark itself (hidden as a whole while closed); the list inside it. */
+.k-menu-nav { position: absolute; top: calc(100% + 1px); right: var(--pad); width: min(360px, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100vh - var(--bar-h) - 16px); overflow: auto;
+  background: var(--paper); border: 1px solid var(--context); box-shadow: 0 12px 32px rgb(28 27 24 / 0.12); }
+.k-menu-nav[hidden] { display: none; }
+.k-menu { margin: 0; padding: 8px 0; list-style: none; }
+.k-menu a { display: flex; gap: 12px; align-items: baseline; min-height: var(--target); padding: 12px 16px; color: var(--ink);
+  text-decoration: none; font-size: var(--fs-small); line-height: 1.4; }
+.k-menu a:hover { background: var(--hover); }
+.k-menu .k-menu-n { color: var(--ink-2); min-width: 1.25em; }
+.k-menu a[aria-current] { font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
+.k-menu a[aria-current] .k-menu-n { color: var(--ink); }
+.k-menu .k-menu-here { margin-left: auto; padding-left: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+.k-menu a:not([aria-current]) .k-menu-here { display: none; }
+.k-menu .k-menu-method { border-top: 1px solid var(--context); margin-top: 8px; padding-top: 8px; }
+.k-bar--tight .k-brand { display: none; }
+/* Phone: the step sits above the question, so the bar has one layout from the first chapter to the last
+   and the longest question fits at 360 px. While the current chapter's kicker is still in view under the
+   bar, the bar shows the brand instead (k-bar--brand, set by main.js), so the question never shows twice. */
+@media (max-width: 599px) {
+  .k-brand { display: none; }
+  .k-bar--brand .k-brand { display: inline-flex; }
+  .k-bar--brand .k-bar-text { display: none; }
+  .k-bar-text { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .k-step { margin-right: 0; font-size: var(--fs-axis); line-height: 1.2; }
+  .k-where { max-width: 100%; line-height: 1.25; }
+  .k-bar-tools { padding-left: 4px; }
+  .k-bar-link { padding: 0 6px; }
+  .k-bar-tools > .k-bar-link:last-child { margin-right: -6px; }
+  .k-bar-btn .k-wide, .k-bar-btn .k-ico-chev { display: none; }
+  .k-bar-btn .k-ico-menu { display: block; }
+  .k-menu-nav { left: var(--pad); right: var(--pad); width: auto; }
+}
+
+/* ---------- Screen frame: kicker, title, support, figure, caption, note, details ---------- */
+/* A jump to a chapter (menu, index, #hash, language link) puts its kicker 16 px under the top bar
+   (html scroll-padding-top), not the empty gap above it. */
+.k-screen { padding-block: var(--gap-screens) 0; scroll-margin-top: calc(-1 * var(--gap-screens)); }
+.k-kicker { font: 400 var(--fs-kicker)/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); margin: 0 0 var(--gap-kicker); }
+.k-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; margin: 0;
+  max-width: 20em; text-wrap: balance; }
+.k-support { font-size: var(--fs-support); line-height: 1.45; margin: var(--gap-support) 0 0; max-width: var(--read);
+  text-wrap: pretty; }
+.k-support:empty { display: none; }
+.k-text { font-size: var(--fs-body); max-width: var(--read); margin: var(--s3) 0 0; text-wrap: pretty; }
+.k-figure { margin: var(--gap-chart) 0 0; }
+.k-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: 0 0 var(--s2); }
+/* Controls under the chart (figure(below=...)): a switch that acts on the curve, right above the readout. */
+.k-controls.k-controls-below { margin: var(--s1) 0 0; }
+.k-chart { position: relative; }
+.k-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent; }
+.k-chart svg:focus-visible { outline-offset: 4px; }
+.k-caption { margin: var(--gap-caption) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2);
+  max-width: var(--read); text-wrap: pretty; }
+.k-note { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); max-width: var(--read);
+  text-wrap: pretty; }
+.chart[aria-busy="true"] { min-height: 18rem; }
+.chart-tall[aria-busy="true"] { min-height: 40rem; }
+.chart-hero[aria-busy="true"] { min-height: 28rem; }
+.loading { font-size: var(--fs-small); color: var(--ink-2); margin: 0; padding-top: var(--s4); }
+
+/* ---------- Opening (chapter 1): title and big number in one band ---------- */
+.k-hero { padding-top: var(--s6); scroll-margin-top: calc(-1 * var(--s6)); }
+.k-hero-band { display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "kicker" "title" "figure" "support"; }
+.k-hero-band > .k-kicker { grid-area: kicker; }
+.k-hero-title { grid-area: title; font-size: var(--fs-hero-title); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em;
+  margin: 0; max-width: 16em; text-wrap: balance; }
+.k-hero-figure { grid-area: figure; margin-top: var(--s3); }
+.k-hero-band > .k-support { grid-area: support; }
+@media (min-width: 900px) {
+  .k-hero-band { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s6);
+    grid-template-areas: "kicker figure" "title figure" "support figure"; }
+  .k-hero-figure { margin-top: 0; align-self: end; }
+}
+.k-hero-figure p { margin: 0; }
+/* One number, set tight: proportional figures keep the comma close to the digits at 112 px. */
+.k-hero-num { font-size: var(--fs-hero-num); font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums; }
+/* The sentence under the number is the plain explanation of it: body size, in a narrow column. */
+.k-hero-label { margin-top: var(--s1) !important; font-size: var(--fs-body); line-height: 1.45; max-width: 380px; }
+.k-hero-delta { margin-top: var(--s1) !important; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); max-width: 380px; }
+.k-hero-date { margin-top: 4px !important; font-size: var(--fs-small); color: var(--ink-2); max-width: 380px; }
+
+/* ---------- Chapter index, after the opening ---------- */
+.k-index { padding-top: var(--gap-screens); }
+.k-index-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.k-index-list a { display: flex; align-items: baseline; gap: 12px; min-height: var(--target); padding: 12px 8px 12px 0;
+  border-top: 1px solid var(--context); text-decoration: none; color: var(--ink); line-height: 1.35; }
+.k-index-list a:hover { background: var(--hover); }
+.k-index-list a:hover .k-index-q { text-decoration: underline; }
+.k-index-n { flex: none; min-width: 1.25em; font-size: var(--fs-small); color: var(--ink-2); }
+.k-index-q { font-size: var(--fs-body); font-weight: 600; }
+.k-index-more { margin: var(--s2) 0 0; font-size: var(--fs-small); }
+.k-index-more a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink-2); }
+/* Phone: two columns, read top to bottom; the number takes less room so most questions keep one line. With
+   an odd number of questions the method link fills the free cell at the bottom of the second column. */
+@media (max-width: 599px) {
+  .k-index { position: relative; }
+  .k-index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--k-index-rows, 5), auto);
+    grid-auto-flow: column; column-gap: var(--s2); }
+  .k-index-list a { padding: 10px 0; gap: var(--s1); }
+  .k-index-n { min-width: 0; }
+  .k-index--odd .k-index-more { position: absolute; right: 0; bottom: 0; width: calc((100% - var(--s2)) / 2); margin: 0; }
+  .k-index--odd .k-index-more a { display: flex; width: 100%; padding-block: 10px; border-top: 1px solid var(--context); }
+}
+
+/* ---------- Charts (SVG drawn with lib.js): Instrument Sans with tabular numbers ---------- */
+.k-svg text { font-family: var(--sans); font-size: var(--fs-small); fill: var(--ink); font-variant-numeric: tabular-nums;
+  pointer-events: none; }
+.k-svg .k-tick { font-size: var(--fs-axis); fill: var(--ink-2); }
+.k-svg .k-axis-mark { stroke: var(--ink-2); stroke-width: 1; }
+.k-svg .k-grid { stroke: var(--context); stroke-width: 1; stroke-opacity: 0.55; }
+.k-svg .k-baseline { stroke: var(--ink-2); stroke-width: 1; }
+.k-svg .k-label { fill: var(--ink-2); }
+.k-svg .k-label-hi { font-weight: 600; fill: var(--ink); }
+.k-svg .k-value { font-weight: 600; fill: var(--ink); }
+.k-svg .k-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.k-svg .k-period { font-size: var(--fs-axis); fill: var(--ink-2); }
+.k-svg .k-hatch-label { font-size: var(--fs-axis); fill: var(--ink); }
+.k-svg .k-ruler-tick { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+/* The hatch label on the hatch itself: a thin paper outline keeps the letters clear of the hatch lines. */
+.k-svg .k-hatch-on { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.k-svg .k-cross { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.55; }
+.k-svg .k-hit { fill: transparent; cursor: crosshair; }
+.k-svg { user-select: none; -webkit-user-select: none; }
+
+/* ---------- Fixed readout line and the floating tip ---------- */
+.k-readout { margin: var(--gap-caption) 0 0; padding-top: var(--s1); border-top: 1px solid var(--context);
+  font-size: var(--fs-small); line-height: 20px; color: var(--ink); }
+.k-readout:empty { display: none; }
+.k-ro-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.k-ro-when { font-weight: 600; }
+.k-ro-sep, .k-ro-period { color: var(--ink-2); }
+.k-ro-hint { margin-left: auto; color: var(--ink-2); }
+.k-ro-rows { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.k-ro-item { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; max-width: 100%; }
+/* Key, label and value never split: the label may wrap inside its own box, the value never starts a line. */
+.k-ro-main { display: inline-flex; flex-wrap: nowrap; align-items: baseline; column-gap: 8px; min-width: 0; max-width: 100%; }
+.k-ro-main > .k-key, .k-ro-main > .k-ro-val { flex: none; }
+.k-ro-label { min-width: 0; }
+.k-ro-label + .k-ro-val { white-space: nowrap; }
+.k-key { flex: none; display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--key, var(--ink));
+  transform: translateY(-4px); }
+.k-key.k-dash { border-top-style: dashed; }
+/* Bar charts: a 12 px square in the bar's colour (renderReading rows with box: true). */
+.k-key.k-key-box { width: 12px; height: 12px; border-top: 0; background: var(--key, var(--ink)); transform: translateY(1px); }
+.k-ro-val { font-weight: 600; }
+.k-ro-note { color: var(--ink-2); }
+.k-ro-foot { margin: 4px 0 0; color: var(--ink-2); }
+@media (max-width: 599px) {
+  .k-ro-hint { margin-left: 0; flex-basis: 100%; }
+  .k-ro-rows { flex-direction: column; }
+  /* The note on its own line, under the label (indented by the key and the gap). */
+  .k-ro-note { flex-basis: 100%; }
+  .k-ro-item:has(> .k-ro-main > .k-key) > .k-ro-note { padding-left: 24px; }
+  .k-ro-item:has(> .k-ro-main > .k-key-box) > .k-ro-note { padding-left: 20px; }
+  /* After the first touch the line sticks to the bottom of the window while its chart is in view. */
+  .k-readout.k-ro-sticky { position: sticky; bottom: 0; z-index: 3; background: var(--paper); padding-bottom: var(--s1); }
+}
+.k-tip { position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(360px, calc(100vw - 16px));
+  padding: 8px 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+  box-shadow: 0 6px 18px rgb(28 27 24 / 0.10); font-size: var(--fs-small); line-height: 20px; }
+.k-tip[hidden] { display: none; }
+.k-tip .k-ro-hint { display: none; }
+.k-tip .k-ro-rows { display: block; }
+.k-tip .k-ro-item { display: flex; }
+/* chartReadout's tip: the month and the values only; the notes stay in the fixed line. */
+.k-tip--compact .k-ro-note, .k-tip--compact .k-ro-foot { display: none; }
+
+/* ---------- Detail buttons and panels (one open at a time) ---------- */
+.k-more { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
+.k-btn { font: 400 var(--fs-small)/1.2 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--ink);
+  border-radius: 2px; min-height: var(--target); padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; text-align: left; font-variant-numeric: tabular-nums; }
+.k-btn:hover { background: var(--hover); }
+.k-btn[aria-expanded="true"] { background: var(--band-a); }
+.k-plus { position: relative; flex: none; width: 12px; height: 12px; }
+.k-plus::before, .k-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 5.25px; height: 1.5px;
+  background: currentColor; }
+.k-plus::after { transform: rotate(90deg); }
+.k-btn[aria-expanded="true"] .k-plus::after { transform: rotate(0deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .k-plus::after { transition: transform 0.15s ease; }
+  .k-btn, .k-menu a, .k-index-list a { transition: background-color 0.15s ease; }
+}
+.k-btn-label { min-width: 0; }
+/* Phone: two columns; a label may take two lines, a longer one spans both columns (lib.js fitDetailButtons). */
+@media (max-width: 599px) {
+  .k-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); }
+  .k-btn { padding: 4px 10px; line-height: 1.25; }
+  .k-btn.k-btn-full { grid-column: 1 / -1; }
+}
+.k-panel { margin-top: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--context); max-width: var(--read);
+  font-size: var(--fs-body); }
+.k-panel[hidden] { display: none; }
+.k-panel.k-wide { max-width: none; }
+/* Subheads of a panel at body size, weight 600 (they were smaller than the text under them). */
+.k-panel h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.35; margin: 0 0 var(--s1); }
+/* Text paragraphs of a panel; a figure inside it (readout, notes) keeps its own spacing. */
+.k-panel > p, .k-detail-screen > p { margin: 0 0 12px; text-wrap: pretty; max-width: var(--read); }
+.k-panel .k-src { font-size: var(--fs-small); color: var(--ink-2); }
+.k-panel .k-figure { margin-top: var(--s3); }
+/* A detail that is a small screen of its own (calor inside estados, mistura inside modalidades). */
+.k-detail-screen .k-panel-title { font-size: var(--fs-support); line-height: 1.3; font-weight: 600; margin: 0;
+  max-width: var(--read); text-wrap: balance; }
+.k-detail-screen .k-panel-support { margin: var(--s1) 0 0; font-size: var(--fs-body); line-height: 1.5; }
+.k-detail-screen .k-table-scroll { margin-top: var(--s3); }
+
+/* ---------- Tables ---------- */
+.k-table-scroll { max-height: 22rem; overflow: auto; border-bottom: 1px solid var(--context); }
+.k-table, .k-table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.4;
+  font-variant-numeric: tabular-nums; }
+.k-table-cap { font-size: var(--fs-small); color: var(--ink-2); margin: 0 0 var(--s1); max-width: var(--read); }
+/* A table wider than its box (lib.js scrollCue): a "swipe for more" line above it and a paper fade on the
+   right edge until the end is reached. */
+.k-scroll-hint { margin: 0 0 4px; font-size: var(--fs-axis); line-height: 1.3; color: var(--ink-2); text-align: right; }
+.k-scroll-hint::after { content: " \2192"; }
+.k-scroll-hint[hidden] { display: none; }
+.k-detail-screen .k-scroll-hint { margin-top: var(--s3); }
+.k-detail-screen .k-scroll-hint:not([hidden]) + .k-table-scroll { margin-top: 0; }
+.k-table-scroll.k-scroll-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.k-table caption, .k-table-scroll caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--ink-2);
+  padding: 0 0 var(--s1); }
+.k-table th, .k-table td, .k-table-scroll th, .k-table-scroll td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--context);
+  text-align: left; vertical-align: top; white-space: nowrap; }
+.k-table th:last-child, .k-table td:last-child, .k-table-scroll th:last-child, .k-table-scroll td:last-child { padding-right: 0; }
+.k-table thead th, .k-table-scroll thead th { position: sticky; top: 0; background: var(--paper); font-weight: 600;
+  vertical-align: bottom; white-space: normal; }
+.k-table tbody th, .k-table-scroll tbody th { font-weight: 400; white-space: nowrap; }
+.k-table .k-n, .k-table-scroll .k-n { text-align: right; white-space: nowrap; }
+.k-table thead th.k-n, .k-table-scroll thead th.k-n { white-space: normal; }
+.k-table tr.k-muted td, .k-table tr.k-muted th { color: var(--ink-2); }
+
+/* ---------- Controls next to the chart: segmented buttons, checkbox, select ---------- */
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; background: var(--paper); }
+.seg button { font: 400 var(--fs-small)/1.2 var(--sans); color: var(--ink); background: transparent; border: 0;
+  padding: 0 14px; min-height: var(--target); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 600; }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--hover); }
+.seg button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); min-height: var(--target);
+  cursor: pointer; }
+.check input { inline-size: 18px; block-size: 18px; accent-color: var(--ink); margin: 0; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); color: var(--ink); }
+.pick select { font: inherit; font-size: var(--fs-small); color: var(--ink); background-color: var(--paper);
+  border: 1px solid var(--ink); border-radius: 2px; min-height: var(--target); padding: 0 36px 0 12px; appearance: none;
+  cursor: pointer; max-width: 100%;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+@media (max-width: 599px) { .pick { flex-wrap: wrap; } }
+
+/* ---------- Footer ---------- */
+.k-foot { border-top: 1px solid var(--context); }
+.k-foot-in { max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto; padding: var(--s4) var(--pad) var(--s8);
+  background: var(--paper); font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+.k-foot-in p { margin: 0 0 var(--s1); max-width: var(--read); }
+.k-foot-brand { color: var(--ink); }
+.k-foot-name { font: 600 var(--fs-small)/1 var(--mono); margin-right: 8px; }
+.k-foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin: var(--s1) 0 var(--s2); }
+.k-foot-links a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); font-weight: 600; }
+
+/* ---------- 404 ---------- */
+.k-notfound .k-screen { padding-top: var(--s8); }
+.k-nf-back { margin: var(--s4) 0 0; }
+.k-button { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--s2);
+  background: var(--ink); color: var(--paper); text-decoration: none; font-size: var(--fs-small); font-weight: 600;
+  border-radius: 2px; }
+.k-button:hover { background: #000; }
+
+/* ---------- Development placeholder (OVER90_DEV=1 only; never in a committed page) ---------- */
+.k-dev-error { outline: 2px dashed var(--red); outline-offset: 8px; }
+.k-dev-pre { margin: var(--s2) 0 0; white-space: pre-wrap; font: 400 var(--fs-small)/1.5 var(--mono); color: var(--red); }
+
+@media (forced-colors: active) {
+  .tile, .k-progress > span { forced-color-adjust: none; }
+}
+@media print {
+  body { background: #fff; }
+  .k-bar, .k-more, .seg, .skip, .k-index { display: none; }
+  .k-panel[hidden] { display: block; }
+  .k-table-scroll { max-height: none; }
+}
