@@ -1,0 +1,866 @@
+[
+{
+"series": "selic",
+"code": 432,
+"month": "2019-01-01",
+"value": 6.5
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-01-01",
+"value": 12.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-02-01",
+"value": 6.86
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-02-01",
+"value": 12.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-03-01",
+"value": 7.22
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-03-01",
+"value": 12.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-04-01",
+"value": 7.58
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-04-01",
+"value": 12.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-05-01",
+"value": 7.92
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-05-01",
+"value": 11.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-06-01",
+"value": 8.26
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-06-01",
+"value": 11.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-07-01",
+"value": 8.58
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-07-01",
+"value": 11.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-08-01",
+"value": 8.88
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-08-01",
+"value": 11.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-09-01",
+"value": 9.16
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-09-01",
+"value": 11.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-10-01",
+"value": 9.42
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-10-01",
+"value": 11.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-11-01",
+"value": 9.66
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-11-01",
+"value": 11.6
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2019-12-01",
+"value": 9.87
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2019-12-01",
+"value": 11.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-01-01",
+"value": 10.05
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-01-01",
+"value": 11.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-02-01",
+"value": 10.2
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-02-01",
+"value": 11.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-03-01",
+"value": 10.32
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-03-01",
+"value": 11.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-04-01",
+"value": 10.41
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-04-01",
+"value": 11.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-05-01",
+"value": 10.47
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-05-01",
+"value": 11.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-06-01",
+"value": 10.5
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-06-01",
+"value": 10.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-07-01",
+"value": 10.49
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-07-01",
+"value": 10.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-08-01",
+"value": 10.45
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-08-01",
+"value": 10.6
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-09-01",
+"value": 10.38
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-09-01",
+"value": 10.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-10-01",
+"value": 10.27
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-10-01",
+"value": 10.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-11-01",
+"value": 10.14
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-11-01",
+"value": 10.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2020-12-01",
+"value": 9.97
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2020-12-01",
+"value": 10.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-01-01",
+"value": 9.78
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-01-01",
+"value": 9.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-02-01",
+"value": 9.55
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-02-01",
+"value": 9.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-03-01",
+"value": 9.31
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-03-01",
+"value": 9.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-04-01",
+"value": 9.04
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-04-01",
+"value": 9.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-05-01",
+"value": 8.75
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-05-01",
+"value": 9.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-06-01",
+"value": 8.44
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-06-01",
+"value": 9.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-07-01",
+"value": 8.11
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-07-01",
+"value": 9.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-08-01",
+"value": 7.77
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-08-01",
+"value": 9.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-09-01",
+"value": 7.42
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-09-01",
+"value": 8.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-10-01",
+"value": 7.06
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-10-01",
+"value": 8.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-11-01",
+"value": 6.7
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-11-01",
+"value": 8.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2021-12-01",
+"value": 6.34
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2021-12-01",
+"value": 8.6
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-01-01",
+"value": 5.98
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-01-01",
+"value": 8.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-02-01",
+"value": 5.62
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-02-01",
+"value": 8.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-03-01",
+"value": 5.27
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-03-01",
+"value": 8.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-04-01",
+"value": 4.93
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-04-01",
+"value": 8.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-05-01",
+"value": 4.6
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-05-01",
+"value": 8.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-06-01",
+"value": 4.29
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-06-01",
+"value": 8.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-07-01",
+"value": 4.0
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-07-01",
+"value": 8.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-08-01",
+"value": 3.72
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-08-01",
+"value": 8.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-09-01",
+"value": 3.47
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-09-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-10-01",
+"value": 3.25
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-10-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-11-01",
+"value": 3.05
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-11-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2022-12-01",
+"value": 2.88
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2022-12-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-01-01",
+"value": 2.74
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-01-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-02-01",
+"value": 2.63
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-02-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-03-01",
+"value": 2.56
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-03-01",
+"value": 8.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-04-01",
+"value": 2.51
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-04-01",
+"value": 8.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-05-01",
+"value": 2.5
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-05-01",
+"value": 8.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-06-01",
+"value": 2.52
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-06-01",
+"value": 8.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-07-01",
+"value": 2.58
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-07-01",
+"value": 8.2
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-08-01",
+"value": 2.66
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-08-01",
+"value": 8.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-09-01",
+"value": 2.78
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-09-01",
+"value": 8.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-10-01",
+"value": 2.93
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-10-01",
+"value": 8.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-11-01",
+"value": 3.11
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-11-01",
+"value": 8.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2023-12-01",
+"value": 3.32
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2023-12-01",
+"value": 8.6
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-01-01",
+"value": 3.55
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-01-01",
+"value": 8.7
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-02-01",
+"value": 3.81
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-02-01",
+"value": 8.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-03-01",
+"value": 4.09
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-03-01",
+"value": 8.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-04-01",
+"value": 4.39
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-04-01",
+"value": 9.0
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-05-01",
+"value": 4.71
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-05-01",
+"value": 9.1
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-06-01",
+"value": 5.04
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-06-01",
+"value": 9.3
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-07-01",
+"value": 5.38
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-07-01",
+"value": 9.4
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-08-01",
+"value": 5.74
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-08-01",
+"value": 9.5
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-09-01",
+"value": 6.1
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-09-01",
+"value": 9.6
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-10-01",
+"value": 6.46
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-10-01",
+"value": 9.8
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-11-01",
+"value": 6.82
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-11-01",
+"value": 9.9
+},
+{
+"series": "selic",
+"code": 432,
+"month": "2024-12-01",
+"value": 7.18
+},
+{
+"series": "unemployment",
+"code": 24369,
+"month": "2024-12-01",
+"value": 10.0
+}
+]

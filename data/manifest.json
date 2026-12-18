@@ -123,6 +123,22 @@
     "state_codes": "15861 to 15951, 27 codes each for PF, PJ and total (see data/dictionary/uf.csv)",
     "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json",
     "last_month": "2026-10-01",
-    "values_sha256": "4525824a2622e8d16f825930b31276a349b6ede1e304fbb5232ba0e30944e1b3"
+    "values_sha256": "4525824a2622e8d16f825930b31276a349b6ede1e304fbb5232ba0e30944e1b3",
+    "macro": {
+      "selic": {
+        "code": 432,
+        "name": "Taxa de juros - Meta Selic definida pelo Copom",
+        "last_month": "2026-12",
+        "months": 156,
+        "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json"
+      },
+      "unemployment": {
+        "code": 24369,
+        "name": "Taxa de desocupação - PNADC",
+        "last_month": "2026-10",
+        "months": 154,
+        "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24369/dados?formato=json"
+      }
+    }
   }
 }
