@@ -1,51 +1,62 @@
 # Over90
 
-Monitor da inadimplência do crédito no Brasil. Mostra onde sobem as operações com atraso acima de 90 dias, por estado, tipo de cliente, modalidade e porte, com dados abertos mensais do Banco Central (SCR.data).
+Monitor da inadimplência do crédito no Brasil. Mostra onde sobe a parcela das operações com atraso acima de 90 dias, por estado, tipo de cliente, modalidade e faixa de renda ou porte, com dados abertos mensais do Banco Central (SCR.data).
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Read in English](README.md)
 
-![Gráfico de abertura do site: a inadimplência do Brasil, das pessoas físicas e das empresas desde {{ start_year }}, com os períodos, os principais eventos, a Selic e a desocupação](project_docs/img/over90-pt.gif)
+![Gráfico de abertura do site: a inadimplência do Brasil desde {{ first_month_long }} em vermelho, as pessoas físicas e as empresas em cinza, os períodos sob os anos e, num painel embaixo, a Selic e o desemprego; a caixa e a leitura abaixo do gráfico acompanham o mouse](project_docs/img/over90-pt.gif)
 
 ## Pergunta e resposta
 
-**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em {{ month }}, {{ rate }} do crédito tinha parcela com mais de 90 dias de atraso{{ ", o maior nível de uma série que começa em " ~ start_year if record else "" }}: {{ change }} em 12 meses, {{ range }}. {% if n_up == n_states %}A taxa subiu nos {{ n_states }} estados.{% elif n_down == n_states %}A taxa caiu nos {{ n_states }} estados.{% else %}A taxa subiu em {{ n_up }} e caiu em {{ n_down }} dos {{ n_states }} estados.{% endif %}
+**Onde a inadimplência do crédito está subindo além do normal no Brasil?** Em {{ month }}, {{ rate }} da carteira de crédito estava em contratos com parcela atrasada há mais de 90 dias{{ ", o maior nível de uma série que começa em " ~ first_month_long if record else "" }}: {{ change }} em 12 meses, {{ range }}.{{ " Parte da alta desde " ~ break_month ~ " vem de uma regra contábil nova, que eleva a taxa medida; antes dela, o maior nível da série tinha sido " ~ pre_max ~ ", em " ~ pre_max_month ~ "." if record and pre_max else "" }} {% if n_up == n_states %}A taxa subiu nos {{ n_states }} estados.{% elif n_down == n_states %}A taxa caiu nos {{ n_states }} estados.{% else %}A taxa subiu em {{ n_up }} e caiu em {{ n_down }} dos {{ n_states }} estados.{% endif %}{{ "" }}
 
 ## Três achados
 
 {% if pf_leads %}
-* **As pessoas físicas puxam a variação.** Pessoas físicas: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}. Empresas: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}.
+* **As pessoas físicas puxam a variação.** Pessoas físicas: {{ pf_rate }} ({{ pf_change }} em 12 meses), {{ pf_range }}. Empresas: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}.
 {% else %}
-* **As empresas puxam a variação.** Empresas: {{ pj_rate }} ({{ pj_change }}), {{ pj_range }}. Pessoas físicas: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}.
+* **As empresas puxam a variação.** Empresas: {{ pj_rate }} ({{ pj_change }} em 12 meses), {{ pj_range }}. Pessoas físicas: {{ pf_rate }} ({{ pf_change }}), {{ pf_range }}.
 {% endif %}
 {% if rate_leads %}
-* **Mudou a taxa, não a mistura.** Da variação nacional de {{ change }}, {{ rate_effect }} vêm da taxa dentro dos recortes e {{ mix_effect }} da composição da carteira.
+* **Mudou a taxa, não a composição da carteira.** Da variação nacional de {{ change }}, {{ rate_effect }} {{ rate_verb }} da taxa dentro dos grupos de crédito e {{ mix_effect }} da composição da carteira.
 {% else %}
-* **Pesou mais a mistura que a taxa.** Da variação nacional de {{ change }}, {{ mix_effect }} vêm da composição da carteira e {{ rate_effect }} da taxa dentro dos recortes.
+* **Pesou mais a composição da carteira que a taxa.** Da variação nacional de {{ change }}, {{ mix_effect }} {{ mix_verb }} da composição da carteira e {{ rate_effect }} da taxa dentro dos grupos de crédito.
 {% endif %}
-* **Onde.** {{ top_states }} tiveram as {{ "maiores altas" if top_first_up else "menores quedas" }}. {{ lc_name }}, com {{ lc_share_credit }} do crédito, responde por {{ lc_share_change }} da variação nacional.
+* **Onde.** {{ top_states }} tiveram as {{ "maiores altas" if top_first_up else "menores quedas" }}. {{ lc_name }} foi quem mais pesou na variação nacional: {{ lc_share_change }} dela.
 
-## Regra de alerta e teste com o passado
+## O que o site mostra
 
-Um recorte (estado, tipo de cliente, modalidade e porte) entra na lista de atenção quando tem pelo menos {{ min_portfolio }} de carteira estável e variação em 12 meses acima do percentil {{ band_hi_pct }} das suas próprias variações passadas (e acima de zero), usando só meses anteriores. Em {{ month }}: {{ flagged }} de {{ eligible }} recortes elegíveis, com {{ flagged_portfolio }} de carteira.
+Uma pergunta por capítulo, na ordem de leitura. Cada capítulo tem um título com um achado, um gráfico e detalhes fechados (como ler, os dados em tabela, a fonte).
 
-Teste com sinais mensais de {{ bt_start }} a {{ bt_end }} ({{ bt_eligible }} recortes-mês). Acerto é taxa maior 12 meses depois.
+{% set about = {
+  "brasil": "A taxa do Brasil desde " ~ first_month_long ~ " em vermelho, as pessoas físicas e as empresas em cinza, a média de antes da pandemia, os períodos e os principais eventos; embaixo, num painel à parte, a Selic e o desemprego.",
+  "periodos": "A inadimplência média das pessoas físicas e das empresas antes da pandemia e no período atual; os períodos do meio ficam na tabela.",
+  "indice": "Cada tipo de crédito mês a mês, como múltiplo da própria média de antes da pandemia.",
+  "modalidades": "Quanto cada tipo de crédito somou à variação da taxa em 12 meses. O detalhe “" ~ mix_button ~ "” separa a variação em taxa dentro dos grupos de crédito e composição da carteira.",
+  "estados": "A variação em 12 meses de cada estado, num mapa de quadrados. O detalhe “" ~ heat_button ~ "” mostra a variação por estado e tipo de crédito.",
+  "estado": "A taxa de qualquer estado desde " ~ first_month_long ~ ", comparada com a do Brasil.",
+  "juros": "As variações em 12 meses da inadimplência e da Selic, com a Selic deslocada pela defasagem em que as duas mais se encaixam, e o mesmo teste para o desemprego.",
+  "lista": "A lista de atenção: a parcela dos grupos de crédito acompanhados que está nela mês a mês, os grupos com mais saldo atrasado acima do normal e a lista completa.",
+  "teste": "O teste com o passado: dos grupos de crédito que cada critério apontou, quantos pioraram no ano seguinte, contra um sorteio nos mesmos meses.",
+} %}
+{% for c in chapters %}
+* **{{ c.n }}. {{ c.q }}** {{ about[c.id] }}
+{% endfor %}
+* **{{ method_q }}.** O glossário, os períodos e seus eventos, os limites dos números e o método passo a passo.
 
-| Sinal | Precisão | Intervalo de {{ ci_level }} |
-|---|---:|---|
-| Todos os recortes elegíveis (taxa base) | {{ base_rate }} | {{ base_ci }} |
-| Regra do over 90 | {{ rule_precision }} | {{ rule_ci }} |
-| Maiores taxas, mesmo tamanho de lista | {{ baseline_precision }} | {{ baseline_ci }} |
-| Mesma regra no atraso de 15 a 90 dias | {{ leading_precision }} | {{ leading_ci }} |
+## Lista de atenção e teste com o passado
 
-{% if rule_minus_base == "above_zero" %}
-A regra do over 90 supera a taxa base em {{ rule_gain }} (intervalo de {{ rule_gain_ci }}).
-{% else %}
-A regra do over 90 não supera a taxa base: diferença de {{ rule_gain }} (intervalo de {{ rule_gain_ci }}).
-{% endif %}
-{% if leading_minus_rule == "above_zero" %}
-A mesma regra no atraso de 15 a 90 dias acerta mais, {{ leading_gain }} acima da regra do over 90 (intervalo de {{ leading_gain_ci }}).
-{% endif %}
-Os intervalos vêm de um bootstrap de blocos móveis de {{ ci_block }} meses.
+Um grupo de crédito junta estado, tipo de cliente, modalidade e faixa de renda ou porte. Ele é acompanhado quando tem pelo menos {{ min_portfolio }} emprestados no mês e um ano antes, faixa de renda ou porte conhecida, pelo menos {{ min_band_obs }} variações de 12 meses no passado e carteira estável, que não muda mais de {{ max_jump }} vez de um mês para o outro em 12 meses. Entra na lista de atenção quando a variação em 12 meses fica acima de zero e acima do percentil {{ band_hi_pct }} das suas próprias variações passadas, usando só meses anteriores. Em {{ month }}: {{ flagged }} dos {{ eligible }} grupos de crédito acompanhados, com {{ flagged_portfolio }} de carteira.
+
+Teste com sinais mensais de {{ bt_start }} a {{ bt_end }} ({{ bt_eligible }} pares de grupo de crédito acompanhado e mês). Um grupo de crédito piorou se a taxa estava maior 12 meses depois. Cada critério é comparado com o seu sorteio nos mesmos meses: a parcela de todos os grupos de crédito acompanhados que piorou nos meses em que o critério apontou, pesada por quantos grupos ele apontou em cada mês. Os sinais depois de {{ bt_end }} ficam fora deste teste, porque o ano seguinte deles já cai na regra contábil nova.
+
+| Critério | Pioraram, de cada 100 apontados | Sorteio nos mesmos meses | Diferença | Intervalo de {{ ci_level }} da diferença | Veredito |
+|---|---:|---:|---:|---|---|
+{% for c in criteria %}
+| {{ c.name }} | {{ c.precision }} | {{ c.draw }} | {{ c.diff }} | {{ c.diff_ci }} | {{ c.verdict }} |
+{% endfor %}
+
+{{ crit.rule.name }}: a regra da lista de atenção. {{ crit.leading.name }}: a mesma regra aplicada à fatia com atraso de 15 a 90 dias. {{ crit.baseline.name }}: os grupos de crédito acompanhados com a maior taxa no mês, na mesma quantidade que a regra da lista apontou. Um critério fica acima do sorteio quando todo o intervalo da diferença fica acima de zero.
 
 ## Como funciona
 
@@ -59,7 +70,13 @@ flowchart LR
   pq --> pbi[Projeto do Power BI]
 ```
 
-Mais: [modelo](project_docs/model.md), [decisões](project_docs/decisions.md), [registro de qualidade](project_docs/quality_log.md), [dicionário de dados](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md) (documentos em inglês).
+Toda taxa é uma razão de somas: o saldo em atraso sobre a carteira ativa, somados antes da divisão em qualquer nível. Os números dos dados neste README são preenchidos a partir de `site/data/facts.json` por `src/over90/docs.py` (o tamanho do download, a partir de `data/manifest.json`), e um teste falha quando o arquivo publicado deixa de bater com os dados.
+
+Duas análises dão intervalos, e as duas reamostram blocos de meses, porque meses vizinhos se sobrepõem. O teste com o passado usa um bootstrap de blocos móveis sobre os meses de sinal: blocos de {{ ci_block }} meses seguidos que nunca dão a volta, {{ ci_reps }} reamostragens, com o sorteio refeito em cada uma, de modo que cada intervalo é o da própria diferença. As defasagens entre a inadimplência e a Selic (de zero a {{ max_lag }} meses, sobre variações em 12 meses, nunca sobre níveis) usam um bootstrap circular em blocos: blocos de {{ lag_block }} meses que dão a volta do fim da série ao começo, {{ lag_reps }} reamostragens, refazendo a escolha da defasagem em cada uma; um teste à parte desloca a Selic no tempo para desfazer o encaixe de propósito e ver com que frequência aparece um tão forte quanto o real.
+
+**Power BI.** A pasta `powerbi/` traz um projeto do Power BI (PBIP) com os mesmos dados. O modelo semântico lê, deste repositório no GitHub, os arquivos Parquet de `powerbi/data/` e duas tabelas pequenas de `site/data/facts.json`, e a página Checagem do relatório compara o modelo com os números do site. Ver [powerbi/README.md](powerbi/README.md) (em inglês).
+
+Mais: [modelo](project_docs/model.md), [decisões](project_docs/decisions.md), [registro de qualidade](project_docs/quality_log.md), [dicionário de dados](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md), [publicação](DEPLOY.md) (documentos em inglês).
 
 ## Como reproduzir
 
@@ -73,16 +90,16 @@ python -m venv .venv
 npm ci
 npx playwright install chromium  # navegador dos testes do site
 npx wrangler dev                 # site em http://127.0.0.1:8787
-npx playwright test              # testes no navegador, com o wrangler dev rodando
+npx playwright test              # testes no navegador; sobe o wrangler dev sozinho se a porta 8787 estiver livre
 ```
 
 ## Limites
 
 * Os números mostram associação, não causa.
-* Desde {{ break_month }}, uma regra contábil nova (Res. CMN 4.966) mantém as operações atrasadas mais tempo na carteira. O Banco Central atribui a ela {{ bcb_share }} da alta de 2025. Variações que cruzam esse mês ficam fora do cálculo da faixa normal e do teste principal.
-* O SCR.data conta operações acima de R$ 200 e localiza cada uma pelo endereço do cliente. A série 21082 do SGS usa outros critérios: a diferença média é de {{ sgs_mean }} e varia {{ sgs_range }} ao longo do período{{ " (acima do alerta de " ~ sgs_alert_pp ~ ", ver o registro de qualidade)" if sgs_alert else "" }}.
-* Faixas de renda e de porte são reclassificadas: {{ reclass_12m }} mudanças grandes nos últimos 12 meses. Os recortes afetados ficam marcados, não escondidos.
-* O Banco Central revisa meses passados, então cada atualização refaz tudo.
+* Desde {{ break_month }}, uma regra contábil nova (Res. CMN 4.966) mantém as operações atrasadas mais tempo na carteira, o que eleva a taxa medida aos poucos. O Banco Central associa a ela cerca de {{ bcb_share_h1 }} da alta do primeiro semestre de {{ break_year }} e cerca de {{ bcb_share }} da alta de {{ bcb_from }} a {{ bcb_to }}. Variações em 12 meses que cruzam esse mês ficam fora das faixas normais, das defasagens e do teste principal.
+* O SCR.data conta as operações informadas uma a uma e localiza cada cliente pelo endereço de moradia (pessoas físicas) ou da sede (empresas). As séries oficiais {{ sgs_code_total }} (Brasil), {{ sgs_code_pf }} (pessoas físicas) e {{ sgs_code_pj }} (empresas) do SGS vêm da contabilidade dos bancos, sem as operações já baixadas. Mês a mês, a taxa do Brasil calculada aqui menos a série {{ sgs_code_total }} ficou de {{ sgs_span }}; nas empresas, a distância chegou a {{ sgs_pj_far }} {{ "abaixo" if sgs_pj_far_below else "acima" }} da série oficial, em {{ sgs_pj_far_month }}. A diferença entre o mês em que a taxa daqui ficou mais acima da série oficial e o mês em que ficou mais abaixo foi de {{ sgs_range_total }} no Brasil, {{ sgs_range_pf }} nas pessoas físicas e {{ sgs_range_pj }} nas empresas{{ (", acima do alerta de " ~ sgs_alert_pp ~ " " ~ ("nos três" if sgs_alert_all else "em " ~ sgs_alerts) ~ " (ver o registro de qualidade)") if sgs_alerts else "" }}.
+* Faixas de renda e de porte são reclassificadas: {{ reclass_12m }} mudanças grandes nos últimos 12 meses. Os grupos de crédito afetados ficam marcados na lista completa, não escondidos; os cartões da lista de atenção os deixam de fora.
+* O Banco Central revisa meses passados, então cada atualização refaz tudo, e o teste com o passado usa os dados de hoje, já revisados, e não os que um banco via na época.
 
 ## Licença e crédito
 

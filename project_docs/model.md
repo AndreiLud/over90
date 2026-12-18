@@ -26,7 +26,9 @@ flowchart LR
     PE[data/periods.csv<br/>data/events.csv] --> PER[periods.py<br/>period rates, index,<br/>list history]
     F --> PER
     Q6 --> PER
-    Q1 & V & Q2 & Q3 & Q4 & Q5 & Q6 & BR & CTX & PER --> X[export.py]
+    F --> GR[groups.py<br/>modality groups]
+    Q6 --> CI[backtest_ci.py<br/>same-month draw,<br/>block bootstrap]
+    Q1 & V & Q2 & Q3 & Q4 & Q5 & Q6 & BR & CTX & PER & GR & CI --> X[export.py]
     X --> J[site/data/*.json<br/>facts.json]
     X --> P[powerbi/data/*.parquet]
     D & V & BR --> L[project_docs/quality_log.md]
@@ -94,7 +96,71 @@ erDiagram
     }
 ```
 
-Two more tables sit beside the star without relationships: `attention_list` (the cuts flagged in the latest month) and `backtest_summary` (precision, coverage and base rate of each method).
+Two more tables sit beside the star without relationships: `attention_list` (the cuts, or credit groups, flagged in the latest month) and `backtest_summary` (precision, coverage and pooled base rate of each method; the same-month draw that the site compares with is in `site/data/backtest.json` and `facts.json`).
+
+## Context tables (powerbi/data)
+
+Five tables add the site's periods, events, macro series and modality groups to the star. They are built by `export.py` from `data/periods.csv`, `data/events.csv`, the SGS macro series and `groups.py`, and written by the same export as the tables above. Columns are in `data_dictionary.md`.
+
+```mermaid
+erDiagram
+    dim_date ||--|| dim_month_period : month
+    dim_period ||--o{ dim_month_period : period_id
+    dim_date ||--o{ fact_macro : month
+    dim_date ||--o{ dim_event : start_month
+    dim_modality_group ||--o{ fact_credit : client_modality
+
+    dim_period {
+        string period_id
+        int sort
+        date start_month
+        date end_month
+        bool is_open
+        string label_pt
+        string short_pt
+        string short_unique_pt
+        string starts_with_event
+    }
+    dim_month_period {
+        date month
+        string period_id
+        int period_sort
+    }
+    dim_event {
+        string event_id
+        date start_date
+        date end_date
+        date start_month
+        string type
+        string label_pt
+        string detail_pt
+        string affects
+        int importance
+        bool highlight
+        string source_url
+    }
+    fact_macro {
+        date month
+        double selic
+        double unemployment
+    }
+    dim_modality_group {
+        string client_modality
+        string client
+        string modality_id
+        string group_id
+        int group_sort
+        string group_label_pt
+        string group_short_pt
+    }
+```
+
+* `dim_month_period` is the bridge from months to periods: one row per month of `dim_date`, so a period filters the months and, through `dim_date`, the facts.
+* `fact_macro` starts in January 2014, before the credit data, so that 12-month changes and lags of the first months can be computed; its months before June 2016 have no row in `dim_date`.
+* `dim_event` relates to `dim_date` through the first day of its start month; no measure uses that relationship.
+* `fact_credit` has no `client_modality` column in the Parquet file: the Power BI model builds it in Power Query (client and modality joined by `|`) and relates it to `dim_modality_group`.
+
+In the Power BI project these tables are Período, Mês e período, Selic e desemprego, Evento and Tipo de crédito (`powerbi/README.md` lists every table and relationship). The project also reads two small tables straight from `site/data/facts.json`, without relationships: Checagem (expected values for the check page) and Regra da lista (the parameters of the attention rule). The model therefore has 15 tables: the 13 Parquet files and these two. All 10 relationships are many to one, with filters flowing one way. The report in the repository has one page, Checagem, which compares the model with `facts.json`.
 
 ## Series table (DuckDB only)
 
@@ -109,8 +175,8 @@ Two more tables sit beside the star without relationships: `attention_list` (the
 | `client_modality` | client type x modality |
 | `client_size` | client type x size band |
 | `client_modality_size` | client type x modality x size band |
-| `uf_client_modality` | state x client type x modality (heat map) |
+| `uf_client_modality` | state x client type x modality (the heat map detail of chapter 5) |
 | `uf_client_size` | state x client type x size band |
-| `cut` | state x client type x modality x size band (attention list and backtest) |
+| `cut` | state x client type x modality x size band, the credit group of the site (attention list and backtest) |
 
 For each row it holds the portfolio, the rate, the 15-to-90-day ratio, the same values 12 months before, the change in percentage points, the normal range, the largest monthly portfolio jump over 12 months, eligibility and the rule's flags.

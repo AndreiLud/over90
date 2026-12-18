@@ -13,10 +13,10 @@ In which states, client types (individuals or businesses), modalities and size b
 
 ## Definitions
 
-* **Delinquency rate (over 90):** balance of operations with an installment more than 90 days late divided by the active portfolio. Always a ratio of sums.
-* **Cut:** state x client type x modality x size band (business size for PJ, income band for PF).
+* **Delinquency rate (over 90):** balance of loans with an instalment more than 90 days late, over the active portfolio. Always a ratio of sums.
+* **Credit group (a cut, in the code):** state x client type x modality x size band (business size for PJ, income band for PF).
 * **Change:** rate now minus rate in the same month a year earlier, in percentage points.
-* **Normal range:** 10th to 90th percentile of the cut's own past 12-month changes.
+* **Normal range:** 10th to 90th percentile of the credit group's own past 12-month changes.
 
 ## Scope
 
@@ -25,7 +25,7 @@ In which states, client types (individuals or businesses), modalities and size b
 
 ## Audience
 
-Credit and risk analysts, recruiters and anyone who wants to see where delinquency is rising. The site is for the general reader; `credit_memo.md` is for a credit committee.
+Credit and risk analysts, recruiters and anyone who wants to see where delinquency is rising. The site is for the general reader and answers these questions in nine chapters, one question each (see the README); `credit_memo.md` is for a credit committee.
 
 ## Independence
 

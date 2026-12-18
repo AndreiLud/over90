@@ -12,7 +12,7 @@ The site is a Cloudflare Worker with static assets only: no server code and no b
 ```sh
 .venv/bin/python -m pytest -q
 npx wrangler dev                 # then open http://127.0.0.1:8787
-npx playwright test              # in a second terminal, with wrangler dev running
+npx playwright test              # starts wrangler dev itself when port 8787 is free, or uses the one running
 ```
 
 ## 2. Create the Worker and connect GitHub
@@ -61,7 +61,7 @@ curl -sI https://over90.andreiludescher.com/vendor/d3-7.9.2/d3.min.js | grep -i 
 curl -sI https://over90.andreiludescher.com/data/facts.json | grep -i cache-control              # max-age=300
 ```
 
-Then open the site on a phone and a computer, switch languages and check the month in the footer.
+Then open the site on a phone and a computer, switch languages and check the month of the data: the line under the big number of the opening chapter ends with it, and the source line at the end of the method chapter ("Como fizemos" / "How we did it") gives it with the date of the last update.
 
 Caching and security headers come from `site/_headers`. HTML gets Cloudflare's default for static assets (revalidated on every visit), data files are cached for 5 minutes and `site/vendor/` for a year, because each library version has its own folder.
 
@@ -73,7 +73,7 @@ Caching and security headers come from `site/_headers`. HTML gets Cloudflare's d
 
 1. Asks the Banco Central for the size and date of each SCR.data zip and compares them with `data/manifest.json`.
 2. If nothing changed, stops.
-3. If something changed, runs `run_all.py`. The quality gates in `project_docs/quality_log.md` stop the run if a check fails, if a new label is missing from the dictionary, if the latest month goes backwards, or if the SGS check fails: for the newest month, the total, individuals and businesses must each have a value in SGS series 21082, 21084 and 21083, and the gap to it may not move more than 0.3 pp from its mean of the previous 12 months. When the SGS has not published the month yet, the run fails and the next Monday tries again.
+3. If something changed, runs `run_all.py`. The quality gates in `project_docs/quality_log.md` stop the run if a check fails, if a new label is missing from the dictionary, if the latest month goes backwards, or if the SGS check fails: for the newest month, the total, individuals and businesses must each have a value in SGS series 21082, 21084 and 21083, and the gap to it may not move more than 0.3 points from its mean of the previous 12 months. When the SGS has not published the month yet, the run fails and the next Monday tries again.
 4. Runs the tests, which also compare the READMEs, the credit memo and the pages with `facts.json`. The run also stops if SGS series 432 or 24369 changed name in the SGS metadata service, or if the Selic started a new cycle after the last row of `data/periods.csv`: then add the new period and its event (with a primary source) to `data/periods.csv` and `data/events.csv` and run the update by hand.
 5. Commits the new outputs to `main`. Workers Builds publishes them.
 
@@ -92,8 +92,8 @@ After each automatic commit, update your local clones with `git pull`.
 1. Read the top of `project_docs/quality_log.md`: every check must pass. Read the alerts and the reclassification table.
 2. Run `.venv/bin/python -m pytest -q`.
 3. Open the site with `npx wrangler dev` and run `npx playwright test`.
-4. Power BI (once the project is in `powerbi/`): pull on Windows, open `powerbi/Over90.pbip`, select **Refresh**, and check that the totals match `site/data/facts.json`.
-5. Commit and push to `main`.
+4. Commit and push to `main`.
+5. Power BI: pull on Windows, open `powerbi/Over90.pbip`, select **Refresh** and read the Checagem page: every difference against `site/data/facts.json` should be zero, apart from rounding in its last decimal (see `powerbi/README.md`). The model reads the files from GitHub, so this check comes after the push.
 
 ## 7. Roll back
 
