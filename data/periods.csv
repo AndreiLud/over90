@@ -1,7 +1,7 @@
 period_id;start_month;end_month;label_pt;label_en;short_pt;short_en;starts_with_event
 pre_pandemic;2016-06;2020-02;Antes da pandemia;Before the pandemic;Antes;Before;
 pandemic;2020-03;2021-02;Pandemia;Pandemic;Pandemia;Pandemic;cmn_4782_renegociacao_2020
-rate_hikes;2021-03;2023-07;Alta dos juros;Rate hikes;Juros sobem;Hikes;selic_2021_03_inicio_altas
-rate_cuts;2023-08;2024-08;Queda dos juros;Rate cuts;Juros caem;Cuts;selic_2023_08_inicio_cortes
-new_hikes;2024-09;2026-02;Nova alta dos juros;New rate hikes;Nova alta;New hikes;selic_2024_09_inicio_altas
-new_cuts;2026-03;;Nova queda dos juros;New rate cuts;Nova queda;New cuts;selic_2026_03_inicio_cortes
+rate_hikes;2021-03;2023-07;Juros sobem;Rates rise;Juros ↑;Rates ↑;selic_2021_03_inicio_altas
+rate_cuts;2023-08;2024-08;Juros caem;Rates fall;Juros ↓;Rates ↓;selic_2023_08_inicio_cortes
+new_hikes;2024-09;2026-02;Juros sobem de novo;Rates rise again;Juros ↑;Rates ↑;selic_2024_09_inicio_altas
+new_cuts;2026-03;;Juros caem de novo;Rates fall again;Juros ↓;Rates ↓;selic_2026_03_inicio_cortes
