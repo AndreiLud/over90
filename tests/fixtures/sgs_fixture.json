@@ -1,0 +1,758 @@
+[
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-01-01",
+"value": 6.0
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-02-01",
+"value": 5.94
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-03-01",
+"value": 5.85
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-04-01",
+"value": 5.77
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-05-01",
+"value": 5.73
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-06-01",
+"value": 5.75
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-07-01",
+"value": 5.83
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-08-01",
+"value": 5.96
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-09-01",
+"value": 6.13
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-10-01",
+"value": 6.29
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-11-01",
+"value": 6.43
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2022-12-01",
+"value": 6.51
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-01-01",
+"value": 6.52
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-02-01",
+"value": 6.48
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-03-01",
+"value": 6.4
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-04-01",
+"value": 6.31
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-05-01",
+"value": 6.25
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-06-01",
+"value": 6.23
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-07-01",
+"value": 6.28
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-08-01",
+"value": 6.38
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-09-01",
+"value": 6.54
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-10-01",
+"value": 6.71
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-11-01",
+"value": 6.86
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2023-12-01",
+"value": 6.97
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-01-01",
+"value": 7.03
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-02-01",
+"value": 7.01
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-03-01",
+"value": 6.95
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-04-01",
+"value": 6.87
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-05-01",
+"value": 6.78
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-06-01",
+"value": 6.74
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-07-01",
+"value": 9.0
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-08-01",
+"value": 9.38
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-09-01",
+"value": 9.81
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-10-01",
+"value": 10.27
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-11-01",
+"value": 10.74
+},
+{
+"code": 21084,
+"grp": "PF",
+"uf": "BR",
+"month": "2024-12-01",
+"value": 11.18
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-01-01",
+"value": 4.2
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-02-01",
+"value": 4.22
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-03-01",
+"value": 4.16
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-04-01",
+"value": 4.05
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-05-01",
+"value": 3.91
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-06-01",
+"value": 3.8
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-07-01",
+"value": 3.74
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-08-01",
+"value": 3.77
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-09-01",
+"value": 3.89
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-10-01",
+"value": 4.08
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-11-01",
+"value": 4.29
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2022-12-01",
+"value": 4.5
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-01-01",
+"value": 4.65
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-02-01",
+"value": 4.72
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-03-01",
+"value": 4.71
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-04-01",
+"value": 4.62
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-05-01",
+"value": 4.49
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-06-01",
+"value": 4.36
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-07-01",
+"value": 4.27
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-08-01",
+"value": 4.25
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-09-01",
+"value": 4.32
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-10-01",
+"value": 4.47
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-11-01",
+"value": 4.67
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2023-12-01",
+"value": 4.89
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-01-01",
+"value": 5.07
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-02-01",
+"value": 5.19
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-03-01",
+"value": 5.23
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-04-01",
+"value": 5.18
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-05-01",
+"value": 5.07
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-06-01",
+"value": 4.93
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-07-01",
+"value": 4.82
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-08-01",
+"value": 4.76
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-09-01",
+"value": 4.78
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-10-01",
+"value": 4.89
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-11-01",
+"value": 5.07
+},
+{
+"code": 21083,
+"grp": "PJ",
+"uf": "BR",
+"month": "2024-12-01",
+"value": 5.28
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-01-01",
+"value": 5.14
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-02-01",
+"value": 5.12
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-03-01",
+"value": 5.04
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-04-01",
+"value": 4.94
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-05-01",
+"value": 4.86
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-06-01",
+"value": 4.81
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-07-01",
+"value": 4.83
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-08-01",
+"value": 4.92
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-09-01",
+"value": 5.06
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-10-01",
+"value": 5.23
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-11-01",
+"value": 5.4
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2022-12-01",
+"value": 5.54
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-01-01",
+"value": 5.63
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-02-01",
+"value": 5.64
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-03-01",
+"value": 5.59
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-04-01",
+"value": 5.5
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-05-01",
+"value": 5.41
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-06-01",
+"value": 5.33
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-07-01",
+"value": 5.31
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-08-01",
+"value": 5.36
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-09-01",
+"value": 5.47
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-10-01",
+"value": 5.63
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-11-01",
+"value": 5.81
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2023-12-01",
+"value": 5.97
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-01-01",
+"value": 6.09
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-02-01",
+"value": 6.14
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-03-01",
+"value": 6.13
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-04-01",
+"value": 6.06
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-05-01",
+"value": 5.96
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-06-01",
+"value": 5.87
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-07-01",
+"value": 7.0
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-08-01",
+"value": 7.17
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-09-01",
+"value": 7.4
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-10-01",
+"value": 7.7
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-11-01",
+"value": 8.03
+},
+{
+"code": 21082,
+"grp": "Total",
+"uf": "BR",
+"month": "2024-12-01",
+"value": 8.36
+}
+]
