@@ -1,0 +1,79 @@
+{% import "macros.html.j2" as m with context %}
+{#- Chapter 9: the test on the past. Three bars from zero (site/js/charts/backtest.js): of every 100 groups
+    each criterion flagged, how many were worse a year later, each against its own draw in the same months
+    (a short dashed mark per bar). The details are written here from facts.json (src/over90/screens/teste.py),
+    so they show without JavaScript. -#}
+{% call m.screen(s.title, s.support) %}
+{{ m.figure('backtest', caption=s.caption, note=s.note, readout=true, class='bt-figure') }}
+{% call(item) m.details(['ler', 'tabela', {'id': 'periodos', 'label': s.period_button, 'wide': false}, 'fonte']) %}
+{% if item == 'ler' %}
+<p>{{ s.read.bars }}</p>
+<p>{{ s.read.draw }}</p>
+<h3>{{ s.read.criteria_h }}</h3>
+<dl class="bt-dl">
+  {% for c in s.read.criteria %}
+  <dt>{{ c.name }}</dt>
+  <dd>{{ c.text }}</dd>
+  {% endfor %}
+</dl>
+<h3>{{ s.read.verdict_h }}</h3>
+<p>{{ s.read.verdict }}</p>
+{% if s.read.diffs %}
+<ul class="bt-list">
+  {% for d in s.read.diffs %}<li>{{ d }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p>{{ s.read.groups }}</p>
+<p class="k-src">{{ s.read.use }}</p>
+{% elif item == 'tabela' %}
+{% set T = s.table %}
+<p class="k-table-cap" id="teste-table-cap">{{ T.caption }}</p>
+<div class="k-table-scroll" tabindex="0" role="region" aria-label="{{ T.label }}">
+  <table class="k-table bt-table" aria-labelledby="teste-table-cap">
+    <thead><tr>{% for c in T.cols %}<th scope="col"{% if not loop.first %} class="k-n"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for r in T.rows %}
+      <tr><th scope="row">{{ r.name }}</th><td class="k-n">{{ r.per100 }}<span class="bt-sub">{{ r.of }}</span></td><td class="k-n">{{ r.draw }}</td><td class="k-n">{{ r.diff }}<span class="bt-sub">{{ r.range }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="k-src bt-after">{{ T.note }}</p>
+{% elif item == 'periodos' %}
+{% set B = s.by_period %}
+{% if B %}
+<h3>{{ B.h }}</h3>
+<p>{{ B.lead }}</p>
+<p class="k-table-cap" id="teste-period-cap">{{ B.caption }}</p>
+<div class="k-table-scroll" tabindex="0" role="region" aria-label="{{ B.label }}">
+  <table class="k-table bt-table" aria-labelledby="teste-period-cap">
+    <thead><tr>{% for c in B.cols %}<th scope="col"{% if not loop.first %} class="k-n"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for r in B.rows %}
+      <tr><th scope="row">{{ r.name }}<span class="bt-sub">{{ r.months }}</span></th>{% for c in r.cells %}<td class="k-n{{ ' is-up' if c.up }}">{{ c.v }}<span class="bt-sub"><span class="bt-word">{{ c.word }}</span>{{ c.draw }}</span></td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% for n in B.notes %}<p class="k-src{{ ' bt-after' if loop.first }}">{{ n }}</p>
+{% endfor %}
+{% endif %}
+{% if s.recent %}
+<h3>{{ s.recent.h }}</h3>
+<p>{{ s.recent.text }}</p>
+{% endif %}
+{% if s.mean %}
+<h3>{{ s.mean.h }}</h3>
+<p>{{ s.mean.text }}</p>
+<ul class="bt-list">
+  {% for i in s.mean.entries %}<li>{{ i }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p class="k-src">{{ s.revised }}</p>
+{% elif item == 'fonte' %}
+{{ m.source_panel() }}
+{% endif %}
+{% endcall %}
+{% endcall %}

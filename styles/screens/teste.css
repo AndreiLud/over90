@@ -1,0 +1,41 @@
+/* Chapter 9, teste: three bars from zero with the draw line (site/js/charts/backtest.js), and the
+   details written by templates/screens/teste.html.j2 (criteria, the data table, results by period).
+   Every selector is scoped under #teste; the screen's own dimensions are named once below. */
+#teste {
+  --bt-draw-w: 1.5px;         /* the dashed draw line */
+  --bt-dash: 5 4;
+  --bt-row-head: 7em;         /* narrowest row header of the tables before it wraps */
+}
+
+/* ---------- Chart ---------- */
+#teste .k-svg .bt-ink { fill: var(--ink); }
+#teste .k-svg .bt-bar { fill: var(--context); }
+#teste .k-svg .bt-bar-hi { fill: var(--red); }
+#teste .k-svg .bt-scale { stroke: var(--context); stroke-width: 1; shape-rendering: crispEdges; }
+#teste .k-svg .bt-draw { stroke: var(--ink); stroke-width: var(--bt-draw-w); stroke-dasharray: var(--bt-dash); }
+#teste .k-svg .bt-band { fill: var(--hover); opacity: 0; }
+#teste .k-svg .bt-band.is-on { opacity: 1; }
+#teste .k-svg .k-hit { cursor: pointer; }
+
+#teste .k-ro-foot { text-wrap: pretty; }
+
+/* ---------- Details ---------- */
+#teste .k-panel h3:not(:first-child) { margin-top: var(--s4); }
+#teste .bt-dl { margin: 0 0 12px; }
+#teste .bt-dl dt { font-weight: 600; }
+#teste .bt-dl dd { margin: 0 0 12px; text-wrap: pretty; }
+#teste .bt-list { margin: 0 0 12px; padding-left: 1.25em; max-width: var(--read); }
+#teste .bt-list li { margin: 0 0 4px; text-wrap: pretty; }
+#teste .k-panel .k-table-scroll { margin-bottom: var(--s1); max-width: var(--read); }
+#teste .k-panel .bt-after { margin-top: var(--s1); }
+#teste .bt-table tbody th { white-space: normal; min-width: var(--bt-row-head); }
+#teste .bt-table .bt-sub { display: block; color: var(--ink-2); font-weight: 400; }
+#teste .bt-table .is-up { font-weight: 600; }
+@media (max-width: 599px) {
+  #teste .bt-table th, #teste .bt-table td { padding-right: var(--s1); }
+  #teste .bt-table .bt-sub { white-space: normal; }   /* breaks only where teste.py tail() allows */
+  /* By period, the word "sorteio" before each grey draw is read aloud but not shown: the caption says it. */
+  #teste .bt-table .bt-word { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  #teste .bt-table :is(th, td):last-child { padding-right: 0; }
+}

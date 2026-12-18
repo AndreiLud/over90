@@ -1,0 +1,112 @@
+/* Chapter 8, lista: the watch list chart (site/js/charts/watchlist.js), right under it the cards of the
+   groups with the most balance in overdue contracts above normal, one row of detail buttons (the third
+   opens the full list, paged and filtered by site/js/charts/watchgroups.js) and the bridge to the test.
+   Every selector is scoped under #lista; the screen's own dimensions are named once. */
+#lista { --wl-card-min: 260px; --wl-card-pad: var(--s3); --wl-bar-h: 4px; --wl-dot: 8px; --wl-gap-cards: var(--s6);
+  --wl-gap-block: var(--s6); --wl-table-max: 840px; }
+@media (max-width: 599px) {
+  #lista { --wl-card-pad: 12px; --wl-gap-cards: var(--s4); --wl-gap-block: var(--s5); }
+}
+
+/* ---------- Chart: the lines of this screen (the rest is the kit's k- classes) ---------- */
+#lista .k-svg .wl-line { fill: none; stroke: var(--red); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+#lista .k-svg .wl-cross { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+/* The typical level is dotted, so it is never taken for the dashed months of the accounting change. */
+#lista .k-svg .wl-typical { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 0.01 5; stroke-linecap: round; }
+#lista .k-svg .wl-event { stroke: var(--ink-2); stroke-width: 1; }
+
+/* ---------- Cards: the groups with the most balance in overdue contracts above normal ---------- */
+#lista .wl-cards { margin-top: var(--wl-gap-cards); }
+#lista .wl-cards-title { margin: 0; font-size: var(--fs-support); line-height: 1.3; font-weight: 600; max-width: var(--read);
+  text-wrap: balance; }
+#lista .wl-cards-sub { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2);
+  max-width: var(--read); text-wrap: pretty; }
+#lista .wl-grid { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--wl-card-min)), 1fr)); }
+#lista .wl-card { border: 1px solid var(--context); border-radius: 2px; padding: var(--wl-card-pad); display: flex;
+  flex-direction: column; min-width: 0; }
+#lista .wl-card p { margin: 0; }
+#lista .wl-name { line-height: 1.3; }
+#lista .wl-name .wl-state { display: block; font-weight: 600; font-size: var(--fs-body); }
+#lista .wl-name .wl-credit { display: block; margin-top: 4px; font-size: var(--fs-small); line-height: 1.4; color: var(--ink-2);
+  text-wrap: pretty; }
+#lista .wl-card .wl-val { margin-top: var(--s2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s1); }
+#lista .wl-money { font-size: var(--fs-support); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+#lista .wl-unit { font-size: var(--fs-small); color: var(--ink-2); }
+#lista .wl-bar { margin-top: var(--s1); height: var(--wl-bar-h); background: var(--band-a); }
+#lista .wl-bar > span { display: block; height: 100%; background: var(--ink); }
+#lista .wl-card .wl-rise { margin-top: var(--s2); font-size: var(--fs-small); line-height: 1.45; text-wrap: pretty; }
+#lista .wl-card .wl-tag { margin-top: var(--s1); font-size: var(--fs-small); line-height: 1.45; display: flex; gap: var(--s1);
+  align-items: baseline; }
+#lista .wl-dot { flex: none; display: inline-block; width: var(--wl-dot); height: var(--wl-dot); border-radius: 50%;
+  background: var(--ink); }
+#lista .wl-tag .wl-dot, #lista .wl-key .wl-dot { transform: translateY(-1px); }
+/* Cards side by side share their rows (name, value, bar, rise, tag), so values and bars line up. */
+@supports (grid-template-rows: subgrid) {
+  #lista .wl-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+/* Six cards on a wide screen, three on the phone (the title says how many are shown). */
+#lista .wl-narrow { display: none; }
+@media (max-width: 599px) {
+  #lista .wl-cards-title .wl-wide, #lista .wl-card.wl-wide { display: none; }
+  #lista .wl-cards-title .wl-narrow { display: inline; }
+  #lista .wl-grid { margin-top: var(--s2); gap: var(--s1); }
+  /* Compact cards: the state runs into its type of credit, so the name often takes one line less, and the
+     rows sit closer (same content as on a wide screen). */
+  #lista .wl-name { font-size: var(--fs-small); line-height: 1.45; text-wrap: pretty; }
+  #lista .wl-name .wl-state, #lista .wl-name .wl-credit { display: inline; }
+  #lista .wl-name .wl-state { margin-right: 2px; line-height: 1.3; }
+  #lista .wl-card .wl-val, #lista .wl-card .wl-rise { margin-top: var(--s1); }
+  #lista .wl-card .wl-tag { margin-top: 4px; }
+}
+
+/* ---------- Detail panels ---------- */
+#lista .k-panel h3.wl-h-cards { margin-top: var(--s3); }
+#lista .k-panel p b { font-weight: 600; }
+
+/* ---------- Full list: state filter, table, paging ---------- */
+#lista .wl-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0 0 var(--s2); }
+#lista .wl-filter [hidden] { display: none; }
+#lista .wl-key { font-size: var(--fs-small); color: var(--ink-2); display: inline-flex; gap: var(--s1); align-items: baseline; }
+/* Columns: rank, group (row header), above normal, rise, rate today. Cells are styled by position, so the
+   275 rows stay small; the phone keeps the group, the amount and the rise. */
+#lista .wl-table { max-width: var(--wl-table-max); table-layout: fixed; }
+/* Fixed columns, so the widths do not jump when "Mostrar mais" reveals longer names; the group takes the rest. */
+#lista .wl-table thead th:nth-child(1) { width: 3em; }
+#lista .wl-table thead th:nth-child(3) { width: 8.5em; }
+#lista .wl-table thead th:nth-child(4) { width: 11em; }
+#lista .wl-table thead th:nth-child(5) { width: 9em; }
+#lista .wl-table thead th { top: var(--bar-h); z-index: 1; }
+#lista .wl-table tbody td { text-align: right; white-space: nowrap; }
+/* "menos de R$ 1 mi" and "subiu menos de 0,1 ponto" may break between words (the amounts keep no-break spaces). */
+#lista .wl-table tbody td.wl-lt { white-space: normal; }
+#lista .wl-table tbody td:first-child { color: var(--ink-2); }
+#lista .wl-table tbody th { white-space: normal; min-width: 12em; }
+#lista .wl-table tbody th > b { display: block; font-weight: 600; }
+#lista .wl-table tbody th > span { display: block; color: var(--ink-2); }
+#lista .wl-table .wl-dot { margin-right: 6px; transform: translateY(-1px); }
+#lista .wl-table .wl-reclass { margin-top: 2px; }
+#lista .wl-table tr[hidden] { display: none; }
+#lista .wl-more { margin-top: var(--s2); }
+#lista .wl-more[hidden] { display: none; }
+/* Until the paging is wired, a reader with JavaScript sees only the first page (no flash of the whole list). */
+@media (scripting: enabled) {
+  #lista .wl-list:not([data-wired]) .wl-table tbody tr:nth-child(n+21) { display: none; }
+}
+@media (max-width: 599px) {
+  #lista .wl-table tr > :first-child, #lista .wl-table tr > :last-child { display: none; }
+  #lista .wl-table tbody th { min-width: 0; }
+  #lista .wl-table thead th:nth-child(3), #lista .wl-table thead th:nth-child(4) { width: 27%; }
+  #lista .wl-more { width: 100%; }
+  /* The month table keeps month, share and counts; the period is in the ruler and the readout. */
+  #lista [data-table-for="watchlist"] tr > :last-child { display: none; }
+}
+
+/* ---------- Bridge to the next screen: one sentence and a 44 px link ---------- */
+#lista .wl-bridge { margin: var(--wl-gap-block) 0 0; padding-top: var(--s3); border-top: 1px solid var(--context);
+  max-width: var(--read); font-size: var(--fs-body); line-height: 1.5; }
+#lista .wl-bridge p { margin: 0; text-wrap: pretty; }
+#lista .wl-bridge a { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--target); margin-top: var(--s1);
+  font-weight: 600; color: var(--ink); text-decoration: none; }
+#lista .wl-bridge a > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#lista .wl-bridge a:hover > span:first-child { text-decoration-thickness: 2px; }

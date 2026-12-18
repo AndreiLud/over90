@@ -1,0 +1,154 @@
+{
+  "title": {
+    "leading": "O atraso de 15 a 90 dias apontou melhor quem ia piorar",
+    "rule": "A regra da lista apontou melhor quem ia piorar",
+    "baseline": "As maiores taxas do mês apontaram melhor quem ia piorar",
+    "close": "Nenhum critério se separou bem dos outros",
+    "none": "Nenhum critério apontou quem ia piorar melhor que um sorteio"
+  },
+  "who": {
+    "leading": "esse atraso",
+    "rule": "essa regra",
+    "baseline": "esse critério",
+    "none": "o atraso de 15 a 90 dias"
+  },
+  "support": "De cada 100 grupos de crédito que {who} apontou {years}, {hits} pioraram no ano seguinte; num sorteio nos mesmos meses, {base}.",
+  "years": {
+    "span": "de {y0} a {y1}",
+    "one": "em {y0}"
+  },
+  "caption": "Grupos de crédito (estado, tipo de cliente, tipo de crédito e faixa de renda ou porte) apontados mês a mês, de {start} a {end}.",
+  "note": "Os grupos apontados depois de {end} ficam fora: o ano seguinte deles já cai na regra contábil nova.",
+  "names": {
+    "leading": "Atraso de 15 a 90 dias",
+    "rule": "Regra da lista",
+    "baseline": "Maiores taxas do mês"
+  },
+  "names_lc": {
+    "leading": "o atraso de 15 a 90 dias",
+    "rule": "a regra da lista",
+    "baseline": "as maiores taxas do mês"
+  },
+  "defs": {
+    "leading": [
+      "parcelas que começaram a atrasar"
+    ],
+    "rule": [
+      "alta acima do normal do próprio grupo"
+    ],
+    "baseline": [
+      "grupos com a maior",
+      "inadimplência no mês"
+    ]
+  },
+  "verdict": {
+    "above": "acima do sorteio",
+    "tie": "não se separa do sorteio",
+    "below": "abaixo do sorteio"
+  },
+  "chart": {
+    "measure": [
+      "De cada 100 grupos apontados,",
+      "quantos tinham inadimplência maior um ano depois"
+    ],
+    "measure_short": [
+      "De cada 100 grupos apontados,",
+      "quantos pioraram"
+    ],
+    "draw": "sorteio nos mesmos meses: {value}",
+    "draw_sub": "cada critério tem o seu",
+    "label": "Barras: de cada 100 grupos de crédito apontados por cada critério de {start} a {end}, quantos tinham inadimplência maior um ano depois. Atraso de 15 a 90 dias, {leading}, contra {draw_leading} num sorteio nos mesmos meses; regra da lista, {rule}, contra {draw_rule}; maiores taxas do mês, {baseline}, contra {draw_baseline}.",
+    "hint_fine": "Passe o mouse ou use as setas para ver as contas de cada barra",
+    "hint_touch": "Toque numa barra para ver as contas dela",
+    "keys": "Use as setas para cima e para baixo para ler cada barra."
+  },
+  "reading": {
+    "worse": "pioraram",
+    "per100": "{value} em cada 100",
+    "draw": "sorteio nos mesmos meses",
+    "diff": "diferença"
+  },
+  "read": {
+    "bars": "Cada barra conta, de cada 100 grupos de crédito que um critério apontou de {start} a {end}, quantos pioraram: a inadimplência do grupo estava maior um ano depois. Qualquer alta conta, mesmo pequena.",
+    "draw": "Cada marca tracejada é o sorteio daquele critério: quantos grupos pioraram, entre todos os acompanhados, nos mesmos meses em que ele apontou.",
+    "criteria_h": "Os critérios",
+    "criteria": {
+      "rule": "A do capítulo anterior: em {span} meses, a inadimplência do grupo subiu mais do que em {q_hi} de cada {q_of} variações de {span} meses do próprio passado.",
+      "leading": "A mesma regra, aplicada às parcelas que começaram a atrasar, antes de passar de 90 dias.",
+      "baseline": "Os grupos com a inadimplência mais alta no mês, na mesma quantidade que a regra da lista apontou."
+    },
+    "verdict_h": "Acima do sorteio ou não se separa dele",
+    "verdict": "Para ver se a diferença não veio da sorte de alguns anos, o teste foi refeito {reps} vezes, sorteando blocos de {block} meses. “Acima do sorteio” quer dizer que, em {level} de cada {of} vezes, a diferença ficou numa faixa toda acima de zero; “não se separa do sorteio”, que essa faixa passa pelo zero; “abaixo do sorteio”, que fica toda abaixo.",
+    "diff_item": "{name}: {diff}, de {lo} a {hi}. {verdict}.",
+    "groups": "Entram só os grupos que a lista acompanha: pelo menos {min_portfolio} de carteira no mês e um ano antes.",
+    "use": "Passe o mouse para ver qualquer barra; clique, toque ou use as setas do teclado para fixá-la na linha abaixo do gráfico."
+  },
+  "table": {
+    "caption": "De cada 100 grupos apontados de {start} a {end}, quantos pioraram no ano seguinte, e o sorteio nos mesmos meses. A diferença para o sorteio está em pontos; embaixo dela, a faixa em que ficou em {level} de cada {of} das {reps} vezes em que o teste foi refeito.",
+    "label": "Dados do gráfico",
+    "cols": [
+      "Critério",
+      "Em cada 100",
+      "Sorteio",
+      "Diferença"
+    ],
+    "of": "{hits} de {flagged}",
+    "range": "{lo} a {hi}",
+    "note": "Apontados conta cada grupo uma vez em cada mês em que foi apontado. O sorteio de um critério é a parte dos grupos acompanhados que piorou em cada mês, pesada pelo número de grupos que ele apontou naquele mês. A diferença é calculada antes de arredondar."
+  },
+  "periods": {
+    "button": "Ver por período e nos anos recentes",
+    "by_period_h": "Por período",
+    "lead": {
+      "all": "{name} ficou acima do sorteio nos {n} períodos.",
+      "some": "{name} ficou acima do sorteio em {k} dos {n} períodos.",
+      "none": "{name} não ficou acima do sorteio em nenhum período."
+    },
+    "below": {
+      "both": "{when}, o atraso e a regra da lista ficaram abaixo dele: {lead} e {rule} em cada 100, contra {draws} no sorteio dos mesmos meses.",
+      "one": "{when}, ficou abaixo dele: {lead} em cada 100, contra {draw} no sorteio dos mesmos meses."
+    },
+    "when": {
+      "pre_pandemic": "Antes da pandemia",
+      "pandemic": "Na pandemia"
+    },
+    "when_other": "No período {name}",
+    "count": [
+      "nenhum",
+      "um",
+      "dois",
+      "três",
+      "quatro",
+      "cinco",
+      "seis",
+      "sete",
+      "oito",
+      "nove",
+      "dez"
+    ],
+    "table_caption": "De cada 100 grupos apontados, quantos pioraram no ano seguinte; embaixo, em cinza, o sorteio nos mesmos meses. Em negrito, os que ficaram acima do sorteio.",
+    "table_label": "Resultado por período",
+    "col_period": "Período",
+    "cell_draw": "sorteio {value}",
+    "months": "{n} meses",
+    "month_one": "{n} mês",
+    "no_range": "Por período não há faixa do teste refeito: os períodos são curtos demais para ela.",
+    "short": "{name} tem só {n} meses de grupos apontados, até {last}.",
+    "recent_h": "Em {y1} e {y2}",
+    "recent_h_one": "Em {y1}",
+    "recent_out": "Os grupos apontados de {start} a {end} ficam fora do teste principal: o ano seguinte deles já cai na regra contábil nova, que vale desde {break_month}.",
+    "recent_draw": {
+      "majority": "Nesses anos, a maioria dos grupos piorou: {b1} em cada 100 em {y1} e {b2} em {y2}.",
+      "plain": "Pioraram {b1} em cada 100 grupos em {y1} e {b2} em {y2}."
+    },
+    "recent_best": {
+      "all_above": "Todos os critérios ficaram acima do sorteio dos mesmos meses nos dois anos; quem mais acertou foi {best1} em {y1} ({p1} em cada 100, contra {d1} no sorteio) e {best2} em {y2} ({p2}, contra {d2}).",
+      "plain": "Quem mais acertou foi {best1} em {y1} ({p1} em cada 100, contra {d1} no sorteio dos mesmos meses) e {best2} em {y2} ({p2}, contra {d2})."
+    },
+    "recent_one": "Em {y1}, pioraram {b1} em cada 100 grupos; quem mais acertou foi {best1} ({p1} em cada 100, contra {d1} no sorteio dos mesmos meses).",
+    "mean_h": "No ano seguinte, em média",
+    "mean": "Quem está no alto num mês costuma voltar para perto do normal depois: é a volta à média. Um ano depois de apontados, a inadimplência dos grupos de cada critério variou, em média:",
+    "mean_item": "{name}: {value}",
+    "revised": "O teste usa os dados na versão de hoje, já revisados pelo Banco Central, e não os que se tinha em cada mês."
+  }
+}

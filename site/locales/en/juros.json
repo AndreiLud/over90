@@ -1,0 +1,80 @@
+{
+  "title": {
+    "same": "Delinquency tends to rise and fall {lag_low} to {lag_high} months after interest rates",
+    "same_one": "Delinquency tends to rise and fall about {lag} months after interest rates",
+    "opposite": "Delinquency tends to move against interest rates, {lag_low} to {lag_high} months later",
+    "opposite_one": "Delinquency tends to move against interest rates, about {lag} months later",
+    "unstable": "Delinquency follows interest rates in some years but not in others",
+    "weak": "Delinquency follows interest rates only loosely",
+    "indistinct": "Delinquency does not clearly follow interest rates"
+  },
+  "support": {
+    "told": "In the cycles from {first_year} to {last_year}. This shows that the two move together, not that one causes the other.",
+    "told_opposite": "In the cycles from {first_year} to {last_year}. This shows that the two are linked, not that one causes the other.",
+    "unstable": "In the cycles from {first_year} to {last_year}, the match does not repeat before and after the pandemic.",
+    "weak": "In the cycles from {first_year} to {last_year}, the turns of the two match only a little.",
+    "not_told": "In the cycles from {first_year} to {last_year}, the turns of the two match no more than they would at random."
+  },
+  "caption": "How much each rate rose or fell over {span} months, in points, from {first} to {last}.",
+  "unemployment": {
+    "flip": "With unemployment, the link does not repeat: its sign changes before and after the pandemic, and neither side can be told apart from a random draw. The two cannot be tied.",
+    "flip_told": "With unemployment, the link does not repeat: its sign changes before and after the pandemic. The two cannot be tied.",
+    "stable": "With unemployment, the link repeats before and after the pandemic.",
+    "indistinct": "With unemployment, the link cannot be told apart from a random draw: the two cannot be tied."
+  },
+  "read": {
+    "lines": "Each line shows how much the rate rose or fell compared with {span} months earlier. Above the middle line, it rose; below, it fell. The farther from the line, the larger the change. Each strip has its own scale.",
+    "use": "Hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart.",
+    "selic": "The Selic is Brazil's base interest rate, set by the Central Bank. It is the reference for the interest on loans.",
+    "shift": "The interest rate line is shifted by {lag} months: in {month}, it shows how much the Selic had changed up to {month_lag}. With this delay, the turns of the two lines match best.",
+    "shift_range": "That is why the title says {lag_low} to {lag_high} months: {lag} is the best match, and the range shows where it falls most of the time when the calculation is redone.",
+    "points": "A point is the unit of the changes, the difference between two rates in %: in {span} months, delinquency {change}.",
+    "rule": "Since {break_month} a new accounting rule applies to credit, marked with hatching under the years. From {break_month} to {excluded_last}, the {span}-month change compares a month under the new rule with one under the old. Those months show as a dashed grey line and are left out of the calculation.",
+    "rate": "Delinquency: balance of loans with an instalment more than 90 days late, over the active portfolio."
+  },
+  "table_caption": "How much each rate changed in {span} months, in points, from the latest month to the earliest. In the Selic column, the change {lag} months earlier. In grey, the months left out of the calculation.",
+  "measured": {
+    "button": "How we measured",
+    "intro": "For each month, we compare how much delinquency changed in {span} months with how much the Selic had changed in {span} months, 0 to {max_lag} months earlier. We use {n} months, from {first} to {last}, leaving out the {n_out} that compare the new accounting rule with the old one.",
+    "profile_caption": "Correlation for each delay of the Selic, from 0 to {max_lag} months, on a scale where 1 is moving exactly together and 0 is no link. In red, the highest.",
+    "best": "The best match is at {lag} months: a correlation of {r}. Redoing the calculation {reps} times, with stretches of {block} months drawn at random, the best match fell between {lag_low} and {lag_high} months in {level} of every {of} runs, and the correlation between {r_low} and {r_high}.",
+    "shift_none": "Random draw test: we shifted the Selic in time in {shifts} different ways, to break the match on purpose. None of them produced a match as strong as the real one.",
+    "shift_some": "Random draw test: we shifted the Selic in time in {shifts} different ways, to break the match on purpose. {n_strong} of them produced a match as strong as the real one.",
+    "windows_same": "Looking only before the pandemic ({n_before} months, from {before_first} to {before_last}) and only after it ({n_after} months, from {after_first} to {after_last}), the {lag}-month match shows on both sides: a correlation of {r_before} and {r_after}.",
+    "windows_differ": "Looking only before the pandemic ({n_before} months, from {before_first} to {before_last}) and only after it ({n_after} months, from {after_first} to {after_last}), the {lag}-month match does not repeat on both sides: a correlation of {r_before} and {r_after}.",
+    "windows_few": "With so few months, neither side alone can be told apart from a random draw.",
+    "no_pandemic": "Without the changes that end in the pandemic, from {cut_first} to {cut_last}, {n_cut} months remain, and the correlation at {lag} months is {r_cut}, against {r} with every month.",
+    "no_pandemic_full": "Leaving out those of the following year too, up to {full_last}, {n_full} months remain, and it is {r_full}.",
+    "no_new_rule": "Without the months from {cut_first} to {cut_last}, when the new accounting rule may still weigh, {n_cut} months remain, and the correlation at {lag} months is {r_cut}.",
+    "client_told_none": "{client}: the best match is at {lag} months, a correlation of {r}; none of the {shifts} shifts reached a match as strong.",
+    "client_told_some": "{client}: the best match is at {lag} months, a correlation of {r}; {n_strong} of the {shifts} shifts reached a match as strong.",
+    "client_not": "{client}: the correlation reaches {r} at {lag} months, but {n_strong} of the {shifts} shifts reached a match as strong as that. It is a link that cannot be told apart from a random draw.",
+    "unemployment_flip": "Unemployment: at {lag} months, its correlation with delinquency was {r_before} before the pandemic and {r_after} after it. The link changes sign; neither side can be told apart from a random draw, so we do not tie the two.",
+    "unemployment_flip_told": "Unemployment: at {lag} months, its correlation with delinquency was {r_before} before the pandemic and {r_after} after it. The link changes sign, so we do not tie the two.",
+    "unemployment_other": "Unemployment: the best match is at {lag} months, a correlation of {r}; {n_strong} of the {shifts} shifts reached a match as strong."
+  },
+  "chart": {
+    "selic_name": "Base rate (Selic), {lag} months earlier",
+    "selic_sub": "in {month}, the line shows the Selic of {month_lag}",
+    "rate_name": "Delinquency",
+    "up": "rises",
+    "down": "falls",
+    "out_label": "left out: {rule}",
+    "ro_selic": "Selic in {month}",
+    "ro_rate": "Delinquency",
+    "from_to": "over {span} months, from {from} to {to}",
+    "steady_at": "at {to}, as {span} months earlier",
+    "ro_out": "left out: {rule}",
+    "aria": "Two strips on one time axis, from {first} to {last}. On top, how much the Selic of {lag} months earlier changed in {span} months. Below, how much delinquency changed in {span} months.",
+    "col_month": "Month",
+    "col_rate": "Delinquency",
+    "col_selic": "Selic, {lag} months earlier",
+    "col_in": "Counted",
+    "yes": "yes",
+    "no": "no",
+    "profile_aria": "Correlation between the two {span}-month changes for each delay of the Selic, from 0 to {max_lag} months. The highest is at {lag} months: {r}.",
+    "profile_axis": "months between the Selic and delinquency",
+    "profile_band": "likely range: {lag_low} to {lag_high} months",
+    "profile_best": "{lag} months"
+  }
+}

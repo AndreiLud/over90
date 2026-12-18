@@ -1,0 +1,15 @@
+/* Chapter 7, juros: two strips on one time axis (site/js/charts/lags.js) and, inside the detail
+   "Como medimos", the correlation by lag (site/js/charts/lagprofile.js). Only what is particular to this
+   screen; tokens and k- classes come from styles/base.css. Every selector is scoped under #juros.
+   The sentence on unemployment is the figure's screen note ([data-unemployment], k-note at 14 px), right
+   after the caption, so it does not outrank it. */
+#juros {
+  --lag-fig-gap: var(--s1);     /* space around the correlation chart inside the panel */
+}
+
+/* One series per line in the fixed readout, Selic on top and delinquency below, as in the chart. */
+#juros .k-readout .k-ro-rows { flex-direction: column; }
+
+/* The correlation chart keeps the width of the text column inside its panel. */
+#juros .lag-fig { margin: var(--lag-fig-gap) 0 var(--s2); max-width: var(--read); }
+#juros .lag-fig .k-chart[aria-busy="true"] { min-height: 14rem; }

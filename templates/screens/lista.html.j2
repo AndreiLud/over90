@@ -1,0 +1,71 @@
+{% import "macros.html.j2" as m with context %}
+{% set W = L.lista %}
+{#- Chapter 8: the watch list over time (site/js/charts/watchlist.js), right under it the cards of the groups
+    with the most balance in overdue contracts above normal (the chart's answer to "who"), then one row of
+    detail buttons (Como ler, table, the full list filtered and paged by site/js/charts/watchgroups.js,
+    Fonte; one open at a time) and the bridge to the test. The cards and the list are written here, so
+    they show without JavaScript. -#}
+{% call m.screen(s.title, s.support | term('grupo')) %}
+{{ m.figure('watchlist', caption=s.caption, gradual=true, readout=true) }}
+{% if s.cards %}
+<section class="wl-cards" aria-labelledby="lista-cards-title">
+  <h3 class="wl-cards-title" id="lista-cards-title"><span class="wl-wide">{{ s.cards_title }}</span><span class="wl-narrow">{{ s.cards_title_phone }}</span></h3>
+  <p class="wl-cards-sub">{{ s.cards_sub }}</p>
+  <ol class="wl-grid">
+    {% for c in s.cards %}
+    <li class="wl-card{{ ' is-lead' if c.lead }}{{ ' wl-wide' if not c.phone }}">
+      <p class="wl-name"><span class="wl-state">{{ c.state }}</span> <span class="wl-credit">{{ c.credit }}</span></p>
+      <p class="wl-val"><span class="wl-money">{{ c.value }}</span> <span class="wl-unit">{{ W.above_normal }}</span></p>
+      <div class="wl-bar" aria-hidden="true"><span style="width:{{ c.bar }}"></span></div>
+      <p class="wl-rise">{{ c.rise }}</p>
+      {% if c.lead %}<p class="wl-tag"><span class="wl-dot" aria-hidden="true"></span>{{ W.lead_tag }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% call(item) m.details(['ler', 'tabela', {'id': 'todos', 'label': s.all_label, 'wide': true}, 'fonte']) %}
+{% if item == 'ler' %}
+<h3>{{ s.read.chart_h }}</h3>
+{% for p in s.read.chart %}<p><b>{{ p.lead }}</b> {{ p.text | term('regra_nova') }}</p>
+{% endfor %}
+<h3 class="wl-h-cards">{{ s.read.cards_h }}</h3>
+{% for p in s.read.cards %}<p><b>{{ p.lead | term('atraso_15_90') }}</b> {{ p.text }}</p>
+{% endfor %}
+{% elif item == 'tabela' %}
+{{ m.table('watchlist', caption=s.table_caption) }}
+{% elif item == 'todos' %}
+<p class="k-table-cap">{{ s.list_caption }}</p>
+<div class="wl-list" data-chart="watchgroups">
+  <div class="wl-filter">
+    <label class="pick" data-filter hidden>{{ L.common.state }}
+      <select data-uf-filter>
+        <option value="">{{ s.list_all }}</option>
+        {% for o in s.list_states %}<option value="{{ o.uf }}">{{ o.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <span class="wl-key"><span class="wl-dot" aria-hidden="true"></span><span id="lista-lead-key">{{ W.lead_tag }}</span></span>
+  </div>
+  <table class="k-table wl-table" aria-label="{{ W.list_label }}">
+    <thead><tr><th scope="col" class="k-n">{{ W.col_rank }}</th><th scope="col">{{ W.col_group }}</th><th scope="col" class="k-n">{{ W.col_excess }}</th><th scope="col" class="k-n">{{ s.list_change }}</th><th scope="col" class="k-n">{{ W.col_rate }}</th></tr></thead>
+    <tbody>
+    {#- Compact rows (275 of them): cells are styled by position in styles/screens/lista.css. #}
+    {% for r in s.list_rows %}<tr data-uf="{{ r.uf }}"><td>{{ r.pos }}</td><th scope="row"><b>{% if r.lead %}<i class="wl-dot" role="img" aria-labelledby="lista-lead-key"></i>{% endif %}{{ r.state }}</b><span>{{ r.credit }}</span>{% if r.reclass %}<span class="wl-reclass">{{ W.reclass_tag }}</span>{% endif %}</th><td{% if r.small %} class="wl-lt"{% endif %}>{{ r.value }}</td><td{% if r.d_small %} class="wl-lt"{% endif %}>{{ r.d }}</td><td>{{ r.rate }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <button class="k-btn wl-more" type="button" data-more hidden><span class="k-plus" aria-hidden="true"></span><span data-more-text></span></button>
+  <p class="k-sr" aria-live="polite" data-status></p>
+</div>
+{% elif item == 'fonte' %}
+{{ m.source_panel() }}
+{% endif %}
+{% endcall %}
+{% if s.bridge %}
+<div class="wl-bridge">
+  <p>{{ s.bridge | join(' ') }}</p>
+  <a href="#teste"><span>{{ W.bridge.link }}</span><span aria-hidden="true">→</span></a>
+</div>
+{% endif %}
+{% endcall %}

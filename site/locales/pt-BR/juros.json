@@ -1,0 +1,80 @@
+{
+  "title": {
+    "same": "A inadimplência costuma subir e cair de {lag_low} a {lag_high} meses depois dos juros",
+    "same_one": "A inadimplência costuma subir e cair cerca de {lag} meses depois dos juros",
+    "opposite": "A inadimplência costuma andar ao contrário dos juros, de {lag_low} a {lag_high} meses depois",
+    "opposite_one": "A inadimplência costuma andar ao contrário dos juros, cerca de {lag} meses depois",
+    "unstable": "A inadimplência acompanha os juros em alguns anos, mas não em outros",
+    "weak": "A inadimplência acompanha os juros só de longe",
+    "indistinct": "A inadimplência não acompanha os juros de forma clara"
+  },
+  "support": {
+    "told": "Nos ciclos de {first_year} a {last_year}. Isso mostra que os dois andam juntos, não que um causa o outro.",
+    "told_opposite": "Nos ciclos de {first_year} a {last_year}. Isso mostra que os dois andam ligados, não que um causa o outro.",
+    "unstable": "Nos ciclos de {first_year} a {last_year}, o encaixe não se repete antes e depois da pandemia.",
+    "weak": "Nos ciclos de {first_year} a {last_year}, as mudanças de rumo dos dois coincidem pouco.",
+    "not_told": "Nos ciclos de {first_year} a {last_year}, as mudanças de rumo dos dois não coincidem mais do que num sorteio."
+  },
+  "caption": "Quanto cada taxa subiu ou caiu em {span} meses, em pontos, de {first} a {last}.",
+  "unemployment": {
+    "flip": "Com o desemprego, a relação não se repete: o sinal muda antes e depois da pandemia, e nenhum dos dois lados se separa do sorteio. Não dá para ligar os dois.",
+    "flip_told": "Com o desemprego, a relação não se repete: o sinal muda antes e depois da pandemia. Não dá para ligar os dois.",
+    "stable": "Com o desemprego, a relação se repete antes e depois da pandemia.",
+    "indistinct": "Com o desemprego, a relação não se separa do sorteio: não dá para ligar os dois."
+  },
+  "read": {
+    "lines": "Cada linha mostra quanto a taxa subiu ou caiu em relação a {span} meses antes. Acima da linha do meio, ela subiu; abaixo, caiu. Quanto mais longe da linha, maior a mudança. Cada faixa tem a sua escala.",
+    "use": "Passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico.",
+    "selic": "Selic é a taxa básica de juros do país, definida pelo Banco Central. Ela serve de referência para os juros dos empréstimos.",
+    "shift": "A linha dos juros está deslocada {lag} meses: em {month}, ela mostra quanto a Selic tinha mudado até {month_lag}. Com esse atraso, as mudanças de rumo das duas linhas mais coincidem.",
+    "shift_range": "Por isso o título fala de {lag_low} a {lag_high} meses: {lag} é o encaixe mais forte, e a faixa mostra onde ele cai na maior parte das vezes quando a conta é refeita.",
+    "points": "Ponto é a unidade das mudanças, a diferença entre duas taxas em %: em {span} meses, a inadimplência {change}.",
+    "rule": "Desde {break_month} vale uma regra contábil nova para o crédito, marcada com hachurado sob os anos. De {break_month} a {excluded_last}, a mudança em {span} meses compara um mês da regra nova com um da antiga. Esses meses aparecem em cinza tracejado e ficam fora da conta.",
+    "rate": "Inadimplência: saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira."
+  },
+  "table_caption": "Quanto cada taxa mudou em {span} meses, em pontos, do mês mais recente ao mais antigo. Na coluna da Selic, a mudança de {lag} meses antes. Em cinza, os meses fora da conta.",
+  "measured": {
+    "button": "Como medimos",
+    "intro": "Para cada mês, comparamos quanto a inadimplência mudou em {span} meses com quanto a Selic tinha mudado em {span} meses, de 0 a {max_lag} meses antes. Usamos {n} meses, de {first} a {last}, sem os {n_out} que comparam a regra contábil nova com a antiga.",
+    "profile_caption": "Correlação para cada atraso da Selic, de 0 a {max_lag} meses, numa escala em que 1 é andar exatamente junto e 0 é não ter relação. Em vermelho, a mais alta.",
+    "best": "O encaixe mais forte é com {lag} meses: correlação de {r}. Refazendo a conta {reps} vezes, com trechos de {block} meses sorteados, o melhor encaixe ficou entre {lag_low} e {lag_high} meses em {level} de cada {of} vezes, e a correlação, entre {r_low} e {r_high}.",
+    "shift_none": "Teste do sorteio: deslocamos a Selic no tempo de {shifts} formas diferentes, para desfazer o encaixe de propósito. Em nenhuma delas apareceu um encaixe tão forte quanto o real.",
+    "shift_some": "Teste do sorteio: deslocamos a Selic no tempo de {shifts} formas diferentes, para desfazer o encaixe de propósito. Em {n_strong} delas apareceu um encaixe tão forte quanto o real.",
+    "windows_same": "Olhando só antes da pandemia ({n_before} meses, de {before_first} a {before_last}) e só depois ({n_after} meses, de {after_first} a {after_last}), o encaixe de {lag} meses aparece dos dois lados: correlação de {r_before} e {r_after}.",
+    "windows_differ": "Olhando só antes da pandemia ({n_before} meses, de {before_first} a {before_last}) e só depois ({n_after} meses, de {after_first} a {after_last}), o encaixe de {lag} meses não se repete dos dois lados: correlação de {r_before} e {r_after}.",
+    "windows_few": "Com tão poucos meses, cada lado sozinho não se separa do sorteio.",
+    "no_pandemic": "Sem as variações que terminam na pandemia, de {cut_first} a {cut_last}, sobram {n_cut} meses, e a correlação com {lag} meses fica em {r_cut}, contra {r} com todos os meses.",
+    "no_pandemic_full": "Tirando também as do ano seguinte, até {full_last}, sobram {n_full} meses, e ela fica em {r_full}.",
+    "no_new_rule": "Sem os meses de {cut_first} a {cut_last}, em que a regra contábil nova ainda pode pesar, sobram {n_cut} meses, e a correlação com {lag} meses fica em {r_cut}.",
+    "client_told_none": "{client}: o encaixe mais forte é com {lag} meses, correlação de {r}; nenhum dos {shifts} deslocamentos chegou a um encaixe tão forte.",
+    "client_told_some": "{client}: o encaixe mais forte é com {lag} meses, correlação de {r}; {n_strong} dos {shifts} deslocamentos chegaram a um encaixe tão forte.",
+    "client_not": "{client}: a correlação chega a {r} com {lag} meses, mas {n_strong} dos {shifts} deslocamentos chegaram a um encaixe tão forte quanto esse. É uma relação que não se separa do sorteio.",
+    "unemployment_flip": "Desemprego: com {lag} meses, a correlação com a inadimplência era de {r_before} antes da pandemia e de {r_after} depois. A relação muda de sinal; nenhum dos dois lados se separa do sorteio, por isso não ligamos os dois.",
+    "unemployment_flip_told": "Desemprego: com {lag} meses, a correlação com a inadimplência era de {r_before} antes da pandemia e de {r_after} depois. A relação muda de sinal, por isso não ligamos os dois.",
+    "unemployment_other": "Desemprego: o encaixe mais forte é com {lag} meses, correlação de {r}; {n_strong} dos {shifts} deslocamentos chegaram a um encaixe tão forte."
+  },
+  "chart": {
+    "selic_name": "Juros básicos (Selic), {lag} meses antes",
+    "selic_sub": "em {month}, a linha mostra a Selic de {month_lag}",
+    "rate_name": "Inadimplência",
+    "up": "sobe",
+    "down": "cai",
+    "out_label": "fora da conta: {rule}",
+    "ro_selic": "Selic de {month}",
+    "ro_rate": "Inadimplência",
+    "from_to": "em {span} meses, de {from} para {to}",
+    "steady_at": "em {to}, como {span} meses antes",
+    "ro_out": "fora da conta: {rule}",
+    "aria": "Duas faixas no mesmo eixo de tempo, de {first} a {last}. Em cima, quanto a Selic de {lag} meses antes mudou em {span} meses. Embaixo, quanto a inadimplência mudou em {span} meses.",
+    "col_month": "Mês",
+    "col_rate": "Inadimplência",
+    "col_selic": "Selic, {lag} meses antes",
+    "col_in": "Na conta",
+    "yes": "sim",
+    "no": "não",
+    "profile_aria": "Correlação entre as duas mudanças em {span} meses para cada atraso da Selic, de 0 a {max_lag} meses. A mais alta é com {lag} meses: {r}.",
+    "profile_axis": "meses entre a Selic e a inadimplência",
+    "profile_band": "faixa provável: {lag_low} a {lag_high} meses",
+    "profile_best": "{lag} meses"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "title": {
+    "now": "Today, {n100} in every 100 tracked credit groups have delinquency rising faster than their own normal",
+    "peak": "Today, {n100} in every 100 tracked credit groups have delinquency rising faster than their own normal, the highest level since {first}"
+  },
+  "support": "Each group combines state, client type, type of credit and income or size band.",
+  "caption": "Share of the tracked groups that are on the list, month by month, from {first} to {last}.",
+  "table_caption": "Share of the tracked groups on the list, from the latest month to the earliest. The months of {break_year}, in grey, compare the old accounting rule with the new one.",
+  "unit": "% of tracked credit groups on the list",
+  "typical": "typical (excluding {year}): {value}",
+  "peak": "peak in {month}",
+  "now": "today",
+  "event_label": "{name} (debt relief)",
+  "event_note": "(debt relief)",
+  "on_list": "On the list",
+  "count": "{flagged} of {eligible} tracked groups",
+  "foot_event": "{event} starts.",
+  "chart_label": "Line of the share of tracked credit groups on the list, from {first} to {last}. Peak of {peak} in {peak_month}; {typical}; today, {now}.",
+  "col_share": "On the list",
+  "col_flagged": "Groups on the list",
+  "col_eligible": "Tracked",
+  "col_period": "Period",
+  "read": {
+    "chart_h": "The chart",
+    "cards_h": "The cards",
+    "line": {
+      "lead": "The line",
+      "text": "shows, month by month, what share of the tracked groups was on the list. The higher it is, the more groups were worsening beyond their normal at the same time."
+    },
+    "use": {
+      "lead": "To read a month:",
+      "text": "hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart."
+    },
+    "group": {
+      "lead": "A credit group",
+      "text": "combines a state, a client type (individuals or businesses), a type of credit and an income or size band. There are {cuts} groups."
+    },
+    "tracked": {
+      "lead": "Tracked groups",
+      "text": "are the {eligible} groups with at least {min_portfolio} lent now and a year earlier, a known income or size band, at least {min_obs} past {span}-month changes and stable loans, which do not change more than {max_jump} times from one month to the next over {span} months. They hold {eligible_share} of the money lent. The {flagged} groups on the list are {share_of_all} of all {cuts}."
+    },
+    "entry": {
+      "lead": "Entering the list:",
+      "text": "the group's delinquency rate (balance of loans with an instalment more than 90 days late, over the active portfolio) rose over {span} months, and the rise beat {q_hi} in every {q_of} of its own past {span}-month changes, that is, it was above the {pctl}th percentile of those changes."
+    },
+    "typical": {
+      "lead": "The dotted line",
+      "text": "marks the typical level: the median share over the {typ_n} months from {first} to {last}, without those of {break_year}. In half of those months the share was above {typical}, and in the other half below."
+    },
+    "cross": {
+      "lead": "{break_year} in grey dashes:",
+      "text": "in these months the {span}-month change compares the old accounting rule with the new one, in force since {break_month} (the “new accounting rule” hatch under the years). That is why they are left out of the typical level and the peak."
+    },
+    "peak_pandemic": {
+      "lead": "The peak",
+      "text": "of {peak} in {peak_month} came at the start of the pandemic."
+    },
+    "peak_other": {
+      "lead": "The peak",
+      "text": "was {peak} in {peak_month}."
+    },
+    "low": "Then the share fell to {low} in {low_month}, still in the pandemic: almost no group was worsening beyond its normal. That fall coincides with the CMN's easier loan restructuring and with the emergency aid.",
+    "event": {
+      "lead": "{event}, {event_month}:",
+      "text": "{detail}"
+    },
+    "event_after": "The fall in the share the following month came after it; renegotiations can lower the overdue balance with no real improvement in credit, so part of that fall may not be an improvement.",
+    "excess": {
+      "lead": "Above normal",
+      "text": "is the part of the balance of loans with an instalment more than 90 days late that comes from the rise beyond the group's normal limit, in reais."
+    },
+    "leading": {
+      "lead": "Arrears of 15 to 90 days",
+      "text": "are instalments that are only a little late. In {both} of the {flagged} groups on the list they also rise beyond normal; those cards have a dot."
+    },
+    "leading_best": "In the test on the past, this was the signal that got it right most often.",
+    "reclass": {
+      "lead": "Clients who moved between bands:",
+      "text": "when many clients change income or size band, the rise can come from the move and not from new arrears. These groups are left out of the cards but are in the full list."
+    }
+  },
+  "cards_title": "The {n} groups with the most balance in overdue loans above normal",
+  "cards_sub": "Balance of loans with an instalment more than 90 days late that goes beyond each group's normal, in {month}. Groups whose clients moved between bands are left out.",
+  "above_normal": "above normal",
+  "less_than_mi": "under {value}",
+  "rise_below": "rose less than {size}",
+  "span": "over {n} months",
+  "rise": "Delinquency {change}",
+  "lead_tag": "Arrears of 15 to 90 days also above normal",
+  "credit": "{modality}, {band}",
+  "group_member": "{group} ({modality})",
+  "band_pf": "earning {label}",
+  "bands": {
+    "pf_sem_renda": "people with no income",
+    "pf_indisp": "income not reported",
+    "pj_micro": "micro businesses",
+    "pj_pequeno": "small businesses",
+    "pj_medio": "medium businesses",
+    "pj_grande": "large businesses",
+    "pj_indisp": "businesses of unreported size"
+  },
+  "all_button": "See all {n} groups",
+  "list_caption": "The {n} groups on the list in {month}, from the largest balance above normal to the smallest.",
+  "all_states": "All states ({n})",
+  "state_option": "{name} ({n})",
+  "list_label": "Credit groups on the list",
+  "col_rank": "No.",
+  "col_group": "Group",
+  "col_excess": "Above normal",
+  "col_change": "Rise over {span} months, in points",
+  "col_rate": "Delinquency now",
+  "reclass_tag": "Clients moved between bands",
+  "more": "Show {page} more, of {rest} left",
+  "more_rest": "Show the {rest} left",
+  "more_one": "Show the last one",
+  "shown": "{shown} of {n} groups",
+  "bridge": {
+    "rule_includes_zero": "In the past, this rule could not be told apart from a draw.",
+    "rule_above_zero": "In the past, this rule did better than a random draw.",
+    "rule_below_zero": "In the past, this rule did worse than a random draw.",
+    "leading_better": "Arrears of 15 to 90 days did better.",
+    "link": "See the test"
+  }
+}

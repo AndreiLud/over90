@@ -1,0 +1,154 @@
+{
+  "title": {
+    "leading": "Arrears of 15 to 90 days were best at flagging who would get worse",
+    "rule": "The list rule was best at flagging who would get worse",
+    "baseline": "The highest rates of the month were best at flagging who would get worse",
+    "close": "No criterion stood clearly apart from the others",
+    "none": "No criterion flagged who would get worse better than a random draw"
+  },
+  "who": {
+    "leading": "these arrears",
+    "rule": "the rule",
+    "baseline": "this criterion",
+    "none": "arrears of 15 to 90 days"
+  },
+  "support": "Of every 100 credit groups that {who} flagged {years}, {hits} got worse the following year; in a draw in the same months, {base}.",
+  "years": {
+    "span": "from {y0} to {y1}",
+    "one": "in {y0}"
+  },
+  "caption": "Credit groups (state, client type, type of credit and income or size band) flagged month by month, from {start} to {end}.",
+  "note": "Groups flagged after {end} are left out: their following year already falls under the new accounting rule.",
+  "names": {
+    "leading": "Arrears of 15 to 90 days",
+    "rule": "List rule",
+    "baseline": "Highest rates of the month"
+  },
+  "names_lc": {
+    "leading": "arrears of 15 to 90 days",
+    "rule": "the list rule",
+    "baseline": "the highest rates of the month"
+  },
+  "defs": {
+    "leading": [
+      "instalments that started to run late"
+    ],
+    "rule": [
+      "a rise above the group's own normal"
+    ],
+    "baseline": [
+      "groups with the highest",
+      "delinquency that month"
+    ]
+  },
+  "verdict": {
+    "above": "above the draw",
+    "tie": "cannot be told apart from the draw",
+    "below": "below the draw"
+  },
+  "chart": {
+    "measure": [
+      "Of every 100 groups flagged,",
+      "how many had a higher delinquency rate a year later"
+    ],
+    "measure_short": [
+      "Of every 100 groups flagged,",
+      "how many got worse"
+    ],
+    "draw": "draw in the same months: {value}",
+    "draw_sub": "each criterion has its own",
+    "label": "Bars: of every 100 credit groups flagged by each criterion from {start} to {end}, how many had a higher delinquency rate a year later. Arrears of 15 to 90 days, {leading}, against {draw_leading} in a draw in the same months; list rule, {rule}, against {draw_rule}; highest rates of the month, {baseline}, against {draw_baseline}.",
+    "hint_fine": "Hover or use the arrow keys to see the numbers behind each bar",
+    "hint_touch": "Tap a bar to see the numbers behind it",
+    "keys": "Use the up and down arrow keys to read each bar."
+  },
+  "reading": {
+    "worse": "got worse",
+    "per100": "{value} in every 100",
+    "draw": "draw in the same months",
+    "diff": "difference"
+  },
+  "read": {
+    "bars": "Each bar counts, of every 100 credit groups a criterion flagged from {start} to {end}, how many got worse: the group's delinquency rate was higher a year later. Any rise counts, however small.",
+    "draw": "Each dashed mark is that criterion's draw: how many groups got worse, among all those tracked, in the same months in which it flagged.",
+    "criteria_h": "The criteria",
+    "criteria": {
+      "rule": "The one from the previous chapter: over {span} months, the group's delinquency rate rose more than in {q_hi} of every {q_of} of its own past changes over {span} months.",
+      "leading": "The same rule, applied to instalments that started to run late, before passing 90 days.",
+      "baseline": "The groups with the highest delinquency rate that month, as many as the list rule flagged."
+    },
+    "verdict_h": "Above the draw or cannot be told apart from it",
+    "verdict": "To check that the difference did not come from the luck of a few years, the test was rerun {reps} times, drawing blocks of {block} months. “Above the draw” means that, in {level} of every {of} runs, the difference stayed in a range wholly above zero; “cannot be told apart from the draw”, that this range crosses zero; “below the draw”, that it is wholly below.",
+    "diff_item": "{name}: {diff}, from {lo} to {hi}. {verdict}.",
+    "groups": "Only the groups the list tracks are in: at least {min_portfolio} lent in the month and a year earlier.",
+    "use": "Hover to see any bar; click, tap or use the arrow keys to fix it in the line under the chart."
+  },
+  "table": {
+    "caption": "Of every 100 groups flagged from {start} to {end}, how many got worse the following year, and the draw in the same months. The difference from the draw is in points; under it, the range where it stayed in {level} of every {of} of the {reps} times the test was rerun.",
+    "label": "Chart data",
+    "cols": [
+      "Criterion",
+      "In every 100",
+      "Draw",
+      "Difference"
+    ],
+    "of": "{hits} of {flagged}",
+    "range": "{lo} to {hi}",
+    "note": "Flagged counts each group once for every month in which it was flagged. A criterion's draw is the share of tracked groups that got worse in each month, weighted by the number of groups it flagged that month. The difference is worked out before rounding."
+  },
+  "periods": {
+    "button": "See by period and in recent years",
+    "by_period_h": "By period",
+    "lead": {
+      "all": "{name} were above the draw in all {n} periods.",
+      "some": "{name} were above the draw in {k} of the {n} periods.",
+      "none": "{name} were not above the draw in any period."
+    },
+    "below": {
+      "both": "{when}, the arrears and the list rule fell below it: {lead} and {rule} in every 100, against {draws} in the draw for the same months.",
+      "one": "{when}, they fell below it: {lead} in every 100, against {draw} in the draw for the same months."
+    },
+    "when": {
+      "pre_pandemic": "Before the pandemic",
+      "pandemic": "During the pandemic"
+    },
+    "when_other": "In the period {name}",
+    "count": [
+      "none",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ],
+    "table_caption": "Of every 100 groups flagged, how many got worse the following year; under it, in grey, the draw in the same months. In bold, those above the draw.",
+    "table_label": "Result by period",
+    "col_period": "Period",
+    "cell_draw": "draw {value}",
+    "months": "{n} months",
+    "month_one": "{n} month",
+    "no_range": "By period there is no range from the rerun test: the periods are too short for it.",
+    "short": "{name} has only {n} months of flagged groups, up to {last}.",
+    "recent_h": "In {y1} and {y2}",
+    "recent_h_one": "In {y1}",
+    "recent_out": "Groups flagged from {start} to {end} are left out of the main test: their following year already falls under the new accounting rule, in force since {break_month}.",
+    "recent_draw": {
+      "majority": "In those years, most groups got worse: {b1} in every 100 in {y1} and {b2} in {y2}.",
+      "plain": "{b1} in every 100 groups got worse in {y1} and {b2} in {y2}."
+    },
+    "recent_best": {
+      "all_above": "Every criterion was above the draw in the same months in both years; the best was {best1} in {y1} ({p1} in every 100, against {d1} in the draw) and {best2} in {y2} ({p2}, against {d2}).",
+      "plain": "The best was {best1} in {y1} ({p1} in every 100, against {d1} in the draw for the same months) and {best2} in {y2} ({p2}, against {d2})."
+    },
+    "recent_one": "In {y1}, {b1} in every 100 groups got worse; the best was {best1} ({p1} in every 100, against {d1} in the draw for the same months).",
+    "mean_h": "The following year, on average",
+    "mean": "A group at the top in one month tends to move back towards its normal later: this is the return to the average. A year after being flagged, the delinquency rate of each criterion's groups changed, on average:",
+    "mean_item": "{name}: {value}",
+    "revised": "The test uses today's version of the data, already revised by the Central Bank, not what was known in each month."
+  }
+}

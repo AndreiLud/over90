@@ -1,0 +1,124 @@
+{
+  "title": {
+    "now": "Hoje, {n100} de cada 100 grupos de crédito acompanhados têm a inadimplência subindo mais rápido que o normal deles",
+    "peak": "Hoje, {n100} de cada 100 grupos de crédito acompanhados têm a inadimplência subindo mais rápido que o normal deles, o maior nível desde {first}"
+  },
+  "support": "Cada grupo junta estado, tipo de cliente, tipo de crédito e faixa de renda ou porte.",
+  "caption": "Parcela dos grupos acompanhados que estão na lista, mês a mês, de {first} a {last}.",
+  "table_caption": "Parcela dos grupos acompanhados na lista, do mês mais recente ao mais antigo. Os meses de {break_year}, em cinza, comparam a regra contábil antiga com a nova.",
+  "unit": "% dos grupos de crédito acompanhados na lista",
+  "typical": "típico (sem {year}): {value}",
+  "peak": "pico em {month}",
+  "now": "hoje",
+  "event_label": "{name} (renegociação)",
+  "event_note": "(renegociação)",
+  "on_list": "Na lista",
+  "count": "{flagged} de {eligible} grupos acompanhados",
+  "foot_event": "Começa o {event}.",
+  "chart_label": "Linha da parcela dos grupos de crédito acompanhados que estão na lista, de {first} a {last}. Pico de {peak} em {peak_month}; {typical}; hoje, {now}.",
+  "col_share": "Na lista",
+  "col_flagged": "Grupos na lista",
+  "col_eligible": "Acompanhados",
+  "col_period": "Período",
+  "read": {
+    "chart_h": "O gráfico",
+    "cards_h": "Os cartões",
+    "line": {
+      "lead": "A linha",
+      "text": "mostra, mês a mês, que parte dos grupos acompanhados estava na lista. Quanto mais alta, mais grupos pioravam fora do normal ao mesmo tempo."
+    },
+    "use": {
+      "lead": "Para ler um mês:",
+      "text": "passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico."
+    },
+    "group": {
+      "lead": "Grupo de crédito",
+      "text": "junta estado, tipo de cliente (pessoas físicas ou empresas), tipo de crédito e faixa de renda ou porte. Há {cuts} grupos."
+    },
+    "tracked": {
+      "lead": "Acompanhados",
+      "text": "são os {eligible} grupos com pelo menos {min_portfolio} emprestados hoje e um ano antes, faixa de renda ou porte conhecida, pelo menos {min_obs} variações de {span} meses no passado e carteira estável, que não muda mais de {max_jump} vez de um mês para o outro em {span} meses. Eles somam {eligible_share} do dinheiro emprestado. Os {flagged} grupos da lista são {share_of_all} de todos os {cuts}."
+    },
+    "entry": {
+      "lead": "Entrar na lista:",
+      "text": "a inadimplência do grupo (saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira) subiu em {span} meses, e a alta passou de {q_hi} em cada {q_of} variações de {span} meses do próprio passado, isto é, ficou acima do percentil {pctl} dessas variações."
+    },
+    "typical": {
+      "lead": "A linha pontilhada",
+      "text": "marca o nível típico: a mediana da parcela nos {typ_n} meses de {first} a {last}, sem os de {break_year}. Em metade desses meses a parcela ficou acima de {typical}, e na outra metade abaixo."
+    },
+    "cross": {
+      "lead": "{break_year} em cinza tracejado:",
+      "text": "nesses meses a alta em {span} meses compara a regra contábil antiga com a nova, que vale desde {break_month} (o hachurado “regra contábil nova” sob os anos). Por isso eles ficam fora do nível típico e do pico."
+    },
+    "peak_pandemic": {
+      "lead": "O pico",
+      "text": "de {peak} em {peak_month} veio no começo da pandemia."
+    },
+    "peak_other": {
+      "lead": "O pico",
+      "text": "foi de {peak} em {peak_month}."
+    },
+    "low": "Depois a parcela caiu até {low}, em {low_month}, ainda na pandemia: quase nenhum grupo piorava fora do normal. Essa queda coincide com a renegociação facilitada pelo CMN e com o auxílio emergencial.",
+    "event": {
+      "lead": "{event}, {event_month}:",
+      "text": "{detail}"
+    },
+    "event_after": "A queda da parcela no mês seguinte veio depois dele; renegociações podem baixar o saldo em atraso sem melhora do crédito, então parte dessa queda pode não ser melhora.",
+    "excess": {
+      "lead": "Acima do normal",
+      "text": "é a parte do saldo dos contratos com parcela atrasada há mais de 90 dias que vem da alta além do limite normal do grupo, em reais."
+    },
+    "leading": {
+      "lead": "Atraso de 15 a 90 dias",
+      "text": "são parcelas atrasadas há pouco tempo. Em {both} dos {flagged} grupos da lista ele também sobe fora do normal; esses cartões têm um ponto."
+    },
+    "leading_best": "No teste com o passado, foi o sinal que mais acertou.",
+    "reclass": {
+      "lead": "Clientes que trocaram de faixa:",
+      "text": "quando muitos clientes mudam de faixa de renda ou porte, a alta pode vir da mudança e não de atraso novo. Esses grupos ficam fora dos cartões, mas estão na lista completa."
+    }
+  },
+  "cards_title": "Os {n} grupos com mais saldo em contratos atrasados acima do normal",
+  "cards_sub": "Saldo dos contratos com parcela atrasada há mais de 90 dias que passa do normal de cada grupo, em {month}. Grupos em que clientes trocaram de faixa ficam de fora.",
+  "above_normal": "acima do normal",
+  "less_than_mi": "menos de {value}",
+  "rise_below": "subiu menos de {size}",
+  "span": "em {n} meses",
+  "rise": "Inadimplência {change}",
+  "lead_tag": "Atraso de 15 a 90 dias também acima do normal",
+  "credit": "{modality}, {band}",
+  "group_member": "{group} ({modality})",
+  "band_pf": "renda {label}",
+  "bands": {
+    "pf_sem_renda": "pessoas sem renda",
+    "pf_indisp": "renda não informada",
+    "pj_micro": "microempresas",
+    "pj_pequeno": "pequenas empresas",
+    "pj_medio": "médias empresas",
+    "pj_grande": "grandes empresas",
+    "pj_indisp": "empresas de porte não informado"
+  },
+  "all_button": "Ver os {n} grupos",
+  "list_caption": "Os {n} grupos da lista em {month}, do maior saldo acima do normal ao menor.",
+  "all_states": "Todos os estados ({n})",
+  "state_option": "{name} ({n})",
+  "list_label": "Grupos de crédito na lista",
+  "col_rank": "Nº",
+  "col_group": "Grupo",
+  "col_excess": "Acima do normal",
+  "col_change": "Alta em {span} meses, em pontos",
+  "col_rate": "Inadimplência hoje",
+  "reclass_tag": "Clientes trocaram de faixa",
+  "more": "Mostrar mais {page}, de {rest} restantes",
+  "more_rest": "Mostrar os {rest} restantes",
+  "more_one": "Mostrar o último",
+  "shown": "{shown} de {n} grupos",
+  "bridge": {
+    "rule_includes_zero": "No passado, esta regra não se separou de um sorteio.",
+    "rule_above_zero": "No passado, esta regra acertou mais que um sorteio.",
+    "rule_below_zero": "No passado, esta regra acertou menos que um sorteio.",
+    "leading_better": "O atraso de 15 a 90 dias acertou mais.",
+    "link": "Ver o teste"
+  }
+}

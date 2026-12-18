@@ -1,0 +1,51 @@
+/// Parâmetros da regra da lista de atenção, lidos do bloco attention de facts.json
+/// (os mesmos do pipeline em src/over90/config.py). Uma linha só.
+table 'Regra da lista'
+
+	/// attention.min_portfolio: carteira mínima no mês e 12 meses antes.
+	column 'Carteira mínima'
+		dataType: double
+		formatString: \R$ #,0
+		summarizeBy: none
+		sourceColumn: Carteira mínima
+
+	/// attention.band_hi_q: percentil do teto da faixa normal.
+	column 'Quantil do limite'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Quantil do limite
+
+	/// attention.min_band_obs: variações passadas necessárias para julgar.
+	column 'Mínimo de variações'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Mínimo de variações
+
+	/// attention.max_monthly_jump: maior razão aceita entre a carteira de um
+	/// mês e a do mês anterior.
+	column 'Salto mensal máximo'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Salto mensal máximo
+
+	partition 'Regra da lista' = m
+		mode: import
+		source =
+				let
+				    Regra = facts_json[attention],
+				    Tabela = #table(
+				        type table [
+				            #"Carteira mínima" = number,
+				            #"Quantil do limite" = number,
+				            #"Mínimo de variações" = Int64.Type,
+				            #"Salto mensal máximo" = number
+				        ],
+				        {{Regra[min_portfolio], Regra[band_hi_q], Regra[min_band_obs], Regra[max_monthly_jump]}}
+				    )
+				in
+				    Tabela
+
+	annotation PBI_ResultType = Table

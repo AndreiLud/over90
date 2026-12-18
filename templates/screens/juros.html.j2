@@ -1,0 +1,26 @@
+{% import "macros.html.j2" as m with context %}
+{#- Chapter 7, "Os juros explicam?": two strips on one time axis (site/js/charts/lags.js), the Selic of some
+    months before over the delinquency rate, with the readout line under them. The caption names the unit
+    (points, linked to the glossary); the sentence on unemployment follows it at the size of a note, before
+    the shared note on the accounting rule. "Como medimos" holds the correlation by lag
+    (site/js/charts/lagprofile.js), drawn when the panel opens. -#}
+{% call m.screen(s.title, s.support) %}
+{{ m.figure('lags', caption=s.caption | term('ponto'), note=s.unemployment, note_attrs={'data-unemployment': ''}, gradual=true, readout=true) }}
+{% call(item) m.details(['ler', 'tabela', {'id': 'medimos', 'label': L.juros.measured.button, 'wide': false}, 'fonte']) %}
+{% if item == 'ler' %}
+{% for p in s.how_to_read %}
+<p>{{ p }}</p>
+{% endfor %}
+{% elif item == 'tabela' %}
+{{ m.table('lags', caption=s.table_caption) }}
+{% elif item == 'medimos' %}
+<p>{{ s.measured.intro }}</p>
+{{ m.figure('lagprofile', caption=s.measured.profile_caption, class='lag-fig') }}
+{% for p in s.measured.paragraphs %}
+<p>{{ p }}</p>
+{% endfor %}
+{% elif item == 'fonte' %}
+{{ m.source_panel(L.common.macro_source) }}
+{% endif %}
+{% endcall %}
+{% endcall %}
