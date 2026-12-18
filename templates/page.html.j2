@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="{{ L.meta.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ L.meta.title }}</title>
+<meta name="description" content="{{ L.meta.description }}">
+<link rel="canonical" href="{{ site_url }}{{ base }}">
+<link rel="alternate" hreflang="pt-BR" href="{{ site_url }}/">
+<link rel="alternate" hreflang="en" href="{{ site_url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Over90">
+<meta property="og:title" content="{{ t.s1_title }}">
+<meta property="og:description" content="{{ L.meta.description }}">
+<meta property="og:url" content="{{ site_url }}{{ base }}">
+<meta property="og:image" content="{{ site_url }}/img/og-{{ lang }}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ L.meta.og_alt }}">
+<meta property="og:locale" content="{{ L.meta.og_locale }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'pt' else 'pt_BR' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/over90.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">{{ L.meta.skip }}</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="{{ base }}"><span class="brand-name">Over90</span><span class="brand-sub">{{ L.meta.subtitle }}</span></a>
+  <nav class="links" aria-label="{{ L.meta.nav_label }}">
+    <a href="https://github.com/AndreiLud/over90">{{ L.meta.source_code }}</a>
+    <a href="https://andreiludescher.com">{{ L.meta.portfolio }}</a>
+    <a href="{{ '/en/' if lang == 'pt' else '/' }}" hreflang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" lang="{{ 'en' if lang == 'pt' else 'pt-BR' }}" data-lang-switch aria-label="{{ L.meta.other_lang_name }}">{{ L.meta.other_lang }}</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<noscript><p class="nojs">{{ L.common.no_js }}</p></noscript>
+
+<section class="screen screen-open" id="brasil" aria-labelledby="t-brasil">
+  <div class="intro">
+    <p class="kicker">{{ t.s1_kicker }}</p>
+    <h1 id="t-brasil">{{ t.s1_title }}</h1>
+    <div class="hero">
+      <p class="hero-num">{{ ctx.rate }}</p>
+      <p class="hero-label">{{ L.s1.hero_label }}</p>
+      <p class="hero-delta"><span class="delta-mark delta-{{ t.s1_dir }}" aria-hidden="true"></span>{{ t.s1_delta }}</p>
+    </div>
+    <figure class="spark-fig">
+      <svg class="spark" viewBox="0 0 {{ spark.w }} {{ spark.h }}" role="img" aria-label="{{ L.s1.spark_label }}">
+        {% if spark.break_x %}<line class="spark-break" x1="{{ spark.break_x }}" x2="{{ spark.break_x }}" y1="0" y2="{{ spark.h }}"/>{% endif %}
+        <path class="spark-line" d="{{ spark.path }}"/>
+        <circle class="spark-end" cx="{{ spark.end_x }}" cy="{{ spark.end_y }}" r="3.5"/>
+      </svg>
+      <figcaption><span>{{ spark_start }}</span><span>{{ L.s1.spark_break }}</span><span>{{ spark_end }}</span></figcaption>
+    </figure>
+    <p class="support">{{ t.s1_support }}</p>
+  </div>
+  <figure class="map-fig" aria-labelledby="map-cap">
+    <figcaption class="fig-head">
+      <span class="fig-title" id="map-cap">{{ L.s1.map_caption }}</span>
+      <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="map">
+        <button type="button" data-group="Total" aria-pressed="true">{{ L.common.all }}</button>
+        <button type="button" data-group="PF" aria-pressed="false">{{ L.common.pf }}</button>
+        <button type="button" data-group="PJ" aria-pressed="false">{{ L.common.pj }}</button>
+      </div>
+    </figcaption>
+    <div class="map" data-map role="group" aria-label="{{ L.s1.map_label }}">
+      {% for tile in tiles %}
+      <button type="button" class="tile{{ ' is-above' if tile.above }}" data-uf="{{ tile.uf }}" data-x="{{ tile.x }}" data-y="{{ tile.y }}" style="grid-column:{{ tile.x }};grid-row:{{ tile.y }};--fill:{{ tile.fill }};--tile-ink:{{ tile.ink }};--i:{{ loop.index0 }}" aria-label="{{ tile.label }}"><span class="tile-uf">{{ tile.uf }}</span><span class="tile-val">{{ tile.value }}</span><span class="tile-mark" aria-hidden="true"></span></button>
+      {% endfor %}
+      <div class="legend" aria-hidden="true">
+        <div class="leg-bar">{% for c in legend %}<span class="leg-step" style="background:{{ c }}">{% if loop.first %}<span class="leg-label">{{ minus }}2</span>{% elif loop.index == 6 %}<span class="leg-label">0</span>{% elif loop.last %}<span class="leg-label">+2</span>{% endif %}</span>{% endfor %}</div>
+        <p class="leg-text">{{ L.s1.legend_scale }}</p>
+        <p class="leg-text"><span class="leg-mark"></span>{{ L.s1.legend_mark }}</p>
+      </div>
+    </div>
+    <details class="table-view">
+      <summary>{{ L.common.table }}</summary>
+      <div class="table-scroll"><table data-table="states">
+        <caption>{{ L.s1.table_caption | replace('{group}', L.common.all | lower) | replace('{month_short}', ctx.month_short) }}</caption>
+        <thead><tr><th scope="col">{{ L.s1.col_state }}</th><th scope="col">{{ L.s1.col_rate }}</th><th scope="col">{{ L.s1.col_prev }}</th><th scope="col">{{ L.s1.col_change }}</th><th scope="col">{{ L.s1.col_range }}</th><th scope="col">{{ L.s1.col_portfolio }}</th></tr></thead>
+        <tbody>
+        {% for r in rows %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.rate }}</td><td>{{ r.prev }}</td><td>{{ r.d }}</td><td>{{ r.range }}</td><td>{{ r.portfolio }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="curva" aria-labelledby="t-curva">
+  <header class="screen-head">
+    <p class="screen-no">02 · {{ L.s2.nav }}</p>
+    <h2 id="t-curva">{{ t.s2_title }}</h2>
+    <p class="support">{{ t.s2_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="curve">{{ t.s2_caption }}</span>
+      <div class="seg" role="group" aria-label="{{ L.s2.toggle_label }}" data-seg="curve">
+        <button type="button" data-measure="over90" aria-pressed="true">{{ L.s2.over90 }}</button>
+        <button type="button" data-measure="early" aria-pressed="false">{{ L.s2.early }}</button>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="curve" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="curve"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="estados" aria-labelledby="t-estados">
+  <header class="screen-head">
+    <p class="screen-no">03 · {{ L.s3.nav }}</p>
+    <h2 id="t-estados">{{ t.s3_title }}</h2>
+    <p class="support">{{ t.s3_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">{{ t.s3_caption }}</span>
+      <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="states">
+        <button type="button" data-group="Total" aria-pressed="true">{{ L.common.all }}</button>
+        <button type="button" data-group="PF" aria-pressed="false">{{ L.common.pf }}</button>
+        <button type="button" data-group="PJ" aria-pressed="false">{{ L.common.pj }}</button>
+      </div>
+    </figcaption>
+    <div class="chart chart-tall" data-chart="states" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="states"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="modalidades" aria-labelledby="t-modalidades">
+  <header class="screen-head">
+    <p class="screen-no">04 · {{ L.s4.nav }}</p>
+    <h2 id="t-modalidades">{{ t.s4_title }}</h2>
+    <p class="support">{{ t.s4_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="heatmap">{{ t.s4_caption }}</span>
+      <div class="seg-row">
+        <div class="seg" role="group" aria-label="{{ L.common.client_label }}" data-seg="heat-client">
+          <button type="button" data-client="PF" aria-pressed="true">{{ L.common.pf }}</button>
+          <button type="button" data-client="PJ" aria-pressed="false">{{ L.common.pj }}</button>
+        </div>
+        <div class="seg" role="group" aria-label="{{ L.s4.rows_label }}" data-seg="heat-rows">
+          <button type="button" data-rows="uf" aria-pressed="true">{{ L.s4.rows_states }}</button>
+          <button type="button" data-rows="size" aria-pressed="false">{{ L.s4.rows_size }}</button>
+        </div>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="heatmap" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="heatmap"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="mistura" aria-labelledby="t-mistura">
+  <header class="screen-head">
+    <p class="screen-no">05 · {{ L.s5.nav }}</p>
+    <h2 id="t-mistura">{{ t.s5_title }}</h2>
+    <p class="support">{{ t.s5_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">{{ L.s5.caption }}</span></figcaption>
+    <div class="chart" data-chart="mix" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="mix"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="lista" aria-labelledby="t-lista">
+  <header class="screen-head">
+    <p class="screen-no">06 · {{ L.s6.nav }}</p>
+    <h2 id="t-lista">{{ t.s6_title }}</h2>
+    <p class="support">{{ t.s6_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">{{ t.s6_caption }}</span></figcaption>
+    <ol class="cards">
+      {% for c in cards %}
+      <li class="card">
+        <p class="card-where"><strong>{{ c.state }}</strong> · {{ c.modality }}</p>
+        <p class="card-who">{{ c.client }} · {{ c.size }}</p>
+        <p class="card-rate"><span class="card-num">{{ c.rate }}</span> <span class="card-was">{{ c.was }}</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:{{ c.band_left }}%;width:{{ c.band_width }}%"></span>
+          <span class="strip-zero" style="left:{{ c.zero }}%"></span>
+          <span class="strip-mark" style="left:{{ c.marker }}%"></span>
+        </div>
+        <p class="card-change">{{ c.change }} · {{ c.normal }}</p>
+        <p class="card-excess">{{ c.excess }}</p>
+        <p class="card-exit">{{ c.exit }}</p>
+        {% if c.leading or c.reclass %}<p class="card-tags">{% if c.leading %}<span class="tag">{{ L.s6.leading }}</span>{% endif %}{% if c.reclass %}<span class="tag tag-warn">{{ L.s6.reclass }}</span>{% endif %}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="note">{{ t.s6_sensitivity }}</p>
+    <details class="table-view">
+      <summary>{{ t.s6_all }}</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">{{ L.s6.col_cut }}</th><th scope="col">{{ L.s1.col_rate }}</th><th scope="col">{{ L.s1.col_prev }}</th><th scope="col">{{ L.s1.col_change }}</th><th scope="col">{{ L.s6.col_excess }}</th><th scope="col">{{ L.s1.col_portfolio }}</th></tr></thead>
+        <tbody>
+        {% for r in cuts %}<tr><th scope="row">{{ r.cut }}</th><td>{{ r.rate }}</td><td>{{ r.prev }}</td><td>{{ r.d }}</td><td>{{ r.excess }}</td><td>{{ r.portfolio }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="teste" aria-labelledby="t-teste">
+  <header class="screen-head">
+    <p class="screen-no">07 · {{ L.s7.nav }}</p>
+    <h2 id="t-teste">{{ t.s7_title }}</h2>
+    <p class="support">{{ t.s7_support }}</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">{{ t.s7_caption }}</span></figcaption>
+    <div class="chart" data-chart="backtest" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <p class="note">{{ L.s7.note }}</p>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="backtest"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="estado" aria-labelledby="t-estado">
+  <header class="screen-head">
+    <p class="screen-no">08 · {{ L.s8.nav }}</p>
+    <h2 id="t-estado" data-uf-title>{{ L.s8.pick }}</h2>
+    <p class="support" data-uf-cuts></p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="state"></span>
+      <label class="pick"><span>{{ L.s8.pick }}</span>
+        <select data-uf-select>
+          {% for r in rows | sort(attribute='name') %}<option>{{ r.name }}</option>{% endfor %}
+        </select>
+      </label>
+    </figcaption>
+    <div class="chart" data-chart="state" aria-busy="true"><p class="loading">{{ L.common.loading }}</p></div>
+    <details class="table-view"><summary>{{ L.common.table }}</summary><div class="table-scroll" data-table-for="state"></div></details>
+    <p class="src">{{ t.source }}</p>
+  </figure>
+</section>
+
+<section class="screen" id="metodo" aria-labelledby="t-metodo">
+  <header class="screen-head">
+    <p class="screen-no">09 · {{ L.s9.nav }}</p>
+    <h2 id="t-metodo">{{ L.s9.title }}</h2>
+  </header>
+  <ul class="method">
+    {% for item in t.s9_items %}<li>{{ item | safe }}</li>
+    {% endfor %}
+  </ul>
+  <p class="code-link"><a href="https://github.com/AndreiLud/over90">{{ L.s9.code }}</a></p>
+  <aside class="powerbi" id="powerbi" hidden>
+    <h3>{{ L.s9.powerbi_title }}</h3>
+    <p>{{ L.s9.powerbi_text }}</p>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <p>{{ t.source }}</p>
+  <p>{{ L.common.independent }}</p>
+  <p>{{ L.common.odbl }} {{ L.s9.licenses }}</p>
+</footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="strings">{{ strings | safe }}</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

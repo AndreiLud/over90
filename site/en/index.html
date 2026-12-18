@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over90 · Brazil credit delinquency monitor</title>
+<meta name="description" content="Where credit delinquency is rising in Brazil: by state, client type, credit modality and size, with data from the Banco Central&#39;s credit registry.">
+<link rel="canonical" href="https://over90.andreiludescher.com/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://over90.andreiludescher.com/">
+<link rel="alternate" hreflang="en" href="https://over90.andreiludescher.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://over90.andreiludescher.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Over90">
+<meta property="og:title" content="Delinquency rose in all 27 states in a year">
+<meta property="og:description" content="Where credit delinquency is rising in Brazil: by state, client type, credit modality and size, with data from the Banco Central&#39;s credit registry.">
+<meta property="og:url" content="https://over90.andreiludescher.com/en/">
+<meta property="og:image" content="https://over90.andreiludescher.com/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Over90, Brazil credit delinquency monitor">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/over90.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/en/"><span class="brand-name">Over90</span><span class="brand-sub">Brazil credit delinquency monitor</span></a>
+  <nav class="links" aria-label="Project links">
+    <a href="https://github.com/AndreiLud/over90">Source code</a>
+    <a href="https://andreiludescher.com">Portfolio</a>
+    <a href="/" hreflang="pt-BR" lang="pt-BR" data-lang-switch aria-label="Versão em português">PT</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<noscript><p class="nojs">The charts need JavaScript. The tables under each one have the same numbers.</p></noscript>
+
+<section class="screen screen-open" id="brasil" aria-labelledby="t-brasil">
+  <div class="intro">
+    <p class="kicker">Data for October 2026</p>
+    <h1 id="t-brasil">Delinquency rose in all 27 states in a year</h1>
+    <div class="hero">
+      <p class="hero-num">5.1%</p>
+      <p class="hero-label">of credit in Brazil has a payment more than 90 days late</p>
+      <p class="hero-delta"><span class="delta-mark delta-up" aria-hidden="true"></span>+0.9 pp in 12 months. It was 4.2% in Oct 2025.</p>
+    </div>
+    <figure class="spark-fig">
+      <svg class="spark" viewBox="0 0 320 64" role="img" aria-label="National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked">
+<line class="spark-break" x1="128.8" x2="128.8" y1="0" y2="64"/>        <path class="spark-line" d="M4.0,52.7L12.9,57.0L21.8,55.0L30.7,54.8L39.7,56.0L48.6,55.4L57.5,53.9L66.4,57.0L75.3,56.4L84.2,55.7L93.1,56.0L102.1,57.2L111.0,58.1L119.9,60.0L128.8,52.0L137.7,49.0L146.6,49.0L155.5,43.1L164.5,40.9L173.4,40.3L182.3,35.2L191.2,30.6L200.1,33.4L209.0,28.9L217.9,28.2L226.9,30.6L235.8,22.0L244.7,16.0L253.6,19.1L262.5,13.4L271.4,11.1L280.3,16.8L289.3,11.1L298.2,6.4L307.1,6.8L316.0,4.0"/>
+        <circle class="spark-end" cx="316.0" cy="4.0" r="3.5"/>
+      </svg>
+      <figcaption><span>Nov 2023</span><span>Jan 2025: new accounting rule</span><span>Oct 2026</span></figcaption>
+    </figure>
+    <p class="support">In 16 states, the rise went beyond what is normal for each.</p>
+  </div>
+  <figure class="map-fig" aria-labelledby="map-cap">
+    <figcaption class="fig-head">
+      <span class="fig-title" id="map-cap">Change in the rate over 12 months, in percentage points, by state</span>
+      <div class="seg" role="group" aria-label="Client type" data-seg="map">
+        <button type="button" data-group="Total" aria-pressed="true">All</button>
+        <button type="button" data-group="PF" aria-pressed="false">Individuals</button>
+        <button type="button" data-group="PJ" aria-pressed="false">Businesses</button>
+      </div>
+    </figcaption>
+    <div class="map" data-map role="group" aria-label="Map of the states as squares. Use the arrow keys to move between states.">
+      <button type="button" class="tile is-above" data-uf="RR" data-x="2" data-y="1" style="grid-column:2;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:0" aria-label="Roraima: 6.8%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RR</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="AP" data-x="3" data-y="1" style="grid-column:3;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:1" aria-label="Amapá: 6.3%, +1.1 pp in 12 months"><span class="tile-uf">AP</span><span class="tile-val">+1.1</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="AM" data-x="2" data-y="2" style="grid-column:2;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:2" aria-label="Amazonas: 6.0%, +0.8 pp in 12 months"><span class="tile-uf">AM</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PA" data-x="3" data-y="2" style="grid-column:3;grid-row:2;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:3" aria-label="Pará: 7.1%, +1.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PA</span><span class="tile-val">+1.7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MA" data-x="4" data-y="2" style="grid-column:4;grid-row:2;--fill:#912A00;--tile-ink:#FFFFFF;--i:4" aria-label="Maranhão: 9.6%, +2.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MA</span><span class="tile-val">+2.2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="CE" data-x="5" data-y="2" style="grid-column:5;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:5" aria-label="Ceará: 5.4%, +0.6 pp in 12 months"><span class="tile-uf">CE</span><span class="tile-val">+0.6</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="RN" data-x="6" data-y="2" style="grid-column:6;grid-row:2;--fill:#E2947C;--tile-ink:#000000;--i:6" aria-label="Rio Grande do Norte: 5.7%, +0.4 pp in 12 months"><span class="tile-uf">RN</span><span class="tile-val">+0.4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="AC" data-x="1" data-y="3" style="grid-column:1;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:7" aria-label="Acre: 7.3%, +2.1 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">AC</span><span class="tile-val">+2.1</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="RO" data-x="2" data-y="3" style="grid-column:2;grid-row:3;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:8" aria-label="Rondônia: 7.3%, +1.8 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RO</span><span class="tile-val">+1.8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="TO" data-x="3" data-y="3" style="grid-column:3;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:9" aria-label="Tocantins: 9.5%, +2.3 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">TO</span><span class="tile-val">+2.3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PI" data-x="4" data-y="3" style="grid-column:4;grid-row:3;--fill:#C75530;--tile-ink:#000000;--i:10" aria-label="Piauí: 5.5%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PI</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="PE" data-x="5" data-y="3" style="grid-column:5;grid-row:3;--fill:#D67556;--tile-ink:#000000;--i:11" aria-label="Pernambuco: 5.7%, +0.6 pp in 12 months"><span class="tile-uf">PE</span><span class="tile-val">+0.6</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="PB" data-x="6" data-y="3" style="grid-column:6;grid-row:3;--fill:#E2947C;--tile-ink:#000000;--i:12" aria-label="Paraíba: 5.8%, +0.2 pp in 12 months"><span class="tile-uf">PB</span><span class="tile-val">+0.2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="MT" data-x="2" data-y="4" style="grid-column:2;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:13" aria-label="Mato Grosso: 6.3%, +0.8 pp in 12 months"><span class="tile-uf">MT</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="GO" data-x="3" data-y="4" style="grid-column:3;grid-row:4;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:14" aria-label="Goiás: 7.5%, +1.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">GO</span><span class="tile-val">+1.7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="BA" data-x="4" data-y="4" style="grid-column:4;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:15" aria-label="Bahia: 6.3%, +1.4 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">BA</span><span class="tile-val">+1.4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="SE" data-x="5" data-y="4" style="grid-column:5;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:16" aria-label="Sergipe: 6.1%, +0.9 pp in 12 months"><span class="tile-uf">SE</span><span class="tile-val">+0.9</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="AL" data-x="6" data-y="4" style="grid-column:6;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:17" aria-label="Alagoas: 6.3%, +1.2 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">AL</span><span class="tile-val">+1.2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MS" data-x="2" data-y="5" style="grid-column:2;grid-row:5;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:18" aria-label="Mato Grosso do Sul: 7.7%, +1.9 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MS</span><span class="tile-val">+1.9</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="DF" data-x="3" data-y="5" style="grid-column:3;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:19" aria-label="Distrito Federal: 3.6%, +0.3 pp in 12 months"><span class="tile-uf">DF</span><span class="tile-val">+0.3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MG" data-x="4" data-y="5" style="grid-column:4;grid-row:5;--fill:#C75530;--tile-ink:#000000;--i:20" aria-label="Minas Gerais: 5.1%, +1.0 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">MG</span><span class="tile-val">+1.0</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="ES" data-x="5" data-y="5" style="grid-column:5;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:21" aria-label="Espírito Santo: 4.4%, +0.3 pp in 12 months"><span class="tile-uf">ES</span><span class="tile-val">+0.3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PR" data-x="2" data-y="6" style="grid-column:2;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:22" aria-label="Paraná: 4.7%, +0.8 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">PR</span><span class="tile-val">+0.8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="SP" data-x="3" data-y="6" style="grid-column:3;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:23" aria-label="São Paulo: 4.0%, +0.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">SP</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="RJ" data-x="4" data-y="6" style="grid-column:4;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:24" aria-label="Rio de Janeiro: 4.6%, +0.7 pp in 12 months"><span class="tile-uf">RJ</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="SC" data-x="2" data-y="7" style="grid-column:2;grid-row:7;--fill:#D67556;--tile-ink:#000000;--i:25" aria-label="Santa Catarina: 4.0%, +0.7 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">SC</span><span class="tile-val">+0.7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="RS" data-x="2" data-y="8" style="grid-column:2;grid-row:8;--fill:#C75530;--tile-ink:#000000;--i:26" aria-label="Rio Grande do Sul: 5.4%, +1.4 pp in 12 months, above the state&#39;s normal range"><span class="tile-uf">RS</span><span class="tile-val">+1.4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <div class="legend" aria-hidden="true">
+        <div class="leg-bar"><span class="leg-step" style="background:#1B558A"><span class="leg-label">−2</span></span><span class="leg-step" style="background:#2F6BA4"></span><span class="leg-step" style="background:#4C81B6"></span><span class="leg-step" style="background:#6B98C6"></span><span class="leg-step" style="background:#8FAED0"></span><span class="leg-step" style="background:#D9D4CA"><span class="leg-label">0</span></span><span class="leg-step" style="background:#E2947C"></span><span class="leg-step" style="background:#D67556"></span><span class="leg-step" style="background:#C75530"></span><span class="leg-step" style="background:#B03B0F"></span><span class="leg-step" style="background:#912A00"><span class="leg-label">+2</span></span></div>
+        <p class="leg-text">Fall to the left, rise to the right, in pp</p>
+        <p class="leg-text"><span class="leg-mark"></span>Rise above the state&#39;s normal</p>
+      </div>
+    </div>
+    <details class="table-view">
+      <summary>Show the data as a table</summary>
+      <div class="table-scroll"><table data-table="states">
+        <caption>Delinquency rate by state, all, Oct 2026</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Rate</th><th scope="col">A year earlier</th><th scope="col">Change (pp)</th><th scope="col">Normal range (pp)</th><th scope="col">Loans</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Tocantins</th><td>9.5%</td><td>7.2%</td><td>+2.3</td><td>−0.9 to +0.8</td><td>R$ 61 bn</td></tr>
+<tr><th scope="row">Maranhão</th><td>9.6%</td><td>7.4%</td><td>+2.2</td><td>−1.1 to +0.9</td><td>R$ 117 bn</td></tr>
+<tr><th scope="row">Acre</th><td>7.3%</td><td>5.2%</td><td>+2.1</td><td>−0.9 to +0.8</td><td>R$ 20 bn</td></tr>
+<tr><th scope="row">Mato Grosso do Sul</th><td>7.7%</td><td>5.9%</td><td>+1.9</td><td>−0.9 to +1.1</td><td>R$ 144 bn</td></tr>
+<tr><th scope="row">Rondônia</th><td>7.3%</td><td>5.5%</td><td>+1.8</td><td>−0.9 to +0.7</td><td>R$ 65 bn</td></tr>
+<tr><th scope="row">Goiás</th><td>7.5%</td><td>5.8%</td><td>+1.7</td><td>−0.9 to +0.9</td><td>R$ 352 bn</td></tr>
+<tr><th scope="row">Pará</th><td>7.1%</td><td>5.4%</td><td>+1.7</td><td>−1.8 to +1.0</td><td>R$ 171 bn</td></tr>
+<tr><th scope="row">Rio Grande do Sul</th><td>5.4%</td><td>4.0%</td><td>+1.4</td><td>−0.7 to +0.5</td><td>R$ 546 bn</td></tr>
+<tr><th scope="row">Bahia</th><td>6.3%</td><td>4.9%</td><td>+1.4</td><td>−1.1 to +1.2</td><td>R$ 305 bn</td></tr>
+<tr><th scope="row">Alagoas</th><td>6.3%</td><td>5.1%</td><td>+1.2</td><td>−1.0 to +1.0</td><td>R$ 61 bn</td></tr>
+<tr><th scope="row">Roraima</th><td>6.8%</td><td>5.6%</td><td>+1.2</td><td>−1.2 to +1.2</td><td>R$ 17 bn</td></tr>
+<tr><th scope="row">Piauí</th><td>5.5%</td><td>4.3%</td><td>+1.2</td><td>−1.0 to +1.1</td><td>R$ 69 bn</td></tr>
+<tr><th scope="row">Amapá</th><td>6.3%</td><td>5.3%</td><td>+1.1</td><td>−0.8 to +1.1</td><td>R$ 20 bn</td></tr>
+<tr><th scope="row">Minas Gerais</th><td>5.1%</td><td>4.0%</td><td>+1.0</td><td>−0.8 to +0.7</td><td>R$ 684 bn</td></tr>
+<tr><th scope="row">Sergipe</th><td>6.1%</td><td>5.2%</td><td>+0.9</td><td>−1.1 to +1.0</td><td>R$ 44 bn</td></tr>
+<tr><th scope="row">Paraná</th><td>4.7%</td><td>3.9%</td><td>+0.8</td><td>−0.6 to +0.6</td><td>R$ 581 bn</td></tr>
+<tr><th scope="row">Amazonas</th><td>6.0%</td><td>5.1%</td><td>+0.8</td><td>−1.0 to +1.4</td><td>R$ 85 bn</td></tr>
+<tr><th scope="row">Mato Grosso</th><td>6.3%</td><td>5.5%</td><td>+0.8</td><td>−0.9 to +0.9</td><td>R$ 268 bn</td></tr>
+<tr><th scope="row">Santa Catarina</th><td>4.0%</td><td>3.2%</td><td>+0.7</td><td>−0.6 to +0.6</td><td>R$ 429 bn</td></tr>
+<tr><th scope="row">Rio de Janeiro</th><td>4.6%</td><td>3.9%</td><td>+0.7</td><td>−1.1 to +1.2</td><td>R$ 585 bn</td></tr>
+<tr><th scope="row">São Paulo</th><td>4.0%</td><td>3.3%</td><td>+0.7</td><td>−0.6 to +0.6</td><td>R$ 2.34 tn</td></tr>
+<tr><th scope="row">Pernambuco</th><td>5.7%</td><td>5.1%</td><td>+0.6</td><td>−0.6 to +1.0</td><td>R$ 181 bn</td></tr>
+<tr><th scope="row">Ceará</th><td>5.4%</td><td>4.8%</td><td>+0.6</td><td>−0.9 to +1.2</td><td>R$ 181 bn</td></tr>
+<tr><th scope="row">Rio Grande do Norte</th><td>5.7%</td><td>5.2%</td><td>+0.4</td><td>−0.9 to +1.1</td><td>R$ 74 bn</td></tr>
+<tr><th scope="row">Espírito Santo</th><td>4.4%</td><td>4.1%</td><td>+0.3</td><td>−1.4 to +0.7</td><td>R$ 136 bn</td></tr>
+<tr><th scope="row">Distrito Federal</th><td>3.6%</td><td>3.3%</td><td>+0.3</td><td>−0.6 to +0.7</td><td>R$ 183 bn</td></tr>
+<tr><th scope="row">Paraíba</th><td>5.8%</td><td>5.5%</td><td>+0.2</td><td>−0.9 to +1.2</td><td>R$ 81 bn</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="curva" aria-labelledby="t-curva">
+  <header class="screen-head">
+    <p class="screen-no">02 · The curve</p>
+    <h2 id="t-curva">Individuals: 6.3%, the highest rate in three years</h2>
+    <p class="support">Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes 51% of the 2025 rise to it.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="curve">Monthly delinquency rate, in %, from Nov 2023 to Oct 2026. The light band shows where each line would be with a normal 12-month change.</span>
+      <div class="seg" role="group" aria-label="Measure" data-seg="curve">
+        <button type="button" data-measure="over90" aria-pressed="true">Over 90 days</button>
+        <button type="button" data-measure="early" aria-pressed="false">15 to 90 days</button>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="curve" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="curve"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="estados" aria-labelledby="t-estados">
+  <header class="screen-head">
+    <p class="screen-no">03 · States</p>
+    <h2 id="t-estados">Tocantins, Maranhão and Acre had the largest rises</h2>
+    <p class="support">São Paulo, with 30% of the country&#39;s credit, accounts for 22% of the national rise.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">Rate in Oct 2025 and in Oct 2026, in %, by state. Dot size shows the loan book.</span>
+      <div class="seg" role="group" aria-label="Client type" data-seg="states">
+        <button type="button" data-group="Total" aria-pressed="true">All</button>
+        <button type="button" data-group="PF" aria-pressed="false">Individuals</button>
+        <button type="button" data-group="PJ" aria-pressed="false">Businesses</button>
+      </div>
+    </figcaption>
+    <div class="chart chart-tall" data-chart="states" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="states"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="modalidades" aria-labelledby="t-modalidades">
+  <header class="screen-head">
+    <p class="screen-no">04 · Modalities</p>
+    <h2 id="t-modalidades">Loans and rural credit drive the rise among individuals</h2>
+    <p class="support">Among businesses, the largest weight in the change comes from loans.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="heatmap">Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below R$ 500 million.</span>
+      <div class="seg-row">
+        <div class="seg" role="group" aria-label="Client type" data-seg="heat-client">
+          <button type="button" data-client="PF" aria-pressed="true">Individuals</button>
+          <button type="button" data-client="PJ" aria-pressed="false">Businesses</button>
+        </div>
+        <div class="seg" role="group" aria-label="Rows" data-seg="heat-rows">
+          <button type="button" data-rows="uf" aria-pressed="true">States</button>
+          <button type="button" data-rows="size" aria-pressed="false">Size or income</button>
+        </div>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="heatmap" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="heatmap"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="mistura" aria-labelledby="t-mistura">
+  <header class="screen-head">
+    <p class="screen-no">05 · Worse or mix</p>
+    <h2 id="t-mistura">The rise comes from worse rates, not portfolio mix</h2>
+    <p class="support">Of the +0.9 pp national change, +1.04 pp comes from rates within segments and −0.10 pp from the portfolio mix.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">Change in the rate over 12 months, in pp, split into rate effect and mix effect.</span></figcaption>
+    <div class="chart" data-chart="mix" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="mix"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="lista" aria-labelledby="t-lista">
+  <header class="screen-head">
+    <p class="screen-no">06 · Watch list</p>
+    <h2 id="t-lista">275 credit segments rose beyond their normal range</h2>
+    <p class="support">A segment enters the list with at least R$ 500 million in stable loans and a 12-month change above the 90th percentile of its own past 12-month changes (and above zero).</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">The 6 segments with the most money above their normal range, in Oct 2026. A segment is a state, client type, modality and size.</span></figcaption>
+    <ol class="cards">
+      <li class="card">
+        <p class="card-where"><strong>Minas Gerais</strong> · Loans</p>
+        <p class="card-who">Individuals · Over 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">12.7%</span> <span class="card-was">was 7.0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:5.8%;width:37.2%"></span>
+          <span class="strip-zero" style="left:28.5%"></span>
+          <span class="strip-mark" style="left:94.2%"></span>
+        </div>
+        <p class="card-change">+5.7 pp in 12 months · Normal range: −2.0 to +1.3 pp</p>
+        <p class="card-excess">R$ 853 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 8.3% or less</p>
+<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Goiás</strong> · Rural credit</p>
+        <p class="card-who">Individuals · Over 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">10.8%</span> <span class="card-was">was 7.1%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:10.1%;width:50.9%"></span>
+          <span class="strip-zero" style="left:16.3%"></span>
+          <span class="strip-mark" style="left:89.9%"></span>
+        </div>
+        <p class="card-change">+3.6 pp in 12 months · Normal range: −0.3 to +2.2 pp</p>
+        <p class="card-excess">R$ 847 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 9.4% or less</p>
+      </li>
+      <li class="card">
+        <p class="card-where"><strong>Maranhão</strong> · Rural credit</p>
+        <p class="card-who">Individuals · Over 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">25.3%</span> <span class="card-was">was 16.0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:4.4%;width:31.7%"></span>
+          <span class="strip-zero" style="left:14.7%"></span>
+          <span class="strip-mark" style="left:95.6%"></span>
+        </div>
+        <p class="card-change">+9.3 pp in 12 months · Normal range: −1.2 to +2.4 pp</p>
+        <p class="card-excess">R$ 666 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 18.5% or less</p>
+      </li>
+      <li class="card">
+        <p class="card-where"><strong>Rio Grande do Sul</strong> · Loans</p>
+        <p class="card-who">Individuals · Over 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">12.0%</span> <span class="card-was">was 6.4%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:6.3%;width:33.1%"></span>
+          <span class="strip-zero" style="left:23.6%"></span>
+          <span class="strip-mark" style="left:93.7%"></span>
+        </div>
+        <p class="card-change">+5.5 pp in 12 months · Normal range: −1.4 to +1.3 pp</p>
+        <p class="card-excess">R$ 641 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 7.7% or less</p>
+<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Mato Grosso</strong> · Rural credit</p>
+        <p class="card-who">Individuals · 10 to 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">18.2%</span> <span class="card-was">was 5.0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:3.3%;width:14.3%"></span>
+          <span class="strip-zero" style="left:9.2%"></span>
+          <span class="strip-mark" style="left:96.7%"></span>
+        </div>
+        <p class="card-change">+13.1 pp in 12 months · Normal range: −0.9 to +1.3 pp</p>
+        <p class="card-excess">R$ 589 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 6.3% or less</p>
+<p class="card-tags"><span class="tag">Also flagged by the 15-to-90-day signal</span><span class="tag tag-warn">Clients moved between bands</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Goiás</strong> · Rural credit</p>
+        <p class="card-who">Individuals · 10 to 20 minimum wages</p>
+        <p class="card-rate"><span class="card-num">21.4%</span> <span class="card-was">was 9.5%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:3.7%;width:22.3%"></span>
+          <span class="strip-zero" style="left:8.8%"></span>
+          <span class="strip-mark" style="left:96.3%"></span>
+        </div>
+        <p class="card-change">+11.9 pp in 12 months · Normal range: −0.7 to +2.3 pp</p>
+        <p class="card-excess">R$ 487 mn above normal</p>
+        <p class="card-exit">Leaves the list at a rate of 11.8% or less</p>
+<p class="card-tags"><span class="tag tag-warn">Clients moved between bands</span></p>      </li>
+    </ol>
+    <p class="note">With the minimum loan book and the threshold 50% lower or higher, the list would have 139 to 526 segments.</p>
+    <details class="table-view">
+      <summary>Show all 275 segments on the list</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Segment</th><th scope="col">Rate</th><th scope="col">A year earlier</th><th scope="col">Change (pp)</th><th scope="col">Above normal</th><th scope="col">Loans</th></tr></thead>
+        <tbody>
+<tr><th scope="row">MG · Individuals · Loans · Over 20 minimum wages</th><td>12.7%</td><td>7.0%</td><td>+5.7</td><td>R$ 853 mn</td><td>R$ 19 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Rural credit · Over 20 minimum wages</th><td>10.8%</td><td>7.1%</td><td>+3.6</td><td>R$ 847 mn</td><td>R$ 59 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Rural credit · Over 20 minimum wages</th><td>25.3%</td><td>16.0%</td><td>+9.3</td><td>R$ 666 mn</td><td>R$ 9.8 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Loans · Over 20 minimum wages</th><td>12.0%</td><td>6.4%</td><td>+5.5</td><td>R$ 641 mn</td><td>R$ 15 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Rural credit · 10 to 20 minimum wages</th><td>18.2%</td><td>5.0%</td><td>+13.1</td><td>R$ 589 mn</td><td>R$ 5.0 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Rural credit · 10 to 20 minimum wages</th><td>21.4%</td><td>9.5%</td><td>+11.9</td><td>R$ 487 mn</td><td>R$ 5.1 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Loans · Medium business</th><td>7.1%</td><td>4.4%</td><td>+2.7</td><td>R$ 457 mn</td><td>R$ 29 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Loans · 10 to 20 minimum wages</th><td>10.8%</td><td>7.7%</td><td>+3.0</td><td>R$ 443 mn</td><td>R$ 46 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Rural credit · 5 to 10 minimum wages</th><td>22.2%</td><td>9.5%</td><td>+12.7</td><td>R$ 423 mn</td><td>R$ 3.9 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Rural credit · Over 20 minimum wages</th><td>7.8%</td><td>4.2%</td><td>+3.6</td><td>R$ 414 mn</td><td>R$ 15 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Rural credit · 10 to 20 minimum wages</th><td>10.9%</td><td>4.3%</td><td>+6.7</td><td>R$ 404 mn</td><td>R$ 6.9 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Rural credit · Over 20 minimum wages</th><td>6.2%</td><td>4.5%</td><td>+1.7</td><td>R$ 396 mn</td><td>R$ 60 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Rural credit · 5 to 10 minimum wages</th><td>18.8%</td><td>7.1%</td><td>+11.7</td><td>R$ 357 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Rural credit · Over 20 minimum wages</th><td>13.8%</td><td>9.0%</td><td>+4.8</td><td>R$ 348 mn</td><td>R$ 13 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Rural credit · 5 to 10 minimum wages</th><td>8.3%</td><td>2.6%</td><td>+5.7</td><td>R$ 303 mn</td><td>R$ 6.6 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Rural credit · 10 to 20 minimum wages</th><td>4.7%</td><td>2.2%</td><td>+2.5</td><td>R$ 297 mn</td><td>R$ 14 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Rural credit · 10 to 20 minimum wages</th><td>36.1%</td><td>10.4%</td><td>+25.7</td><td>R$ 263 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">SP · Businesses · Financing · Medium business</th><td>2.8%</td><td>1.7%</td><td>+1.1</td><td>R$ 262 mn</td><td>R$ 38 bn</td></tr>
+<tr><th scope="row">GO · Businesses · Loans · Micro business</th><td>24.8%</td><td>9.7%</td><td>+15.1</td><td>R$ 261 mn</td><td>R$ 2.3 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Rural credit · Over 20 minimum wages</th><td>11.3%</td><td>7.7%</td><td>+3.6</td><td>R$ 258 mn</td><td>R$ 27 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Loans · Over 20 minimum wages</th><td>8.1%</td><td>5.7%</td><td>+2.4</td><td>R$ 254 mn</td><td>R$ 44 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Rural credit · 10 to 20 minimum wages</th><td>12.4%</td><td>5.0%</td><td>+7.3</td><td>R$ 250 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Rural credit · 10 to 20 minimum wages</th><td>6.3%</td><td>2.6%</td><td>+3.7</td><td>R$ 250 mn</td><td>R$ 8.9 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Rural credit · Over 20 minimum wages</th><td>6.0%</td><td>4.0%</td><td>+2.0</td><td>R$ 242 mn</td><td>R$ 58 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Rural credit · Over 20 minimum wages</th><td>10.6%</td><td>6.4%</td><td>+4.2</td><td>R$ 238 mn</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">PI · Individuals · Rural credit · Over 20 minimum wages</th><td>22.9%</td><td>7.3%</td><td>+15.6</td><td>R$ 228 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Rural credit · 5 to 10 minimum wages</th><td>27.4%</td><td>10.4%</td><td>+17.0</td><td>R$ 222 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Rural credit · 10 to 20 minimum wages</th><td>22.3%</td><td>7.7%</td><td>+14.6</td><td>R$ 220 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · Over 20 minimum wages</th><td>4.7%</td><td>3.0%</td><td>+1.7</td><td>R$ 213 mn</td><td>R$ 20 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Real estate financing · 1 to 2 minimum wages</th><td>2.7%</td><td>1.9%</td><td>+0.8</td><td>R$ 213 mn</td><td>R$ 69 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Rural credit · 5 to 10 minimum wages</th><td>7.1%</td><td>3.1%</td><td>+3.9</td><td>R$ 204 mn</td><td>R$ 7.0 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Rural credit · Over 20 minimum wages</th><td>6.8%</td><td>5.9%</td><td>+0.8</td><td>R$ 202 mn</td><td>R$ 62 bn</td></tr>
+<tr><th scope="row">SC · Businesses · Financing · Medium business</th><td>3.0%</td><td>1.5%</td><td>+1.5</td><td>R$ 191 mn</td><td>R$ 21 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.6%</td><td>0.5%</td><td>+1.2</td><td>R$ 186 mn</td><td>R$ 21 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Loans · 10 to 20 minimum wages</th><td>9.4%</td><td>6.6%</td><td>+2.8</td><td>R$ 176 mn</td><td>R$ 14 bn</td></tr>
+<tr><th scope="row">RJ · Individuals · Loans · 10 to 20 minimum wages</th><td>8.7%</td><td>6.6%</td><td>+2.1</td><td>R$ 175 mn</td><td>R$ 17 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Rural credit · 5 to 10 minimum wages</th><td>11.9%</td><td>4.0%</td><td>+7.8</td><td>R$ 175 mn</td><td>R$ 2.9 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Rural credit · 10 to 20 minimum wages</th><td>29.7%</td><td>13.2%</td><td>+16.5</td><td>R$ 172 mn</td><td>R$ 1.4 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Rural credit · 10 to 20 minimum wages</th><td>18.3%</td><td>7.7%</td><td>+10.5</td><td>R$ 162 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Export financing · Over 20 minimum wages</th><td>6.4%</td><td>2.7%</td><td>+3.8</td><td>R$ 150 mn</td><td>R$ 5.3 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Real estate financing · 2 to 3 minimum wages</th><td>2.2%</td><td>0.6%</td><td>+1.6</td><td>R$ 150 mn</td><td>R$ 15 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Rural credit · 5 to 10 minimum wages</th><td>28.9%</td><td>11.4%</td><td>+17.4</td><td>R$ 150 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Loans · Over 20 minimum wages</th><td>18.3%</td><td>8.9%</td><td>+9.4</td><td>R$ 142 mn</td><td>R$ 2.2 bn</td></tr>
+<tr><th scope="row">CE · Businesses · Financing · Large business</th><td>0.7%</td><td>0.0%</td><td>+0.7</td><td>R$ 140 mn</td><td>R$ 22 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Loans · Up to 1 minimum wage</th><td>11.9%</td><td>9.6%</td><td>+2.3</td><td>R$ 139 mn</td><td>R$ 19 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Loans · 10 to 20 minimum wages</th><td>9.0%</td><td>6.6%</td><td>+2.4</td><td>R$ 136 mn</td><td>R$ 10 bn</td></tr>
+<tr><th scope="row">GO · Businesses · Rural credit · Large business</th><td>2.9%</td><td>0.8%</td><td>+2.1</td><td>R$ 134 mn</td><td>R$ 6.5 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Rural credit · 3 to 5 minimum wages</th><td>24.1%</td><td>13.0%</td><td>+11.0</td><td>R$ 134 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Rural credit · Over 20 minimum wages</th><td>3.6%</td><td>1.3%</td><td>+2.4</td><td>R$ 131 mn</td><td>R$ 9.4 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Loans · Up to 1 minimum wage</th><td>11.3%</td><td>8.8%</td><td>+2.5</td><td>R$ 125 mn</td><td>R$ 11 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Rural credit · 5 to 10 minimum wages</th><td>8.1%</td><td>3.7%</td><td>+4.4</td><td>R$ 122 mn</td><td>R$ 3.6 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Loans · 5 to 10 minimum wages</th><td>10.8%</td><td>9.3%</td><td>+1.5</td><td>R$ 115 mn</td><td>R$ 68 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Financing · 1 to 2 minimum wages</th><td>11.0%</td><td>8.6%</td><td>+2.4</td><td>R$ 115 mn</td><td>R$ 15 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Real estate financing · 3 to 5 minimum wages</th><td>1.5%</td><td>0.5%</td><td>+1.1</td><td>R$ 113 mn</td><td>R$ 18 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Financing · Medium business</th><td>3.9%</td><td>2.5%</td><td>+1.4</td><td>R$ 109 mn</td><td>R$ 17 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Loans · Up to 1 minimum wage</th><td>10.8%</td><td>7.5%</td><td>+3.3</td><td>R$ 107 mn</td><td>R$ 6.1 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Rural credit · 3 to 5 minimum wages</th><td>25.3%</td><td>15.2%</td><td>+10.1</td><td>R$ 106 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Loans · Over 20 minimum wages</th><td>10.3%</td><td>6.4%</td><td>+3.9</td><td>R$ 106 mn</td><td>R$ 5.0 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Rural credit · 5 to 10 minimum wages</th><td>22.9%</td><td>10.9%</td><td>+12.0</td><td>R$ 105 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Rural credit · 3 to 5 minimum wages</th><td>5.6%</td><td>2.0%</td><td>+3.6</td><td>R$ 102 mn</td><td>R$ 4.9 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Loans · 10 to 20 minimum wages</th><td>10.6%</td><td>7.3%</td><td>+3.3</td><td>R$ 102 mn</td><td>R$ 7.5 bn</td></tr>
+<tr><th scope="row">SP · Individuals · Export financing · Over 20 minimum wages</th><td>5.5%</td><td>0.0%</td><td>+5.5</td><td>R$ 100 mn</td><td>R$ 2.9 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Rural credit · 3 to 5 minimum wages</th><td>42.0%</td><td>20.1%</td><td>+21.8</td><td>R$ 100 mn</td><td>R$ 646 mn</td></tr>
+<tr><th scope="row">SP · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.0%</td><td>0.7%</td><td>+0.2</td><td>R$ 99 mn</td><td>R$ 117 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Loans · Over 20 minimum wages</th><td>12.7%</td><td>9.6%</td><td>+3.1</td><td>R$ 97 mn</td><td>R$ 13 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Loans · Over 20 minimum wages</th><td>11.8%</td><td>7.8%</td><td>+4.0</td><td>R$ 95 mn</td><td>R$ 4.4 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Loans · Medium business</th><td>6.8%</td><td>5.0%</td><td>+1.7</td><td>R$ 89 mn</td><td>R$ 34 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · 10 to 20 minimum wages</th><td>2.7%</td><td>1.2%</td><td>+1.5</td><td>R$ 86 mn</td><td>R$ 6.8 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Rural credit · 3 to 5 minimum wages</th><td>8.6%</td><td>3.8%</td><td>+4.8</td><td>R$ 85 mn</td><td>R$ 2.7 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Rural credit · 5 to 10 minimum wages</th><td>3.6%</td><td>1.9%</td><td>+1.6</td><td>R$ 83 mn</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Loans · 10 to 20 minimum wages</th><td>6.5%</td><td>4.6%</td><td>+2.0</td><td>R$ 82 mn</td><td>R$ 6.9 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Rural credit · Medium business</th><td>5.3%</td><td>0.6%</td><td>+4.7</td><td>R$ 82 mn</td><td>R$ 2.2 bn</td></tr>
+<tr><th scope="row">AC · Individuals · Rural credit · Over 20 minimum wages</th><td>9.9%</td><td>4.1%</td><td>+5.8</td><td>R$ 81 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Loans · 10 to 20 minimum wages</th><td>9.9%</td><td>7.4%</td><td>+2.4</td><td>R$ 80 mn</td><td>R$ 11 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · 5 to 10 minimum wages</th><td>3.3%</td><td>1.6%</td><td>+1.7</td><td>R$ 79 mn</td><td>R$ 6.4 bn</td></tr>
+<tr><th scope="row">PE · Individuals · Loans · 10 to 20 minimum wages</th><td>10.3%</td><td>7.1%</td><td>+3.2</td><td>R$ 77 mn</td><td>R$ 5.3 bn</td></tr>
+<tr><th scope="row">SC · Businesses · Financing · Small business</th><td>5.0%</td><td>3.4%</td><td>+1.6</td><td>R$ 73 mn</td><td>R$ 9.7 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Financing · Small business</th><td>6.5%</td><td>4.6%</td><td>+1.9</td><td>R$ 72 mn</td><td>R$ 8.5 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Rural credit · Over 20 minimum wages</th><td>7.2%</td><td>5.2%</td><td>+2.0</td><td>R$ 69 mn</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">CE · Individuals · Loans · 10 to 20 minimum wages</th><td>9.4%</td><td>6.6%</td><td>+2.8</td><td>R$ 67 mn</td><td>R$ 5.0 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Rural credit · 10 to 20 minimum wages</th><td>10.5%</td><td>5.9%</td><td>+4.6</td><td>R$ 63 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">ES · Businesses · Financing · Medium business</th><td>3.8%</td><td>1.9%</td><td>+2.0</td><td>R$ 60 mn</td><td>R$ 5.1 bn</td></tr>
+<tr><th scope="row">PB · Individuals · Rural credit · Over 20 minimum wages</th><td>14.2%</td><td>4.7%</td><td>+9.4</td><td>R$ 60 mn</td><td>R$ 777 mn</td></tr>
+<tr><th scope="row">RN · Individuals · Loans · 10 to 20 minimum wages</th><td>8.5%</td><td>5.2%</td><td>+3.3</td><td>R$ 59 mn</td><td>R$ 2.8 bn</td></tr>
+<tr><th scope="row">PA · Businesses · Financing · Medium business</th><td>6.6%</td><td>3.7%</td><td>+2.9</td><td>R$ 57 mn</td><td>R$ 4.6 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.8%</td><td>1.0%</td><td>+0.8</td><td>R$ 56 mn</td><td>R$ 15 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Financing · 1 to 2 minimum wages</th><td>16.3%</td><td>9.5%</td><td>+6.8</td><td>R$ 56 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">PE · Individuals · Rural credit · Over 20 minimum wages</th><td>8.7%</td><td>4.7%</td><td>+4.0</td><td>R$ 56 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Rural credit · 2 to 3 minimum wages</th><td>24.0%</td><td>13.3%</td><td>+10.8</td><td>R$ 55 mn</td><td>R$ 744 mn</td></tr>
+<tr><th scope="row">PR · Individuals · Loans · Up to 1 minimum wage</th><td>11.5%</td><td>8.9%</td><td>+2.5</td><td>R$ 55 mn</td><td>R$ 9.8 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Financing · 1 to 2 minimum wages</th><td>13.0%</td><td>9.5%</td><td>+3.5</td><td>R$ 54 mn</td><td>R$ 3.5 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Loans · 10 to 20 minimum wages</th><td>10.8%</td><td>7.7%</td><td>+3.1</td><td>R$ 52 mn</td><td>R$ 4.5 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Real estate financing · 10 to 20 minimum wages</th><td>1.0%</td><td>0.4%</td><td>+0.6</td><td>R$ 50 mn</td><td>R$ 13 bn</td></tr>
+<tr><th scope="row">GO · Businesses · Financing · Medium business</th><td>5.5%</td><td>3.5%</td><td>+2.0</td><td>R$ 50 mn</td><td>R$ 8.1 bn</td></tr>
+<tr><th scope="row">SE · Businesses · Financing · Medium business</th><td>9.9%</td><td>1.6%</td><td>+8.3</td><td>R$ 49 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Financing · 1 to 2 minimum wages</th><td>10.6%</td><td>8.2%</td><td>+2.4</td><td>R$ 49 mn</td><td>R$ 4.4 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Financing · 10 to 20 minimum wages</th><td>9.3%</td><td>3.6%</td><td>+5.7</td><td>R$ 48 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Rural credit · Up to 1 minimum wage</th><td>15.3%</td><td>8.6%</td><td>+6.6</td><td>R$ 47 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Rural credit · 10 to 20 minimum wages</th><td>13.7%</td><td>7.5%</td><td>+6.2</td><td>R$ 46 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">MT · Businesses · Loans · Medium business</th><td>9.1%</td><td>7.1%</td><td>+1.9</td><td>R$ 45 mn</td><td>R$ 9.3 bn</td></tr>
+<tr><th scope="row">GO · Businesses · Rural credit · Medium business</th><td>12.7%</td><td>3.7%</td><td>+9.0</td><td>R$ 45 mn</td><td>R$ 933 mn</td></tr>
+<tr><th scope="row">SE · Individuals · Rural credit · Over 20 minimum wages</th><td>7.7%</td><td>3.0%</td><td>+4.7</td><td>R$ 45 mn</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Financing · 1 to 2 minimum wages</th><td>13.7%</td><td>8.4%</td><td>+5.3</td><td>R$ 44 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">SP · Businesses · Loans · Large business</th><td>1.0%</td><td>0.5%</td><td>+0.5</td><td>R$ 43 mn</td><td>R$ 232 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Other credit · Over 20 minimum wages</th><td>2.2%</td><td>0.9%</td><td>+1.3</td><td>R$ 41 mn</td><td>R$ 3.6 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>2.0%</td><td>1.0%</td><td>+1.0</td><td>R$ 41 mn</td><td>R$ 6.9 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · Over 20 minimum wages</th><td>11.8%</td><td>9.0%</td><td>+2.8</td><td>R$ 40 mn</td><td>R$ 5.9 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Financing · 1 to 2 minimum wages</th><td>11.2%</td><td>8.8%</td><td>+2.4</td><td>R$ 40 mn</td><td>R$ 4.4 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Rural credit · 3 to 5 minimum wages</th><td>20.6%</td><td>10.6%</td><td>+10.1</td><td>R$ 38 mn</td><td>R$ 583 mn</td></tr>
+<tr><th scope="row">CE · Businesses · Loans · Medium business</th><td>7.1%</td><td>4.7%</td><td>+2.3</td><td>R$ 37 mn</td><td>R$ 7.9 bn</td></tr>
+<tr><th scope="row">SE · Individuals · Loans · 5 to 10 minimum wages</th><td>11.9%</td><td>7.9%</td><td>+4.0</td><td>R$ 37 mn</td><td>R$ 1.5 bn</td></tr>
+<tr><th scope="row">PB · Businesses · Loans · Medium business</th><td>7.9%</td><td>5.1%</td><td>+2.8</td><td>R$ 36 mn</td><td>R$ 3.3 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Financing · Small business</th><td>6.3%</td><td>4.9%</td><td>+1.4</td><td>R$ 36 mn</td><td>R$ 8.4 bn</td></tr>
+<tr><th scope="row">GO · Individuals · Loans · 10 to 20 minimum wages</th><td>12.3%</td><td>9.6%</td><td>+2.7</td><td>R$ 34 mn</td><td>R$ 7.0 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Financing · Medium business</th><td>2.9%</td><td>2.0%</td><td>+0.9</td><td>R$ 34 mn</td><td>R$ 20 bn</td></tr>
+<tr><th scope="row">PB · Individuals · Loans · 10 to 20 minimum wages</th><td>7.6%</td><td>5.3%</td><td>+2.3</td><td>R$ 34 mn</td><td>R$ 2.9 bn</td></tr>
+<tr><th scope="row">MS · Businesses · Other credit · Large business</th><td>6.9%</td><td>1.5%</td><td>+5.3</td><td>R$ 33 mn</td><td>R$ 630 mn</td></tr>
+<tr><th scope="row">RO · Individuals · Rural credit · 3 to 5 minimum wages</th><td>7.5%</td><td>3.2%</td><td>+4.3</td><td>R$ 32 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Loans · 5 to 10 minimum wages</th><td>10.3%</td><td>8.5%</td><td>+1.8</td><td>R$ 32 mn</td><td>R$ 6.3 bn</td></tr>
+<tr><th scope="row">SE · Individuals · Loans · 10 to 20 minimum wages</th><td>11.3%</td><td>6.7%</td><td>+4.6</td><td>R$ 31 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">DF · Individuals · Rural credit · Over 20 minimum wages</th><td>5.8%</td><td>2.4%</td><td>+3.4</td><td>R$ 31 mn</td><td>R$ 4.2 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Loans · Over 20 minimum wages</th><td>7.0%</td><td>5.4%</td><td>+1.5</td><td>R$ 31 mn</td><td>R$ 8.6 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Financing · Over 20 minimum wages</th><td>5.9%</td><td>3.9%</td><td>+2.1</td><td>R$ 30 mn</td><td>R$ 3.7 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Financing · 1 to 2 minimum wages</th><td>11.0%</td><td>7.5%</td><td>+3.4</td><td>R$ 29 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">SC · Businesses · Loans · Medium business</th><td>4.9%</td><td>3.9%</td><td>+1.0</td><td>R$ 28 mn</td><td>R$ 28 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Financing · Medium business</th><td>4.0%</td><td>1.9%</td><td>+2.0</td><td>R$ 27 mn</td><td>R$ 18 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Financing · Over 20 minimum wages</th><td>6.9%</td><td>5.4%</td><td>+1.4</td><td>R$ 25 mn</td><td>R$ 4.1 bn</td></tr>
+<tr><th scope="row">PI · Businesses · Loans · Large business</th><td>5.2%</td><td>0.6%</td><td>+4.5</td><td>R$ 25 mn</td><td>R$ 784 mn</td></tr>
+<tr><th scope="row">DF · Individuals · Loans · 2 to 3 minimum wages</th><td>15.4%</td><td>11.5%</td><td>+3.9</td><td>R$ 25 mn</td><td>R$ 2.2 bn</td></tr>
+<tr><th scope="row">PE · Businesses · Financing · Medium business</th><td>2.8%</td><td>1.3%</td><td>+1.5</td><td>R$ 24 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Loans · Up to 1 minimum wage</th><td>11.3%</td><td>9.0%</td><td>+2.3</td><td>R$ 24 mn</td><td>R$ 9.2 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Real estate financing · Over 20 minimum wages</th><td>1.0%</td><td>0.5%</td><td>+0.5</td><td>R$ 24 mn</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Real estate financing · 1 to 2 minimum wages</th><td>3.4%</td><td>2.4%</td><td>+1.0</td><td>R$ 23 mn</td><td>R$ 8.6 bn</td></tr>
+<tr><th scope="row">PI · Businesses · Loans · Medium business</th><td>8.6%</td><td>5.5%</td><td>+3.2</td><td>R$ 22 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Financing · 10 to 20 minimum wages</th><td>4.8%</td><td>3.4%</td><td>+1.4</td><td>R$ 22 mn</td><td>R$ 3.2 bn</td></tr>
+<tr><th scope="row">PE · Businesses · Loans · Micro business</th><td>16.0%</td><td>8.7%</td><td>+7.4</td><td>R$ 21 mn</td><td>R$ 961 mn</td></tr>
+<tr><th scope="row">SC · Individuals · Financing · 1 to 2 minimum wages</th><td>10.8%</td><td>8.2%</td><td>+2.5</td><td>R$ 21 mn</td><td>R$ 4.1 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Loans · Up to 1 minimum wage</th><td>12.7%</td><td>10.0%</td><td>+2.7</td><td>R$ 21 mn</td><td>R$ 3.1 bn</td></tr>
+<tr><th scope="row">PB · Businesses · Other credit · Large business</th><td>71.3%</td><td>67.8%</td><td>+3.5</td><td>R$ 20 mn</td><td>R$ 642 mn</td></tr>
+<tr><th scope="row">GO · Individuals · Loans · Up to 1 minimum wage</th><td>13.2%</td><td>10.7%</td><td>+2.5</td><td>R$ 20 mn</td><td>R$ 6.3 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Other credit · Small business</th><td>5.3%</td><td>2.2%</td><td>+3.0</td><td>R$ 20 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">SE · Individuals · Loans · 2 to 3 minimum wages</th><td>15.8%</td><td>11.5%</td><td>+4.3</td><td>R$ 20 mn</td><td>R$ 983 mn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · Up to 1 minimum wage</th><td>11.6%</td><td>9.2%</td><td>+2.4</td><td>R$ 20 mn</td><td>R$ 3.1 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Financing · 1 to 2 minimum wages</th><td>10.2%</td><td>6.8%</td><td>+3.4</td><td>R$ 19 mn</td><td>R$ 970 mn</td></tr>
+<tr><th scope="row">MT · Individuals · Real estate financing · 3 to 5 minimum wages</th><td>2.2%</td><td>1.2%</td><td>+1.0</td><td>R$ 19 mn</td><td>R$ 5.3 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Loans · Up to 1 minimum wage</th><td>11.8%</td><td>8.8%</td><td>+3.0</td><td>R$ 19 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Financing · 3 to 5 minimum wages</th><td>6.5%</td><td>4.7%</td><td>+1.8</td><td>R$ 19 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">SP · Businesses · Real estate financing · Small business</th><td>2.2%</td><td>0.2%</td><td>+2.0</td><td>R$ 19 mn</td><td>R$ 8.9 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Loans · 10 to 20 minimum wages</th><td>8.1%</td><td>6.1%</td><td>+2.0</td><td>R$ 19 mn</td><td>R$ 2.7 bn</td></tr>
+<tr><th scope="row">PB · Individuals · Loans · Over 20 minimum wages</th><td>7.2%</td><td>4.9%</td><td>+2.3</td><td>R$ 19 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Rural credit · 2 to 3 minimum wages</th><td>11.5%</td><td>6.3%</td><td>+5.2</td><td>R$ 18 mn</td><td>R$ 538 mn</td></tr>
+<tr><th scope="row">SC · Businesses · Rural credit · Medium business</th><td>1.6%</td><td>0.5%</td><td>+1.2</td><td>R$ 18 mn</td><td>R$ 2.2 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Loans · Up to 1 minimum wage</th><td>11.7%</td><td>8.6%</td><td>+3.1</td><td>R$ 18 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Financing · Over 20 minimum wages</th><td>4.3%</td><td>2.9%</td><td>+1.4</td><td>R$ 17 mn</td><td>R$ 3.1 bn</td></tr>
+<tr><th scope="row">RO · Businesses · Financing · Large business</th><td>2.6%</td><td>0.2%</td><td>+2.4</td><td>R$ 16 mn</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">RN · Individuals · Loans · 5 to 10 minimum wages</th><td>8.7%</td><td>6.9%</td><td>+1.8</td><td>R$ 16 mn</td><td>R$ 4.4 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Rural credit · 5 to 10 minimum wages</th><td>8.3%</td><td>6.3%</td><td>+2.0</td><td>R$ 16 mn</td><td>R$ 2.4 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Financing · Over 20 minimum wages</th><td>19.1%</td><td>14.1%</td><td>+5.0</td><td>R$ 15 mn</td><td>R$ 704 mn</td></tr>
+<tr><th scope="row">SC · Individuals · Loans · 10 to 20 minimum wages</th><td>7.9%</td><td>6.4%</td><td>+1.5</td><td>R$ 15 mn</td><td>R$ 7.5 bn</td></tr>
+<tr><th scope="row">MG · Individuals · Rural credit · 3 to 5 minimum wages</th><td>5.7%</td><td>3.4%</td><td>+2.3</td><td>R$ 15 mn</td><td>R$ 3.4 bn</td></tr>
+<tr><th scope="row">AL · Individuals · Loans · 10 to 20 minimum wages</th><td>9.8%</td><td>7.0%</td><td>+2.9</td><td>R$ 15 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">AM · Individuals · Loans · Up to 1 minimum wage</th><td>12.9%</td><td>10.3%</td><td>+2.6</td><td>R$ 15 mn</td><td>R$ 3.9 bn</td></tr>
+<tr><th scope="row">AC · Individuals · Loans · Up to 1 minimum wage</th><td>11.4%</td><td>8.5%</td><td>+2.9</td><td>R$ 14 mn</td><td>R$ 899 mn</td></tr>
+<tr><th scope="row">PR · Businesses · Loans · Medium business</th><td>6.3%</td><td>5.3%</td><td>+1.0</td><td>R$ 14 mn</td><td>R$ 33 bn</td></tr>
+<tr><th scope="row">DF · Individuals · Financing · 10 to 20 minimum wages</th><td>4.4%</td><td>2.7%</td><td>+1.7</td><td>R$ 13 mn</td><td>R$ 1.7 bn</td></tr>
+<tr><th scope="row">PE · Individuals · Loans · Over 20 minimum wages</th><td>8.3%</td><td>5.7%</td><td>+2.7</td><td>R$ 13 mn</td><td>R$ 3.2 bn</td></tr>
+<tr><th scope="row">AC · Individuals · Loans · Over 20 minimum wages</th><td>10.6%</td><td>7.1%</td><td>+3.5</td><td>R$ 13 mn</td><td>R$ 723 mn</td></tr>
+<tr><th scope="row">PA · Individuals · Loans · 5 to 10 minimum wages</th><td>6.3%</td><td>5.3%</td><td>+1.0</td><td>R$ 13 mn</td><td>R$ 11 bn</td></tr>
+<tr><th scope="row">MT · Businesses · Real estate financing · Medium business</th><td>8.8%</td><td>0.3%</td><td>+8.5</td><td>R$ 13 mn</td><td>R$ 575 mn</td></tr>
+<tr><th scope="row">AL · Individuals · Rural credit · Over 20 minimum wages</th><td>10.2%</td><td>7.6%</td><td>+2.6</td><td>R$ 13 mn</td><td>R$ 880 mn</td></tr>
+<tr><th scope="row">MA · Individuals · Real estate financing · 10 to 20 minimum wages</th><td>1.8%</td><td>0.8%</td><td>+1.0</td><td>R$ 12 mn</td><td>R$ 2.0 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Loans · Over 20 minimum wages</th><td>11.8%</td><td>9.8%</td><td>+2.0</td><td>R$ 12 mn</td><td>R$ 11 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Loans · 10 to 20 minimum wages</th><td>9.4%</td><td>7.3%</td><td>+2.0</td><td>R$ 12 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Export financing · Over 20 minimum wages</th><td>1.9%</td><td>0.0%</td><td>+1.9</td><td>R$ 12 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">AM · Individuals · Financing · 1 to 2 minimum wages</th><td>17.0%</td><td>11.9%</td><td>+5.1</td><td>R$ 12 mn</td><td>R$ 803 mn</td></tr>
+<tr><th scope="row">PR · Individuals · Financing · Over 20 minimum wages</th><td>5.5%</td><td>4.5%</td><td>+1.0</td><td>R$ 12 mn</td><td>R$ 3.8 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Loans · Up to 1 minimum wage</th><td>8.3%</td><td>6.7%</td><td>+1.7</td><td>R$ 12 mn</td><td>R$ 9.9 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Financing · 2 to 3 minimum wages</th><td>8.2%</td><td>6.0%</td><td>+2.2</td><td>R$ 12 mn</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">PA · Businesses · Financing · Small business</th><td>9.6%</td><td>6.4%</td><td>+3.1</td><td>R$ 11 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · Up to 1 minimum wage</th><td>5.0%</td><td>2.3%</td><td>+2.6</td><td>R$ 11 mn</td><td>R$ 879 mn</td></tr>
+<tr><th scope="row">AL · Individuals · Loans · Over 20 minimum wages</th><td>7.6%</td><td>4.9%</td><td>+2.7</td><td>R$ 11 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.7%</td><td>1.2%</td><td>+0.5</td><td>R$ 11 mn</td><td>R$ 9.9 bn</td></tr>
+<tr><th scope="row">SE · Individuals · Other credit · Up to 1 minimum wage</th><td>4.4%</td><td>2.9%</td><td>+1.5</td><td>R$ 10 mn</td><td>R$ 867 mn</td></tr>
+<tr><th scope="row">RO · Businesses · Financing · Medium business</th><td>5.4%</td><td>3.8%</td><td>+1.6</td><td>R$ 10 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">AP · Individuals · Loans · Up to 1 minimum wage</th><td>14.8%</td><td>10.7%</td><td>+4.1</td><td>R$ 10 mn</td><td>R$ 718 mn</td></tr>
+<tr><th scope="row">AP · Businesses · Financing · Medium business</th><td>6.5%</td><td>2.4%</td><td>+4.1</td><td>R$ 10 mn</td><td>R$ 603 mn</td></tr>
+<tr><th scope="row">SP · Individuals · Rural credit · 3 to 5 minimum wages</th><td>10.1%</td><td>6.2%</td><td>+3.9</td><td>R$ 9.85 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Financing · 5 to 10 minimum wages</th><td>6.0%</td><td>3.8%</td><td>+2.1</td><td>R$ 9.40 mn</td><td>R$ 903 mn</td></tr>
+<tr><th scope="row">AL · Businesses · Loans · Medium business</th><td>7.9%</td><td>3.7%</td><td>+4.3</td><td>R$ 8.85 mn</td><td>R$ 2.6 bn</td></tr>
+<tr><th scope="row">AC · Individuals · Loans · 5 to 10 minimum wages</th><td>6.8%</td><td>5.3%</td><td>+1.5</td><td>R$ 8.68 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">PI · Individuals · Loans · Over 20 minimum wages</th><td>8.4%</td><td>5.6%</td><td>+2.7</td><td>R$ 8.53 mn</td><td>R$ 984 mn</td></tr>
+<tr><th scope="row">PE · Businesses · Loans · Medium business</th><td>8.1%</td><td>6.4%</td><td>+1.7</td><td>R$ 8.22 mn</td><td>R$ 7.4 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Financing · 10 to 20 minimum wages</th><td>6.2%</td><td>3.7%</td><td>+2.4</td><td>R$ 8.13 mn</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">AM · Individuals · Rural credit · Over 20 minimum wages</th><td>4.9%</td><td>1.1%</td><td>+3.8</td><td>R$ 8.06 mn</td><td>R$ 533 mn</td></tr>
+<tr><th scope="row">MS · Individuals · Financing · 2 to 3 minimum wages</th><td>9.6%</td><td>7.6%</td><td>+1.9</td><td>R$ 7.65 mn</td><td>R$ 867 mn</td></tr>
+<tr><th scope="row">MA · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.7%</td><td>1.2%</td><td>+0.5</td><td>R$ 7.61 mn</td><td>R$ 3.2 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Financing · 5 to 10 minimum wages</th><td>4.4%</td><td>3.5%</td><td>+0.9</td><td>R$ 7.42 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">PI · Individuals · Loans · 10 to 20 minimum wages</th><td>7.0%</td><td>5.3%</td><td>+1.7</td><td>R$ 7.23 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">BA · Businesses · Loans · Medium business</th><td>7.7%</td><td>6.2%</td><td>+1.5</td><td>R$ 6.56 mn</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Financing · 1 to 2 minimum wages</th><td>9.9%</td><td>7.0%</td><td>+2.9</td><td>R$ 6.55 mn</td><td>R$ 517 mn</td></tr>
+<tr><th scope="row">SE · Individuals · Loans · Over 20 minimum wages</th><td>9.4%</td><td>6.2%</td><td>+3.3</td><td>R$ 6.21 mn</td><td>R$ 573 mn</td></tr>
+<tr><th scope="row">AC · Individuals · Loans · 10 to 20 minimum wages</th><td>6.8%</td><td>4.9%</td><td>+1.9</td><td>R$ 6.11 mn</td><td>R$ 857 mn</td></tr>
+<tr><th scope="row">CE · Individuals · Loans · Over 20 minimum wages</th><td>7.0%</td><td>5.3%</td><td>+1.8</td><td>R$ 5.99 mn</td><td>R$ 3.0 bn</td></tr>
+<tr><th scope="row">ES · Businesses · Rural credit · Large business</th><td>0.5%</td><td>0.0%</td><td>+0.5</td><td>R$ 5.90 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">AM · Individuals · Loans · Over 20 minimum wages</th><td>7.3%</td><td>5.8%</td><td>+1.5</td><td>R$ 5.89 mn</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · 10 to 20 minimum wages</th><td>8.1%</td><td>6.7%</td><td>+1.4</td><td>R$ 5.69 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Rural credit · Medium business</th><td>2.1%</td><td>1.0%</td><td>+1.2</td><td>R$ 5.63 mn</td><td>R$ 2.4 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Financing · Micro business</th><td>4.5%</td><td>3.4%</td><td>+1.1</td><td>R$ 5.58 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">RR · Individuals · Loans · Up to 1 minimum wage</th><td>16.8%</td><td>12.4%</td><td>+4.4</td><td>R$ 5.43 mn</td><td>R$ 761 mn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · 2 to 3 minimum wages</th><td>3.5%</td><td>1.7%</td><td>+1.8</td><td>R$ 5.41 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · 3 to 5 minimum wages</th><td>11.9%</td><td>10.0%</td><td>+1.9</td><td>R$ 5.34 mn</td><td>R$ 4.2 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Loans · Over 20 minimum wages</th><td>6.1%</td><td>4.8%</td><td>+1.3</td><td>R$ 5.14 mn</td><td>R$ 2.7 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Financing · 3 to 5 minimum wages</th><td>7.7%</td><td>5.6%</td><td>+2.1</td><td>R$ 5.13 mn</td><td>R$ 644 mn</td></tr>
+<tr><th scope="row">RS · Individuals · Loans · 2 to 3 minimum wages</th><td>12.2%</td><td>10.8%</td><td>+1.4</td><td>R$ 5.07 mn</td><td>R$ 11 bn</td></tr>
+<tr><th scope="row">RO · Businesses · Financing · Small business</th><td>7.9%</td><td>6.0%</td><td>+2.0</td><td>R$ 5.03 mn</td><td>R$ 798 mn</td></tr>
+<tr><th scope="row">MS · Individuals · Financing · 5 to 10 minimum wages</th><td>4.4%</td><td>3.5%</td><td>+0.9</td><td>R$ 4.91 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">BA · Businesses · Infrastructure and development · Micro business</th><td>1.9%</td><td>0.0%</td><td>+1.9</td><td>R$ 4.81 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">RO · Individuals · Loans · Over 20 minimum wages</th><td>10.7%</td><td>8.5%</td><td>+2.3</td><td>R$ 4.70 mn</td><td>R$ 3.7 bn</td></tr>
+<tr><th scope="row">PE · Businesses · Loans · Large business</th><td>2.8%</td><td>0.1%</td><td>+2.6</td><td>R$ 4.59 mn</td><td>R$ 3.8 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>0.6%</td><td>0.5%</td><td>+0.1</td><td>R$ 4.57 mn</td><td>R$ 17 bn</td></tr>
+<tr><th scope="row">RN · Individuals · Loans · Over 20 minimum wages</th><td>7.9%</td><td>5.8%</td><td>+2.1</td><td>R$ 4.29 mn</td><td>R$ 1.3 bn</td></tr>
+<tr><th scope="row">AM · Individuals · Loans · 10 to 20 minimum wages</th><td>8.5%</td><td>6.6%</td><td>+1.8</td><td>R$ 4.01 mn</td><td>R$ 2.6 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Rural credit · 3 to 5 minimum wages</th><td>3.0%</td><td>1.9%</td><td>+1.1</td><td>R$ 3.94 mn</td><td>R$ 2.8 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Financing · 2 to 3 minimum wages</th><td>9.4%</td><td>7.1%</td><td>+2.3</td><td>R$ 3.75 mn</td><td>R$ 3.3 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Real estate financing · 5 to 10 minimum wages</th><td>1.4%</td><td>0.7%</td><td>+0.8</td><td>R$ 3.63 mn</td><td>R$ 1.5 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Rural credit · 5 to 10 minimum wages</th><td>8.2%</td><td>5.5%</td><td>+2.8</td><td>R$ 3.58 mn</td><td>R$ 2.6 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Real estate financing · 2 to 3 minimum wages</th><td>2.7%</td><td>1.7%</td><td>+1.1</td><td>R$ 3.46 mn</td><td>R$ 4.3 bn</td></tr>
+<tr><th scope="row">RR · Individuals · Loans · 1 to 2 minimum wages</th><td>18.6%</td><td>14.0%</td><td>+4.6</td><td>R$ 3.44 mn</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">ES · Businesses · Loans · Micro business</th><td>11.9%</td><td>9.4%</td><td>+2.5</td><td>R$ 3.43 mn</td><td>R$ 1.4 bn</td></tr>
+<tr><th scope="row">CE · Individuals · Rural credit · Over 20 minimum wages</th><td>8.4%</td><td>6.9%</td><td>+1.5</td><td>R$ 3.38 mn</td><td>R$ 850 mn</td></tr>
+<tr><th scope="row">RS · Individuals · Other credit · 10 to 20 minimum wages</th><td>0.4%</td><td>0.2%</td><td>+0.2</td><td>R$ 3.36 mn</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">PR · Individuals · Rural credit · 2 to 3 minimum wages</th><td>6.9%</td><td>4.9%</td><td>+2.0</td><td>R$ 3.24 mn</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">TO · Businesses · Loans · Medium business</th><td>10.2%</td><td>7.8%</td><td>+2.4</td><td>R$ 3.22 mn</td><td>R$ 2.0 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Financing · 2 to 3 minimum wages</th><td>10.5%</td><td>7.7%</td><td>+2.7</td><td>R$ 3.14 mn</td><td>R$ 1.4 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Discounted receivables · Small business</th><td>5.9%</td><td>4.2%</td><td>+1.7</td><td>R$ 3.02 mn</td><td>R$ 985 mn</td></tr>
+<tr><th scope="row">SP · Individuals · Other credit · Over 20 minimum wages</th><td>0.3%</td><td>0.1%</td><td>+0.1</td><td>R$ 2.99 mn</td><td>R$ 25 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Financing · 1 to 2 minimum wages</th><td>10.5%</td><td>8.0%</td><td>+2.4</td><td>R$ 2.79 mn</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Financing · 2 to 3 minimum wages</th><td>6.9%</td><td>5.3%</td><td>+1.6</td><td>R$ 2.62 mn</td><td>R$ 814 mn</td></tr>
+<tr><th scope="row">CE · Individuals · Financing · 1 to 2 minimum wages</th><td>10.4%</td><td>8.3%</td><td>+2.1</td><td>R$ 2.46 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">MA · Individuals · Loans · 10 to 20 minimum wages</th><td>8.1%</td><td>6.1%</td><td>+1.9</td><td>R$ 2.45 mn</td><td>R$ 3.2 bn</td></tr>
+<tr><th scope="row">RN · Businesses · Loans · Large business</th><td>0.4%</td><td>0.0%</td><td>+0.4</td><td>R$ 2.42 mn</td><td>R$ 947 mn</td></tr>
+<tr><th scope="row">BA · Individuals · Real estate financing · 2 to 3 minimum wages</th><td>2.8%</td><td>2.1%</td><td>+0.6</td><td>R$ 2.41 mn</td><td>R$ 6.7 bn</td></tr>
+<tr><th scope="row">PA · Individuals · Financing · 3 to 5 minimum wages</th><td>7.8%</td><td>6.1%</td><td>+1.8</td><td>R$ 2.34 mn</td><td>R$ 2.8 bn</td></tr>
+<tr><th scope="row">AL · Individuals · Loans · 5 to 10 minimum wages</th><td>9.6%</td><td>8.0%</td><td>+1.6</td><td>R$ 2.27 mn</td><td>R$ 2.6 bn</td></tr>
+<tr><th scope="row">BA · Individuals · Other credit · Over 20 minimum wages</th><td>0.3%</td><td>0.1%</td><td>+0.1</td><td>R$ 2.16 mn</td><td>R$ 2.7 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · 2 to 3 minimum wages</th><td>13.5%</td><td>11.8%</td><td>+1.6</td><td>R$ 1.82 mn</td><td>R$ 2.7 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Loans · Micro business</th><td>11.5%</td><td>9.4%</td><td>+2.1</td><td>R$ 1.79 mn</td><td>R$ 9.0 bn</td></tr>
+<tr><th scope="row">DF · Businesses · Other credit · Medium business</th><td>5.1%</td><td>1.7%</td><td>+3.4</td><td>R$ 1.70 mn</td><td>R$ 737 mn</td></tr>
+<tr><th scope="row">PA · Businesses · Export financing · Medium business</th><td>1.9%</td><td>0.5%</td><td>+1.4</td><td>R$ 1.64 mn</td><td>R$ 881 mn</td></tr>
+<tr><th scope="row">RS · Businesses · Rural credit · Medium business</th><td>2.8%</td><td>1.9%</td><td>+0.9</td><td>R$ 1.63 mn</td><td>R$ 3.3 bn</td></tr>
+<tr><th scope="row">MT · Individuals · Real estate financing · 10 to 20 minimum wages</th><td>1.4%</td><td>1.0%</td><td>+0.4</td><td>R$ 1.63 mn</td><td>R$ 5.4 bn</td></tr>
+<tr><th scope="row">ES · Businesses · Financing · Large business</th><td>0.1%</td><td>0.1%</td><td>+0.1</td><td>R$ 1.54 mn</td><td>R$ 5.8 bn</td></tr>
+<tr><th scope="row">ES · Individuals · Rural credit · 10 to 20 minimum wages</th><td>2.4%</td><td>1.1%</td><td>+1.3</td><td>R$ 1.52 mn</td><td>R$ 2.1 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Financing · Micro business</th><td>5.8%</td><td>4.9%</td><td>+0.9</td><td>R$ 1.49 mn</td><td>R$ 2.4 bn</td></tr>
+<tr><th scope="row">RS · Individuals · Other credit · Up to 1 minimum wage</th><td>0.5%</td><td>0.3%</td><td>+0.2</td><td>R$ 1.17 mn</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">SC · Individuals · Other credit · 10 to 20 minimum wages</th><td>0.4%</td><td>0.3%</td><td>+0.1</td><td>R$ 1.07 mn</td><td>R$ 3.3 bn</td></tr>
+<tr><th scope="row">SC · Businesses · Real estate financing · Large business</th><td>0.1%</td><td>0.0%</td><td>+0.1</td><td>R$ 1.05 mn</td><td>R$ 736 mn</td></tr>
+<tr><th scope="row">PB · Individuals · Other credit · Over 20 minimum wages</th><td>0.3%</td><td>0.1%</td><td>+0.2</td><td>R$ 951,291</td><td>R$ 846 mn</td></tr>
+<tr><th scope="row">SE · Individuals · Other credit · 1 to 2 minimum wages</th><td>2.0%</td><td>1.6%</td><td>+0.4</td><td>R$ 911,554</td><td>R$ 1.0 bn</td></tr>
+<tr><th scope="row">RJ · Individuals · Other credit · Over 20 minimum wages</th><td>0.1%</td><td>0.0%</td><td>0.0</td><td>R$ 903,206</td><td>R$ 5.7 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Loans · Micro business</th><td>11.7%</td><td>9.9%</td><td>+1.8</td><td>R$ 798,139</td><td>R$ 6.2 bn</td></tr>
+<tr><th scope="row">RS · Businesses · Infrastructure and development · Medium business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 765,378</td><td>R$ 1.8 bn</td></tr>
+<tr><th scope="row">MS · Individuals · Loans · 1 to 2 minimum wages</th><td>14.2%</td><td>12.1%</td><td>+2.1</td><td>R$ 750,622</td><td>R$ 4.2 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Infrastructure and development · Small business</th><td>0.1%</td><td>0.0%</td><td>+0.1</td><td>R$ 661,512</td><td>R$ 640 mn</td></tr>
+<tr><th scope="row">BA · Businesses · Other credit · Small business</th><td>1.5%</td><td>0.8%</td><td>+0.6</td><td>R$ 656,862</td><td>R$ 872 mn</td></tr>
+<tr><th scope="row">TO · Individuals · Real estate financing · 3 to 5 minimum wages</th><td>1.5%</td><td>1.0%</td><td>+0.5</td><td>R$ 648,997</td><td>R$ 1.1 bn</td></tr>
+<tr><th scope="row">PB · Individuals · Loans · 5 to 10 minimum wages</th><td>8.1%</td><td>6.6%</td><td>+1.5</td><td>R$ 406,098</td><td>R$ 4.0 bn</td></tr>
+<tr><th scope="row">TO · Individuals · Loans · 3 to 5 minimum wages</th><td>12.2%</td><td>10.1%</td><td>+2.1</td><td>R$ 292,074</td><td>R$ 1.6 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Discounted receivables · Medium business</th><td>4.3%</td><td>3.1%</td><td>+1.2</td><td>R$ 214,593</td><td>R$ 2.3 bn</td></tr>
+<tr><th scope="row">SE · Individuals · Other credit · 10 to 20 minimum wages</th><td>0.6%</td><td>0.4%</td><td>+0.1</td><td>R$ 202,104</td><td>R$ 794 mn</td></tr>
+<tr><th scope="row">PA · Individuals · Other credit · Over 20 minimum wages</th><td>1.6%</td><td>1.5%</td><td>+0.1</td><td>R$ 181,775</td><td>R$ 1.2 bn</td></tr>
+<tr><th scope="row">MG · Businesses · Financing · Micro business</th><td>3.9%</td><td>2.9%</td><td>+0.9</td><td>R$ 165,168</td><td>R$ 2.5 bn</td></tr>
+<tr><th scope="row">RN · Businesses · Financing · Large business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 114,684</td><td>R$ 4.4 bn</td></tr>
+<tr><th scope="row">SC · Businesses · Export financing · Large business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 63,898</td><td>R$ 12 bn</td></tr>
+<tr><th scope="row">PR · Businesses · Infrastructure and development · Medium business</th><td>0.0%</td><td>0.0%</td><td>0.0</td><td>R$ 525</td><td>R$ 1.8 bn</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="teste" aria-labelledby="t-teste">
+  <header class="screen-head">
+    <p class="screen-no">07 · Test on the past</p>
+    <h2 id="t-teste">Tested on the past, the rule did no better than chance</h2>
+    <p class="support">Arrears of 15 to 90 days did better: 65% of flagged segments worsened, against 48% of all.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">Of the segments flagged from Jun 2019 to Dec 2023, how many had a higher rate 12 months later. Bars: 90% interval.</span></figcaption>
+    <div class="chart" data-chart="backtest" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <p class="note">Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.</p>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="backtest"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="estado" aria-labelledby="t-estado">
+  <header class="screen-head">
+    <p class="screen-no">08 · Your state</p>
+    <h2 id="t-estado" data-uf-title>Choose a state</h2>
+    <p class="support" data-uf-cuts></p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="state"></span>
+      <label class="pick"><span>Choose a state</span>
+        <select data-uf-select>
+<option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option><option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option><option>Minas Gerais</option><option>Paraná</option><option>Paraíba</option><option>Pará</option><option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option><option>Sergipe</option><option>São Paulo</option><option>Tocantins</option>        </select>
+      </label>
+    </figcaption>
+    <div class="chart" data-chart="state" aria-busy="true"><p class="loading">Loading the chart</p></div>
+    <details class="table-view"><summary>Show the data as a table</summary><div class="table-scroll" data-table-for="state"></div></details>
+    <p class="src">Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="metodo" aria-labelledby="t-metodo">
+  <header class="screen-head">
+    <p class="screen-no">09 · How it was made</p>
+    <h2 id="t-metodo">Open data from the Banco Central, open method</h2>
+  </header>
+  <ul class="method">
+<li><strong>Source.</strong> SCR.data, from the Banco Central do Brasil: the whole financial system, not one bank. Data from Jun 2016 to Oct 2026, operations above R$ 200.</li>
+<li><strong>Rate.</strong> Balance of operations with a payment more than 90 days late divided by the active loan book, always summing before dividing.</li>
+<li><strong>Comparison.</strong> Always with the same month of the previous year, in percentage points.</li>
+<li><strong>Normal range.</strong> Between the 10th and 90th percentiles of the segment's own past 12-month changes, using only data before the month.</li>
+<li><strong>Accounting change.</strong> Since Jan 2025, late operations stay longer on the books. Changes that cross that date are left out of the normal range calculation and of the main test.</li>
+<li><strong>Test on the past.</strong> The rule was applied month by month using only data up to each month, in the current version of the files, and checked 12 months later.</li>
+<li><strong>Limits.</strong> The numbers show association, not cause. The Banco Central revises past months, and each update redoes everything.</li>
+<li><strong>Validation.</strong> The national total stays close to SGS series 21082; the mean gap is −0.10 pp.</li>
+<li><strong>Updates.</strong> Every week the code checks whether the Banco Central published new data and redoes the numbers.</li>
+  </ul>
+  <p class="code-link"><a href="https://github.com/AndreiLud/over90">Code, derived data and documentation on GitHub</a></p>
+  <aside class="powerbi" id="powerbi" hidden>
+    <h3>Also in Power BI</h3>
+    <p>The same data in a three-page Power BI dashboard.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Source: SCR.data, Banco Central do Brasil. Data through Oct 2026.</p>
+  <p>An independent project built with the Banco Central&#39;s open data, with no link to it.</p>
+  <p>Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL). Code under the MIT license. Derived data under the Open Database License (ODbL).</p>
+</footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="strings">{"common":{"pp":"pp","table":"Show the data as a table","source":"Source: SCR.data, Banco Central do Brasil. Data through {month_short}.","independent":"An independent project built with the Banco Central's open data, with no link to it.","odbl":"Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL).","all":"All","pf":"Individuals","pj":"Businesses","client_label":"Client type","small":"small portfolio","above_mark":"Rise above normal","range":"Normal range of the change: {lo} to {hi} pp","portfolio":"Loans: {value}","share":"{value} of the total","year_before":"A year earlier: {value}","loading":"Loading the chart","no_js":"The charts need JavaScript. The tables under each one have the same numbers.","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"months_short":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"small_key":"Portfolio below the minimum"},"s1":{"kicker":"Data for {month_long}","title":{"all_up":"Delinquency rose in all {n} states in a year","most_up":"Delinquency rose in {n_up} of {n} states in a year","most_down":"Delinquency fell in {n_down} of {n} states in a year","all_down":"Delinquency fell in all {n} states in a year"},"hero_label":"of credit in Brazil has a payment more than 90 days late","hero_delta":"{change} in 12 months. It was {prev_rate} in {prev_month_short}.","support":{"some":"In {n_above} states, the rise went beyond what is normal for each.","one":"In one state, the rise went beyond what is normal for it.","none":"In no state did the change leave its normal range."},"spark_label":"National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked","spark_break":"Jan 2025: new accounting rule","map_caption":"Change in the rate over 12 months, in percentage points, by state","map_label":"Map of the states as squares. Use the arrow keys to move between states.","legend_scale":"Fall to the left, rise to the right, in pp","legend_mark":"Rise above the state's normal","tile_label":"{name}: {rate}, {change} in 12 months","tile_above":"above the state's normal range","table_caption":"Delinquency rate by state, {group}, {month_short}","col_state":"State","col_rate":"Rate","col_prev":"A year earlier","col_change":"Change (pp)","col_range":"Normal range (pp)","col_portfolio":"Loans"},"s2":{"nav":"The curve","title":{"pf_high":"Individuals: {pf_rate}, the highest rate in three years","pf_below":"Individuals: {pf_rate}, below the {pf_high} peak"},"support":"Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes {bcb_share} of the 2025 rise to it.","caption":"Monthly delinquency rate, in %, from {start} to {end}. The light band shows where each line would be with a normal 12-month change.","toggle_label":"Measure","over90":"Over 90 days","early":"15 to 90 days","caption_early":"Payments 15 to 90 days late, in % of loans, from {start} to {end}.","break":"New accounting rule","chart_label":"Lines of the delinquency rate of individuals and businesses over the last 36 months","col_month":"Month"},"s3":{"nav":"States","title":{"up":"{tops} had the largest rises","down":"{tops} had the smallest falls"},"support":{"up":"{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national rise.","down":"{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national fall."},"caption":"Rate in {prev_month_short} and in {month_short}, in %, by state. Dot size shows the loan book.","before":"12 months ago","now":"Now","chart_label":"Rate of each state 12 months ago and now, sorted by the change"},"s4":{"nav":"Modalities","title":{"up":"{mod1} and {mod2_lc} drive the rise among individuals","down":"{mod1} and {mod2_lc} drive the fall among individuals","up_one":"{mod1} drives the rise among individuals","down_one":"{mod1} drives the fall among individuals"},"support":"Among businesses, the largest weight in the change comes from {mod_pj1_lc}.","caption":"Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below {min_portfolio}.","caption_size":"Change in the rate over 12 months, in pp, by modality and {size_word}. Bands marked ◆ had clients moving between bands.","rows_label":"Rows","rows_states":"States","rows_size":"Size or income","size_word_pf":"income band","size_word_pj":"business size","brasil":"Brazil","reclass":"Part of the change comes from clients moving between bands","chart_label":"Heat map of the change by state and modality","reclass_key":"◆ Band with clients who moved between bands"},"s5":{"nav":"Worse or mix","title":{"rate":"The rise comes from worse rates, not portfolio mix","mix":"The rise comes from a change in portfolio mix","rate_down":"The fall comes from better rates, not portfolio mix","mix_down":"The fall comes from a change in portfolio mix"},"support":"Of the {change} national change, {rate_effect} comes from rates within segments and {mix_effect} from the portfolio mix.","caption":"Change in the rate over 12 months, in pp, split into rate effect and mix effect.","rate_effect":"Rate effect","mix_effect":"Mix effect","total":"Total change","by_modality":"Contribution by modality, in pp","chart_label":"Bars of the rate effect and the mix effect for Brazil, individuals and businesses"},"s7":{"nav":"Test on the past","title":{"includes_zero":"Tested on the past, the rule did no better than chance","above_zero":"Tested on the past, the rule beat chance","below_zero":"Tested on the past, the rule did worse than chance"},"support":{"lead_better":"Arrears of 15 to 90 days did better: {lead_prec} of flagged segments worsened, against {base_rate} of all.","lead_same":"Arrears of 15 to 90 days were no better than chance either."},"caption":"Of the segments flagged from {bt_start} to {bt_end}, how many had a higher rate 12 months later. Bars: 90% interval.","base":"All segments (chance)","rule":"Over 90 rule","baseline":"Highest rates of the month","leading":"15-to-90-day signal","precision":"worsened afterwards","coverage":"Coverage: {value} of those that worsened","note":"Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.","chart_label":"Dots with the precision of each method and the base rate"},"s8":{"nav":"Your state","title":{"up":"In {name}, the rate rose {change} in a year","down":"In {name}, the rate fell {change} in a year","flat":"In {name}, the rate held steady in a year"},"pick":"Choose a state","caption":"Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}.","mods":"Change by modality, in pp","cuts":{"some":"{n} segments of the state are on the watch list.","one":"One segment of the state is on the watch list.","none":"No segment of the state is on the watch list."},"brasil":"Brazil","chart_label":"Line of the chosen state compared with Brazil"},"lang":"en","locale":"en","s6":{"leading":"Also flagged by the 15-to-90-day signal","reclass":"Clients moved between bands"}}</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

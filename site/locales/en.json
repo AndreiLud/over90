@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "lang": "en",
+    "og_locale": "en_US",
+    "title": "Over90 · Brazil credit delinquency monitor",
+    "description": "Where credit delinquency is rising in Brazil: by state, client type, credit modality and size, with data from the Banco Central's credit registry.",
+    "og_alt": "Over90, Brazil credit delinquency monitor",
+    "skip": "Skip to content",
+    "subtitle": "Brazil credit delinquency monitor",
+    "source_code": "Source code",
+    "portfolio": "Portfolio",
+    "other_lang": "PT",
+    "other_lang_name": "Versão em português",
+    "nav_label": "Project links"
+  },
+  "common": {
+    "pp": "pp",
+    "table": "Show the data as a table",
+    "source": "Source: SCR.data, Banco Central do Brasil. Data through {month_short}.",
+    "independent": "An independent project built with the Banco Central's open data, with no link to it.",
+    "odbl": "Contains information from SCR.data, Banco Central do Brasil, made available here under the Open Database License (ODbL).",
+    "all": "All",
+    "pf": "Individuals",
+    "pj": "Businesses",
+    "client_label": "Client type",
+    "small": "small portfolio",
+    "above_mark": "Rise above normal",
+    "range": "Normal range of the change: {lo} to {hi} pp",
+    "portfolio": "Loans: {value}",
+    "share": "{value} of the total",
+    "year_before": "A year earlier: {value}",
+    "loading": "Loading the chart",
+    "no_js": "The charts need JavaScript. The tables under each one have the same numbers.",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "months_short": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "small_key": "Portfolio below the minimum"
+  },
+  "s1": {
+    "kicker": "Data for {month_long}",
+    "title": {
+      "all_up": "Delinquency rose in all {n} states in a year",
+      "most_up": "Delinquency rose in {n_up} of {n} states in a year",
+      "most_down": "Delinquency fell in {n_down} of {n} states in a year",
+      "all_down": "Delinquency fell in all {n} states in a year"
+    },
+    "hero_label": "of credit in Brazil has a payment more than 90 days late",
+    "hero_delta": "{change} in 12 months. It was {prev_rate} in {prev_month_short}.",
+    "support": {
+      "some": "In {n_above} states, the rise went beyond what is normal for each.",
+      "one": "In one state, the rise went beyond what is normal for it.",
+      "none": "In no state did the change leave its normal range."
+    },
+    "spark_label": "National delinquency rate month by month over the last 36 months, with the accounting change of January 2025 marked",
+    "spark_break": "Jan 2025: new accounting rule",
+    "map_caption": "Change in the rate over 12 months, in percentage points, by state",
+    "map_label": "Map of the states as squares. Use the arrow keys to move between states.",
+    "legend_scale": "Fall to the left, rise to the right, in pp",
+    "legend_mark": "Rise above the state's normal",
+    "tile_label": "{name}: {rate}, {change} in 12 months",
+    "tile_above": "above the state's normal range",
+    "table_caption": "Delinquency rate by state, {group}, {month_short}",
+    "col_state": "State",
+    "col_rate": "Rate",
+    "col_prev": "A year earlier",
+    "col_change": "Change (pp)",
+    "col_range": "Normal range (pp)",
+    "col_portfolio": "Loans"
+  },
+  "s2": {
+    "nav": "The curve",
+    "title": {
+      "pf_high": "Individuals: {pf_rate}, the highest rate in three years",
+      "pf_below": "Individuals: {pf_rate}, below the {pf_high} peak"
+    },
+    "support": "Part of the rise since January 2025 comes from a new accounting rule: the Banco Central attributes {bcb_share} of the 2025 rise to it.",
+    "caption": "Monthly delinquency rate, in %, from {start} to {end}. The light band shows where each line would be with a normal 12-month change.",
+    "toggle_label": "Measure",
+    "over90": "Over 90 days",
+    "early": "15 to 90 days",
+    "caption_early": "Payments 15 to 90 days late, in % of loans, from {start} to {end}.",
+    "break": "New accounting rule",
+    "chart_label": "Lines of the delinquency rate of individuals and businesses over the last 36 months",
+    "col_month": "Month"
+  },
+  "s3": {
+    "nav": "States",
+    "title": {
+      "up": "{tops} had the largest rises",
+      "down": "{tops} had the smallest falls"
+    },
+    "support": {
+      "up": "{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national rise.",
+      "down": "{lc_name}, with {lc_share} of the country's credit, accounts for {lc_share_of_change} of the national fall."
+    },
+    "caption": "Rate in {prev_month_short} and in {month_short}, in %, by state. Dot size shows the loan book.",
+    "before": "12 months ago",
+    "now": "Now",
+    "chart_label": "Rate of each state 12 months ago and now, sorted by the change"
+  },
+  "s4": {
+    "nav": "Modalities",
+    "title": {
+      "up": "{mod1} and {mod2_lc} drive the rise among individuals",
+      "down": "{mod1} and {mod2_lc} drive the fall among individuals",
+      "up_one": "{mod1} drives the rise among individuals",
+      "down_one": "{mod1} drives the fall among individuals"
+    },
+    "support": "Among businesses, the largest weight in the change comes from {mod_pj1_lc}.",
+    "caption": "Change in the rate over 12 months, in pp, by state and modality. Striped cells have loans below {min_portfolio}.",
+    "caption_size": "Change in the rate over 12 months, in pp, by modality and {size_word}. Bands marked ◆ had clients moving between bands.",
+    "rows_label": "Rows",
+    "rows_states": "States",
+    "rows_size": "Size or income",
+    "size_word_pf": "income band",
+    "size_word_pj": "business size",
+    "brasil": "Brazil",
+    "reclass": "Part of the change comes from clients moving between bands",
+    "chart_label": "Heat map of the change by state and modality",
+    "reclass_key": "◆ Band with clients who moved between bands"
+  },
+  "s5": {
+    "nav": "Worse or mix",
+    "title": {
+      "rate": "The rise comes from worse rates, not portfolio mix",
+      "mix": "The rise comes from a change in portfolio mix",
+      "rate_down": "The fall comes from better rates, not portfolio mix",
+      "mix_down": "The fall comes from a change in portfolio mix"
+    },
+    "support": "Of the {change} national change, {rate_effect} comes from rates within segments and {mix_effect} from the portfolio mix.",
+    "caption": "Change in the rate over 12 months, in pp, split into rate effect and mix effect.",
+    "rate_effect": "Rate effect",
+    "mix_effect": "Mix effect",
+    "total": "Total change",
+    "by_modality": "Contribution by modality, in pp",
+    "chart_label": "Bars of the rate effect and the mix effect for Brazil, individuals and businesses"
+  },
+  "s6": {
+    "nav": "Watch list",
+    "title": "{n_flagged} credit segments rose beyond their normal range",
+    "support": "A segment enters the list with at least {min_portfolio} in stable loans and a 12-month change above the {band_hi_pct}th percentile of its own past 12-month changes (and above zero).",
+    "caption": "The {n_cards} segments with the most money above their normal range, in {month_short}. A segment is a state, client type, modality and size.",
+    "rate_now": "Rate",
+    "was": "was {value}",
+    "excess": "{value} above normal",
+    "change": "{value} in 12 months",
+    "normal": "Normal range: {lo} to {hi} pp",
+    "exit": "Leaves the list at a rate of {value} or less",
+    "leading": "Also flagged by the 15-to-90-day signal",
+    "reclass": "Clients moved between bands",
+    "all_table": "Show all {n} segments on the list",
+    "col_cut": "Segment",
+    "col_excess": "Above normal",
+    "sensitivity": "With the minimum loan book and the threshold 50% lower or higher, the list would have {min_n} to {max_n} segments."
+  },
+  "s7": {
+    "nav": "Test on the past",
+    "title": {
+      "includes_zero": "Tested on the past, the rule did no better than chance",
+      "above_zero": "Tested on the past, the rule beat chance",
+      "below_zero": "Tested on the past, the rule did worse than chance"
+    },
+    "support": {
+      "lead_better": "Arrears of 15 to 90 days did better: {lead_prec} of flagged segments worsened, against {base_rate} of all.",
+      "lead_same": "Arrears of 15 to 90 days were no better than chance either."
+    },
+    "caption": "Of the segments flagged from {bt_start} to {bt_end}, how many had a higher rate 12 months later. Bars: 90% interval.",
+    "base": "All segments (chance)",
+    "rule": "Over 90 rule",
+    "baseline": "Highest rates of the month",
+    "leading": "15-to-90-day signal",
+    "precision": "worsened afterwards",
+    "coverage": "Coverage: {value} of those that worsened",
+    "note": "Signals from 2024 and 2025 stay out of the main test because they cross the 2025 accounting change.",
+    "chart_label": "Dots with the precision of each method and the base rate"
+  },
+  "s8": {
+    "nav": "Your state",
+    "title": {
+      "up": "In {name}, the rate rose {change} in a year",
+      "down": "In {name}, the rate fell {change} in a year",
+      "flat": "In {name}, the rate held steady in a year"
+    },
+    "pick": "Choose a state",
+    "caption": "Monthly delinquency rate of the state and of Brazil, in %, from {start} to {end}.",
+    "mods": "Change by modality, in pp",
+    "cuts": {
+      "some": "{n} segments of the state are on the watch list.",
+      "one": "One segment of the state is on the watch list.",
+      "none": "No segment of the state is on the watch list."
+    },
+    "brasil": "Brazil",
+    "chart_label": "Line of the chosen state compared with Brazil"
+  },
+  "s9": {
+    "nav": "How it was made",
+    "title": "Open data from the Banco Central, open method",
+    "items": [
+      "<strong>Source.</strong> SCR.data, from the Banco Central do Brasil: the whole financial system, not one bank. Data from Jun 2016 to {month_short}, operations above R$ 200.",
+      "<strong>Rate.</strong> Balance of operations with a payment more than 90 days late divided by the active loan book, always summing before dividing.",
+      "<strong>Comparison.</strong> Always with the same month of the previous year, in percentage points.",
+      "<strong>Normal range.</strong> Between the {band_lo_pct}th and {band_hi_pct}th percentiles of the segment's own past 12-month changes, using only data before the month.",
+      "<strong>Accounting change.</strong> Since Jan 2025, late operations stay longer on the books. Changes that cross that date are left out of the normal range calculation and of the main test.",
+      "<strong>Test on the past.</strong> The rule was applied month by month using only data up to each month, in the current version of the files, and checked 12 months later.",
+      "<strong>Limits.</strong> The numbers show association, not cause. The Banco Central revises past months, and each update redoes everything.",
+      "<strong>Validation.</strong> The national total stays close to SGS series 21082; the mean gap is {sgs_mean} pp.",
+      "<strong>Updates.</strong> Every week the code checks whether the Banco Central published new data and redoes the numbers."
+    ],
+    "code": "Code, derived data and documentation on GitHub",
+    "powerbi_title": "Also in Power BI",
+    "powerbi_text": "The same data in a three-page Power BI dashboard.",
+    "licenses": "Code under the MIT license. Derived data under the Open Database License (ODbL)."
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This address does not exist. Go back to the monitor.",
+    "back": "Go to the start"
+  }
+}

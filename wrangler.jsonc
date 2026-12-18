@@ -1,0 +1,15 @@
+// Cloudflare Worker that only serves the static files in site/ (no Worker script, no build step).
+// Deployed by Workers Builds on every push to main; see DEPLOY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "over90",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "preview_urls": true,
+  "previews": {},
+  "send_metrics": false
+}

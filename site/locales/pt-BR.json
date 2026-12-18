@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "lang": "pt-BR",
+    "og_locale": "pt_BR",
+    "title": "Over90 · monitor da inadimplência do crédito no Brasil",
+    "description": "Onde a inadimplência do crédito está subindo no Brasil: por estado, tipo de cliente, modalidade e porte, com dados do SCR do Banco Central.",
+    "og_alt": "Over90, monitor da inadimplência do crédito no Brasil",
+    "skip": "Pular para o conteúdo",
+    "subtitle": "monitor da inadimplência do crédito no Brasil",
+    "source_code": "Código-fonte",
+    "portfolio": "Portfólio",
+    "other_lang": "EN",
+    "other_lang_name": "English version",
+    "nav_label": "Links do projeto"
+  },
+  "common": {
+    "pp": "p.p.",
+    "table": "Ver os dados em tabela",
+    "source": "Fonte: SCR.data, Banco Central do Brasil. Dados até {month_short}.",
+    "independent": "Projeto independente, feito com dados abertos do Banco Central e sem vínculo com ele.",
+    "odbl": "Contém dados do SCR.data, do Banco Central do Brasil, disponibilizados aqui sob a Open Database License (ODbL).",
+    "all": "Todos",
+    "pf": "Pessoas físicas",
+    "pj": "Empresas",
+    "client_label": "Tipo de cliente",
+    "small": "carteira pequena",
+    "above_mark": "Alta acima do normal",
+    "range": "Faixa normal da variação: {lo} a {hi} p.p.",
+    "portfolio": "Carteira: {value}",
+    "share": "{value} do total",
+    "year_before": "Um ano antes: {value}",
+    "loading": "Carregando o gráfico",
+    "no_js": "Os gráficos precisam de JavaScript. As tabelas abaixo de cada um trazem os mesmos números.",
+    "months": [
+      "janeiro",
+      "fevereiro",
+      "março",
+      "abril",
+      "maio",
+      "junho",
+      "julho",
+      "agosto",
+      "setembro",
+      "outubro",
+      "novembro",
+      "dezembro"
+    ],
+    "months_short": [
+      "jan",
+      "fev",
+      "mar",
+      "abr",
+      "mai",
+      "jun",
+      "jul",
+      "ago",
+      "set",
+      "out",
+      "nov",
+      "dez"
+    ],
+    "small_key": "Carteira abaixo do mínimo"
+  },
+  "s1": {
+    "kicker": "Dados de {month_long}",
+    "title": {
+      "all_up": "A inadimplência subiu nos {n} estados em um ano",
+      "most_up": "A inadimplência subiu em {n_up} dos {n} estados em um ano",
+      "most_down": "A inadimplência caiu em {n_down} dos {n} estados em um ano",
+      "all_down": "A inadimplência caiu nos {n} estados em um ano"
+    },
+    "hero_label": "do crédito no país tem parcela atrasada há mais de 90 dias",
+    "hero_delta": "{change} em 12 meses. Era {prev_rate} em {prev_month_short}.",
+    "support": {
+      "some": "Em {n_above} estados, a alta passou do que é normal para cada um.",
+      "one": "Em um estado, a alta passou do que é normal para ele.",
+      "none": "Em nenhum estado a variação saiu do que é normal para ele."
+    },
+    "spark_label": "Taxa nacional de inadimplência mês a mês nos últimos 36 meses, com a marca da mudança contábil de janeiro de 2025",
+    "spark_break": "jan/2025: regra contábil nova",
+    "map_caption": "Variação da taxa em 12 meses, em pontos percentuais, por estado",
+    "map_label": "Mapa dos estados em quadrados. Use as setas para passar de um estado a outro.",
+    "legend_scale": "Queda à esquerda, alta à direita, em p.p.",
+    "legend_mark": "Alta acima do normal do estado",
+    "tile_label": "{name}: {rate}, {change} em 12 meses",
+    "tile_above": "acima do normal do estado",
+    "table_caption": "Taxa de inadimplência por estado, {group}, {month_short}",
+    "col_state": "Estado",
+    "col_rate": "Taxa",
+    "col_prev": "Um ano antes",
+    "col_change": "Variação (p.p.)",
+    "col_range": "Faixa normal (p.p.)",
+    "col_portfolio": "Carteira"
+  },
+  "s2": {
+    "nav": "A curva",
+    "title": {
+      "pf_high": "Pessoas físicas: {pf_rate}, a maior taxa em três anos",
+      "pf_below": "Pessoas físicas: {pf_rate}, abaixo do pico de {pf_high}"
+    },
+    "support": "Parte da alta desde janeiro de 2025 vem de uma regra contábil nova: o Banco Central atribui a ela {bcb_share} da alta de 2025.",
+    "caption": "Taxa mensal de inadimplência, em %, de {start} a {end}. A faixa clara mostra onde cada linha estaria com uma variação normal em 12 meses.",
+    "toggle_label": "Medida",
+    "over90": "Acima de 90 dias",
+    "early": "De 15 a 90 dias",
+    "caption_early": "Parcelas atrasadas de 15 a 90 dias, em % da carteira, de {start} a {end}.",
+    "break": "Regra contábil nova",
+    "chart_label": "Linhas da taxa de inadimplência de pessoas físicas e de empresas nos últimos 36 meses",
+    "col_month": "Mês"
+  },
+  "s3": {
+    "nav": "Estados",
+    "title": {
+      "up": "{tops} tiveram as maiores altas",
+      "down": "{tops} tiveram as menores quedas"
+    },
+    "support": {
+      "up": "{lc_name}, com {lc_share} do crédito do país, responde por {lc_share_of_change} da alta nacional.",
+      "down": "{lc_name}, com {lc_share} do crédito do país, responde por {lc_share_of_change} da queda nacional."
+    },
+    "caption": "Taxa em {prev_month_short} e em {month_short}, em %, por estado. O tamanho do ponto mostra a carteira.",
+    "before": "Há 12 meses",
+    "now": "Agora",
+    "chart_label": "Taxa de cada estado há 12 meses e agora, ordenada pela variação"
+  },
+  "s4": {
+    "nav": "Modalidades",
+    "title": {
+      "up": "{mod1} e {mod2_lc} puxam a alta das pessoas físicas",
+      "down": "{mod1} e {mod2_lc} puxam a queda das pessoas físicas",
+      "up_one": "{mod1} puxa a alta das pessoas físicas",
+      "down_one": "{mod1} puxa a queda das pessoas físicas"
+    },
+    "support": "Nas empresas, o que mais pesa na variação são as operações de {mod_pj1_lc}.",
+    "caption": "Variação da taxa em 12 meses, em p.p., por estado e modalidade. Células riscadas têm carteira abaixo de {min_portfolio}.",
+    "caption_size": "Variação da taxa em 12 meses, em p.p., por modalidade e {size_word}. Faixas marcadas com ◆ tiveram clientes migrando entre faixas.",
+    "rows_label": "Linhas",
+    "rows_states": "Estados",
+    "rows_size": "Porte ou renda",
+    "size_word_pf": "faixa de renda",
+    "size_word_pj": "porte da empresa",
+    "brasil": "Brasil",
+    "reclass": "Parte da variação vem de clientes que mudaram de faixa",
+    "chart_label": "Mapa de calor da variação por estado e modalidade",
+    "reclass_key": "◆ Faixa com clientes que mudaram de faixa"
+  },
+  "s5": {
+    "nav": "Piora ou mistura",
+    "title": {
+      "rate": "A alta vem de piora, não de mistura da carteira",
+      "mix": "A alta vem da mudança na mistura da carteira",
+      "rate_down": "A queda vem de melhora, não de mistura da carteira",
+      "mix_down": "A queda vem da mudança na mistura da carteira"
+    },
+    "support": "Dos {change} de variação nacional, {rate_effect} vêm da taxa dentro dos recortes e {mix_effect} da composição da carteira.",
+    "caption": "Variação da taxa em 12 meses, em p.p., separada em efeito taxa e efeito composição.",
+    "rate_effect": "Efeito taxa",
+    "mix_effect": "Efeito composição",
+    "total": "Variação total",
+    "by_modality": "Contribuição por modalidade, em p.p.",
+    "chart_label": "Barras do efeito taxa e do efeito composição para Brasil, pessoas físicas e empresas"
+  },
+  "s6": {
+    "nav": "Lista de atenção",
+    "title": "{n_flagged} recortes de crédito subiram além do normal",
+    "support": "Entra na lista o recorte com pelo menos {min_portfolio} de carteira estável e variação em 12 meses acima do percentil {band_hi_pct} das suas próprias variações passadas (e acima de zero).",
+    "caption": "Os {n_cards} recortes com mais dinheiro acima da faixa normal, em {month_short}. Recorte é estado, tipo de cliente, modalidade e porte.",
+    "rate_now": "Taxa",
+    "was": "era {value}",
+    "excess": "{value} acima do normal",
+    "change": "{value} em 12 meses",
+    "normal": "Faixa normal: {lo} a {hi} p.p.",
+    "exit": "Sai da lista com taxa de {value} ou menos",
+    "leading": "Também no sinal de 15 a 90 dias",
+    "reclass": "Clientes migraram de faixa",
+    "all_table": "Ver os {n} recortes da lista",
+    "col_cut": "Recorte",
+    "col_excess": "Acima do normal",
+    "sensitivity": "Com carteira mínima e limiar 50% menores ou maiores, a lista teria de {min_n} a {max_n} recortes."
+  },
+  "s7": {
+    "nav": "Teste com o passado",
+    "title": {
+      "includes_zero": "No teste com o passado, a regra empatou com o acaso",
+      "above_zero": "No teste com o passado, a regra superou o acaso",
+      "below_zero": "No teste com o passado, a regra errou mais que o acaso"
+    },
+    "support": {
+      "lead_better": "O atraso de 15 a 90 dias acertou mais: {lead_prec} dos sinalizados pioraram, contra {base_rate} de todos.",
+      "lead_same": "O atraso de 15 a 90 dias também não se distinguiu do acaso."
+    },
+    "caption": "Dos recortes sinalizados de {bt_start} a {bt_end}, quantos tinham taxa maior 12 meses depois. Barras: intervalo de 90%.",
+    "base": "Todos os recortes (acaso)",
+    "rule": "Regra do over 90",
+    "baseline": "As maiores taxas do mês",
+    "leading": "Sinal de 15 a 90 dias",
+    "precision": "pioraram depois",
+    "coverage": "Cobertura: {value} dos que pioraram",
+    "note": "Sinais de 2024 e 2025 ficam de fora do teste principal porque cruzam a mudança contábil de 2025.",
+    "chart_label": "Pontos com a precisão de cada método e a taxa base"
+  },
+  "s8": {
+    "nav": "Seu estado",
+    "title": {
+      "up": "Em {name}, a taxa subiu {change} em um ano",
+      "down": "Em {name}, a taxa caiu {change} em um ano",
+      "flat": "Em {name}, a taxa ficou estável em um ano"
+    },
+    "pick": "Escolha um estado",
+    "caption": "Taxa mensal de inadimplência do estado e do Brasil, em %, de {start} a {end}.",
+    "mods": "Variação por modalidade, em p.p.",
+    "cuts": {
+      "some": "{n} recortes do estado estão na lista de atenção.",
+      "one": "Um recorte do estado está na lista de atenção.",
+      "none": "Nenhum recorte do estado está na lista de atenção."
+    },
+    "brasil": "Brasil",
+    "chart_label": "Linha do estado escolhido comparada com o Brasil"
+  },
+  "s9": {
+    "nav": "Como foi feito",
+    "title": "Dados abertos do Banco Central, método aberto",
+    "items": [
+      "<strong>Fonte.</strong> SCR.data, do Banco Central do Brasil: o sistema financeiro inteiro, não um banco. Dados de jun/2016 a {month_short}, operações acima de R$ 200.",
+      "<strong>Taxa.</strong> Saldo das operações com parcela atrasada há mais de 90 dias dividido pela carteira ativa, sempre somando antes de dividir.",
+      "<strong>Comparação.</strong> Sempre com o mesmo mês do ano anterior, em pontos percentuais.",
+      "<strong>Faixa normal.</strong> Entre os percentis {band_lo_pct} e {band_hi_pct} das variações passadas em 12 meses do próprio recorte, só com dados anteriores ao mês.",
+      "<strong>Mudança contábil.</strong> Desde jan/2025, operações em atraso ficam mais tempo na carteira. As variações que cruzam essa data ficam fora do cálculo da faixa normal e do teste principal.",
+      "<strong>Teste com o passado.</strong> A regra foi aplicada mês a mês só com dados até cada mês, na versão atual dos arquivos, e conferida 12 meses depois.",
+      "<strong>Limites.</strong> Os números mostram associação, não causa. O Banco Central revisa meses passados, e cada atualização refaz tudo.",
+      "<strong>Validação.</strong> O total nacional fica perto da série 21082 do SGS; a diferença média é de {sgs_mean} p.p.",
+      "<strong>Atualização.</strong> Toda semana o código confere se o Banco Central publicou dados novos e refaz as contas."
+    ],
+    "code": "Código, dados derivados e documentação no GitHub",
+    "powerbi_title": "Também em Power BI",
+    "powerbi_text": "Os mesmos dados em um painel do Power BI, com três páginas.",
+    "licenses": "Código sob licença MIT. Dados derivados sob a Open Database License (ODbL)."
+  },
+  "notfound": {
+    "title": "Página não encontrada",
+    "text": "O endereço não existe. Volte para o monitor.",
+    "back": "Ir para o início"
+  }
+}

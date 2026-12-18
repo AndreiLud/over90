@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over90 · monitor da inadimplência do crédito no Brasil</title>
+<meta name="description" content="Onde a inadimplência do crédito está subindo no Brasil: por estado, tipo de cliente, modalidade e porte, com dados do SCR do Banco Central.">
+<link rel="canonical" href="https://over90.andreiludescher.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://over90.andreiludescher.com/">
+<link rel="alternate" hreflang="en" href="https://over90.andreiludescher.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://over90.andreiludescher.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Over90">
+<meta property="og:title" content="A inadimplência subiu nos 27 estados em um ano">
+<meta property="og:description" content="Onde a inadimplência do crédito está subindo no Brasil: por estado, tipo de cliente, modalidade e porte, com dados do SCR do Banco Central.">
+<meta property="og:url" content="https://over90.andreiludescher.com/">
+<meta property="og:image" content="https://over90.andreiludescher.com/img/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Over90, monitor da inadimplência do crédito no Brasil">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.1/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/over90.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/"><span class="brand-name">Over90</span><span class="brand-sub">monitor da inadimplência do crédito no Brasil</span></a>
+  <nav class="links" aria-label="Links do projeto">
+    <a href="https://github.com/AndreiLud/over90">Código-fonte</a>
+    <a href="https://andreiludescher.com">Portfólio</a>
+    <a href="/en/" hreflang="en" lang="en" data-lang-switch aria-label="English version">EN</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<noscript><p class="nojs">Os gráficos precisam de JavaScript. As tabelas abaixo de cada um trazem os mesmos números.</p></noscript>
+
+<section class="screen screen-open" id="brasil" aria-labelledby="t-brasil">
+  <div class="intro">
+    <p class="kicker">Dados de outubro de 2026</p>
+    <h1 id="t-brasil">A inadimplência subiu nos 27 estados em um ano</h1>
+    <div class="hero">
+      <p class="hero-num">5,1%</p>
+      <p class="hero-label">do crédito no país tem parcela atrasada há mais de 90 dias</p>
+      <p class="hero-delta"><span class="delta-mark delta-up" aria-hidden="true"></span>+0,9 p.p. em 12 meses. Era 4,2% em out/2025.</p>
+    </div>
+    <figure class="spark-fig">
+      <svg class="spark" viewBox="0 0 320 64" role="img" aria-label="Taxa nacional de inadimplência mês a mês nos últimos 36 meses, com a marca da mudança contábil de janeiro de 2025">
+<line class="spark-break" x1="128.8" x2="128.8" y1="0" y2="64"/>        <path class="spark-line" d="M4.0,52.7L12.9,57.0L21.8,55.0L30.7,54.8L39.7,56.0L48.6,55.4L57.5,53.9L66.4,57.0L75.3,56.4L84.2,55.7L93.1,56.0L102.1,57.2L111.0,58.1L119.9,60.0L128.8,52.0L137.7,49.0L146.6,49.0L155.5,43.1L164.5,40.9L173.4,40.3L182.3,35.2L191.2,30.6L200.1,33.4L209.0,28.9L217.9,28.2L226.9,30.6L235.8,22.0L244.7,16.0L253.6,19.1L262.5,13.4L271.4,11.1L280.3,16.8L289.3,11.1L298.2,6.4L307.1,6.8L316.0,4.0"/>
+        <circle class="spark-end" cx="316.0" cy="4.0" r="3.5"/>
+      </svg>
+      <figcaption><span>nov/2023</span><span>jan/2025: regra contábil nova</span><span>out/2026</span></figcaption>
+    </figure>
+    <p class="support">Em 16 estados, a alta passou do que é normal para cada um.</p>
+  </div>
+  <figure class="map-fig" aria-labelledby="map-cap">
+    <figcaption class="fig-head">
+      <span class="fig-title" id="map-cap">Variação da taxa em 12 meses, em pontos percentuais, por estado</span>
+      <div class="seg" role="group" aria-label="Tipo de cliente" data-seg="map">
+        <button type="button" data-group="Total" aria-pressed="true">Todos</button>
+        <button type="button" data-group="PF" aria-pressed="false">Pessoas físicas</button>
+        <button type="button" data-group="PJ" aria-pressed="false">Empresas</button>
+      </div>
+    </figcaption>
+    <div class="map" data-map role="group" aria-label="Mapa dos estados em quadrados. Use as setas para passar de um estado a outro.">
+      <button type="button" class="tile is-above" data-uf="RR" data-x="2" data-y="1" style="grid-column:2;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:0" aria-label="Roraima: 6,8%, +1,2 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">RR</span><span class="tile-val">+1,2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="AP" data-x="3" data-y="1" style="grid-column:3;grid-row:1;--fill:#C75530;--tile-ink:#000000;--i:1" aria-label="Amapá: 6,3%, +1,1 p.p. em 12 meses"><span class="tile-uf">AP</span><span class="tile-val">+1,1</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="AM" data-x="2" data-y="2" style="grid-column:2;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:2" aria-label="Amazonas: 6,0%, +0,8 p.p. em 12 meses"><span class="tile-uf">AM</span><span class="tile-val">+0,8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PA" data-x="3" data-y="2" style="grid-column:3;grid-row:2;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:3" aria-label="Pará: 7,1%, +1,7 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">PA</span><span class="tile-val">+1,7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MA" data-x="4" data-y="2" style="grid-column:4;grid-row:2;--fill:#912A00;--tile-ink:#FFFFFF;--i:4" aria-label="Maranhão: 9,6%, +2,2 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">MA</span><span class="tile-val">+2,2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="CE" data-x="5" data-y="2" style="grid-column:5;grid-row:2;--fill:#D67556;--tile-ink:#000000;--i:5" aria-label="Ceará: 5,4%, +0,6 p.p. em 12 meses"><span class="tile-uf">CE</span><span class="tile-val">+0,6</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="RN" data-x="6" data-y="2" style="grid-column:6;grid-row:2;--fill:#E2947C;--tile-ink:#000000;--i:6" aria-label="Rio Grande do Norte: 5,7%, +0,4 p.p. em 12 meses"><span class="tile-uf">RN</span><span class="tile-val">+0,4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="AC" data-x="1" data-y="3" style="grid-column:1;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:7" aria-label="Acre: 7,3%, +2,1 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">AC</span><span class="tile-val">+2,1</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="RO" data-x="2" data-y="3" style="grid-column:2;grid-row:3;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:8" aria-label="Rondônia: 7,3%, +1,8 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">RO</span><span class="tile-val">+1,8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="TO" data-x="3" data-y="3" style="grid-column:3;grid-row:3;--fill:#912A00;--tile-ink:#FFFFFF;--i:9" aria-label="Tocantins: 9,5%, +2,3 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">TO</span><span class="tile-val">+2,3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PI" data-x="4" data-y="3" style="grid-column:4;grid-row:3;--fill:#C75530;--tile-ink:#000000;--i:10" aria-label="Piauí: 5,5%, +1,2 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">PI</span><span class="tile-val">+1,2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="PE" data-x="5" data-y="3" style="grid-column:5;grid-row:3;--fill:#D67556;--tile-ink:#000000;--i:11" aria-label="Pernambuco: 5,7%, +0,6 p.p. em 12 meses"><span class="tile-uf">PE</span><span class="tile-val">+0,6</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="PB" data-x="6" data-y="3" style="grid-column:6;grid-row:3;--fill:#E2947C;--tile-ink:#000000;--i:12" aria-label="Paraíba: 5,8%, +0,2 p.p. em 12 meses"><span class="tile-uf">PB</span><span class="tile-val">+0,2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="MT" data-x="2" data-y="4" style="grid-column:2;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:13" aria-label="Mato Grosso: 6,3%, +0,8 p.p. em 12 meses"><span class="tile-uf">MT</span><span class="tile-val">+0,8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="GO" data-x="3" data-y="4" style="grid-column:3;grid-row:4;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:14" aria-label="Goiás: 7,5%, +1,7 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">GO</span><span class="tile-val">+1,7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="BA" data-x="4" data-y="4" style="grid-column:4;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:15" aria-label="Bahia: 6,3%, +1,4 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">BA</span><span class="tile-val">+1,4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="SE" data-x="5" data-y="4" style="grid-column:5;grid-row:4;--fill:#D67556;--tile-ink:#000000;--i:16" aria-label="Sergipe: 6,1%, +0,9 p.p. em 12 meses"><span class="tile-uf">SE</span><span class="tile-val">+0,9</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="AL" data-x="6" data-y="4" style="grid-column:6;grid-row:4;--fill:#C75530;--tile-ink:#000000;--i:17" aria-label="Alagoas: 6,3%, +1,2 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">AL</span><span class="tile-val">+1,2</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MS" data-x="2" data-y="5" style="grid-column:2;grid-row:5;--fill:#B03B0F;--tile-ink:#FFFFFF;--i:18" aria-label="Mato Grosso do Sul: 7,7%, +1,9 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">MS</span><span class="tile-val">+1,9</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="DF" data-x="3" data-y="5" style="grid-column:3;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:19" aria-label="Distrito Federal: 3,6%, +0,3 p.p. em 12 meses"><span class="tile-uf">DF</span><span class="tile-val">+0,3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="MG" data-x="4" data-y="5" style="grid-column:4;grid-row:5;--fill:#C75530;--tile-ink:#000000;--i:20" aria-label="Minas Gerais: 5,1%, +1,0 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">MG</span><span class="tile-val">+1,0</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="ES" data-x="5" data-y="5" style="grid-column:5;grid-row:5;--fill:#E2947C;--tile-ink:#000000;--i:21" aria-label="Espírito Santo: 4,4%, +0,3 p.p. em 12 meses"><span class="tile-uf">ES</span><span class="tile-val">+0,3</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="PR" data-x="2" data-y="6" style="grid-column:2;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:22" aria-label="Paraná: 4,7%, +0,8 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">PR</span><span class="tile-val">+0,8</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="SP" data-x="3" data-y="6" style="grid-column:3;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:23" aria-label="São Paulo: 4,0%, +0,7 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">SP</span><span class="tile-val">+0,7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile" data-uf="RJ" data-x="4" data-y="6" style="grid-column:4;grid-row:6;--fill:#D67556;--tile-ink:#000000;--i:24" aria-label="Rio de Janeiro: 4,6%, +0,7 p.p. em 12 meses"><span class="tile-uf">RJ</span><span class="tile-val">+0,7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="SC" data-x="2" data-y="7" style="grid-column:2;grid-row:7;--fill:#D67556;--tile-ink:#000000;--i:25" aria-label="Santa Catarina: 4,0%, +0,7 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">SC</span><span class="tile-val">+0,7</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <button type="button" class="tile is-above" data-uf="RS" data-x="2" data-y="8" style="grid-column:2;grid-row:8;--fill:#C75530;--tile-ink:#000000;--i:26" aria-label="Rio Grande do Sul: 5,4%, +1,4 p.p. em 12 meses, acima do normal do estado"><span class="tile-uf">RS</span><span class="tile-val">+1,4</span><span class="tile-mark" aria-hidden="true"></span></button>
+      <div class="legend" aria-hidden="true">
+        <div class="leg-bar"><span class="leg-step" style="background:#1B558A"><span class="leg-label">−2</span></span><span class="leg-step" style="background:#2F6BA4"></span><span class="leg-step" style="background:#4C81B6"></span><span class="leg-step" style="background:#6B98C6"></span><span class="leg-step" style="background:#8FAED0"></span><span class="leg-step" style="background:#D9D4CA"><span class="leg-label">0</span></span><span class="leg-step" style="background:#E2947C"></span><span class="leg-step" style="background:#D67556"></span><span class="leg-step" style="background:#C75530"></span><span class="leg-step" style="background:#B03B0F"></span><span class="leg-step" style="background:#912A00"><span class="leg-label">+2</span></span></div>
+        <p class="leg-text">Queda à esquerda, alta à direita, em p.p.</p>
+        <p class="leg-text"><span class="leg-mark"></span>Alta acima do normal do estado</p>
+      </div>
+    </div>
+    <details class="table-view">
+      <summary>Ver os dados em tabela</summary>
+      <div class="table-scroll"><table data-table="states">
+        <caption>Taxa de inadimplência por estado, todos, out/2026</caption>
+        <thead><tr><th scope="col">Estado</th><th scope="col">Taxa</th><th scope="col">Um ano antes</th><th scope="col">Variação (p.p.)</th><th scope="col">Faixa normal (p.p.)</th><th scope="col">Carteira</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Tocantins</th><td>9,5%</td><td>7,2%</td><td>+2,3</td><td>−0,9 a +0,8</td><td>R$ 61 bi</td></tr>
+<tr><th scope="row">Maranhão</th><td>9,6%</td><td>7,4%</td><td>+2,2</td><td>−1,1 a +0,9</td><td>R$ 117 bi</td></tr>
+<tr><th scope="row">Acre</th><td>7,3%</td><td>5,2%</td><td>+2,1</td><td>−0,9 a +0,8</td><td>R$ 20 bi</td></tr>
+<tr><th scope="row">Mato Grosso do Sul</th><td>7,7%</td><td>5,9%</td><td>+1,9</td><td>−0,9 a +1,1</td><td>R$ 144 bi</td></tr>
+<tr><th scope="row">Rondônia</th><td>7,3%</td><td>5,5%</td><td>+1,8</td><td>−0,9 a +0,7</td><td>R$ 65 bi</td></tr>
+<tr><th scope="row">Goiás</th><td>7,5%</td><td>5,8%</td><td>+1,7</td><td>−0,9 a +0,9</td><td>R$ 352 bi</td></tr>
+<tr><th scope="row">Pará</th><td>7,1%</td><td>5,4%</td><td>+1,7</td><td>−1,8 a +1,0</td><td>R$ 171 bi</td></tr>
+<tr><th scope="row">Rio Grande do Sul</th><td>5,4%</td><td>4,0%</td><td>+1,4</td><td>−0,7 a +0,5</td><td>R$ 546 bi</td></tr>
+<tr><th scope="row">Bahia</th><td>6,3%</td><td>4,9%</td><td>+1,4</td><td>−1,1 a +1,2</td><td>R$ 305 bi</td></tr>
+<tr><th scope="row">Alagoas</th><td>6,3%</td><td>5,1%</td><td>+1,2</td><td>−1,0 a +1,0</td><td>R$ 61 bi</td></tr>
+<tr><th scope="row">Roraima</th><td>6,8%</td><td>5,6%</td><td>+1,2</td><td>−1,2 a +1,2</td><td>R$ 17 bi</td></tr>
+<tr><th scope="row">Piauí</th><td>5,5%</td><td>4,3%</td><td>+1,2</td><td>−1,0 a +1,1</td><td>R$ 69 bi</td></tr>
+<tr><th scope="row">Amapá</th><td>6,3%</td><td>5,3%</td><td>+1,1</td><td>−0,8 a +1,1</td><td>R$ 20 bi</td></tr>
+<tr><th scope="row">Minas Gerais</th><td>5,1%</td><td>4,0%</td><td>+1,0</td><td>−0,8 a +0,7</td><td>R$ 684 bi</td></tr>
+<tr><th scope="row">Sergipe</th><td>6,1%</td><td>5,2%</td><td>+0,9</td><td>−1,1 a +1,0</td><td>R$ 44 bi</td></tr>
+<tr><th scope="row">Paraná</th><td>4,7%</td><td>3,9%</td><td>+0,8</td><td>−0,6 a +0,6</td><td>R$ 581 bi</td></tr>
+<tr><th scope="row">Amazonas</th><td>6,0%</td><td>5,1%</td><td>+0,8</td><td>−1,0 a +1,4</td><td>R$ 85 bi</td></tr>
+<tr><th scope="row">Mato Grosso</th><td>6,3%</td><td>5,5%</td><td>+0,8</td><td>−0,9 a +0,9</td><td>R$ 268 bi</td></tr>
+<tr><th scope="row">Santa Catarina</th><td>4,0%</td><td>3,2%</td><td>+0,7</td><td>−0,6 a +0,6</td><td>R$ 429 bi</td></tr>
+<tr><th scope="row">Rio de Janeiro</th><td>4,6%</td><td>3,9%</td><td>+0,7</td><td>−1,1 a +1,2</td><td>R$ 585 bi</td></tr>
+<tr><th scope="row">São Paulo</th><td>4,0%</td><td>3,3%</td><td>+0,7</td><td>−0,6 a +0,6</td><td>R$ 2,34 tri</td></tr>
+<tr><th scope="row">Pernambuco</th><td>5,7%</td><td>5,1%</td><td>+0,6</td><td>−0,6 a +1,0</td><td>R$ 181 bi</td></tr>
+<tr><th scope="row">Ceará</th><td>5,4%</td><td>4,8%</td><td>+0,6</td><td>−0,9 a +1,2</td><td>R$ 181 bi</td></tr>
+<tr><th scope="row">Rio Grande do Norte</th><td>5,7%</td><td>5,2%</td><td>+0,4</td><td>−0,9 a +1,1</td><td>R$ 74 bi</td></tr>
+<tr><th scope="row">Espírito Santo</th><td>4,4%</td><td>4,1%</td><td>+0,3</td><td>−1,4 a +0,7</td><td>R$ 136 bi</td></tr>
+<tr><th scope="row">Distrito Federal</th><td>3,6%</td><td>3,3%</td><td>+0,3</td><td>−0,6 a +0,7</td><td>R$ 183 bi</td></tr>
+<tr><th scope="row">Paraíba</th><td>5,8%</td><td>5,5%</td><td>+0,2</td><td>−0,9 a +1,2</td><td>R$ 81 bi</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="curva" aria-labelledby="t-curva">
+  <header class="screen-head">
+    <p class="screen-no">02 · A curva</p>
+    <h2 id="t-curva">Pessoas físicas: 6,3%, a maior taxa em três anos</h2>
+    <p class="support">Parte da alta desde janeiro de 2025 vem de uma regra contábil nova: o Banco Central atribui a ela 51% da alta de 2025.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="curve">Taxa mensal de inadimplência, em %, de nov/2023 a out/2026. A faixa clara mostra onde cada linha estaria com uma variação normal em 12 meses.</span>
+      <div class="seg" role="group" aria-label="Medida" data-seg="curve">
+        <button type="button" data-measure="over90" aria-pressed="true">Acima de 90 dias</button>
+        <button type="button" data-measure="early" aria-pressed="false">De 15 a 90 dias</button>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="curve" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="curve"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="estados" aria-labelledby="t-estados">
+  <header class="screen-head">
+    <p class="screen-no">03 · Estados</p>
+    <h2 id="t-estados">Tocantins, Maranhão e Acre tiveram as maiores altas</h2>
+    <p class="support">São Paulo, com 30% do crédito do país, responde por 22% da alta nacional.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title">Taxa em out/2025 e em out/2026, em %, por estado. O tamanho do ponto mostra a carteira.</span>
+      <div class="seg" role="group" aria-label="Tipo de cliente" data-seg="states">
+        <button type="button" data-group="Total" aria-pressed="true">Todos</button>
+        <button type="button" data-group="PF" aria-pressed="false">Pessoas físicas</button>
+        <button type="button" data-group="PJ" aria-pressed="false">Empresas</button>
+      </div>
+    </figcaption>
+    <div class="chart chart-tall" data-chart="states" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="states"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="modalidades" aria-labelledby="t-modalidades">
+  <header class="screen-head">
+    <p class="screen-no">04 · Modalidades</p>
+    <h2 id="t-modalidades">Empréstimos e crédito rural puxam a alta das pessoas físicas</h2>
+    <p class="support">Nas empresas, o que mais pesa na variação são as operações de empréstimos.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="heatmap">Variação da taxa em 12 meses, em p.p., por estado e modalidade. Células riscadas têm carteira abaixo de R$ 500 milhões.</span>
+      <div class="seg-row">
+        <div class="seg" role="group" aria-label="Tipo de cliente" data-seg="heat-client">
+          <button type="button" data-client="PF" aria-pressed="true">Pessoas físicas</button>
+          <button type="button" data-client="PJ" aria-pressed="false">Empresas</button>
+        </div>
+        <div class="seg" role="group" aria-label="Linhas" data-seg="heat-rows">
+          <button type="button" data-rows="uf" aria-pressed="true">Estados</button>
+          <button type="button" data-rows="size" aria-pressed="false">Porte ou renda</button>
+        </div>
+      </div>
+    </figcaption>
+    <div class="chart" data-chart="heatmap" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="heatmap"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="mistura" aria-labelledby="t-mistura">
+  <header class="screen-head">
+    <p class="screen-no">05 · Piora ou mistura</p>
+    <h2 id="t-mistura">A alta vem de piora, não de mistura da carteira</h2>
+    <p class="support">Dos +0,9 p.p. de variação nacional, +1,04 p.p. vêm da taxa dentro dos recortes e −0,10 p.p. da composição da carteira.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">Variação da taxa em 12 meses, em p.p., separada em efeito taxa e efeito composição.</span></figcaption>
+    <div class="chart" data-chart="mix" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="mix"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="lista" aria-labelledby="t-lista">
+  <header class="screen-head">
+    <p class="screen-no">06 · Lista de atenção</p>
+    <h2 id="t-lista">275 recortes de crédito subiram além do normal</h2>
+    <p class="support">Entra na lista o recorte com pelo menos R$ 500 milhões de carteira estável e variação em 12 meses acima do percentil 90 das suas próprias variações passadas (e acima de zero).</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">Os 6 recortes com mais dinheiro acima da faixa normal, em out/2026. Recorte é estado, tipo de cliente, modalidade e porte.</span></figcaption>
+    <ol class="cards">
+      <li class="card">
+        <p class="card-where"><strong>Minas Gerais</strong> · Empréstimos</p>
+        <p class="card-who">Pessoas físicas · Acima de 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">12,7%</span> <span class="card-was">era 7,0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:5.8%;width:37.2%"></span>
+          <span class="strip-zero" style="left:28.5%"></span>
+          <span class="strip-mark" style="left:94.2%"></span>
+        </div>
+        <p class="card-change">+5,7 p.p. em 12 meses · Faixa normal: −2,0 a +1,3 p.p.</p>
+        <p class="card-excess">R$ 853 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 8,3% ou menos</p>
+<p class="card-tags"><span class="tag">Também no sinal de 15 a 90 dias</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Goiás</strong> · Crédito rural</p>
+        <p class="card-who">Pessoas físicas · Acima de 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">10,8%</span> <span class="card-was">era 7,1%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:10.1%;width:50.9%"></span>
+          <span class="strip-zero" style="left:16.3%"></span>
+          <span class="strip-mark" style="left:89.9%"></span>
+        </div>
+        <p class="card-change">+3,6 p.p. em 12 meses · Faixa normal: −0,3 a +2,2 p.p.</p>
+        <p class="card-excess">R$ 847 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 9,4% ou menos</p>
+      </li>
+      <li class="card">
+        <p class="card-where"><strong>Maranhão</strong> · Crédito rural</p>
+        <p class="card-who">Pessoas físicas · Acima de 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">25,3%</span> <span class="card-was">era 16,0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:4.4%;width:31.7%"></span>
+          <span class="strip-zero" style="left:14.7%"></span>
+          <span class="strip-mark" style="left:95.6%"></span>
+        </div>
+        <p class="card-change">+9,3 p.p. em 12 meses · Faixa normal: −1,2 a +2,4 p.p.</p>
+        <p class="card-excess">R$ 666 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 18,5% ou menos</p>
+      </li>
+      <li class="card">
+        <p class="card-where"><strong>Rio Grande do Sul</strong> · Empréstimos</p>
+        <p class="card-who">Pessoas físicas · Acima de 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">12,0%</span> <span class="card-was">era 6,4%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:6.3%;width:33.1%"></span>
+          <span class="strip-zero" style="left:23.6%"></span>
+          <span class="strip-mark" style="left:93.7%"></span>
+        </div>
+        <p class="card-change">+5,5 p.p. em 12 meses · Faixa normal: −1,4 a +1,3 p.p.</p>
+        <p class="card-excess">R$ 641 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 7,7% ou menos</p>
+<p class="card-tags"><span class="tag">Também no sinal de 15 a 90 dias</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Mato Grosso</strong> · Crédito rural</p>
+        <p class="card-who">Pessoas físicas · De 10 a 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">18,2%</span> <span class="card-was">era 5,0%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:3.3%;width:14.3%"></span>
+          <span class="strip-zero" style="left:9.2%"></span>
+          <span class="strip-mark" style="left:96.7%"></span>
+        </div>
+        <p class="card-change">+13,1 p.p. em 12 meses · Faixa normal: −0,9 a +1,3 p.p.</p>
+        <p class="card-excess">R$ 589 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 6,3% ou menos</p>
+<p class="card-tags"><span class="tag">Também no sinal de 15 a 90 dias</span><span class="tag tag-warn">Clientes migraram de faixa</span></p>      </li>
+      <li class="card">
+        <p class="card-where"><strong>Goiás</strong> · Crédito rural</p>
+        <p class="card-who">Pessoas físicas · De 10 a 20 salários mínimos</p>
+        <p class="card-rate"><span class="card-num">21,4%</span> <span class="card-was">era 9,5%</span></p>
+        <div class="strip" aria-hidden="true">
+          <span class="strip-band" style="left:3.7%;width:22.3%"></span>
+          <span class="strip-zero" style="left:8.8%"></span>
+          <span class="strip-mark" style="left:96.3%"></span>
+        </div>
+        <p class="card-change">+11,9 p.p. em 12 meses · Faixa normal: −0,7 a +2,3 p.p.</p>
+        <p class="card-excess">R$ 487 mi acima do normal</p>
+        <p class="card-exit">Sai da lista com taxa de 11,8% ou menos</p>
+<p class="card-tags"><span class="tag tag-warn">Clientes migraram de faixa</span></p>      </li>
+    </ol>
+    <p class="note">Com carteira mínima e limiar 50% menores ou maiores, a lista teria de 139 a 526 recortes.</p>
+    <details class="table-view">
+      <summary>Ver os 275 recortes da lista</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Recorte</th><th scope="col">Taxa</th><th scope="col">Um ano antes</th><th scope="col">Variação (p.p.)</th><th scope="col">Acima do normal</th><th scope="col">Carteira</th></tr></thead>
+        <tbody>
+<tr><th scope="row">MG · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>12,7%</td><td>7,0%</td><td>+5,7</td><td>R$ 853 mi</td><td>R$ 19 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>10,8%</td><td>7,1%</td><td>+3,6</td><td>R$ 847 mi</td><td>R$ 59 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>25,3%</td><td>16,0%</td><td>+9,3</td><td>R$ 666 mi</td><td>R$ 9,8 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>12,0%</td><td>6,4%</td><td>+5,5</td><td>R$ 641 mi</td><td>R$ 15 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>18,2%</td><td>5,0%</td><td>+13,1</td><td>R$ 589 mi</td><td>R$ 5,0 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>21,4%</td><td>9,5%</td><td>+11,9</td><td>R$ 487 mi</td><td>R$ 5,1 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Empréstimos · Média empresa</th><td>7,1%</td><td>4,4%</td><td>+2,7</td><td>R$ 457 mi</td><td>R$ 29 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>10,8%</td><td>7,7%</td><td>+3,0</td><td>R$ 443 mi</td><td>R$ 46 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>22,2%</td><td>9,5%</td><td>+12,7</td><td>R$ 423 mi</td><td>R$ 3,9 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>7,8%</td><td>4,2%</td><td>+3,6</td><td>R$ 414 mi</td><td>R$ 15 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>10,9%</td><td>4,3%</td><td>+6,7</td><td>R$ 404 mi</td><td>R$ 6,9 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>6,2%</td><td>4,5%</td><td>+1,7</td><td>R$ 396 mi</td><td>R$ 60 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>18,8%</td><td>7,1%</td><td>+11,7</td><td>R$ 357 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>13,8%</td><td>9,0%</td><td>+4,8</td><td>R$ 348 mi</td><td>R$ 13 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>8,3%</td><td>2,6%</td><td>+5,7</td><td>R$ 303 mi</td><td>R$ 6,6 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>4,7%</td><td>2,2%</td><td>+2,5</td><td>R$ 297 mi</td><td>R$ 14 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>36,1%</td><td>10,4%</td><td>+25,7</td><td>R$ 263 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">SP · Empresas · Financiamentos · Média empresa</th><td>2,8%</td><td>1,7%</td><td>+1,1</td><td>R$ 262 mi</td><td>R$ 38 bi</td></tr>
+<tr><th scope="row">GO · Empresas · Empréstimos · Microempresa</th><td>24,8%</td><td>9,7%</td><td>+15,1</td><td>R$ 261 mi</td><td>R$ 2,3 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>11,3%</td><td>7,7%</td><td>+3,6</td><td>R$ 258 mi</td><td>R$ 27 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>8,1%</td><td>5,7%</td><td>+2,4</td><td>R$ 254 mi</td><td>R$ 44 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>12,4%</td><td>5,0%</td><td>+7,3</td><td>R$ 250 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>6,3%</td><td>2,6%</td><td>+3,7</td><td>R$ 250 mi</td><td>R$ 8,9 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>6,0%</td><td>4,0%</td><td>+2,0</td><td>R$ 242 mi</td><td>R$ 58 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>10,6%</td><td>6,4%</td><td>+4,2</td><td>R$ 238 mi</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">PI · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>22,9%</td><td>7,3%</td><td>+15,6</td><td>R$ 228 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>27,4%</td><td>10,4%</td><td>+17,0</td><td>R$ 222 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>22,3%</td><td>7,7%</td><td>+14,6</td><td>R$ 220 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>4,7%</td><td>3,0%</td><td>+1,7</td><td>R$ 213 mi</td><td>R$ 20 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Financiamento imobiliário · De 1 a 2 salários mínimos</th><td>2,7%</td><td>1,9%</td><td>+0,8</td><td>R$ 213 mi</td><td>R$ 69 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>7,1%</td><td>3,1%</td><td>+3,9</td><td>R$ 204 mi</td><td>R$ 7,0 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>6,8%</td><td>5,9%</td><td>+0,8</td><td>R$ 202 mi</td><td>R$ 62 bi</td></tr>
+<tr><th scope="row">SC · Empresas · Financiamentos · Média empresa</th><td>3,0%</td><td>1,5%</td><td>+1,5</td><td>R$ 191 mi</td><td>R$ 21 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,6%</td><td>0,5%</td><td>+1,2</td><td>R$ 186 mi</td><td>R$ 21 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,4%</td><td>6,6%</td><td>+2,8</td><td>R$ 176 mi</td><td>R$ 14 bi</td></tr>
+<tr><th scope="row">RJ · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,7%</td><td>6,6%</td><td>+2,1</td><td>R$ 175 mi</td><td>R$ 17 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>11,9%</td><td>4,0%</td><td>+7,8</td><td>R$ 175 mi</td><td>R$ 2,9 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>29,7%</td><td>13,2%</td><td>+16,5</td><td>R$ 172 mi</td><td>R$ 1,4 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>18,3%</td><td>7,7%</td><td>+10,5</td><td>R$ 162 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Financiamento à exportação · Acima de 20 salários mínimos</th><td>6,4%</td><td>2,7%</td><td>+3,8</td><td>R$ 150 mi</td><td>R$ 5,3 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamento imobiliário · De 2 a 3 salários mínimos</th><td>2,2%</td><td>0,6%</td><td>+1,6</td><td>R$ 150 mi</td><td>R$ 15 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>28,9%</td><td>11,4%</td><td>+17,4</td><td>R$ 150 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>18,3%</td><td>8,9%</td><td>+9,4</td><td>R$ 142 mi</td><td>R$ 2,2 bi</td></tr>
+<tr><th scope="row">CE · Empresas · Financiamentos · Grande empresa</th><td>0,7%</td><td>0,0%</td><td>+0,7</td><td>R$ 140 mi</td><td>R$ 22 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,9%</td><td>9,6%</td><td>+2,3</td><td>R$ 139 mi</td><td>R$ 19 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,0%</td><td>6,6%</td><td>+2,4</td><td>R$ 136 mi</td><td>R$ 10 bi</td></tr>
+<tr><th scope="row">GO · Empresas · Crédito rural · Grande empresa</th><td>2,9%</td><td>0,8%</td><td>+2,1</td><td>R$ 134 mi</td><td>R$ 6,5 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>24,1%</td><td>13,0%</td><td>+11,0</td><td>R$ 134 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>3,6%</td><td>1,3%</td><td>+2,4</td><td>R$ 131 mi</td><td>R$ 9,4 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,3%</td><td>8,8%</td><td>+2,5</td><td>R$ 125 mi</td><td>R$ 11 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>8,1%</td><td>3,7%</td><td>+4,4</td><td>R$ 122 mi</td><td>R$ 3,6 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>10,8%</td><td>9,3%</td><td>+1,5</td><td>R$ 115 mi</td><td>R$ 68 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>11,0%</td><td>8,6%</td><td>+2,4</td><td>R$ 115 mi</td><td>R$ 15 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamento imobiliário · De 3 a 5 salários mínimos</th><td>1,5%</td><td>0,5%</td><td>+1,1</td><td>R$ 113 mi</td><td>R$ 18 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Financiamentos · Média empresa</th><td>3,9%</td><td>2,5%</td><td>+1,4</td><td>R$ 109 mi</td><td>R$ 17 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>10,8%</td><td>7,5%</td><td>+3,3</td><td>R$ 107 mi</td><td>R$ 6,1 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>25,3%</td><td>15,2%</td><td>+10,1</td><td>R$ 106 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>10,3%</td><td>6,4%</td><td>+3,9</td><td>R$ 106 mi</td><td>R$ 5,0 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>22,9%</td><td>10,9%</td><td>+12,0</td><td>R$ 105 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>5,6%</td><td>2,0%</td><td>+3,6</td><td>R$ 102 mi</td><td>R$ 4,9 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>10,6%</td><td>7,3%</td><td>+3,3</td><td>R$ 102 mi</td><td>R$ 7,5 bi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Financiamento à exportação · Acima de 20 salários mínimos</th><td>5,5%</td><td>0,0%</td><td>+5,5</td><td>R$ 100 mi</td><td>R$ 2,9 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>42,0%</td><td>20,1%</td><td>+21,8</td><td>R$ 100 mi</td><td>R$ 646 mi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,0%</td><td>0,7%</td><td>+0,2</td><td>R$ 99 mi</td><td>R$ 117 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>12,7%</td><td>9,6%</td><td>+3,1</td><td>R$ 97 mi</td><td>R$ 13 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>11,8%</td><td>7,8%</td><td>+4,0</td><td>R$ 95 mi</td><td>R$ 4,4 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Empréstimos · Média empresa</th><td>6,8%</td><td>5,0%</td><td>+1,7</td><td>R$ 89 mi</td><td>R$ 34 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>2,7%</td><td>1,2%</td><td>+1,5</td><td>R$ 86 mi</td><td>R$ 6,8 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>8,6%</td><td>3,8%</td><td>+4,8</td><td>R$ 85 mi</td><td>R$ 2,7 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>3,6%</td><td>1,9%</td><td>+1,6</td><td>R$ 83 mi</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>6,5%</td><td>4,6%</td><td>+2,0</td><td>R$ 82 mi</td><td>R$ 6,9 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Crédito rural · Média empresa</th><td>5,3%</td><td>0,6%</td><td>+4,7</td><td>R$ 82 mi</td><td>R$ 2,2 bi</td></tr>
+<tr><th scope="row">AC · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>9,9%</td><td>4,1%</td><td>+5,8</td><td>R$ 81 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,9%</td><td>7,4%</td><td>+2,4</td><td>R$ 80 mi</td><td>R$ 11 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>3,3%</td><td>1,6%</td><td>+1,7</td><td>R$ 79 mi</td><td>R$ 6,4 bi</td></tr>
+<tr><th scope="row">PE · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>10,3%</td><td>7,1%</td><td>+3,2</td><td>R$ 77 mi</td><td>R$ 5,3 bi</td></tr>
+<tr><th scope="row">SC · Empresas · Financiamentos · Pequena empresa</th><td>5,0%</td><td>3,4%</td><td>+1,6</td><td>R$ 73 mi</td><td>R$ 9,7 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Financiamentos · Pequena empresa</th><td>6,5%</td><td>4,6%</td><td>+1,9</td><td>R$ 72 mi</td><td>R$ 8,5 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>7,2%</td><td>5,2%</td><td>+2,0</td><td>R$ 69 mi</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">CE · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,4%</td><td>6,6%</td><td>+2,8</td><td>R$ 67 mi</td><td>R$ 5,0 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>10,5%</td><td>5,9%</td><td>+4,6</td><td>R$ 63 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">ES · Empresas · Financiamentos · Média empresa</th><td>3,8%</td><td>1,9%</td><td>+2,0</td><td>R$ 60 mi</td><td>R$ 5,1 bi</td></tr>
+<tr><th scope="row">PB · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>14,2%</td><td>4,7%</td><td>+9,4</td><td>R$ 60 mi</td><td>R$ 777 mi</td></tr>
+<tr><th scope="row">RN · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,5%</td><td>5,2%</td><td>+3,3</td><td>R$ 59 mi</td><td>R$ 2,8 bi</td></tr>
+<tr><th scope="row">PA · Empresas · Financiamentos · Média empresa</th><td>6,6%</td><td>3,7%</td><td>+2,9</td><td>R$ 57 mi</td><td>R$ 4,6 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,8%</td><td>1,0%</td><td>+0,8</td><td>R$ 56 mi</td><td>R$ 15 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>16,3%</td><td>9,5%</td><td>+6,8</td><td>R$ 56 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">PE · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>8,7%</td><td>4,7%</td><td>+4,0</td><td>R$ 56 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Crédito rural · De 2 a 3 salários mínimos</th><td>24,0%</td><td>13,3%</td><td>+10,8</td><td>R$ 55 mi</td><td>R$ 744 mi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,5%</td><td>8,9%</td><td>+2,5</td><td>R$ 55 mi</td><td>R$ 9,8 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>13,0%</td><td>9,5%</td><td>+3,5</td><td>R$ 54 mi</td><td>R$ 3,5 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>10,8%</td><td>7,7%</td><td>+3,1</td><td>R$ 52 mi</td><td>R$ 4,5 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamento imobiliário · De 10 a 20 salários mínimos</th><td>1,0%</td><td>0,4%</td><td>+0,6</td><td>R$ 50 mi</td><td>R$ 13 bi</td></tr>
+<tr><th scope="row">GO · Empresas · Financiamentos · Média empresa</th><td>5,5%</td><td>3,5%</td><td>+2,0</td><td>R$ 50 mi</td><td>R$ 8,1 bi</td></tr>
+<tr><th scope="row">SE · Empresas · Financiamentos · Média empresa</th><td>9,9%</td><td>1,6%</td><td>+8,3</td><td>R$ 49 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>10,6%</td><td>8,2%</td><td>+2,4</td><td>R$ 49 mi</td><td>R$ 4,4 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Financiamentos · De 10 a 20 salários mínimos</th><td>9,3%</td><td>3,6%</td><td>+5,7</td><td>R$ 48 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Crédito rural · Até 1 salário mínimo</th><td>15,3%</td><td>8,6%</td><td>+6,6</td><td>R$ 47 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>13,7%</td><td>7,5%</td><td>+6,2</td><td>R$ 46 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">MT · Empresas · Empréstimos · Média empresa</th><td>9,1%</td><td>7,1%</td><td>+1,9</td><td>R$ 45 mi</td><td>R$ 9,3 bi</td></tr>
+<tr><th scope="row">GO · Empresas · Crédito rural · Média empresa</th><td>12,7%</td><td>3,7%</td><td>+9,0</td><td>R$ 45 mi</td><td>R$ 933 mi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>7,7%</td><td>3,0%</td><td>+4,7</td><td>R$ 45 mi</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>13,7%</td><td>8,4%</td><td>+5,3</td><td>R$ 44 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">SP · Empresas · Empréstimos · Grande empresa</th><td>1,0%</td><td>0,5%</td><td>+0,5</td><td>R$ 43 mi</td><td>R$ 232 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>2,2%</td><td>0,9%</td><td>+1,3</td><td>R$ 41 mi</td><td>R$ 3,6 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>2,0%</td><td>1,0%</td><td>+1,0</td><td>R$ 41 mi</td><td>R$ 6,9 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>11,8%</td><td>9,0%</td><td>+2,8</td><td>R$ 40 mi</td><td>R$ 5,9 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>11,2%</td><td>8,8%</td><td>+2,4</td><td>R$ 40 mi</td><td>R$ 4,4 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>20,6%</td><td>10,6%</td><td>+10,1</td><td>R$ 38 mi</td><td>R$ 583 mi</td></tr>
+<tr><th scope="row">CE · Empresas · Empréstimos · Média empresa</th><td>7,1%</td><td>4,7%</td><td>+2,3</td><td>R$ 37 mi</td><td>R$ 7,9 bi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>11,9%</td><td>7,9%</td><td>+4,0</td><td>R$ 37 mi</td><td>R$ 1,5 bi</td></tr>
+<tr><th scope="row">PB · Empresas · Empréstimos · Média empresa</th><td>7,9%</td><td>5,1%</td><td>+2,8</td><td>R$ 36 mi</td><td>R$ 3,3 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Financiamentos · Pequena empresa</th><td>6,3%</td><td>4,9%</td><td>+1,4</td><td>R$ 36 mi</td><td>R$ 8,4 bi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>12,3%</td><td>9,6%</td><td>+2,7</td><td>R$ 34 mi</td><td>R$ 7,0 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Financiamentos · Média empresa</th><td>2,9%</td><td>2,0%</td><td>+0,9</td><td>R$ 34 mi</td><td>R$ 20 bi</td></tr>
+<tr><th scope="row">PB · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>7,6%</td><td>5,3%</td><td>+2,3</td><td>R$ 34 mi</td><td>R$ 2,9 bi</td></tr>
+<tr><th scope="row">MS · Empresas · Outros créditos · Grande empresa</th><td>6,9%</td><td>1,5%</td><td>+5,3</td><td>R$ 33 mi</td><td>R$ 630 mi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>7,5%</td><td>3,2%</td><td>+4,3</td><td>R$ 32 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>10,3%</td><td>8,5%</td><td>+1,8</td><td>R$ 32 mi</td><td>R$ 6,3 bi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>11,3%</td><td>6,7%</td><td>+4,6</td><td>R$ 31 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">DF · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>5,8%</td><td>2,4%</td><td>+3,4</td><td>R$ 31 mi</td><td>R$ 4,2 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,0%</td><td>5,4%</td><td>+1,5</td><td>R$ 31 mi</td><td>R$ 8,6 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamentos · Acima de 20 salários mínimos</th><td>5,9%</td><td>3,9%</td><td>+2,1</td><td>R$ 30 mi</td><td>R$ 3,7 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>11,0%</td><td>7,5%</td><td>+3,4</td><td>R$ 29 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">SC · Empresas · Empréstimos · Média empresa</th><td>4,9%</td><td>3,9%</td><td>+1,0</td><td>R$ 28 mi</td><td>R$ 28 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Financiamentos · Média empresa</th><td>4,0%</td><td>1,9%</td><td>+2,0</td><td>R$ 27 mi</td><td>R$ 18 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Financiamentos · Acima de 20 salários mínimos</th><td>6,9%</td><td>5,4%</td><td>+1,4</td><td>R$ 25 mi</td><td>R$ 4,1 bi</td></tr>
+<tr><th scope="row">PI · Empresas · Empréstimos · Grande empresa</th><td>5,2%</td><td>0,6%</td><td>+4,5</td><td>R$ 25 mi</td><td>R$ 784 mi</td></tr>
+<tr><th scope="row">DF · Pessoas físicas · Empréstimos · De 2 a 3 salários mínimos</th><td>15,4%</td><td>11,5%</td><td>+3,9</td><td>R$ 25 mi</td><td>R$ 2,2 bi</td></tr>
+<tr><th scope="row">PE · Empresas · Financiamentos · Média empresa</th><td>2,8%</td><td>1,3%</td><td>+1,5</td><td>R$ 24 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,3%</td><td>9,0%</td><td>+2,3</td><td>R$ 24 mi</td><td>R$ 9,2 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Financiamento imobiliário · Acima de 20 salários mínimos</th><td>1,0%</td><td>0,5%</td><td>+0,5</td><td>R$ 24 mi</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Financiamento imobiliário · De 1 a 2 salários mínimos</th><td>3,4%</td><td>2,4%</td><td>+1,0</td><td>R$ 23 mi</td><td>R$ 8,6 bi</td></tr>
+<tr><th scope="row">PI · Empresas · Empréstimos · Média empresa</th><td>8,6%</td><td>5,5%</td><td>+3,2</td><td>R$ 22 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamentos · De 10 a 20 salários mínimos</th><td>4,8%</td><td>3,4%</td><td>+1,4</td><td>R$ 22 mi</td><td>R$ 3,2 bi</td></tr>
+<tr><th scope="row">PE · Empresas · Empréstimos · Microempresa</th><td>16,0%</td><td>8,7%</td><td>+7,4</td><td>R$ 21 mi</td><td>R$ 961 mi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>10,8%</td><td>8,2%</td><td>+2,5</td><td>R$ 21 mi</td><td>R$ 4,1 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>12,7%</td><td>10,0%</td><td>+2,7</td><td>R$ 21 mi</td><td>R$ 3,1 bi</td></tr>
+<tr><th scope="row">PB · Empresas · Outros créditos · Grande empresa</th><td>71,3%</td><td>67,8%</td><td>+3,5</td><td>R$ 20 mi</td><td>R$ 642 mi</td></tr>
+<tr><th scope="row">GO · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>13,2%</td><td>10,7%</td><td>+2,5</td><td>R$ 20 mi</td><td>R$ 6,3 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Outros créditos · Pequena empresa</th><td>5,3%</td><td>2,2%</td><td>+3,0</td><td>R$ 20 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Empréstimos · De 2 a 3 salários mínimos</th><td>15,8%</td><td>11,5%</td><td>+4,3</td><td>R$ 20 mi</td><td>R$ 983 mi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,6%</td><td>9,2%</td><td>+2,4</td><td>R$ 20 mi</td><td>R$ 3,1 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>10,2%</td><td>6,8%</td><td>+3,4</td><td>R$ 19 mi</td><td>R$ 970 mi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamento imobiliário · De 3 a 5 salários mínimos</th><td>2,2%</td><td>1,2%</td><td>+1,0</td><td>R$ 19 mi</td><td>R$ 5,3 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,8%</td><td>8,8%</td><td>+3,0</td><td>R$ 19 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Financiamentos · De 3 a 5 salários mínimos</th><td>6,5%</td><td>4,7%</td><td>+1,8</td><td>R$ 19 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">SP · Empresas · Financiamento imobiliário · Pequena empresa</th><td>2,2%</td><td>0,2%</td><td>+2,0</td><td>R$ 19 mi</td><td>R$ 8,9 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,1%</td><td>6,1%</td><td>+2,0</td><td>R$ 19 mi</td><td>R$ 2,7 bi</td></tr>
+<tr><th scope="row">PB · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,2%</td><td>4,9%</td><td>+2,3</td><td>R$ 19 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Crédito rural · De 2 a 3 salários mínimos</th><td>11,5%</td><td>6,3%</td><td>+5,2</td><td>R$ 18 mi</td><td>R$ 538 mi</td></tr>
+<tr><th scope="row">SC · Empresas · Crédito rural · Média empresa</th><td>1,6%</td><td>0,5%</td><td>+1,2</td><td>R$ 18 mi</td><td>R$ 2,2 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,7%</td><td>8,6%</td><td>+3,1</td><td>R$ 18 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Financiamentos · Acima de 20 salários mínimos</th><td>4,3%</td><td>2,9%</td><td>+1,4</td><td>R$ 17 mi</td><td>R$ 3,1 bi</td></tr>
+<tr><th scope="row">RO · Empresas · Financiamentos · Grande empresa</th><td>2,6%</td><td>0,2%</td><td>+2,4</td><td>R$ 16 mi</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">RN · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>8,7%</td><td>6,9%</td><td>+1,8</td><td>R$ 16 mi</td><td>R$ 4,4 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>8,3%</td><td>6,3%</td><td>+2,0</td><td>R$ 16 mi</td><td>R$ 2,4 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Financiamentos · Acima de 20 salários mínimos</th><td>19,1%</td><td>14,1%</td><td>+5,0</td><td>R$ 15 mi</td><td>R$ 704 mi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>7,9%</td><td>6,4%</td><td>+1,5</td><td>R$ 15 mi</td><td>R$ 7,5 bi</td></tr>
+<tr><th scope="row">MG · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>5,7%</td><td>3,4%</td><td>+2,3</td><td>R$ 15 mi</td><td>R$ 3,4 bi</td></tr>
+<tr><th scope="row">AL · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,8%</td><td>7,0%</td><td>+2,9</td><td>R$ 15 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">AM · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>12,9%</td><td>10,3%</td><td>+2,6</td><td>R$ 15 mi</td><td>R$ 3,9 bi</td></tr>
+<tr><th scope="row">AC · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>11,4%</td><td>8,5%</td><td>+2,9</td><td>R$ 14 mi</td><td>R$ 899 mi</td></tr>
+<tr><th scope="row">PR · Empresas · Empréstimos · Média empresa</th><td>6,3%</td><td>5,3%</td><td>+1,0</td><td>R$ 14 mi</td><td>R$ 33 bi</td></tr>
+<tr><th scope="row">DF · Pessoas físicas · Financiamentos · De 10 a 20 salários mínimos</th><td>4,4%</td><td>2,7%</td><td>+1,7</td><td>R$ 13 mi</td><td>R$ 1,7 bi</td></tr>
+<tr><th scope="row">PE · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>8,3%</td><td>5,7%</td><td>+2,7</td><td>R$ 13 mi</td><td>R$ 3,2 bi</td></tr>
+<tr><th scope="row">AC · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>10,6%</td><td>7,1%</td><td>+3,5</td><td>R$ 13 mi</td><td>R$ 723 mi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>6,3%</td><td>5,3%</td><td>+1,0</td><td>R$ 13 mi</td><td>R$ 11 bi</td></tr>
+<tr><th scope="row">MT · Empresas · Financiamento imobiliário · Média empresa</th><td>8,8%</td><td>0,3%</td><td>+8,5</td><td>R$ 13 mi</td><td>R$ 575 mi</td></tr>
+<tr><th scope="row">AL · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>10,2%</td><td>7,6%</td><td>+2,6</td><td>R$ 13 mi</td><td>R$ 880 mi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Financiamento imobiliário · De 10 a 20 salários mínimos</th><td>1,8%</td><td>0,8%</td><td>+1,0</td><td>R$ 12 mi</td><td>R$ 2,0 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>11,8%</td><td>9,8%</td><td>+2,0</td><td>R$ 12 mi</td><td>R$ 11 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>9,4%</td><td>7,3%</td><td>+2,0</td><td>R$ 12 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Financiamento à exportação · Acima de 20 salários mínimos</th><td>1,9%</td><td>0,0%</td><td>+1,9</td><td>R$ 12 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">AM · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>17,0%</td><td>11,9%</td><td>+5,1</td><td>R$ 12 mi</td><td>R$ 803 mi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Financiamentos · Acima de 20 salários mínimos</th><td>5,5%</td><td>4,5%</td><td>+1,0</td><td>R$ 12 mi</td><td>R$ 3,8 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>8,3%</td><td>6,7%</td><td>+1,7</td><td>R$ 12 mi</td><td>R$ 9,9 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamentos · De 2 a 3 salários mínimos</th><td>8,2%</td><td>6,0%</td><td>+2,2</td><td>R$ 12 mi</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">PA · Empresas · Financiamentos · Pequena empresa</th><td>9,6%</td><td>6,4%</td><td>+3,1</td><td>R$ 11 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · Até 1 salário mínimo</th><td>5,0%</td><td>2,3%</td><td>+2,6</td><td>R$ 11 mi</td><td>R$ 879 mi</td></tr>
+<tr><th scope="row">AL · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,6%</td><td>4,9%</td><td>+2,7</td><td>R$ 11 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,7%</td><td>1,2%</td><td>+0,5</td><td>R$ 11 mi</td><td>R$ 9,9 bi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Outros créditos · Até 1 salário mínimo</th><td>4,4%</td><td>2,9%</td><td>+1,5</td><td>R$ 10 mi</td><td>R$ 867 mi</td></tr>
+<tr><th scope="row">RO · Empresas · Financiamentos · Média empresa</th><td>5,4%</td><td>3,8%</td><td>+1,6</td><td>R$ 10 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">AP · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>14,8%</td><td>10,7%</td><td>+4,1</td><td>R$ 10 mi</td><td>R$ 718 mi</td></tr>
+<tr><th scope="row">AP · Empresas · Financiamentos · Média empresa</th><td>6,5%</td><td>2,4%</td><td>+4,1</td><td>R$ 10 mi</td><td>R$ 603 mi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>10,1%</td><td>6,2%</td><td>+3,9</td><td>R$ 9,85 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Financiamentos · De 5 a 10 salários mínimos</th><td>6,0%</td><td>3,8%</td><td>+2,1</td><td>R$ 9,40 mi</td><td>R$ 903 mi</td></tr>
+<tr><th scope="row">AL · Empresas · Empréstimos · Média empresa</th><td>7,9%</td><td>3,7%</td><td>+4,3</td><td>R$ 8,85 mi</td><td>R$ 2,6 bi</td></tr>
+<tr><th scope="row">AC · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>6,8%</td><td>5,3%</td><td>+1,5</td><td>R$ 8,68 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">PI · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>8,4%</td><td>5,6%</td><td>+2,7</td><td>R$ 8,53 mi</td><td>R$ 984 mi</td></tr>
+<tr><th scope="row">PE · Empresas · Empréstimos · Média empresa</th><td>8,1%</td><td>6,4%</td><td>+1,7</td><td>R$ 8,22 mi</td><td>R$ 7,4 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Financiamentos · De 10 a 20 salários mínimos</th><td>6,2%</td><td>3,7%</td><td>+2,4</td><td>R$ 8,13 mi</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">AM · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>4,9%</td><td>1,1%</td><td>+3,8</td><td>R$ 8,06 mi</td><td>R$ 533 mi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Financiamentos · De 2 a 3 salários mínimos</th><td>9,6%</td><td>7,6%</td><td>+1,9</td><td>R$ 7,65 mi</td><td>R$ 867 mi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,7%</td><td>1,2%</td><td>+0,5</td><td>R$ 7,61 mi</td><td>R$ 3,2 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamentos · De 5 a 10 salários mínimos</th><td>4,4%</td><td>3,5%</td><td>+0,9</td><td>R$ 7,42 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">PI · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>7,0%</td><td>5,3%</td><td>+1,7</td><td>R$ 7,23 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">BA · Empresas · Empréstimos · Média empresa</th><td>7,7%</td><td>6,2%</td><td>+1,5</td><td>R$ 6,56 mi</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>9,9%</td><td>7,0%</td><td>+2,9</td><td>R$ 6,55 mi</td><td>R$ 517 mi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>9,4%</td><td>6,2%</td><td>+3,3</td><td>R$ 6,21 mi</td><td>R$ 573 mi</td></tr>
+<tr><th scope="row">AC · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>6,8%</td><td>4,9%</td><td>+1,9</td><td>R$ 6,11 mi</td><td>R$ 857 mi</td></tr>
+<tr><th scope="row">CE · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,0%</td><td>5,3%</td><td>+1,8</td><td>R$ 5,99 mi</td><td>R$ 3,0 bi</td></tr>
+<tr><th scope="row">ES · Empresas · Crédito rural · Grande empresa</th><td>0,5%</td><td>0,0%</td><td>+0,5</td><td>R$ 5,90 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">AM · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,3%</td><td>5,8%</td><td>+1,5</td><td>R$ 5,89 mi</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,1%</td><td>6,7%</td><td>+1,4</td><td>R$ 5,69 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Crédito rural · Média empresa</th><td>2,1%</td><td>1,0%</td><td>+1,2</td><td>R$ 5,63 mi</td><td>R$ 2,4 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Financiamentos · Microempresa</th><td>4,5%</td><td>3,4%</td><td>+1,1</td><td>R$ 5,58 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">RR · Pessoas físicas · Empréstimos · Até 1 salário mínimo</th><td>16,8%</td><td>12,4%</td><td>+4,4</td><td>R$ 5,43 mi</td><td>R$ 761 mi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · De 2 a 3 salários mínimos</th><td>3,5%</td><td>1,7%</td><td>+1,8</td><td>R$ 5,41 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · De 3 a 5 salários mínimos</th><td>11,9%</td><td>10,0%</td><td>+1,9</td><td>R$ 5,34 mi</td><td>R$ 4,2 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>6,1%</td><td>4,8%</td><td>+1,3</td><td>R$ 5,14 mi</td><td>R$ 2,7 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Financiamentos · De 3 a 5 salários mínimos</th><td>7,7%</td><td>5,6%</td><td>+2,1</td><td>R$ 5,13 mi</td><td>R$ 644 mi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Empréstimos · De 2 a 3 salários mínimos</th><td>12,2%</td><td>10,8%</td><td>+1,4</td><td>R$ 5,07 mi</td><td>R$ 11 bi</td></tr>
+<tr><th scope="row">RO · Empresas · Financiamentos · Pequena empresa</th><td>7,9%</td><td>6,0%</td><td>+2,0</td><td>R$ 5,03 mi</td><td>R$ 798 mi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Financiamentos · De 5 a 10 salários mínimos</th><td>4,4%</td><td>3,5%</td><td>+0,9</td><td>R$ 4,91 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">BA · Empresas · Infraestrutura e desenvolvimento · Microempresa</th><td>1,9%</td><td>0,0%</td><td>+1,9</td><td>R$ 4,81 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">RO · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>10,7%</td><td>8,5%</td><td>+2,3</td><td>R$ 4,70 mi</td><td>R$ 3,7 bi</td></tr>
+<tr><th scope="row">PE · Empresas · Empréstimos · Grande empresa</th><td>2,8%</td><td>0,1%</td><td>+2,6</td><td>R$ 4,59 mi</td><td>R$ 3,8 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>0,6%</td><td>0,5%</td><td>+0,1</td><td>R$ 4,57 mi</td><td>R$ 17 bi</td></tr>
+<tr><th scope="row">RN · Pessoas físicas · Empréstimos · Acima de 20 salários mínimos</th><td>7,9%</td><td>5,8%</td><td>+2,1</td><td>R$ 4,29 mi</td><td>R$ 1,3 bi</td></tr>
+<tr><th scope="row">AM · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,5%</td><td>6,6%</td><td>+1,8</td><td>R$ 4,01 mi</td><td>R$ 2,6 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Crédito rural · De 3 a 5 salários mínimos</th><td>3,0%</td><td>1,9%</td><td>+1,1</td><td>R$ 3,94 mi</td><td>R$ 2,8 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Financiamentos · De 2 a 3 salários mínimos</th><td>9,4%</td><td>7,1%</td><td>+2,3</td><td>R$ 3,75 mi</td><td>R$ 3,3 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Financiamento imobiliário · De 5 a 10 salários mínimos</th><td>1,4%</td><td>0,7%</td><td>+0,8</td><td>R$ 3,63 mi</td><td>R$ 1,5 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Crédito rural · De 5 a 10 salários mínimos</th><td>8,2%</td><td>5,5%</td><td>+2,8</td><td>R$ 3,58 mi</td><td>R$ 2,6 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamento imobiliário · De 2 a 3 salários mínimos</th><td>2,7%</td><td>1,7%</td><td>+1,1</td><td>R$ 3,46 mi</td><td>R$ 4,3 bi</td></tr>
+<tr><th scope="row">RR · Pessoas físicas · Empréstimos · De 1 a 2 salários mínimos</th><td>18,6%</td><td>14,0%</td><td>+4,6</td><td>R$ 3,44 mi</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">ES · Empresas · Empréstimos · Microempresa</th><td>11,9%</td><td>9,4%</td><td>+2,5</td><td>R$ 3,43 mi</td><td>R$ 1,4 bi</td></tr>
+<tr><th scope="row">CE · Pessoas físicas · Crédito rural · Acima de 20 salários mínimos</th><td>8,4%</td><td>6,9%</td><td>+1,5</td><td>R$ 3,38 mi</td><td>R$ 850 mi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Outros créditos · De 10 a 20 salários mínimos</th><td>0,4%</td><td>0,2%</td><td>+0,2</td><td>R$ 3,36 mi</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">PR · Pessoas físicas · Crédito rural · De 2 a 3 salários mínimos</th><td>6,9%</td><td>4,9%</td><td>+2,0</td><td>R$ 3,24 mi</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">TO · Empresas · Empréstimos · Média empresa</th><td>10,2%</td><td>7,8%</td><td>+2,4</td><td>R$ 3,22 mi</td><td>R$ 2,0 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Financiamentos · De 2 a 3 salários mínimos</th><td>10,5%</td><td>7,7%</td><td>+2,7</td><td>R$ 3,14 mi</td><td>R$ 1,4 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Desconto de recebíveis · Pequena empresa</th><td>5,9%</td><td>4,2%</td><td>+1,7</td><td>R$ 3,02 mi</td><td>R$ 985 mi</td></tr>
+<tr><th scope="row">SP · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>0,3%</td><td>0,1%</td><td>+0,1</td><td>R$ 2,99 mi</td><td>R$ 25 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>10,5%</td><td>8,0%</td><td>+2,4</td><td>R$ 2,79 mi</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Financiamentos · De 2 a 3 salários mínimos</th><td>6,9%</td><td>5,3%</td><td>+1,6</td><td>R$ 2,62 mi</td><td>R$ 814 mi</td></tr>
+<tr><th scope="row">CE · Pessoas físicas · Financiamentos · De 1 a 2 salários mínimos</th><td>10,4%</td><td>8,3%</td><td>+2,1</td><td>R$ 2,46 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">MA · Pessoas físicas · Empréstimos · De 10 a 20 salários mínimos</th><td>8,1%</td><td>6,1%</td><td>+1,9</td><td>R$ 2,45 mi</td><td>R$ 3,2 bi</td></tr>
+<tr><th scope="row">RN · Empresas · Empréstimos · Grande empresa</th><td>0,4%</td><td>0,0%</td><td>+0,4</td><td>R$ 2,42 mi</td><td>R$ 947 mi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Financiamento imobiliário · De 2 a 3 salários mínimos</th><td>2,8%</td><td>2,1%</td><td>+0,6</td><td>R$ 2,41 mi</td><td>R$ 6,7 bi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Financiamentos · De 3 a 5 salários mínimos</th><td>7,8%</td><td>6,1%</td><td>+1,8</td><td>R$ 2,34 mi</td><td>R$ 2,8 bi</td></tr>
+<tr><th scope="row">AL · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>9,6%</td><td>8,0%</td><td>+1,6</td><td>R$ 2,27 mi</td><td>R$ 2,6 bi</td></tr>
+<tr><th scope="row">BA · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>0,3%</td><td>0,1%</td><td>+0,1</td><td>R$ 2,16 mi</td><td>R$ 2,7 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · De 2 a 3 salários mínimos</th><td>13,5%</td><td>11,8%</td><td>+1,6</td><td>R$ 1,82 mi</td><td>R$ 2,7 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Empréstimos · Microempresa</th><td>11,5%</td><td>9,4%</td><td>+2,1</td><td>R$ 1,79 mi</td><td>R$ 9,0 bi</td></tr>
+<tr><th scope="row">DF · Empresas · Outros créditos · Média empresa</th><td>5,1%</td><td>1,7%</td><td>+3,4</td><td>R$ 1,70 mi</td><td>R$ 737 mi</td></tr>
+<tr><th scope="row">PA · Empresas · Financiamento à exportação · Média empresa</th><td>1,9%</td><td>0,5%</td><td>+1,4</td><td>R$ 1,64 mi</td><td>R$ 881 mi</td></tr>
+<tr><th scope="row">RS · Empresas · Crédito rural · Média empresa</th><td>2,8%</td><td>1,9%</td><td>+0,9</td><td>R$ 1,63 mi</td><td>R$ 3,3 bi</td></tr>
+<tr><th scope="row">MT · Pessoas físicas · Financiamento imobiliário · De 10 a 20 salários mínimos</th><td>1,4%</td><td>1,0%</td><td>+0,4</td><td>R$ 1,63 mi</td><td>R$ 5,4 bi</td></tr>
+<tr><th scope="row">ES · Empresas · Financiamentos · Grande empresa</th><td>0,1%</td><td>0,1%</td><td>+0,1</td><td>R$ 1,54 mi</td><td>R$ 5,8 bi</td></tr>
+<tr><th scope="row">ES · Pessoas físicas · Crédito rural · De 10 a 20 salários mínimos</th><td>2,4%</td><td>1,1%</td><td>+1,3</td><td>R$ 1,52 mi</td><td>R$ 2,1 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Financiamentos · Microempresa</th><td>5,8%</td><td>4,9%</td><td>+0,9</td><td>R$ 1,49 mi</td><td>R$ 2,4 bi</td></tr>
+<tr><th scope="row">RS · Pessoas físicas · Outros créditos · Até 1 salário mínimo</th><td>0,5%</td><td>0,3%</td><td>+0,2</td><td>R$ 1,17 mi</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">SC · Pessoas físicas · Outros créditos · De 10 a 20 salários mínimos</th><td>0,4%</td><td>0,3%</td><td>+0,1</td><td>R$ 1,07 mi</td><td>R$ 3,3 bi</td></tr>
+<tr><th scope="row">SC · Empresas · Financiamento imobiliário · Grande empresa</th><td>0,1%</td><td>0,0%</td><td>+0,1</td><td>R$ 1,05 mi</td><td>R$ 736 mi</td></tr>
+<tr><th scope="row">PB · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>0,3%</td><td>0,1%</td><td>+0,2</td><td>R$ 951.291</td><td>R$ 846 mi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Outros créditos · De 1 a 2 salários mínimos</th><td>2,0%</td><td>1,6%</td><td>+0,4</td><td>R$ 911.554</td><td>R$ 1,0 bi</td></tr>
+<tr><th scope="row">RJ · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>0,1%</td><td>0,0%</td><td>0,0</td><td>R$ 903.206</td><td>R$ 5,7 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Empréstimos · Microempresa</th><td>11,7%</td><td>9,9%</td><td>+1,8</td><td>R$ 798.139</td><td>R$ 6,2 bi</td></tr>
+<tr><th scope="row">RS · Empresas · Infraestrutura e desenvolvimento · Média empresa</th><td>0,0%</td><td>0,0%</td><td>0,0</td><td>R$ 765.378</td><td>R$ 1,8 bi</td></tr>
+<tr><th scope="row">MS · Pessoas físicas · Empréstimos · De 1 a 2 salários mínimos</th><td>14,2%</td><td>12,1%</td><td>+2,1</td><td>R$ 750.622</td><td>R$ 4,2 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Infraestrutura e desenvolvimento · Pequena empresa</th><td>0,1%</td><td>0,0%</td><td>+0,1</td><td>R$ 661.512</td><td>R$ 640 mi</td></tr>
+<tr><th scope="row">BA · Empresas · Outros créditos · Pequena empresa</th><td>1,5%</td><td>0,8%</td><td>+0,6</td><td>R$ 656.862</td><td>R$ 872 mi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Financiamento imobiliário · De 3 a 5 salários mínimos</th><td>1,5%</td><td>1,0%</td><td>+0,5</td><td>R$ 648.997</td><td>R$ 1,1 bi</td></tr>
+<tr><th scope="row">PB · Pessoas físicas · Empréstimos · De 5 a 10 salários mínimos</th><td>8,1%</td><td>6,6%</td><td>+1,5</td><td>R$ 406.098</td><td>R$ 4,0 bi</td></tr>
+<tr><th scope="row">TO · Pessoas físicas · Empréstimos · De 3 a 5 salários mínimos</th><td>12,2%</td><td>10,1%</td><td>+2,1</td><td>R$ 292.074</td><td>R$ 1,6 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Desconto de recebíveis · Média empresa</th><td>4,3%</td><td>3,1%</td><td>+1,2</td><td>R$ 214.593</td><td>R$ 2,3 bi</td></tr>
+<tr><th scope="row">SE · Pessoas físicas · Outros créditos · De 10 a 20 salários mínimos</th><td>0,6%</td><td>0,4%</td><td>+0,1</td><td>R$ 202.104</td><td>R$ 794 mi</td></tr>
+<tr><th scope="row">PA · Pessoas físicas · Outros créditos · Acima de 20 salários mínimos</th><td>1,6%</td><td>1,5%</td><td>+0,1</td><td>R$ 181.775</td><td>R$ 1,2 bi</td></tr>
+<tr><th scope="row">MG · Empresas · Financiamentos · Microempresa</th><td>3,9%</td><td>2,9%</td><td>+0,9</td><td>R$ 165.168</td><td>R$ 2,5 bi</td></tr>
+<tr><th scope="row">RN · Empresas · Financiamentos · Grande empresa</th><td>0,0%</td><td>0,0%</td><td>0,0</td><td>R$ 114.684</td><td>R$ 4,4 bi</td></tr>
+<tr><th scope="row">SC · Empresas · Financiamento à exportação · Grande empresa</th><td>0,0%</td><td>0,0%</td><td>0,0</td><td>R$ 63.898</td><td>R$ 12 bi</td></tr>
+<tr><th scope="row">PR · Empresas · Infraestrutura e desenvolvimento · Média empresa</th><td>0,0%</td><td>0,0%</td><td>0,0</td><td>R$ 525</td><td>R$ 1,8 bi</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="teste" aria-labelledby="t-teste">
+  <header class="screen-head">
+    <p class="screen-no">07 · Teste com o passado</p>
+    <h2 id="t-teste">No teste com o passado, a regra empatou com o acaso</h2>
+    <p class="support">O atraso de 15 a 90 dias acertou mais: 65% dos sinalizados pioraram, contra 48% de todos.</p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head"><span class="fig-title">Dos recortes sinalizados de jun/2019 a dez/2023, quantos tinham taxa maior 12 meses depois. Barras: intervalo de 90%.</span></figcaption>
+    <div class="chart" data-chart="backtest" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <p class="note">Sinais de 2024 e 2025 ficam de fora do teste principal porque cruzam a mudança contábil de 2025.</p>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="backtest"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="estado" aria-labelledby="t-estado">
+  <header class="screen-head">
+    <p class="screen-no">08 · Seu estado</p>
+    <h2 id="t-estado" data-uf-title>Escolha um estado</h2>
+    <p class="support" data-uf-cuts></p>
+  </header>
+  <figure class="chart-fig">
+    <figcaption class="fig-head">
+      <span class="fig-title" data-caption="state"></span>
+      <label class="pick"><span>Escolha um estado</span>
+        <select data-uf-select>
+<option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option><option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option><option>Minas Gerais</option><option>Paraná</option><option>Paraíba</option><option>Pará</option><option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option><option>Sergipe</option><option>São Paulo</option><option>Tocantins</option>        </select>
+      </label>
+    </figcaption>
+    <div class="chart" data-chart="state" aria-busy="true"><p class="loading">Carregando o gráfico</p></div>
+    <details class="table-view"><summary>Ver os dados em tabela</summary><div class="table-scroll" data-table-for="state"></div></details>
+    <p class="src">Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  </figure>
+</section>
+
+<section class="screen" id="metodo" aria-labelledby="t-metodo">
+  <header class="screen-head">
+    <p class="screen-no">09 · Como foi feito</p>
+    <h2 id="t-metodo">Dados abertos do Banco Central, método aberto</h2>
+  </header>
+  <ul class="method">
+<li><strong>Fonte.</strong> SCR.data, do Banco Central do Brasil: o sistema financeiro inteiro, não um banco. Dados de jun/2016 a out/2026, operações acima de R$ 200.</li>
+<li><strong>Taxa.</strong> Saldo das operações com parcela atrasada há mais de 90 dias dividido pela carteira ativa, sempre somando antes de dividir.</li>
+<li><strong>Comparação.</strong> Sempre com o mesmo mês do ano anterior, em pontos percentuais.</li>
+<li><strong>Faixa normal.</strong> Entre os percentis 10 e 90 das variações passadas em 12 meses do próprio recorte, só com dados anteriores ao mês.</li>
+<li><strong>Mudança contábil.</strong> Desde jan/2025, operações em atraso ficam mais tempo na carteira. As variações que cruzam essa data ficam fora do cálculo da faixa normal e do teste principal.</li>
+<li><strong>Teste com o passado.</strong> A regra foi aplicada mês a mês só com dados até cada mês, na versão atual dos arquivos, e conferida 12 meses depois.</li>
+<li><strong>Limites.</strong> Os números mostram associação, não causa. O Banco Central revisa meses passados, e cada atualização refaz tudo.</li>
+<li><strong>Validação.</strong> O total nacional fica perto da série 21082 do SGS; a diferença média é de −0,10 p.p.</li>
+<li><strong>Atualização.</strong> Toda semana o código confere se o Banco Central publicou dados novos e refaz as contas.</li>
+  </ul>
+  <p class="code-link"><a href="https://github.com/AndreiLud/over90">Código, dados derivados e documentação no GitHub</a></p>
+  <aside class="powerbi" id="powerbi" hidden>
+    <h3>Também em Power BI</h3>
+    <p>Os mesmos dados em um painel do Power BI, com três páginas.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Fonte: SCR.data, Banco Central do Brasil. Dados até out/2026.</p>
+  <p>Projeto independente, feito com dados abertos do Banco Central e sem vínculo com ele.</p>
+  <p>Contém dados do SCR.data, do Banco Central do Brasil, disponibilizados aqui sob a Open Database License (ODbL). Código sob licença MIT. Dados derivados sob a Open Database License (ODbL).</p>
+</footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="strings">{"common":{"pp":"p.p.","table":"Ver os dados em tabela","source":"Fonte: SCR.data, Banco Central do Brasil. Dados até {month_short}.","independent":"Projeto independente, feito com dados abertos do Banco Central e sem vínculo com ele.","odbl":"Contém dados do SCR.data, do Banco Central do Brasil, disponibilizados aqui sob a Open Database License (ODbL).","all":"Todos","pf":"Pessoas físicas","pj":"Empresas","client_label":"Tipo de cliente","small":"carteira pequena","above_mark":"Alta acima do normal","range":"Faixa normal da variação: {lo} a {hi} p.p.","portfolio":"Carteira: {value}","share":"{value} do total","year_before":"Um ano antes: {value}","loading":"Carregando o gráfico","no_js":"Os gráficos precisam de JavaScript. As tabelas abaixo de cada um trazem os mesmos números.","months":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"months_short":["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],"small_key":"Carteira abaixo do mínimo"},"s1":{"kicker":"Dados de {month_long}","title":{"all_up":"A inadimplência subiu nos {n} estados em um ano","most_up":"A inadimplência subiu em {n_up} dos {n} estados em um ano","most_down":"A inadimplência caiu em {n_down} dos {n} estados em um ano","all_down":"A inadimplência caiu nos {n} estados em um ano"},"hero_label":"do crédito no país tem parcela atrasada há mais de 90 dias","hero_delta":"{change} em 12 meses. Era {prev_rate} em {prev_month_short}.","support":{"some":"Em {n_above} estados, a alta passou do que é normal para cada um.","one":"Em um estado, a alta passou do que é normal para ele.","none":"Em nenhum estado a variação saiu do que é normal para ele."},"spark_label":"Taxa nacional de inadimplência mês a mês nos últimos 36 meses, com a marca da mudança contábil de janeiro de 2025","spark_break":"jan/2025: regra contábil nova","map_caption":"Variação da taxa em 12 meses, em pontos percentuais, por estado","map_label":"Mapa dos estados em quadrados. Use as setas para passar de um estado a outro.","legend_scale":"Queda à esquerda, alta à direita, em p.p.","legend_mark":"Alta acima do normal do estado","tile_label":"{name}: {rate}, {change} em 12 meses","tile_above":"acima do normal do estado","table_caption":"Taxa de inadimplência por estado, {group}, {month_short}","col_state":"Estado","col_rate":"Taxa","col_prev":"Um ano antes","col_change":"Variação (p.p.)","col_range":"Faixa normal (p.p.)","col_portfolio":"Carteira"},"s2":{"nav":"A curva","title":{"pf_high":"Pessoas físicas: {pf_rate}, a maior taxa em três anos","pf_below":"Pessoas físicas: {pf_rate}, abaixo do pico de {pf_high}"},"support":"Parte da alta desde janeiro de 2025 vem de uma regra contábil nova: o Banco Central atribui a ela {bcb_share} da alta de 2025.","caption":"Taxa mensal de inadimplência, em %, de {start} a {end}. A faixa clara mostra onde cada linha estaria com uma variação normal em 12 meses.","toggle_label":"Medida","over90":"Acima de 90 dias","early":"De 15 a 90 dias","caption_early":"Parcelas atrasadas de 15 a 90 dias, em % da carteira, de {start} a {end}.","break":"Regra contábil nova","chart_label":"Linhas da taxa de inadimplência de pessoas físicas e de empresas nos últimos 36 meses","col_month":"Mês"},"s3":{"nav":"Estados","title":{"up":"{tops} tiveram as maiores altas","down":"{tops} tiveram as menores quedas"},"support":{"up":"{lc_name}, com {lc_share} do crédito do país, responde por {lc_share_of_change} da alta nacional.","down":"{lc_name}, com {lc_share} do crédito do país, responde por {lc_share_of_change} da queda nacional."},"caption":"Taxa em {prev_month_short} e em {month_short}, em %, por estado. O tamanho do ponto mostra a carteira.","before":"Há 12 meses","now":"Agora","chart_label":"Taxa de cada estado há 12 meses e agora, ordenada pela variação"},"s4":{"nav":"Modalidades","title":{"up":"{mod1} e {mod2_lc} puxam a alta das pessoas físicas","down":"{mod1} e {mod2_lc} puxam a queda das pessoas físicas","up_one":"{mod1} puxa a alta das pessoas físicas","down_one":"{mod1} puxa a queda das pessoas físicas"},"support":"Nas empresas, o que mais pesa na variação são as operações de {mod_pj1_lc}.","caption":"Variação da taxa em 12 meses, em p.p., por estado e modalidade. Células riscadas têm carteira abaixo de {min_portfolio}.","caption_size":"Variação da taxa em 12 meses, em p.p., por modalidade e {size_word}. Faixas marcadas com ◆ tiveram clientes migrando entre faixas.","rows_label":"Linhas","rows_states":"Estados","rows_size":"Porte ou renda","size_word_pf":"faixa de renda","size_word_pj":"porte da empresa","brasil":"Brasil","reclass":"Parte da variação vem de clientes que mudaram de faixa","chart_label":"Mapa de calor da variação por estado e modalidade","reclass_key":"◆ Faixa com clientes que mudaram de faixa"},"s5":{"nav":"Piora ou mistura","title":{"rate":"A alta vem de piora, não de mistura da carteira","mix":"A alta vem da mudança na mistura da carteira","rate_down":"A queda vem de melhora, não de mistura da carteira","mix_down":"A queda vem da mudança na mistura da carteira"},"support":"Dos {change} de variação nacional, {rate_effect} vêm da taxa dentro dos recortes e {mix_effect} da composição da carteira.","caption":"Variação da taxa em 12 meses, em p.p., separada em efeito taxa e efeito composição.","rate_effect":"Efeito taxa","mix_effect":"Efeito composição","total":"Variação total","by_modality":"Contribuição por modalidade, em p.p.","chart_label":"Barras do efeito taxa e do efeito composição para Brasil, pessoas físicas e empresas"},"s7":{"nav":"Teste com o passado","title":{"includes_zero":"No teste com o passado, a regra empatou com o acaso","above_zero":"No teste com o passado, a regra superou o acaso","below_zero":"No teste com o passado, a regra errou mais que o acaso"},"support":{"lead_better":"O atraso de 15 a 90 dias acertou mais: {lead_prec} dos sinalizados pioraram, contra {base_rate} de todos.","lead_same":"O atraso de 15 a 90 dias também não se distinguiu do acaso."},"caption":"Dos recortes sinalizados de {bt_start} a {bt_end}, quantos tinham taxa maior 12 meses depois. Barras: intervalo de 90%.","base":"Todos os recortes (acaso)","rule":"Regra do over 90","baseline":"As maiores taxas do mês","leading":"Sinal de 15 a 90 dias","precision":"pioraram depois","coverage":"Cobertura: {value} dos que pioraram","note":"Sinais de 2024 e 2025 ficam de fora do teste principal porque cruzam a mudança contábil de 2025.","chart_label":"Pontos com a precisão de cada método e a taxa base"},"s8":{"nav":"Seu estado","title":{"up":"Em {name}, a taxa subiu {change} em um ano","down":"Em {name}, a taxa caiu {change} em um ano","flat":"Em {name}, a taxa ficou estável em um ano"},"pick":"Escolha um estado","caption":"Taxa mensal de inadimplência do estado e do Brasil, em %, de {start} a {end}.","mods":"Variação por modalidade, em p.p.","cuts":{"some":"{n} recortes do estado estão na lista de atenção.","one":"Um recorte do estado está na lista de atenção.","none":"Nenhum recorte do estado está na lista de atenção."},"brasil":"Brasil","chart_label":"Linha do estado escolhido comparada com o Brasil"},"lang":"pt","locale":"pt-BR","s6":{"leading":"Também no sinal de 15 a 90 dias","reclass":"Clientes migraram de faixa"}}</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
