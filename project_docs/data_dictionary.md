@@ -18,7 +18,7 @@
 | `segmento`, `cnae_ocupacao`, `submodalidade`, `origem`, `indexador` | Summed away; checked for duplicates and spelling |
 | `numero_de_operacoes` | Not used (masked as −1 in about a quarter of the rows) |
 
-## Model tables (`powerbi/data/*.parquet`)
+## Model tables (`powerbi/data/*.parquet`, published in the release `dados`)
 
 Names are in English; category values keep the SCR codes, and display labels come from the dimensions.
 

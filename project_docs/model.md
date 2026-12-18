@@ -30,13 +30,13 @@ flowchart LR
     Q6 --> CI[backtest_ci.py<br/>same-month draw,<br/>block bootstrap]
     Q1 & V & Q2 & Q3 & Q4 & Q5 & Q6 & BR & CTX & PER & GR & CI --> X[export.py]
     X --> J[site/data/*.json<br/>facts.json]
-    X --> P[powerbi/data/*.parquet]
+    X --> P[powerbi/data/*.parquet<br/>published in the release dados]
     D & V & BR --> L[project_docs/quality_log.md]
 ```
 
 `run_all.py` runs every box in order. A check with status `fail` stops the run before the site and Power BI data are written; only `quality_log.md` is rewritten.
 
-## Star schema (powerbi/data)
+## Star schema (Parquet files in the release dados)
 
 ```mermaid
 erDiagram
@@ -98,7 +98,7 @@ erDiagram
 
 Two more tables sit beside the star without relationships: `attention_list` (the cuts, or credit groups, flagged in the latest month) and `backtest_summary` (precision, coverage and pooled base rate of each method; the same-month draw that the site compares with is in `site/data/backtest.json` and `facts.json`).
 
-## Context tables (powerbi/data)
+## Context tables (Parquet files in the release dados)
 
 Five tables add the site's periods, events, macro series and modality groups to the star. They are built by `export.py` from `data/periods.csv`, `data/events.csv`, the SGS macro series and `groups.py`, and written by the same export as the tables above. Columns are in `data_dictionary.md`.
 

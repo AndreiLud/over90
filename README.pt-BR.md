@@ -52,7 +52,7 @@ flowchart LR
   zip[Zips do SCR.data] --> duck[DuckDB: checagens, modelo, regra, teste]
   sgs[Séries do SGS] --> duck
   duck --> json[JSON em site/data]
-  duck --> pq[Parquet em powerbi/data]
+  duck --> pq[Parquet no release dados do GitHub]
   json --> site[Site estático no Cloudflare Workers]
   pq --> pbi[Projeto do Power BI]
 ```
@@ -61,7 +61,7 @@ Toda taxa é uma razão de somas: o saldo em atraso sobre a carteira ativa, soma
 
 Duas análises dão intervalos, e as duas reamostram blocos de meses, porque meses vizinhos se sobrepõem. O teste com o passado usa um bootstrap de blocos móveis sobre os meses de sinal: blocos de 12 meses seguidos que nunca dão a volta, 2.000 reamostragens, com o sorteio refeito em cada uma, de modo que cada intervalo é o da própria diferença. As defasagens entre a inadimplência e a Selic (de zero a 18 meses, sobre variações em 12 meses, nunca sobre níveis) usam um bootstrap circular em blocos: blocos de 12 meses que dão a volta do fim da série ao começo, 2.000 reamostragens, refazendo a escolha da defasagem em cada uma; um teste à parte desloca a Selic no tempo para desfazer o encaixe de propósito e ver com que frequência aparece um tão forte quanto o real.
 
-**Power BI.** A pasta `powerbi/` traz um projeto do Power BI (PBIP) com os mesmos dados. O modelo semântico lê, deste repositório no GitHub, os arquivos Parquet de `powerbi/data/` e duas tabelas pequenas de `site/data/facts.json`, e a página Checagem do relatório compara o modelo com os números do site. Ver [powerbi/README.md](powerbi/README.md) (em inglês).
+**Power BI.** A pasta `powerbi/` traz um projeto do Power BI (PBIP) com os mesmos dados. O modelo semântico lê os arquivos Parquet do release `dados` deste repositório no GitHub, que a atualização mensal reescreve, e duas tabelas pequenas de `site/data/facts.json`, e a página Checagem do relatório compara o modelo com os números do site. Ver [powerbi/README.md](powerbi/README.md) (em inglês).
 
 Mais: [modelo](project_docs/model.md), [decisões](project_docs/decisions.md), [registro de qualidade](project_docs/quality_log.md), [dicionário de dados](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md), [publicação](DEPLOY.md) (documentos em inglês).
 
@@ -90,4 +90,4 @@ npx playwright test              # testes no navegador; sobe o wrangler dev sozi
 
 ## Licença e crédito
 
-Código sob a [licença MIT](LICENSE). Dados do SCR.data, Banco Central do Brasil, sob a Open Database License (ODbL) 1.0. Os dados derivados em `site/data/` e `powerbi/data/` ficam sob a mesma licença (ver o `LICENSE.txt` de cada pasta).
+Código sob a [licença MIT](LICENSE). Dados do SCR.data, Banco Central do Brasil, sob a Open Database License (ODbL) 1.0. Os dados derivados em `site/data/` e no release `dados` ficam sob a mesma licença (ver o `LICENSE.txt` de `site/data/` e o do release).

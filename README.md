@@ -52,7 +52,7 @@ flowchart LR
   zip[SCR.data zips] --> duck[DuckDB: checks, model, rule, backtest]
   sgs[SGS series] --> duck
   duck --> json[site/data JSON]
-  duck --> pq[powerbi/data Parquet]
+  duck --> pq[Parquet in the GitHub release dados]
   json --> site[Static site on Cloudflare Workers]
   pq --> pbi[Power BI project]
 ```
@@ -61,7 +61,7 @@ Every rate is a ratio of sums: the overdue balance over the active portfolio, ad
 
 Two analyses give intervals, and both resample blocks of months, because neighbouring months overlap. The backtest uses a moving block bootstrap over the signal months: blocks of 12 consecutive months that never wrap, 2,000 replications, with the draw recomputed in each one, so each interval is that of the difference itself. The lags between delinquency and the Selic rate (from zero to 18 months, on 12-month changes, never levels) use a circular block bootstrap: blocks of 12 months that wrap from the end of the series to its start, 2,000 replications, with the choice of lag repeated in each one; a separate test shifts the Selic in time, to break the match on purpose, and counts how often a match as strong as the real one appears.
 
-**Power BI.** `powerbi/` holds a Power BI project (PBIP) with the same data. Its semantic model reads, from this repository on GitHub, the Parquet files in `powerbi/data/` and two small tables from `site/data/facts.json`, and the report's Checagem page compares the model with the site's numbers. See [powerbi/README.md](powerbi/README.md).
+**Power BI.** `powerbi/` holds a Power BI project (PBIP) with the same data. Its semantic model reads the Parquet files of this repository's GitHub release `dados`, which the monthly update rewrites, and two small tables from `site/data/facts.json`, and the report's Checagem page compares the model with the site's numbers. See [powerbi/README.md](powerbi/README.md).
 
 More: [model](project_docs/model.md), [decisions](project_docs/decisions.md), [quality log](project_docs/quality_log.md), [data dictionary](project_docs/data_dictionary.md), [credit memo](project_docs/credit_memo.md), [deploy](DEPLOY.md).
 
@@ -90,4 +90,4 @@ npx playwright test              # browser tests; starts wrangler dev itself whe
 
 ## License and credit
 
-Code under the [MIT license](LICENSE). Data from SCR.data, Banco Central do Brasil, under the Open Database License (ODbL) 1.0. The derived data in `site/data/` and `powerbi/data/` are under the same license (see `LICENSE.txt` in each folder).
+Code under the [MIT license](LICENSE). Data from SCR.data, Banco Central do Brasil, under the Open Database License (ODbL) 1.0. The derived data in `site/data/` and in the release `dados` are under the same license (see the `LICENSE.txt` in `site/data/` and in the release).

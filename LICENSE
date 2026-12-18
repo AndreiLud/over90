@@ -20,6 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The data in site/data/ and powerbi/data/ are not covered by this license. They are
-derived from SCR.data (Banco Central do Brasil) and are made available under the
-Open Database License (ODbL) 1.0; see LICENSE.txt in each of those folders.
+The data in site/data/ and in the GitHub release "dados" (the Power BI files, written
+to powerbi/data/ by run_all.py) are not covered by this license. They are derived from
+SCR.data (Banco Central do Brasil) and are made available under the Open Database
+License (ODbL) 1.0; see the LICENSE.txt in site/data/ and in the release.

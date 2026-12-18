@@ -97,10 +97,16 @@ Each entry gives the decision and the reason. Numbers that change every month li
 * **Reading a chart.** A fixed line under each chart shows the latest month by default; on a computer a small tip follows the mouse and picks the nearest point anywhere in the plot, and a click, a tap or the arrow keys (with Home and End) fix a month in that line. On a phone, after the first tap, the line sticks to the bottom of the window while its chart is in view.
 * **Accessibility.** Every chart has a table with the same numbers, the reading line is announced to screen readers, the focus outline shows only for the keyboard, the tile map is one tab stop with arrow keys, and animation runs only when the reader has not asked for reduced motion.
 
+## Power BI data in a release
+
+* **The Parquet files are not kept in Git.** `fact_credit.parquet` is about 10 MB and the monthly update rewrites it, so keeping it in Git would add about 10 MB to the history every month (about 120 MB a year) for a file that can be rebuilt from the SCR.data zips and the code. `run_all.py` still writes the files to `powerbi/data/` (ignored by Git); the monthly update publishes them as the files of the GitHub release `dados`, replacing the previous ones, and the Power BI parameter `BaseUrl` points to `https://github.com/AndreiLud/over90/releases/download/dados/`. The workflow rebuilds and publishes everything when the release or its main file is missing. Earlier commits keep their copies; history was not rewritten.
+* **Order in the monthly update.** The files are published after the tests and before the commit of the site data, so a failed test publishes nothing. The release notes carry the sha256 of the `facts.json` the files were built from, written last; each run compares it with the `facts.json` on `main` and checks that every file the model reads is in the release, and rebuilds when either fails (after an update by hand, a failed commit or an interrupted upload). During the upload, which replaces each file in place, a Power BI refresh can fail once.
+* **Tests.** The tests that read the Parquet files run where the files are built (a local run and the monthly update) and are skipped on a fresh checkout (the `ci` workflow).
+
 ## Licenses
 
 * **Code: MIT** (`LICENSE`).
-* **Data: ODbL 1.0.** SCR.data is published under the Open Database License. The files in `site/data/` and `powerbi/data/` are a derived database that is used publicly, so they carry the same license: each folder has a `LICENSE.txt` written by the export, the site footer and both READMEs credit the source, and the code that rebuilds the data from the source is public in the same repository.
+* **Data: ODbL 1.0.** SCR.data is published under the Open Database License. The files in `site/data/` and the Power BI files (written to `powerbi/data/` and published in the release `dados`) are a derived database that is used publicly, so they carry the same license: each set has a `LICENSE.txt` written by the export, the site footer and both READMEs credit the source, and the code that rebuilds the data from the source is public in the same repository.
 
 ## Periods and events
 
