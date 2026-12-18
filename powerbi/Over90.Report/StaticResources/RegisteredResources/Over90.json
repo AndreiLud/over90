@@ -5,20 +5,20 @@
     "#1C1B18",
     "#57534B",
     "#CFC8BA",
-    "#2F6BA4",
-    "#912A00",
-    "#6B98C6",
-    "#1B558A"
+    "#376FA6",
+    "#8A2C07",
+    "#8AB0D9",
+    "#205282"
   ],
   "background": "#F5F2EB",
   "foreground": "#1C1B18",
   "tableAccent": "#C75530",
-  "good": "#2F6BA4",
+  "good": "#376FA6",
   "neutral": "#D9D4CA",
   "bad": "#C75530",
-  "maximum": "#912A00",
+  "maximum": "#8A2C07",
   "center": "#D9D4CA",
-  "minimum": "#1B558A",
+  "minimum": "#205282",
   "textClasses": {
     "callout": {
       "fontSize": 32,

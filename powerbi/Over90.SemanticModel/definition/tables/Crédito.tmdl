@@ -146,20 +146,20 @@ table Crédito
 			VAR _alta =
 			    SWITCH (
 			        _degrau,
-			        0, "#E2947C",
-			        1, "#D67556",
-			        2, "#C75530",
-			        3, "#B03B0F",
-			        "#912A00"
+			        0, "#F7BAA7",
+			        1, "#EB9276",
+			        2, "#D86844",
+			        3, "#B3421B",
+			        "#8A2C07"
 			    )
 			VAR _queda =
 			    SWITCH (
 			        _degrau,
-			        0, "#8FAED0",
-			        1, "#6B98C6",
-			        2, "#4C81B6",
-			        3, "#2F6BA4",
-			        "#1B558A"
+			        0, "#B5CDE7",
+			        1, "#8AB0D9",
+			        2, "#5F92C5",
+			        3, "#376FA6",
+			        "#205282"
 			    )
 			RETURN
 			    SWITCH (
@@ -180,10 +180,10 @@ table Crédito
 			RETURN
 			    SWITCH (
 			        _fundo,
-			        "#B03B0F", "#FFFFFF",
-			        "#912A00", "#FFFFFF",
-			        "#2F6BA4", "#FFFFFF",
-			        "#1B558A", "#FFFFFF",
+			        "#B3421B", "#FFFFFF",
+			        "#8A2C07", "#FFFFFF",
+			        "#376FA6", "#FFFFFF",
+			        "#205282", "#FFFFFF",
 			        IF ( NOT ISBLANK ( _fundo ), "#000000" )
 			    )
 

@@ -8,23 +8,23 @@ A Power BI companion to the Over90 site: the same SCR.data numbers (Banco Centra
 * `Over90.SemanticModel/`: the semantic model (tables, relationships, measures and Power Query in TMDL).
 * `Over90.Report/`: the report (PBIR) with the Over90 theme and the Checagem page.
 * `theme.json`: the Over90 report theme (the same file is registered inside the report).
-* `data/`: the Parquet files the model reads, written by `run_all.py` (see [`project_docs/data_dictionary.md`](../project_docs/data_dictionary.md)). Under the ODbL 1.0, like the source (see `data/LICENSE.txt`).
+* The Parquet files the model reads are not in Git: `run_all.py` writes them to `data/` (ignored by Git) and the monthly update publishes them as the files of the GitHub release [`dados`](https://github.com/AndreiLud/over90/releases/tag/dados) (see [`project_docs/data_dictionary.md`](../project_docs/data_dictionary.md)). Under the ODbL 1.0, like the source (see `LICENSE.txt` in the release).
 
 ## Open and refresh
 
 1. Install Power BI Desktop (the project was written for the December 2026 release, version 2.161).
 2. Open `Over90.pbip`.
-3. On the first refresh, allow anonymous access to `https://raw.githubusercontent.com/`.
-4. Click Refresh. The model reads the Parquet files and `facts.json` from this repository on GitHub, so nothing has to be downloaded first.
+3. On the first refresh, allow anonymous access to `https://github.com/` (the Parquet files) and to `https://raw.githubusercontent.com/` (`facts.json`).
+4. Click Refresh. The model reads the Parquet files from the release `dados` and `facts.json` from this repository on GitHub, so nothing has to be downloaded first. GitHub redirects release downloads to another address; Power BI follows the redirect.
 
-Refresh is meant for Power BI Desktop. Each query reads its file with `Web.Contents(BaseUrl, [RelativePath = "file.parquet"])`, the form the Power BI documentation lists as refreshable in the service for dynamic web sources. Before publishing, check Data source settings for a dynamic data source warning.
+Refresh is meant for Power BI Desktop. Each query reads its file with `Web.Contents(BaseUrl, [RelativePath = "file.parquet"])`, the form the Power BI documentation lists as refreshable in the service for dynamic web sources. Before publishing, check Data source settings for a dynamic data source warning. In the service, set the BaseUrl source to Anonymous with **Skip test connection** ticked: the address of the release without a file name answers 404, so the connection test would fail.
 
 ### Parameters
 
-* `BaseUrl`: the folder with the Parquet files, by default `https://raw.githubusercontent.com/AndreiLud/over90/main/powerbi/data/`.
+* `BaseUrl`: where the Parquet files are, by default `https://github.com/AndreiLud/over90/releases/download/dados/` (the release). To read a local copy, serve `powerbi/data/` over HTTP after `run_all.py` and point `BaseUrl` to it.
 * `FactsUrl`: the site's `facts.json`, by default `https://raw.githubusercontent.com/AndreiLud/over90/main/site/data/facts.json`.
 
-To read another branch or a fork, change both under Transform data, Edit parameters, then refresh.
+To read a fork, change both under Transform data, Edit parameters, then refresh.
 
 ## Model
 
