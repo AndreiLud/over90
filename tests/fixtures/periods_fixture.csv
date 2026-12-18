@@ -1,0 +1,4 @@
+period_id;start_month;end_month;label_pt;label_en;short_pt;short_en;starts_with_event
+before;2022-01;2022-12;Antes;Before;Antes;Before;
+middle;2023-01;2023-12;Meio;Middle;Meio;Middle;fixture_event_a
+after;2024-01;;Depois;After;Depois;After;fixture_event_b
