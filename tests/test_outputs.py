@@ -1,8 +1,14 @@
-"""Checks on the versioned outputs: Power BI tables against facts.json, sizes and paths."""
+"""Checks on the outputs: Power BI tables against facts.json, sizes and paths.
+
+The Power BI Parquet files are built by run_all.py and published as files of the GitHub release
+"dados", not kept in Git, so the tests that read them run where they were built (a local run, the
+monthly update) and are skipped on a fresh checkout (ci).
+"""
 
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -16,10 +22,30 @@ PBI = ROOT / "powerbi"
 pytestmark = pytest.mark.skipif(not FACTS.exists(), reason="outputs not built yet")
 
 
+def _pbi_state() -> str:
+    """'ok' when the local Power BI files exist and hold the month of facts.json; 'missing' or 'stale' otherwise
+    (after a git pull the ignored powerbi/data keeps the files of the last local run)."""
+    path = PBI / "data" / "fact_credit.parquet"
+    if not path.exists() or not FACTS.exists():
+        return "missing"
+    last = json.loads(FACTS.read_text(encoding="utf-8"))["meta"]["last_month"]
+    got = duckdb.sql(f"SELECT strftime(max(month), '%Y-%m') FROM '{path}'").fetchone()[0]
+    return "ok" if got == last else "stale"
+
+
+PBI_STATE = _pbi_state()
+# The monthly update sets OVER90_REQUIRE_PBI=1: there the files were just built, so a missing or stale file fails.
+needs_pbi = pytest.mark.skipif(
+    PBI_STATE != "ok" and os.environ.get("OVER90_REQUIRE_PBI") != "1",
+    reason=f"Power BI files {PBI_STATE}: they are built by run_all.py and published as the release 'dados', "
+           "not kept in Git (run run_all.py or download the release into powerbi/data)")
+
+
 def facts():
     return json.loads(FACTS.read_text(encoding="utf-8"))
 
 
+@needs_pbi
 @pytest.mark.parametrize("grp, client", [("total", None), ("pf", "PF"), ("pj", "PJ")])
 def test_parquet_totals_match_facts(grp, client):
     f = facts()
@@ -33,6 +59,7 @@ def test_parquet_totals_match_facts(grp, client):
     assert rate == pytest.approx(f["national"][grp]["rate"], abs=1e-4)
 
 
+@needs_pbi
 def test_attention_list_matches_facts_and_site():
     f = facts()
     pbi = duckdb.sql(f"SELECT uf, client, modality_id, size_id FROM '{PBI / 'data' / 'attention_list.parquet'}' "
@@ -45,6 +72,7 @@ def test_attention_list_matches_facts_and_site():
         assert (top["uf"], top["client"], top["modality"], top["size"]) == tuple(pbi[0])
 
 
+@needs_pbi
 def test_powerbi_data_is_small():
     files = list((PBI / "data").glob("*.parquet"))
     assert files
@@ -69,6 +97,7 @@ def site(name):
     return json.loads((ROOT / "site" / "data" / name).read_text(encoding="utf-8"))
 
 
+@needs_pbi
 def test_modality_groups_follow_the_rule():
     """Four largest modalities by portfolio in the last month without "Outros créditos", then "outras"."""
     from over90.config import Settings
@@ -99,7 +128,7 @@ def show(v):
 
 def test_fractions_show_the_same_tenth_as_their_exact_value():
     """Each fraction shown as a percent reads the same from the file as from its exact value, recomputed from the
-    counts next to it or from fact_credit (a fraction stored with 4 decimals can be shown one tenth off)."""
+    counts next to it (a fraction stored with 4 decimals can be shown one tenth off)."""
     f, per, bt = facts(), site("periods.json"), site("backtest.json")
     for month, eligible, flagged, share, _ in per["watch_list"]:
         assert show(share) == show(flagged / eligible), month
@@ -111,6 +140,12 @@ def test_fractions_show_the_same_tenth_as_their_exact_value():
             assert show(r["coverage"]) == show(r["n_hits"] / r["n_worsened"]), r
     att = f["attention"]
     assert show(att["share_of_all"]) == show(att["flagged"] / att["cuts"])
+
+
+@needs_pbi
+def test_portfolio_shares_show_the_same_tenth_as_fact_credit():
+    """The state and modality shares of the site read the same tenth as their exact value from fact_credit."""
+    f = facts()
     path = PBI / "data" / "fact_credit.parquet"
     last = f"strftime(month, '%Y-%m') = '{f['meta']['last_month']}'"
     by = {(uf, c): p for uf, c, p in duckdb.sql(f"SELECT uf, client, sum(portfolio) FROM '{path}' WHERE {last} GROUP BY ALL").fetchall()}
@@ -172,12 +207,17 @@ def render_points(v):
     return render.signed(100 * v, 1, "pt")
 
 
-def test_every_breakdown_by_group_uses_the_same_groups_in_the_same_order():
-    f, labels = facts(), site("labels.json")
-    heat, dec, per = site("heatmap.json"), site("decomposition.json"), site("periods.json")
+@needs_pbi
+def test_power_bi_modality_groups_match_the_site_labels():
+    labels = site("labels.json")
     pbi = duckdb.sql(f"SELECT client, modality_id, group_id FROM '{PBI / 'data' / 'dim_modality_group.parquet'}'").fetchall()
     assert {(c, m): g for c, m, g in pbi} == {(c, m): g["id"] for c, gs in labels["modality_groups"].items()
                                               for g in gs for m in g["members"]}
+
+
+def test_every_breakdown_by_group_uses_the_same_groups_in_the_same_order():
+    f, labels = facts(), site("labels.json")
+    heat, dec, per = site("heatmap.json"), site("decomposition.json"), site("periods.json")
     for client, groups in labels["modality_groups"].items():
         order = [g["id"] for g in groups]
         assert heat["groups"][client] == order == f["modality_groups"][client.lower()]["order"]
@@ -189,6 +229,7 @@ def test_every_breakdown_by_group_uses_the_same_groups_in_the_same_order():
         assert set(heat["group_cells"][client]["SP"]) == set(order)
 
 
+@needs_pbi
 def test_power_bi_context_tables_match_the_site_data():
     per, history = site("periods.json"), site("history.json")
     data = PBI / "data"

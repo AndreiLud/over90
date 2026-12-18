@@ -5,6 +5,10 @@ _local/
 data/raw/
 data/interim/
 
+# Power BI data: rebuilt by run_all.py and published by the monthly update as files of the
+# GitHub release "dados" (they would add about 10 MB to the Git history every month)
+powerbi/data/
+
 # Python
 .venv/
 __pycache__/

@@ -1,13 +1,21 @@
 # Every Monday, checks whether the Banco Central published new SCR.data zips. If something
-# changed, rebuilds every output, runs the tests and the gates, and commits to main, which
-# makes Workers Builds publish the site. If any step fails, nothing is committed and GitHub
-# emails the repository owner.
+# changed, rebuilds every output, runs the tests and the gates, publishes the Power BI files as
+# the files of the GitHub release "dados" and commits the rest to main, which makes Workers
+# Builds publish the site. If any step fails, nothing is committed and GitHub emails the
+# repository owner. The run also rebuilds everything when the release is missing, lacks a
+# file the Power BI model reads, or was built from another facts.json than the one on main
+# (for example after an update by hand), and when started by hand with "force".
 name: monthly-update
 
 on:
   schedule:
     - cron: "17 10 * * 1"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and publish even if nothing changed"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,18 +38,48 @@ jobs:
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Check the Banco Central for new data
+      - name: Check the Banco Central for new data and the Power BI release
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           python run_all.py --check-remote
           code=$?
           set -e
           case "$code" in
-            0) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
-            3) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
+            0) changed=true ;;
+            3) changed=false ;;
             *) exit "$code" ;;
           esac
+          # The Power BI project reads its Parquet files from the release "dados". Rebuild and
+          # publish everything, even without new data, when the release is missing, lacks a file
+          # the model reads, or was built from another facts.json than the one on main.
+          want=$(grep -rhoP 'RelativePath = "\K[^"]+' powerbi/Over90.SemanticModel/definition | sort -u)
+          if release=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/dados" 2> gh-error.txt); then
+            have=$(echo "$release" | jq -r '.assets[].name' | sort -u)
+            published=$(echo "$release" | jq -r '.body' | grep -oE 'facts.json sha256: [0-9a-f]{64}' | cut -d' ' -f3 || true)
+          elif grep -q 'HTTP 404' gh-error.txt; then
+            echo "The release dados does not exist yet."
+            have=""
+            published=""
+          else
+            cat gh-error.txt
+            exit 1
+          fi
+          missing=$(comm -23 <(echo "$want") <(echo "$have"))
+          if [ -n "$missing" ]; then
+            echo "Missing in the release dados: $missing"
+            changed=true
+          fi
+          if [ "$published" != "$(sha256sum site/data/facts.json | cut -d' ' -f1)" ]; then
+            echo "The release dados was not built from the facts.json on main: rebuilding."
+            changed=true
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Restore the downloaded zips
         if: steps.check.outputs.changed == 'true'
@@ -57,14 +95,35 @@ jobs:
 
       - name: Run the tests
         if: steps.check.outputs.changed == 'true'
+        env:
+          OVER90_REQUIRE_PBI: "1"
         run: python -m pytest -q
+
+      - name: Publish the Power BI files to the release "dados"
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          month=$(python -c "import json; print(json.load(open('site/data/facts.json'))['meta']['last_month'])")
+          hash=$(sha256sum site/data/facts.json | cut -d' ' -f1)
+          notes="Parquet files read by the Power BI project in powerbi/ (parameter BaseUrl). Rewritten by the monthly update; data through ${month}. Derived from SCR.data, Banco Central do Brasil, under the ODbL 1.0 (see LICENSE.txt). Built with facts.json sha256: ${hash}"
+          if ! gh release view dados > /dev/null; then
+            gh release create dados --title "Power BI data" --notes "Being published." --latest=false
+          fi
+          gh release upload dados powerbi/data/*.parquet powerbi/data/LICENSE.txt --clobber
+          # Files that the export no longer writes leave the release.
+          for name in $(gh release view dados --json assets --jq '.assets[].name'); do
+            [ -e "powerbi/data/$name" ] || gh release delete-asset dados "$name" -y
+          done
+          # The hash goes in last, so a release interrupted halfway is rebuilt on the next run.
+          gh release edit dados --notes "$notes"
 
       - name: Commit the new outputs
         if: steps.check.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/manifest.json site powerbi/data README.md README.pt-BR.md project_docs
+          git add data/manifest.json site README.md README.pt-BR.md project_docs
           if git diff --cached --quiet; then
             echo "Nothing changed in the outputs."
             exit 0

@@ -1,7 +1,7 @@
-/// Endereço da pasta powerbi/data do repositório público no GitHub, de onde vêm os
-/// arquivos Parquet. Para usar outro ramo ou uma cópia local servida por HTTP, troque só
-/// este parâmetro.
-expression BaseUrl = "https://raw.githubusercontent.com/AndreiLud/over90/main/powerbi/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+/// Endereço dos arquivos Parquet: os arquivos do release "dados" do repositório público no
+/// GitHub, que a atualização mensal reescreve. Para usar uma cópia local servida por HTTP
+/// (a pasta powerbi/data depois de rodar o run_all.py), troque só este parâmetro.
+expression BaseUrl = "https://github.com/AndreiLud/over90/releases/download/dados/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 	annotation PBI_ResultType = Text
 
