@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from over90 import docs, download, export, pipeline, quality, render, sgs  # noqa: E402
+from over90 import docs, download, export, macro, pipeline, quality, render, sgs  # noqa: E402
 from over90.config import Settings  # noqa: E402
 from over90.fixture import fixture_settings  # noqa: E402
 
@@ -57,7 +57,7 @@ def main(argv=None) -> int:
     result = export.export_all(con, settings)
     if not settings.fixture_csv:
         # The READMEs cite the download size, so the manifest of this run is written first.
-        download.write_manifest(settings, zips, sgs.manifest_entry(sgs_rows))
+        download.write_manifest(settings, zips, sgs.manifest_entry(sgs_rows) | {"macro": macro.manifest_entry(con)})
     pages = render.render_site(settings)
     pages += docs.render_docs(settings)
     con.close()

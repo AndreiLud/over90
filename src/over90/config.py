@@ -68,14 +68,27 @@ class Settings:
     sgs_range_alert_pp: float = 0.3
     identity_tolerance: float = 1e-4        # 0.01% of the portfolio
     max_monthly_portfolio_change: float = 0.05  # national portfolio, month to month
-    # Inputs for offline runs (tests): a CSV with several months and a saved SGS JSON.
+    # Macro context (Selic target, unemployment) and the lagged association with the rate.
+    # The macro history starts earlier so that 18-month lags of 12-month changes exist for the
+    # first rate change (June 2017).
+    macro_start: date = date(2014, 1, 1)
+    lag_max: int = 18
+    lag_reps: int = 2000
+    lag_block: int = 12
+    lag_seed: int = 90
+    lag_level: float = 0.90
+    # Inputs for offline runs (tests): a CSV with several months and saved SGS JSON files.
     fixture_csv: Path | None = None
     fixture_sgs: Path | None = None
+    fixture_macro: Path | None = None
     # Where outputs go (data, site/data, powerbi/data, project_docs). Defaults to the project
     # root; tests point it to a temporary folder.
     work: Path | None = None
     # State dictionary. Tests use a smaller one with two states.
     uf_dictionary: Path | None = None
+    # Periods and events (data/periods.csv, data/events.csv). Tests use their own.
+    periods_file: Path | None = None
+    events_file: Path | None = None
 
     @property
     def out(self) -> Path:
@@ -104,6 +117,14 @@ class Settings:
     @property
     def uf_csv(self) -> Path:
         return self.uf_dictionary or self.dictionary_dir / "uf.csv"
+
+    @property
+    def periods_csv(self) -> Path:
+        return self.periods_file or self.root / "data" / "periods.csv"
+
+    @property
+    def events_csv(self) -> Path:
+        return self.events_file or self.root / "data" / "events.csv"
 
     @property
     def sql_dir(self) -> Path:

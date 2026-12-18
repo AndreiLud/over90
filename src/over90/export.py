@@ -20,7 +20,8 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from . import backtest_ci
+from . import backtest_ci, context
+from . import periods as period_tools
 from .config import Settings
 
 
@@ -308,9 +309,34 @@ def site_files(con, settings: Settings, facts: dict, out: Path) -> dict:
         heat.setdefault(r["client"], {}).setdefault(r["uf"], {})[r["modality_id"]] = [
             r["rate"], r["d_rate"], r["band_lo"], r["band_hi"], r["portfolio"], r["big_enough"], r["above_range"]]
     mods = rows(con, "SELECT * FROM q3_modality ORDER BY client, share_of_client DESC")
+    # Heatmap columns: the four largest modalities of each client type and "other" for the rest,
+    # summed as a ratio of sums per state (now and 12 months before).
+    top4 = {g: [m["modality_id"] for m in mods if m["client"] == g][:4] for g in ("PF", "PJ")}
+    keep = " OR ".join(f"(client = '{g}' AND modality_id IN ({', '.join(repr(x) for x in ids)}))"
+                       for g, ids in top4.items() if ids) or "FALSE"
+    other_sql = f"""
+        WITH s AS (
+            SELECT coalesce(uf, 'BR') AS uf, client, month, sum(delinquent) AS dl, sum(portfolio) AS pf
+            FROM series
+            WHERE level IN ('uf_client_modality', 'client_modality') AND NOT ({keep})
+              AND month IN ((SELECT max(month) FROM fact_credit), (SELECT max(month) FROM fact_credit) - INTERVAL 12 MONTH)
+            GROUP BY ALL)
+        SELECT uf, client,
+               100 * max(dl) FILTER (WHERE month = (SELECT max(month) FROM fact_credit))
+                   / max(pf) FILTER (WHERE month = (SELECT max(month) FROM fact_credit)) AS rate,
+               100 * max(dl) FILTER (WHERE month = (SELECT max(month) FROM fact_credit))
+                   / max(pf) FILTER (WHERE month = (SELECT max(month) FROM fact_credit))
+               - 100 * max(dl) FILTER (WHERE month < (SELECT max(month) FROM fact_credit))
+                   / max(pf) FILTER (WHERE month < (SELECT max(month) FROM fact_credit)) AS d,
+               max(pf) FILTER (WHERE month = (SELECT max(month) FROM fact_credit)) AS portfolio,
+               min(pf) >= {float(settings.min_portfolio)} AND count(*) = 2 AS big_enough
+        FROM s GROUP BY uf, client"""
+    other = {}
+    for r in rows(con, other_sql):
+        other.setdefault(r["client"], {})[r["uf"]] = [r["rate"], r["d"], None, None, r["portfolio"], r["big_enough"], False]
     sizes["heatmap.json"] = _write_json(out / "heatmap.json", {
         "month": last, "columns": ["rate", "d", "band_lo_pp", "band_hi_pp", "portfolio", "big_enough", "above_range"],
-        "min_portfolio": settings.min_portfolio, "cells": heat,
+        "min_portfolio": settings.min_portfolio, "cells": heat, "other": other, "top": top4,
         "modalities": {g: [m["modality_id"] for m in mods if m["client"] == g] for g in ("PF", "PJ")},
         "national": {m["client"] + "|" + m["modality_id"]: [m["rate"], m["d_rate"], m["share_of_client"], m["big_enough"]] for m in mods}})
 
@@ -341,17 +367,16 @@ def site_files(con, settings: Settings, facts: dict, out: Path) -> dict:
 
     for uf in [r["uf"] for r in rows(con, "SELECT uf FROM dim_uf ORDER BY uf")]:
         series = {}
-        for r in rows(con, """SELECT coalesce(client, 'Total') AS grp, month, rate,
-                                     prev_rate + band_lo AS range_lo, prev_rate + band_hi AS range_hi, portfolio
+        # The whole window, so the state can be read by period like the country.
+        for r in rows(con, """SELECT coalesce(client, 'Total') AS grp, month, rate, portfolio
                               FROM series_rule WHERE level IN ('uf', 'uf_client') AND uf = ?
-                                AND month > (SELECT max(month) FROM fact_credit) - to_months(?)
-                              ORDER BY grp, month""", [uf, settings.site_months]):
-            series.setdefault(r["grp"], []).append([r["month"], r["rate"], r["range_lo"], r["range_hi"], r["portfolio"]])
+                              ORDER BY grp, month""", [uf]):
+            series.setdefault(r["grp"], []).append([r["month"], r["rate"], r["portfolio"]])
         mods_uf = rows(con, """SELECT client, modality_id AS modality, rate, d_rate AS d, band_lo AS band_lo_pp,
                                       band_hi AS band_hi_pp, portfolio, big_enough
                                FROM q3_uf_modality WHERE uf = ? ORDER BY client, portfolio DESC""", [uf])
         sizes[f"uf/{uf}.json"] = _write_json(out / "uf" / f"{uf}.json", {
-            "uf": uf, "columns": ["month", "rate", "range_lo", "range_hi", "portfolio"], "series": series,
+            "uf": uf, "columns": ["month", "rate", "portfolio"], "series": series,
             "modalities": mods_uf, "cuts": [c for c in cut_rows if c["uf"] == uf]})
     return sizes
 
@@ -418,10 +443,55 @@ def write_notice(folder: Path) -> Path:
 def export_all(con, settings: Settings) -> dict:
     ci = backtest_ci.from_db(con, settings.bt_start, settings.bt_end)
     facts = build_facts(con, settings, ci)
+    last = con.execute("SELECT max(month) FROM fact_credit").fetchone()[0]
+    periods = period_tools.load_periods(settings, last)
+    problems = period_tools.check_periods(periods, settings.first_month, last)
+    if problems:
+        raise ValueError("data/periods.csv: " + "; ".join(problems))
+    pandemic = next((p for p in periods if p["id"] == "pandemic"), None)
+    assoc = context.associations(con, settings, pandemic)
+    facts["associations"] = context.summary(assoc)
+    events = period_tools.load_events(settings)
+    groups = period_tools.modality_groups(con)
+    p_rates = period_tools.period_rates(con, periods, groups)
+    p_index = period_tools.index_series(con, periods[0], groups)
+    p_history = period_tools.list_history(con, settings.min_band_obs, settings.break_month)
+    p_backtest = period_tools.backtest_by_period(con, periods, settings.bt_start, settings.bt_end)
+    facts["periods"] = period_tools.build_facts(periods, p_rates, p_index, p_history, p_backtest, last)
+    for grp, rec in period_tools.record_since(con).items():
+        facts["national"][grp]["record"] = rec
+    facts["heatmap"] = {}
+    share_rank = con.execute("""SELECT client, modality_id FROM q3_modality ORDER BY client, share_of_client DESC""").fetchall()
+    for client in ("PF", "PJ"):
+        columns = [m for c, m in share_rank if c == client][:4]
+        contrib = {r[0]: r[1] for r in con.execute(
+            "SELECT modality_id, total_effect FROM q4_by_modality WHERE grp = ?", [client]).fetchall()}
+        sign = 1 if facts["national"][client.lower()]["change_pp"] >= 0 else -1
+        ranked = sorted(columns, key=lambda m: -sign * (contrib.get(m) or 0))
+        top = ranked[0] if ranked else None
+        if not top:
+            continue
+        n_big, n_up, n_down = con.execute(f"""
+            SELECT count(*) FILTER (WHERE big_enough), count(*) FILTER (WHERE big_enough AND d_rate > 0),
+                   count(*) FILTER (WHERE big_enough AND d_rate < 0)
+            FROM q3_uf_modality WHERE client = '{client}' AND modality_id = '{top}'""").fetchone()
+        facts["heatmap"][client.lower()] = {"modality": top, "n_states": n_big, "n_up": n_up, "n_down": n_down}
     staging = settings.interim_dir / "export_staging"
     if staging.exists():
         shutil.rmtree(staging)
     site = site_files(con, settings, facts, staging / "site_data")
+    site["history.json"] = _write_json(staging / "site_data" / "history.json", context.history(con, settings))
+    site["lags.json"] = _write_json(staging / "site_data" / "lags.json", assoc)
+    site["periods.json"] = _write_json(staging / "site_data" / "periods.json", {
+        "periods": [{k: p[k] for k in ("id", "start", "end", "open", "label_pt", "label_en", "short_pt", "short_en", "starts_with_event")}
+                    for p in periods],
+        "events": events,
+        "groups": {f"{c}|{m}": g for (c, m), g in groups.items()},
+        "rates": [[r["client"], r["group"], r["period"], r["rate"], r["rate_1590"], r["months"]] for r in p_rates],
+        "index": [[r["client"], r["group"], r["month"], r["index"], r["rate"]] for r in p_index],
+        "watch_list": [[h["month"], h["eligible"], h["flagged"], h["share"], h["cross_rule"]] for h in p_history],
+        "backtest": facts["periods"]["backtest_by_period"],
+    })
     pbi = powerbi_files(con, staging / "powerbi_data")
     write_notice(staging / "site_data")
     write_notice(staging / "powerbi_data")

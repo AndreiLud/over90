@@ -23,6 +23,12 @@ def fixture_settings(work: Path) -> Settings:
         site_months=12,
         fixture_csv=FIXTURES / "scrdata_fixture.csv",
         fixture_sgs=FIXTURES / "sgs_fixture.json",
+        fixture_macro=FIXTURES / "macro_fixture.json",
+        periods_file=FIXTURES / "periods_fixture.csv",
+        events_file=FIXTURES / "events_fixture.csv",
+        macro_start=date(2019, 1, 1),
+        lag_max=6,
+        lag_reps=200,
         uf_dictionary=FIXTURES / "uf_fixture.csv",
         work=work,
     )
