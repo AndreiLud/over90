@@ -1,0 +1,33 @@
+# Local material that never goes to GitHub
+_local/
+
+# Raw and intermediate data (rebuilt by run_all.py)
+data/raw/
+data/interim/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Power BI Desktop local files
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Test output
+test-results/
+playwright-report/

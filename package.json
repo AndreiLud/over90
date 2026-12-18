@@ -1,0 +1,19 @@
+{
+  "name": "over90",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brazil credit delinquency monitor: static site served by Cloudflare Workers static assets.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test:site": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "lighthouse": "13.9.0",
+    "wrangler": "4.176.0"
+  }
+}

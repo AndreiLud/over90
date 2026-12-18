@@ -1,0 +1,18 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Power BI Desktop writes CRLF; keep these files CRLF in the working tree on every OS.
+powerbi/**/*.pbip     text eol=crlf
+powerbi/**/*.pbir     text eol=crlf
+powerbi/**/*.pbism    text eol=crlf
+powerbi/**/*.tmdl     text eol=crlf
+powerbi/**/*.json     text eol=crlf
+
+# Binary data
+*.parquet binary
+*.zip     binary
+*.png     binary
+*.jpg     binary
+*.gif     binary
+*.pdf     binary
+*.woff2   binary
