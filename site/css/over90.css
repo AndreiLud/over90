@@ -1,5 +1,11 @@
-/* Over90 style ("seismograph"): graph paper, black ink, one red trace.
-   Palettes are validated for colour-blind readers and contrast (project_docs/decisions.md). */
+/* Over90 stylesheet, built by src/over90/render.py from styles/base.css and styles/screens/*.css.
+   Edit those files and render again; changes made here are overwritten. */
+
+/* ==== styles/base.css ==== */
+/* Over90 base ("Sismógrafo": paper, ink and one red trace). Ported from the revision 2 kit
+   (_local/revisao-2/prototipos/shared/kit/kit.css). Tokens without prefix, classes with k-.
+   One type scale, one colour system, spacing on an 8 px base. Screen styles live in
+   styles/screens/<id>.css and only use the tokens and classes defined here. */
 
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("/vendor/fonts-5.3.1/instrument-sans/instrument-sans-latin-400-normal.woff2") format("woff2"); }
@@ -14,209 +20,1066 @@
 
 :root {
   color-scheme: light;
-  --bg: #F5F2EB; --ink: #1C1B18; --muted: #57534B; --line: #DDD6C8; --line-strong: #B9B1A2; --hover: #ECE7DC;
-  --focus: #1C1B18; --flat: #D9D4CA; --tip-bg: #1C1B18; --tip-ink: #F5F2EB;
-  --pf: #11957C; --pj: #7F42A6; --trace: #C75530; --rise-4: #912A00; --fall-4: #1B558A;
-  --radius: 2px; --gap: 3px;
+  /* Colours: ink, secondary ink (no text lighter than it), context lines, one red, paper. */
+  --paper: #F5F2EB;
+  --ink: #1C1B18;
+  --ink-2: #57534B;
+  --context: #CFC8BA;
+  --red: #C75530;
+  --band-a: #EEE8DC;          /* period ruler, tone 1 */
+  --band-b: #E2DACB;          /* period ruler, tone 2 */
+  --hover: #ECE7DC;
+  --flat: #D9D4CA;            /* map: no change */
+  --margin-grid: rgb(28 27 24 / 0.045);
+
+  /* Type: Instrument Sans everywhere with tabular numbers; JetBrains Mono only for the brand and the kicker. */
   --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Sizes (desktop; the phone values are below). Nothing below 12 px. */
+  --fs-hero-num: 112px;
+  --fs-hero-title: 56px;
+  --fs-title: 40px;
+  --fs-support: 20px;
+  --fs-body: 18px;
+  --fs-small: 14px;           /* caption, notes, controls, tips, tables, chart labels */
+  --fs-axis: 12px;            /* axis ticks and period ruler */
+  --fs-kicker: 12px;
+
+  /* Spacing on an 8 px base. */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --gap-kicker: 8px;          /* kicker to title */
+  --gap-support: 16px;        /* title to support */
+  --gap-chart: 32px;          /* support to chart */
+  --gap-caption: 16px;        /* chart to caption */
+  --gap-screens: 96px;        /* between screens */
+  --read: 640px;              /* text column */
+  --content: 960px;           /* one width for every chart */
+  --pad: 40px;
+  --bar-h: 48px;
+  --target: 44px;             /* touch target */
+}
+@media (max-width: 599px) {
+  :root {
+    --fs-hero-num: 72px; --fs-hero-title: 36px; --fs-title: 28px; --fs-support: 18px; --fs-body: 17px;
+    --gap-screens: 64px; --pad: 20px;
+  }
 }
 
+/* ---------- Page: plain paper under the content, graph paper only in the margins ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
-body { margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.5; font-size-adjust: from-font;
-  background-color: var(--bg);
-  background-image: linear-gradient(rgb(28 27 24 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(28 27 24 / 0.045) 1px, transparent 1px);
-  background-size: 1.5rem 1.5rem; }
-a { color: inherit; text-underline-offset: 0.18em; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.wrap { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem); }
-.skip { position: absolute; left: 0.5rem; top: -3rem; background: var(--ink); color: var(--bg); padding: 0.5rem 0.75rem;
-  z-index: 20; text-decoration: none; }
-.skip:focus { top: 0.5rem; }
-.nojs { font-family: var(--mono); font-size: 0.875rem; border: 1px solid var(--line-strong); padding: 0.75rem; }
-
-/* Header */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding-block: 1rem; border-bottom: 1.5px solid var(--ink); }
-.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; font-size: 1.35rem; }
-.brand-sub { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
-.links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.links a { font-family: var(--mono); text-decoration: none; font-size: 0.8125rem; padding: 0.4rem 0.75rem;
-  border: 1px solid var(--line-strong); border-radius: var(--radius); min-block-size: 2.75rem;
-  display: inline-flex; align-items: center; background: var(--bg); }
-.links a:hover { background: var(--hover); }
-
-/* Shared section parts */
-.kicker, .screen-no { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem;
-  color: var(--muted); margin: 0 0 0.75rem; }
-h1, h2 { margin: 0; text-wrap: balance; font-weight: 600; letter-spacing: -0.02em; }
-h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem); line-height: 1.05; max-width: 16ch; }
-h2 { font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem); line-height: 1.08; max-width: 22ch; }
-.support { margin: 1rem 0 0; max-width: 38rem; font-size: 1.0625rem; text-wrap: pretty; }
-.screen { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); border-top: 1px solid var(--line-strong); }
-.screen:first-of-type { border-top: 0; }
-.screen-head { margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
-.chart-fig, .map-fig { margin: 0; }
-.fig-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem;
-  margin-bottom: 0.875rem; }
-.fig-title { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); max-width: 40rem; }
-.src { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0.75rem 0 0; }
-.note { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0.75rem 0 0; max-width: 46rem; }
-.seg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden;
-  background: var(--bg); }
-.seg button { font: inherit; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink); background: transparent;
-  border: 0; padding: 0.45rem 0.75rem; min-block-size: 2.75rem; cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--line-strong); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.seg button:hover:not([aria-pressed="true"]) { background: var(--hover); }
-
-/* Opening */
-.screen-open { display: grid; gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); grid-template-columns: minmax(0, 1fr);
-  align-items: start; padding-top: clamp(1.5rem, 1rem + 3vw, 3rem); }
-.screen-open .intro { max-width: 46rem; }
-.screen-open .intro .support { margin-top: 0.75rem; }
-.hero { margin-block: clamp(1.25rem, 1rem + 2vw, 2.25rem); }
-.hero p { margin: 0; }
-.hero-num { font-weight: 600; font-size: clamp(4.5rem, 2.8rem + 8vw, 9rem); letter-spacing: -0.045em; line-height: 0.9; }
-.hero-label { margin-top: 0.5rem !important; font-size: 1.0625rem; max-width: 22rem; }
-.hero-delta { margin-top: 0.75rem !important; font-family: var(--mono); color: var(--muted); font-size: 0.875rem; }
-.delta-mark { display: inline-block; width: 0; height: 0; border-left: 0.4em solid transparent;
-  border-right: 0.4em solid transparent; margin-right: 0.45em; }
-.delta-up { border-bottom: 0.65em solid var(--trace); }
-.delta-down { border-top: 0.65em solid var(--fall-4); }
-.map-fig { --tile: min(calc((100vw - 2.5rem - 5 * var(--gap)) / 6), 4.25rem); --map-w: calc(6 * var(--tile) + 5 * var(--gap)); }
-@media (min-width: 60rem) { .map-fig { --tile: clamp(3rem, (100svh - 23rem) / 8, 4.25rem); } }
-.map-fig .fig-head { width: var(--map-w); max-width: 100%; margin-inline: auto; }
-.map { display: grid; grid-template-columns: repeat(6, var(--tile)); grid-auto-rows: var(--tile); gap: var(--gap);
-  width: var(--map-w); margin-inline: auto; }
-.tile { position: relative; border: 0; padding: 0.3rem; cursor: pointer; font: inherit; font-family: var(--mono);
-  background: var(--fill); color: var(--tile-ink); border-radius: 1px; display: flex; flex-direction: column;
-  justify-content: space-between; align-items: flex-start; text-align: left;
-  transition: background-color 0.35s ease, color 0.35s ease; }
-.tile-uf { font-weight: 400; font-size: clamp(0.6875rem, 0.55rem + 0.4vw, 0.8rem); line-height: 1; }
-.tile-val { font-weight: 600; font-size: clamp(0.85rem, 0.65rem + 0.6vw, 1.05rem); line-height: 1; }
-.tile:hover, .tile:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); outline: 0; z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .tile { animation: tile-in 0.5s ease both; animation-delay: calc(var(--i, 0) * 12ms); }
-  @keyframes tile-in { from { opacity: 0; transform: translateY(4px); } }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 16px); }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.5;
+  font-variant-numeric: tabular-nums; font-kerning: normal;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--margin-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--margin-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.legend { grid-column: 3 / 7; grid-row: 7 / 9; align-self: end; padding: 0 0 0.1rem 0.6rem; }
-.leg-bar { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; }
-.leg-step { height: 0.625rem; position: relative; border-radius: 1px; }
-.leg-label { position: absolute; top: 0.8rem; left: 50%; transform: translateX(-50%); font-family: var(--mono);
-  font-size: 0.6875rem; color: var(--muted); }
-.leg-text { margin: 0; font-family: var(--mono); font-size: 0.6875rem; line-height: 1.35; color: var(--muted); }
-.legend .leg-text:first-of-type { margin-top: 1.5rem; }
-.legend-inline { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem 1.5rem; margin: 0 0 1rem; }
-.legend-inline .leg-scale { inline-size: 13rem; }
-.legend-inline .leg-scale .leg-text { margin-top: 1.3rem; }
-.legend-inline > .leg-text { align-self: center; }
-.leg-hatch { display: inline-block; width: 0.875rem; height: 0.625rem; margin-inline: 0 0.3rem; vertical-align: -0.05em;
-  background: repeating-linear-gradient(45deg, #ECE7DC 0 2px, #B9B1A2 2px 3.5px); border-radius: 1px; }
-.leg-mark { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink);
-  margin-inline: 0 0.3rem; vertical-align: 0.05em; }
+a { color: inherit; text-underline-offset: 0.18em; }
+/* Glossary link (macros term(), render.term): a dotted underline in ink, and a 44 px tap area through
+   vertical padding, which does not change the line height. */
+.k-term { --term-pad: max(0px, calc((44px - 1.25em) / 2)); color: var(--ink); text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; padding-block: var(--term-pad);
+  -webkit-tap-highlight-color: transparent; }
+.k-term:hover { text-decoration-style: solid; }
+.k-term:focus-visible { outline-offset: calc(2px - var(--term-pad)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+.k-page { max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad);
+  padding-bottom: var(--gap-screens); background: var(--paper); min-height: calc(100vh - var(--bar-h)); }
+.k-num { font-variant-numeric: tabular-nums; }
+.k-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -64px; z-index: 50; background: var(--ink); color: var(--paper);
+  padding: 8px 12px; font-size: var(--fs-small); text-decoration: none; }
+.skip:focus { top: 8px; }
+.k-nojs { margin: var(--s3) 0 0; padding: 12px var(--s2); border: 1px solid var(--ink); font-size: var(--fs-small);
+  max-width: var(--read); }
 
-/* Tables */
-.table-view { margin-top: 1.25rem; font-family: var(--mono); font-size: 0.8125rem; }
-.table-view summary { cursor: pointer; min-block-size: 2.75rem; display: inline-flex; align-items: center; gap: 0.4rem; }
-.table-scroll { overflow-x: auto; max-height: 28rem; overflow-y: auto; border-block: 1px solid var(--line); margin-top: 0.5rem; }
-.table-view table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.table-view caption { text-align: left; color: var(--muted); padding: 0.5rem 0; }
-.table-view th, .table-view td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right;
-  white-space: nowrap; }
-.table-view th:first-child, .table-view td:first-child { text-align: left; }
-.table-view thead th { position: sticky; top: 0; background: var(--bg); font-weight: 600; color: var(--muted); }
-.table-view tbody th { font-weight: 400; }
+/* ---------- Top bar ---------- */
+.k-bar { position: sticky; top: 0; z-index: 30; height: var(--bar-h); background: var(--paper);
+  border-bottom: 1px solid var(--context); font-size: var(--fs-small); line-height: 1.2; }
+.k-bar-in { position: relative; height: 100%; max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto;
+  padding-inline: var(--pad); display: flex; align-items: center; }
+.k-brand { font: 600 var(--fs-small)/1 var(--mono); letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: var(--target); margin-right: 16px; white-space: nowrap; flex: none; }
+.k-bar-text { display: flex; align-items: baseline; min-width: 0; flex: 0 1 auto; }
+.k-step { color: var(--ink-2); white-space: nowrap; margin-right: 12px; flex: none; }
+.k-where { font-weight: 600; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-bar-tools { margin-left: auto; padding-left: 8px; display: flex; align-items: center; flex: none; }
+.k-bar-link, .k-bar-btn { min-height: var(--target); min-width: var(--target); padding: 0 10px; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-small); color: var(--ink); background: none;
+  border: 0; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.k-bar-link { font-weight: 600; }
+.k-bar-link:hover, .k-bar-btn:hover { text-decoration: underline; }
+.k-bar-tools > :last-child { margin-right: -10px; }
+.k-bar-btn svg { flex: none; }
+.k-bar-btn .k-ico-menu { display: none; }
+.k-bar-btn[aria-expanded="true"] .k-ico-chev { transform: rotate(180deg); }
+.k-progress { position: absolute; left: var(--pad); right: var(--pad); bottom: -1px; height: 2px; pointer-events: none;
+  background: var(--context); }
+.k-progress > span { display: block; height: 100%; background: var(--ink); }
+/* The menu box is the nav landmark itself (hidden as a whole while closed); the list inside it. */
+.k-menu-nav { position: absolute; top: calc(100% + 1px); right: var(--pad); width: min(360px, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100vh - var(--bar-h) - 16px); overflow: auto;
+  background: var(--paper); border: 1px solid var(--context); box-shadow: 0 12px 32px rgb(28 27 24 / 0.12); }
+.k-menu-nav[hidden] { display: none; }
+.k-menu { margin: 0; padding: 8px 0; list-style: none; }
+.k-menu a { display: flex; gap: 12px; align-items: baseline; min-height: var(--target); padding: 12px 16px; color: var(--ink);
+  text-decoration: none; font-size: var(--fs-small); line-height: 1.4; }
+.k-menu a:hover { background: var(--hover); }
+.k-menu .k-menu-n { color: var(--ink-2); min-width: 1.25em; }
+.k-menu a[aria-current] { font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
+.k-menu a[aria-current] .k-menu-n { color: var(--ink); }
+.k-menu .k-menu-here { margin-left: auto; padding-left: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+.k-menu a:not([aria-current]) .k-menu-here { display: none; }
+.k-menu .k-menu-method { border-top: 1px solid var(--context); margin-top: 8px; padding-top: 8px; }
+.k-bar--tight .k-brand { display: none; }
+/* Phone: the step sits above the question, so the bar has one layout from the first chapter to the last
+   and the longest question fits at 360 px. While the current chapter's kicker is still in view under the
+   bar, the bar shows the brand instead (k-bar--brand, set by main.js), so the question never shows twice. */
+@media (max-width: 599px) {
+  .k-brand { display: none; }
+  .k-bar--brand .k-brand { display: inline-flex; }
+  .k-bar--brand .k-bar-text { display: none; }
+  .k-bar-text { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .k-step { margin-right: 0; font-size: var(--fs-axis); line-height: 1.2; }
+  .k-where { max-width: 100%; line-height: 1.25; }
+  .k-bar-tools { padding-left: 4px; }
+  .k-bar-link { padding: 0 6px; }
+  .k-bar-tools > .k-bar-link:last-child { margin-right: -6px; }
+  .k-bar-btn .k-wide, .k-bar-btn .k-ico-chev { display: none; }
+  .k-bar-btn .k-ico-menu { display: block; }
+  .k-menu-nav { left: var(--pad); right: var(--pad); width: auto; }
+}
 
-/* Charts */
-.chart { position: relative; }
+/* ---------- Screen frame: kicker, title, support, figure, caption, note, details ---------- */
+/* A jump to a chapter (menu, index, #hash, language link) puts its kicker 16 px under the top bar
+   (html scroll-padding-top), not the empty gap above it. */
+.k-screen { padding-block: var(--gap-screens) 0; scroll-margin-top: calc(-1 * var(--gap-screens)); }
+.k-kicker { font: 400 var(--fs-kicker)/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); margin: 0 0 var(--gap-kicker); }
+.k-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; margin: 0;
+  max-width: 20em; text-wrap: balance; }
+.k-support { font-size: var(--fs-support); line-height: 1.45; margin: var(--gap-support) 0 0; max-width: var(--read);
+  text-wrap: pretty; }
+.k-support:empty { display: none; }
+.k-text { font-size: var(--fs-body); max-width: var(--read); margin: var(--s3) 0 0; text-wrap: pretty; }
+.k-figure { margin: var(--gap-chart) 0 0; }
+.k-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: 0 0 var(--s2); }
+/* Controls under the chart (figure(below=...)): a switch that acts on the curve, right above the readout. */
+.k-controls.k-controls-below { margin: var(--s1) 0 0; }
+.k-chart { position: relative; }
+.k-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent; }
+.k-chart svg:focus-visible { outline-offset: 4px; }
+.k-caption { margin: var(--gap-caption) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2);
+  max-width: var(--read); text-wrap: pretty; }
+.k-note { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); max-width: var(--read);
+  text-wrap: pretty; }
 .chart[aria-busy="true"] { min-height: 18rem; }
 .chart-tall[aria-busy="true"] { min-height: 40rem; }
-.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--mono); }
-.loading { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); padding-top: 2rem; }
-.axis text, .tick text { fill: var(--muted); font-size: 11px; }
-.axis path, .axis line, .tick line { stroke: var(--line-strong); }
-.grid line { stroke: var(--line); }
-.grid path { display: none; }
-.lbl { fill: var(--ink); font-size: 12px; }
-.lbl-muted { fill: var(--muted); font-size: 11px; }
-.lbl-strong { fill: var(--ink); font-size: 12px; font-weight: 600; }
-.crosshair { stroke: var(--ink); stroke-width: 1; }
-.hit { fill: transparent; }
-.chart svg:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.chart-hero[aria-busy="true"] { min-height: 28rem; }
+.loading { font-size: var(--fs-small); color: var(--ink-2); margin: 0; padding-top: var(--s4); }
 
-/* State picker */
-.pick { display: inline-flex; flex-direction: column; gap: 0.25rem; font-family: var(--mono); font-size: 0.75rem;
-  color: var(--muted); }
-.pick select { font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--bg);
-  border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.5rem 0.6rem; min-block-size: 2.75rem; }
+/* ---------- Opening (chapter 1): title and big number in one band ---------- */
+.k-hero { padding-top: var(--s6); scroll-margin-top: calc(-1 * var(--s6)); }
+.k-hero-band { display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "kicker" "title" "figure" "support"; }
+.k-hero-band > .k-kicker { grid-area: kicker; }
+.k-hero-title { grid-area: title; font-size: var(--fs-hero-title); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em;
+  margin: 0; max-width: 16em; text-wrap: balance; }
+.k-hero-figure { grid-area: figure; margin-top: var(--s3); }
+.k-hero-band > .k-support { grid-area: support; }
+@media (min-width: 900px) {
+  .k-hero-band { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s6);
+    grid-template-areas: "kicker figure" "title figure" "support figure"; }
+  .k-hero-figure { margin-top: 0; align-self: end; }
+}
+.k-hero-figure p { margin: 0; }
+/* One number, set tight: proportional figures keep the comma close to the digits at 112 px. */
+.k-hero-num { font-size: var(--fs-hero-num); font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums; }
+/* The sentence under the number is the plain explanation of it: body size, in a narrow column. */
+.k-hero-label { margin-top: var(--s1) !important; font-size: var(--fs-body); line-height: 1.45; max-width: 380px; }
+.k-hero-delta { margin-top: var(--s1) !important; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); max-width: 380px; }
+.k-hero-date { margin-top: 4px !important; font-size: var(--fs-small); color: var(--ink-2); max-width: 380px; }
 
-/* Method */
-.method { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem 2rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-.method li { border-top: 1px solid var(--line-strong); padding-top: 0.6rem; font-size: 0.9375rem; max-width: 38rem; }
-.method strong { font-weight: 600; }
-.code-link { margin-top: 1.75rem; font-family: var(--mono); font-size: 0.875rem; }
-.powerbi { margin-top: 2rem; border: 1px solid var(--line-strong); padding: 1rem; }
+/* ---------- Chapter index, after the opening ---------- */
+.k-index { padding-top: var(--gap-screens); }
+.k-index-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.k-index-list a { display: flex; align-items: baseline; gap: 12px; min-height: var(--target); padding: 12px 8px 12px 0;
+  border-top: 1px solid var(--context); text-decoration: none; color: var(--ink); line-height: 1.35; }
+.k-index-list a:hover { background: var(--hover); }
+.k-index-list a:hover .k-index-q { text-decoration: underline; }
+.k-index-n { flex: none; min-width: 1.25em; font-size: var(--fs-small); color: var(--ink-2); }
+.k-index-q { font-size: var(--fs-body); font-weight: 600; }
+.k-index-more { margin: var(--s2) 0 0; font-size: var(--fs-small); }
+.k-index-more a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink-2); }
+/* Phone: two columns, read top to bottom; the number takes less room so most questions keep one line. With
+   an odd number of questions the method link fills the free cell at the bottom of the second column. */
+@media (max-width: 599px) {
+  .k-index { position: relative; }
+  .k-index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--k-index-rows, 5), auto);
+    grid-auto-flow: column; column-gap: var(--s2); }
+  .k-index-list a { padding: 10px 0; gap: var(--s1); }
+  .k-index-n { min-width: 0; }
+  .k-index--odd .k-index-more { position: absolute; right: 0; bottom: 0; width: calc((100% - var(--s2)) / 2); margin: 0; }
+  .k-index--odd .k-index-more a { display: flex; width: 100%; padding-block: 10px; border-top: 1px solid var(--context); }
+}
 
-/* Footer, tooltip, 404 */
-.foot { border-top: 1.5px solid var(--ink); padding-block: 1.25rem 2.5rem; font-family: var(--mono);
-  font-size: 0.75rem; color: var(--muted); }
-.foot p { margin: 0.25rem 0; max-width: 62rem; }
-#tip { position: absolute; z-index: 10; width: max-content; max-width: min(22rem, calc(100vw - 1.5rem)); padding: 0.6rem 0.75rem; border-radius: var(--radius);
-  background: var(--tip-bg); color: var(--tip-ink); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
-  font-family: var(--mono); font-size: 0.75rem; line-height: 1.45; }
-#tip .tip-value { font-family: var(--sans); font-weight: 600; font-size: 1rem; white-space: pre; }
-#tip .tip-name { opacity: 0.85; margin-bottom: 0.35rem; }
-#tip .tip-row { text-wrap: pretty; }
-#tip .tip-key { display: inline-block; width: 0.8rem; height: 2px; vertical-align: middle; margin-right: 0.35rem; }
-#tip .tip-flag { margin-top: 0.35rem; font-weight: 600; }
-.notfound { padding-block: 4rem; }
-.button { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding: 0.5rem 1rem;
-  background: var(--ink); color: var(--bg); text-decoration: none; font-family: var(--mono); font-size: 0.875rem; }
+/* ---------- Charts (SVG drawn with lib.js): Instrument Sans with tabular numbers ---------- */
+.k-svg text { font-family: var(--sans); font-size: var(--fs-small); fill: var(--ink); font-variant-numeric: tabular-nums;
+  pointer-events: none; }
+.k-svg .k-tick { font-size: var(--fs-axis); fill: var(--ink-2); }
+.k-svg .k-axis-mark { stroke: var(--ink-2); stroke-width: 1; }
+.k-svg .k-grid { stroke: var(--context); stroke-width: 1; stroke-opacity: 0.55; }
+.k-svg .k-baseline { stroke: var(--ink-2); stroke-width: 1; }
+.k-svg .k-label { fill: var(--ink-2); }
+.k-svg .k-label-hi { font-weight: 600; fill: var(--ink); }
+.k-svg .k-value { font-weight: 600; fill: var(--ink); }
+.k-svg .k-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.k-svg .k-period { font-size: var(--fs-axis); fill: var(--ink-2); }
+.k-svg .k-hatch-label { font-size: var(--fs-axis); fill: var(--ink); }
+.k-svg .k-ruler-tick { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+/* The hatch label on the hatch itself: a thin paper outline keeps the letters clear of the hatch lines. */
+.k-svg .k-hatch-on { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.k-svg .k-cross { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.55; }
+.k-svg .k-hit { fill: transparent; cursor: crosshair; }
+.k-svg { user-select: none; -webkit-user-select: none; }
+
+/* ---------- Fixed readout line and the floating tip ---------- */
+.k-readout { margin: var(--gap-caption) 0 0; padding-top: var(--s1); border-top: 1px solid var(--context);
+  font-size: var(--fs-small); line-height: 20px; color: var(--ink); }
+.k-readout:empty { display: none; }
+.k-ro-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.k-ro-when { font-weight: 600; }
+.k-ro-sep, .k-ro-period { color: var(--ink-2); }
+.k-ro-hint { margin-left: auto; color: var(--ink-2); }
+.k-ro-rows { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.k-ro-item { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; max-width: 100%; }
+/* Key, label and value never split: the label may wrap inside its own box, the value never starts a line. */
+.k-ro-main { display: inline-flex; flex-wrap: nowrap; align-items: baseline; column-gap: 8px; min-width: 0; max-width: 100%; }
+.k-ro-main > .k-key, .k-ro-main > .k-ro-val { flex: none; }
+.k-ro-label { min-width: 0; }
+.k-ro-label + .k-ro-val { white-space: nowrap; }
+.k-key { flex: none; display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--key, var(--ink));
+  transform: translateY(-4px); }
+.k-key.k-dash { border-top-style: dashed; }
+/* Bar charts: a 12 px square in the bar's colour (renderReading rows with box: true). */
+.k-key.k-key-box { width: 12px; height: 12px; border-top: 0; background: var(--key, var(--ink)); transform: translateY(1px); }
+.k-ro-val { font-weight: 600; }
+.k-ro-note { color: var(--ink-2); }
+.k-ro-foot { margin: 4px 0 0; color: var(--ink-2); }
+@media (max-width: 599px) {
+  .k-ro-hint { margin-left: 0; flex-basis: 100%; }
+  .k-ro-rows { flex-direction: column; }
+  /* The note on its own line, under the label (indented by the key and the gap). */
+  .k-ro-note { flex-basis: 100%; }
+  .k-ro-item:has(> .k-ro-main > .k-key) > .k-ro-note { padding-left: 24px; }
+  .k-ro-item:has(> .k-ro-main > .k-key-box) > .k-ro-note { padding-left: 20px; }
+  /* After the first touch the line sticks to the bottom of the window while its chart is in view. */
+  .k-readout.k-ro-sticky { position: sticky; bottom: 0; z-index: 3; background: var(--paper); padding-bottom: var(--s1); }
+}
+.k-tip { position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(360px, calc(100vw - 16px));
+  padding: 8px 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+  box-shadow: 0 6px 18px rgb(28 27 24 / 0.10); font-size: var(--fs-small); line-height: 20px; }
+.k-tip[hidden] { display: none; }
+.k-tip .k-ro-hint { display: none; }
+.k-tip .k-ro-rows { display: block; }
+.k-tip .k-ro-item { display: flex; }
+/* chartReadout's tip: the month and the values only; the notes stay in the fixed line. */
+.k-tip--compact .k-ro-note, .k-tip--compact .k-ro-foot { display: none; }
+
+/* ---------- Detail buttons and panels (one open at a time) ---------- */
+.k-more { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
+.k-btn { font: 400 var(--fs-small)/1.2 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--ink);
+  border-radius: 2px; min-height: var(--target); padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; text-align: left; font-variant-numeric: tabular-nums; }
+.k-btn:hover { background: var(--hover); }
+.k-btn[aria-expanded="true"] { background: var(--band-a); }
+.k-plus { position: relative; flex: none; width: 12px; height: 12px; }
+.k-plus::before, .k-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 5.25px; height: 1.5px;
+  background: currentColor; }
+.k-plus::after { transform: rotate(90deg); }
+.k-btn[aria-expanded="true"] .k-plus::after { transform: rotate(0deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .k-plus::after { transition: transform 0.15s ease; }
+  .k-btn, .k-menu a, .k-index-list a { transition: background-color 0.15s ease; }
+}
+.k-btn-label { min-width: 0; }
+/* Phone: two columns; a label may take two lines, a longer one spans both columns (lib.js fitDetailButtons). */
+@media (max-width: 599px) {
+  .k-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); }
+  .k-btn { padding: 4px 10px; line-height: 1.25; }
+  .k-btn.k-btn-full { grid-column: 1 / -1; }
+}
+.k-panel { margin-top: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--context); max-width: var(--read);
+  font-size: var(--fs-body); }
+.k-panel[hidden] { display: none; }
+.k-panel.k-wide { max-width: none; }
+/* Subheads of a panel at body size, weight 600 (they were smaller than the text under them). */
+.k-panel h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.35; margin: 0 0 var(--s1); }
+/* Text paragraphs of a panel; a figure inside it (readout, notes) keeps its own spacing. */
+.k-panel > p, .k-detail-screen > p { margin: 0 0 12px; text-wrap: pretty; max-width: var(--read); }
+.k-panel .k-src { font-size: var(--fs-small); color: var(--ink-2); }
+.k-panel .k-figure { margin-top: var(--s3); }
+/* A detail that is a small screen of its own (calor inside estados, mistura inside modalidades). */
+.k-detail-screen .k-panel-title { font-size: var(--fs-support); line-height: 1.3; font-weight: 600; margin: 0;
+  max-width: var(--read); text-wrap: balance; }
+.k-detail-screen .k-panel-support { margin: var(--s1) 0 0; font-size: var(--fs-body); line-height: 1.5; }
+.k-detail-screen .k-table-scroll { margin-top: var(--s3); }
+
+/* ---------- Tables ---------- */
+.k-table-scroll { max-height: 22rem; overflow: auto; border-bottom: 1px solid var(--context); }
+.k-table, .k-table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.4;
+  font-variant-numeric: tabular-nums; }
+.k-table-cap { font-size: var(--fs-small); color: var(--ink-2); margin: 0 0 var(--s1); max-width: var(--read); }
+/* A table wider than its box (lib.js scrollCue): a "swipe for more" line above it and a paper fade on the
+   right edge until the end is reached. */
+.k-scroll-hint { margin: 0 0 4px; font-size: var(--fs-axis); line-height: 1.3; color: var(--ink-2); text-align: right; }
+.k-scroll-hint::after { content: " \2192"; }
+.k-scroll-hint[hidden] { display: none; }
+.k-detail-screen .k-scroll-hint { margin-top: var(--s3); }
+.k-detail-screen .k-scroll-hint:not([hidden]) + .k-table-scroll { margin-top: 0; }
+.k-table-scroll.k-scroll-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.k-table caption, .k-table-scroll caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--ink-2);
+  padding: 0 0 var(--s1); }
+.k-table th, .k-table td, .k-table-scroll th, .k-table-scroll td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--context);
+  text-align: left; vertical-align: top; white-space: nowrap; }
+.k-table th:last-child, .k-table td:last-child, .k-table-scroll th:last-child, .k-table-scroll td:last-child { padding-right: 0; }
+.k-table thead th, .k-table-scroll thead th { position: sticky; top: 0; background: var(--paper); font-weight: 600;
+  vertical-align: bottom; white-space: normal; }
+.k-table tbody th, .k-table-scroll tbody th { font-weight: 400; white-space: nowrap; }
+.k-table .k-n, .k-table-scroll .k-n { text-align: right; white-space: nowrap; }
+.k-table thead th.k-n, .k-table-scroll thead th.k-n { white-space: normal; }
+.k-table tr.k-muted td, .k-table tr.k-muted th { color: var(--ink-2); }
+
+/* ---------- Controls next to the chart: segmented buttons, checkbox, select ---------- */
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; background: var(--paper); }
+.seg button { font: 400 var(--fs-small)/1.2 var(--sans); color: var(--ink); background: transparent; border: 0;
+  padding: 0 14px; min-height: var(--target); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 600; }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--hover); }
+.seg button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); min-height: var(--target);
+  cursor: pointer; }
+.check input { inline-size: 18px; block-size: 18px; accent-color: var(--ink); margin: 0; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); color: var(--ink); }
+.pick select { font: inherit; font-size: var(--fs-small); color: var(--ink); background-color: var(--paper);
+  border: 1px solid var(--ink); border-radius: 2px; min-height: var(--target); padding: 0 36px 0 12px; appearance: none;
+  cursor: pointer; max-width: 100%;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+@media (max-width: 599px) { .pick { flex-wrap: wrap; } }
+
+/* ---------- Footer ---------- */
+.k-foot { border-top: 1px solid var(--context); }
+.k-foot-in { max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto; padding: var(--s4) var(--pad) var(--s8);
+  background: var(--paper); font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+.k-foot-in p { margin: 0 0 var(--s1); max-width: var(--read); }
+.k-foot-brand { color: var(--ink); }
+.k-foot-name { font: 600 var(--fs-small)/1 var(--mono); margin-right: 8px; }
+.k-foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin: var(--s1) 0 var(--s2); }
+.k-foot-links a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); font-weight: 600; }
+
+/* ---------- 404 ---------- */
+.k-notfound .k-screen { padding-top: var(--s8); }
+.k-nf-back { margin: var(--s4) 0 0; }
+.k-button { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--s2);
+  background: var(--ink); color: var(--paper); text-decoration: none; font-size: var(--fs-small); font-weight: 600;
+  border-radius: 2px; }
+.k-button:hover { background: #000; }
+
+/* ---------- Development placeholder (OVER90_DEV=1 only; never in a committed page) ---------- */
+.k-dev-error { outline: 2px dashed var(--red); outline-offset: 8px; }
+.k-dev-pre { margin: var(--s2) 0 0; white-space: pre-wrap; font: 400 var(--fs-small)/1.5 var(--mono); color: var(--red); }
 
 @media (forced-colors: active) {
-  .tile, .leg-step, .strip-band, .strip-mark { forced-color-adjust: none; }
+  .tile, .k-progress > span { forced-color-adjust: none; }
 }
 @media print {
   body { background: #fff; }
-  .links, .seg, .skip { display: none; }
-  .table-view[open] .table-scroll, .table-view .table-scroll { max-height: none; }
+  .k-bar, .k-more, .seg, .skip, .k-index { display: none; }
+  .k-panel[hidden] { display: block; }
+  .k-table-scroll { max-height: none; }
 }
 
-/* Periods, events and reference lines on the time charts */
-.period-band { stroke: none; }
-.period-label { fill: var(--muted); font-size: 10.5px; letter-spacing: 0.02em; }
-.event-line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.55; }
-.event-label { fill: var(--ink); font-size: 10.5px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
-.ref-line { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
-.zero-line { stroke: var(--ink); stroke-width: 1; }
-.event-key, .period-key { margin: 0.5rem 0 0; padding-left: 1.25rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
-.period-key { columns: 2 16rem; }
-.chart-hero[aria-busy="true"] { min-height: 28rem; }
-.check { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--mono); font-size: 0.8125rem;
-  min-block-size: 2.75rem; cursor: pointer; }
-.check input { inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--ink); margin: 0; }
-.note { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0.75rem 0 0; max-width: 62rem; }
+/* ==== styles/screens/brasil.css ==== */
+/* Chapter 1, brasil: the opening and the long curve. The shared hero classes (.k-hero-*) and the switch
+   under the chart (.k-controls-below) are in styles/base.css; this file sets the opening's columns, where the
+   switch goes on a wide screen, and the marks of site/js/charts/long.js. */
+#brasil {
+  --brasil-line-hi: 3px;         /* Brasil, the red line */
+  --brasil-line: 1.25px;         /* individuals and businesses */
+  --brasil-macro: 1.5px;         /* Selic and unemployment, in the panel under the main one */
+  --brasil-figure-col: 312px;    /* the big number's column on a wide screen: the title keeps two lines */
+}
+@media (max-width: 599px) {
+  #brasil { --brasil-line-hi: 2.5px; --brasil-line: 1.25px; }
+}
 
-/* Watch list: the largest segments as a compact table */
-.top-table { margin-top: 1.5rem; overflow-x: auto; }
-.top-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.875rem; }
-.top-table caption { text-align: left; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding-bottom: 0.5rem; }
-.top-table th, .top-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-.top-table th[scope="row"], .top-table th:first-child { text-align: left; white-space: normal; font-weight: 400; }
-.top-table thead th { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); font-weight: 400; }
-.cut-note { display: block; font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); margin-top: 0.15rem; }
+/* ---------- Opening on a wide screen: a narrower number column, so the title takes two lines and the
+   sentence under the number three ---------- */
+@media (min-width: 900px) {
+  #brasil .k-hero-band { grid-template-columns: minmax(0, 1fr) var(--brasil-figure-col); column-gap: var(--s4); }
+  #brasil .k-hero-label, #brasil .k-hero-delta { max-width: none; }
+}
+/* Phone: the number 16 px under the title, so the title and the curve share the first window. */
+@media (max-width: 599px) {
+  #brasil .k-hero-figure { margin-top: var(--s2); }
+}
 
-/* Map with its legend underneath */
-.map-wrap { display: grid; gap: 1rem; justify-items: center; }
-.tile.is-top { box-shadow: inset 0 0 0 2px var(--tile-ink); }
+/* ---------- Under the chart on a wide screen: the readout, then the caption and the note with the
+   smoothing switch beside them (the switch keeps its 44 px target and its place after the chart in the
+   reading order) ---------- */
+@media (min-width: 900px) {
+  #brasil .k-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); align-items: start; }
+  #brasil .k-figure > .k-chart { grid-area: 1 / 1 / 2 / 3; }
+  #brasil .k-figure > .k-readout { grid-area: 2 / 1 / 3 / 3; }
+  #brasil .k-figure > .k-caption { grid-area: 3 / 1 / 4 / 2; }
+  #brasil .k-figure > .k-note { grid-area: 4 / 1 / 5 / 2; max-width: none; }
+  #brasil .k-figure > .k-controls-below { grid-area: 3 / 2 / 5 / 3; margin-top: calc(var(--gap-caption) - 12px); }
+}
 
-/* Events with sources in the method section */
-.events-list ul { margin: 0.75rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.875rem; }
-.ev-when { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
-.chart svg text { pointer-events: none; }
+/* ---------- Marks of the long curve ---------- */
+#brasil .k-svg .k-line { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-line); stroke-linejoin: round; }
+#brasil .k-svg .k-line-hi { stroke: var(--red); stroke-width: var(--brasil-line-hi); stroke-linecap: round; }
+#brasil .k-svg .k-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+/* The dashed line means one thing only: the pre-pandemic average. */
+#brasil .k-svg .k-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
+/* Selic (stepped) and unemployment (solid), both grey and solid. */
+#brasil .k-svg .k-macro { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-macro); stroke-linejoin: round; }
+#brasil .k-svg .k-dot { fill: var(--ink-2); }
+#brasil .k-svg .k-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#brasil .k-svg .k-event { fill: var(--ink); }
+/* Event dots sit on the red line without a paper ring, so the line has no gaps. */
+#brasil .k-svg .k-event-dot { fill: var(--ink); }
+#brasil .k-svg .k-leader { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 1 3; }
+#brasil .k-svg .k-focus-hi { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+#brasil .k-svg .k-focus { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
+
+/* ---------- Readout on the phone: Brasil (with its change) on its own row, then two columns:
+   individuals and businesses, Selic and unemployment ---------- */
+@media (max-width: 599px) {
+  #brasil .k-readout .k-ro-rows { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: 4px 16px; }
+  /* Its long note must not widen the two columns (size containment: the row takes the columns' width). */
+  #brasil .k-readout .k-ro-item:first-child { grid-column: 1 / -1; contain: inline-size; }
+}
+
+/* ---------- Table: six columns, tighter on the phone; a wider table scrolls with the shared cue ---------- */
+@media (max-width: 599px) {
+  #brasil [data-table-for="long"] th, #brasil [data-table-for="long"] td { padding-right: 8px; }
+}
+
+/* ==== styles/screens/periodos.css ==== */
+/* Screen periodos: only what is particular to this screen; tokens and k- classes come from styles/base.css.
+   The slope chart (site/js/charts/periods.js) uses the kit's SVG classes; here the header of the column
+   being read, and the table with the months under each period name. */
+#periodos .k-svg [data-k="head"].is-on { fill: var(--ink); }
+/* Table: the months of each period under its name, so four columns fit a 360 px phone. */
+#periodos .k-table tbody th { white-space: normal; }
+#periodos .pd-sub { display: block; color: var(--ink-2); }
+#periodos .pd-nw { white-space: nowrap; }
+@media (max-width: 599px) {
+  #periodos .pd-sep { display: none; }
+  #periodos .pd-months { display: block; }
+}
+/* Readout on a phone: the three rates of a column are short and carry no note, so they share rows (as on
+   desktop) instead of one line each; the line under the chart stays short. */
+@media (max-width: 599px) {
+  #periodos .k-readout .k-ro-rows { flex-direction: row; column-gap: 16px; }
+}
+
+/* ==== styles/screens/indice.css ==== */
+/* Chapter 3, indice: the small multiples of site/js/charts/index.js (one red type of credit, the others in thin
+   ink, the client type in light grey behind, the 1x line dashed; the 1x and grey lines labelled at their ends
+   in the red panel, the new rule marked only in the period ruler) and the smoothing switch, on the readout row
+   on a wide screen and under the chart on a phone. Tokens and k- classes come from styles/base.css. */
+#indice {
+  --idx-line-hi: 2.5px;        /* the red type of credit */
+  --idx-line: 1.25px;          /* the other types */
+  --idx-line-all: 2.25px;      /* the client type as a whole, light grey behind */
+}
+
+/* ---------- Marks of the small multiples ---------- */
+#indice .k-svg .idx-line { fill: none; stroke: var(--ink); stroke-width: var(--idx-line); stroke-linejoin: round; }
+#indice .k-svg .idx-line-hi { stroke: var(--red); stroke-width: var(--idx-line-hi); stroke-linecap: round; }
+#indice .k-svg .idx-all { fill: none; stroke: var(--context); stroke-width: var(--idx-line-all); stroke-linejoin: round;
+  stroke-linecap: round; }
+#indice .k-svg .idx-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+#indice .k-svg .idx-ref { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+#indice .k-svg .idx-title { font-weight: 600; fill: var(--ink); }
+#indice .k-svg .idx-tick-ref { fill: var(--ink); }
+#indice .k-svg .idx-dot { fill: var(--ink); }
+#indice .k-svg .idx-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#indice .k-svg .idx-cross { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.55; }
+#indice .k-svg .idx-focus { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+#indice .k-svg .idx-focus-hi { fill: var(--red); stroke-width: 2; }
+#indice .k-svg .idx-focus-all { fill: var(--context); stroke: var(--paper); stroke-width: 1; }
+
+/* ---------- Wide screens: the smoothing switch on the readout's first line, at its right end ----------
+   The figure becomes a one-column grid whose readout row also holds the switch; the readout keeps the
+   room of the switch on its first line (--idx-switch-w, measured by the chart module). */
+@media (min-width: 600px) {
+  #indice .k-figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  #indice .k-figure > * { grid-column: 1 / -1; min-width: 0; }
+  #indice .k-figure > .k-controls:not(.k-controls-below) { grid-row: 1; }
+  #indice .k-figure > .k-chart { grid-row: 2; }
+  #indice .k-figure > .k-readout { grid-row: 3; }
+  #indice .k-figure > .k-controls-below { grid-row: 3; grid-column: 2; align-self: start; position: relative; z-index: 1;
+    /* centred on the readout's first line: its margin, its padding and half of the 20 px line */
+    margin: calc(var(--gap-caption) + var(--s1) + 10px - var(--target) / 2) 0 0 var(--s3); }
+  #indice .k-figure > .k-caption { grid-row: 4; }
+  #indice .k-readout .k-ro-head { padding-right: calc(var(--idx-switch-w, 0px) + var(--s3)); }
+}
+
+/* ---------- Readout: the type's row first, the client type under it ---------- */
+@media (max-width: 599px) {
+  #indice .k-readout .k-ro-item .k-ro-note { flex-basis: 100%; padding-left: 24px; }
+}
+
+/* ---------- Table: five columns on a phone (short names come from the chart module) ---------- */
+@media (max-width: 599px) {
+  #indice [data-table-for="index"] :is(th, td):not(:last-child) { padding-right: 8px; }
+}
+/* Narrow phones: the table may use the page's right margin, so the five columns still fit 360 px. */
+@media (max-width: 400px) {
+  #indice [data-table-for="index"] { margin-right: calc(-1 * var(--pad) + 6px); }
+  #indice [data-table-for="index"] :is(th, td):not(:last-child) { padding-right: 6px; }
+}
+
+/* ==== styles/screens/modalidades.css ==== */
+/* Chapter 4, modalidades: bars of what each type of credit added to the 12-month change (contrib.js) and,
+   inside the detail "Ver de onde vem a alta" (#mistura), the waterfall of the same change (mix.js). Both
+   draw with the layout in contrib.js and the classes below. Every selector is scoped under #modalidades. */
+#modalidades { --mod-seg-max: 26rem; }
+
+/* Selectors (client type above the bars, Brasil / individuals / businesses in the detail): on the phone they
+   span the column in equal parts, so they read as a switch between views rather than a label. */
+@media (max-width: 599px) {
+  #modalidades .k-controls .seg { display: flex; width: 100%; max-width: var(--mod-seg-max); }
+  #modalidades .k-controls .seg button { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
+}
+
+/* Bars: the total in ink, the types the title names in the one red, the others in context grey. */
+#modalidades .k-svg .mod-bar-total { fill: var(--ink); }
+#modalidades .k-svg .mod-bar-hi { fill: var(--red); }
+#modalidades .k-svg .mod-bar-lo { fill: var(--context); }
+#modalidades .k-svg .mod-name, #modalidades .k-svg .mod-val { fill: var(--ink); }
+#modalidades .k-svg .mod-zero { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-rule { stroke: var(--context); stroke-width: 1; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-link { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 3; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-band { fill: var(--hover); opacity: 0; }
+#modalidades .k-svg .mod-band.is-on { opacity: 1; }
+#modalidades .k-svg .k-hit { cursor: pointer; }
+
+/* Readout: on the phone the short items of a bar (what it added, its share, its rate) wrap in rows
+   instead of one per line, and the "de 5,8% para 8,7%" of the rate follows its value while it fits, so the
+   reading of a tapped bar, sticky at the bottom of the window, hides as little of the bars as it can. */
+@media (max-width: 599px) {
+  #modalidades .k-readout .k-ro-rows { flex-direction: row; }
+  #modalidades .k-readout .k-ro-item > .k-ro-note { flex-basis: auto; padding-left: 0; }
+}
+
+/* The sentence under the chart is a finding: ink, not the secondary grey of the notes. */
+#modalidades > .k-figure > .k-note:not([data-note]) { color: var(--ink); }
+#modalidades .k-note[hidden] { display: none; }
+
+/* How to read: the types of credit of each client type, side by side when there is room. */
+#modalidades .mod-groups { font-size: var(--fs-small); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+  gap: var(--s2) var(--s4); margin: 0 0 var(--s2); }
+#modalidades .mod-dl-head { font-size: var(--fs-small); font-weight: 600; margin: 0 0 var(--s1); }
+#modalidades .mod-group-list dl { margin: 0; font-size: var(--fs-small); line-height: 1.45; }
+#modalidades .mod-group-list dt { font-weight: 600; }
+#modalidades .mod-group-list dd { margin: 0 0 var(--s1); color: var(--ink-2); text-wrap: pretty; }
+#modalidades .k-panel h3:not(:first-child) { margin-top: var(--s4); }
+
+/* Tables: the total of each client type in bold; headers may wrap. */
+#modalidades .k-table .mod-row-total th, #modalidades .k-table .mod-row-total td { font-weight: 600; }
+#modalidades .k-table thead th { min-width: 6em; }
+#modalidades .k-table thead th:first-child { min-width: 0; }
+
+/* The detail: a small screen of its own, with the waterfall. */
+#modalidades .k-detail-screen .k-figure { margin-top: var(--s3); }
+#modalidades .k-detail-screen .k-table-cap { margin-top: var(--s4); }
+
+/* ==== styles/screens/estados.css ==== */
+/* Chapter 5, estados: the map of the states in squares (site/js/charts/map.js) and, inside the detail
+   "Ver por tipo de crédito" (#calor), one small map per credit group (site/js/charts/heatmap.js).
+   From 760 px the figure has two columns: the map on the left; on the right the client type, the colour
+   key, the largest rises and a fixed readout of the state under the mouse or the keyboard. Narrower, one
+   column: client type, map (the hint and the largest rises sit in its empty corners), key. map.js sizes the
+   squares so that kicker to detail buttons fit a 900 px window on a computer, and title and map show
+   together on a phone; the values below are the start before it runs. Every selector is scoped under
+   #estados; the screen's own dimensions are named once below. */
+#estados {
+  --tile-gap: 4px;            /* between squares; the outline of the largest rises sits in it */
+  --tile-max: 64px;
+  --tile-min: 44px;           /* from 600 px */
+  --tile-min-phone: 38px;     /* the value (14 px) and the largest rises in two rows still fit */
+  --map-rest: 520px;          /* kicker, title, support, caption, note and buttons at 1440 x 900 */
+  --side-min: 320px;          /* right column of the map from 760 px */
+  --side-gap: 64px;           /* between the map and that column */
+  --chip: 22px;               /* one class of the colour key */
+  --unit-w: 48px;             /* room for the unit ("pontos", "points") after the end of the ramp */
+  --top-chip: 20px;           /* the small squares next to the names of the largest rises */
+  --mini-gap: 2px;            /* between the squares of the small maps */
+}
+#estados .map-fig {
+  --tile: min(calc((100vw - 2 * var(--pad) - 5 * var(--tile-gap)) / 6), calc((60svh - 7 * var(--tile-gap)) / 8),
+    var(--tile-max));
+}
+@media (min-width: 600px) {
+  #estados .map-fig { --tile: clamp(var(--tile-min), (100svh - var(--map-rest) - 7 * var(--tile-gap)) / 8, var(--tile-max)); }
+}
+/* Two columns: the squares also leave room for the right column (16 px for a scroll bar), so nothing runs
+   past the page before map.js sizes them. */
+@media (min-width: 760px) {
+  #estados .map-fig { --tile: clamp(var(--tile-min), min((100svh - var(--map-rest) - 7 * var(--tile-gap)) / 8,
+    (min(var(--content), 100vw - 2 * var(--pad) - 16px) - var(--side-min) - var(--side-gap) - 5 * var(--tile-gap)) / 6),
+    var(--tile-max)); }
+}
+
+/* ---------- Layout of the figure ---------- */
+#estados .map-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "map" "key" "ro";
+  align-items: start; }
+#estados .map-ctl { grid-area: ctl; margin: 0 0 var(--s2); }
+#estados .map { grid-area: map; justify-self: start; }
+#estados .map-key { grid-area: key; margin-top: var(--s3); }
+#estados .map-readout { grid-area: ro; display: none; }
+/* One fact per line: the change, the usual change, the portfolio. */
+#estados .map-readout .k-ro-rows { flex-direction: column; }
+/* One column: the hint in the empty corner at the top right of the map, the largest rises in the one at the
+   bottom right (both are empty in the layout of labels.json). */
+#estados .map-hint { grid-area: map; justify-self: start; display: flex; align-items: center; min-height: var(--tile);
+  margin: 0 0 0 calc(3 * (var(--tile) + var(--tile-gap))); padding-left: var(--s1);
+  font-size: var(--fs-small); line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
+#estados .map-hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  #estados .map-hint-fine { display: none; }
+  #estados .map-hint-touch { display: inline; }
+}
+#estados .map-top { grid-area: map; align-self: end; justify-self: start; font-size: var(--fs-small);
+  margin-left: calc(2 * (var(--tile) + var(--tile-gap))); padding-left: var(--s1); }
+/* From 600 px the readout takes the place of the hint (its first reading ends with it). */
+@media (min-width: 600px) {
+  #estados .map-hint { display: none; }
+  #estados .map-readout { display: block; }
+}
+
+/* ---------- Colour key ---------- */
+#estados .map-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+#estados .map-key-text { margin: 4px 0 0; font-size: var(--fs-small); line-height: 20px; color: var(--ink); }
+#estados .map-ramp { position: relative; width: calc(11 * var(--chip) + 20px); flex: none; margin-right: var(--unit-w); }
+#estados .map-br { position: relative; height: 22px; margin: 0; font-size: var(--fs-small); line-height: 20px; white-space: nowrap; }
+#estados .map-br > span { position: absolute; left: var(--br); top: 0; padding-left: 7px; font-weight: 600; color: var(--ink); }
+#estados .map-br.is-end > span { padding: 0 7px 0 0; transform: translateX(-100%); }
+#estados .map-chips { position: relative; display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; height: 10px;
+  align-items: center; }
+#estados .map-chip { display: block; height: 10px; border-radius: 1px; }
+/* No state fell: the cold half stays, thin, so the scale still reads as centred on zero. */
+#estados .map-key.is-none-down .map-chip.is-fall { height: 3px; }
+#estados .map-br-mark { position: absolute; left: calc(var(--br) - 1px); top: -14px; bottom: -3px; width: 2px;
+  background: var(--ink); }
+#estados .map-ticks { position: relative; height: 18px; }
+#estados .map-ticks > span { position: absolute; top: 3px; transform: translateX(-50%); font-size: var(--fs-axis);
+  line-height: 14px; color: var(--ink-2); white-space: nowrap; }
+/* The unit after the last whole point, past the end of the ramp. */
+#estados .map-ticks > .map-unit { left: 100%; transform: none; padding-left: 4px; }
+#estados .map-key-hatch { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: var(--fs-small);
+  line-height: 20px; color: var(--ink); }
+#estados .map-hatch { flex: none; width: 18px; height: 12px; border-radius: 1px; background:
+  repeating-linear-gradient(-45deg, rgb(28 27 24 / 0.42) 0 1px, transparent 1px 4px), var(--band-a); }
+@media (max-width: 599px) {
+  #estados { --chip: 20px; }
+  #estados .map-key { width: 100%; }
+  #estados .map-key-text { flex-basis: 100%; margin: 0; }
+}
+
+/* ---------- The map ---------- */
+#estados .map { display: grid; grid-template-columns: repeat(6, var(--tile)); grid-template-rows: repeat(8, var(--tile));
+  gap: var(--tile-gap); width: max-content; }
+/* Padding 6 px, down to 3 px on the smallest squares, so the value always fits. */
+#estados .tile { position: relative; border: 0; margin: 0; padding: max(3px, min(6px, calc((var(--tile) - 30px) / 2)));
+  cursor: pointer; font: inherit;
+  font-family: var(--sans); font-variant-numeric: tabular-nums; background: var(--fill); color: var(--tile-ink);
+  border-radius: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  text-align: left; -webkit-tap-highlight-color: transparent; }
+#estados .tile-uf { font-size: var(--fs-axis); line-height: 1; }
+#estados .tile-val { font-weight: 600; font-size: var(--fs-small); line-height: 1; }
+#estados .tile.is-top { box-shadow: 0 0 0 2px var(--ink); }
+#estados .tile:hover, #estados .tile:focus-visible { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  outline: 0; z-index: 1; }
+#estados .map-top-title { margin: 0 0 4px; font-weight: 600; line-height: 18px; }
+#estados .map-top-list { margin: 0; padding: 0 0 2px 2px; list-style: none; display: grid; gap: 8px; }
+#estados .map-top-list li { display: flex; align-items: center; gap: 10px; min-height: var(--top-chip); line-height: 1.2; }
+#estados .map-top-chip { flex: none; display: grid; place-items: center; width: var(--top-chip); height: var(--top-chip);
+  border-radius: 1px; box-shadow: 0 0 0 2px var(--ink); font-size: var(--fs-axis); line-height: 1; }
+#estados .map-top-name { white-space: nowrap; }
+#estados .map-top-val { font-weight: 600; white-space: nowrap; }
+/* In the corner of the map, two rows of squares hold the title and three lines down to the smallest square. */
+@media (max-width: 759px) {
+  #estados { --top-chip: 18px; }
+  #estados .map-top-title { margin-bottom: 2px; }
+  #estados .map-top-list { gap: clamp(2px, calc(var(--tile) - 44px), 8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #estados .tile { transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.15s ease;
+    animation: estados-tile-in 0.5s ease both; animation-delay: calc(var(--i, 0) * 12ms); }
+  #estados .map-br > span, #estados .map-br-mark { transition: left 0.35s ease; }
+  @keyframes estados-tile-in { from { opacity: 0; transform: translateY(4px); } }
+}
+
+/* ---------- Two columns from 760 px ---------- */
+@media (min-width: 760px) {
+  #estados .map-body { grid-template-columns: max-content minmax(var(--side-min), 1fr); column-gap: var(--side-gap);
+    grid-template-rows: auto auto auto 1fr; grid-template-areas: "map ctl" "map key" "map top" "map ro"; }
+  #estados .map-ctl { margin: 0; }
+  #estados .map-key { margin-top: var(--s3); }
+  #estados .map-top { grid-area: top; align-self: start; margin: var(--s3) 0 0; padding: 0; }
+  #estados .map-readout { margin-top: var(--s3); }
+}
+
+/* ---------- Detail "Ver por tipo de crédito": one small map per credit group ---------- */
+#estados .gm { --gm-cols: 5; display: grid; grid-template-columns: repeat(var(--gm-cols), minmax(0, 1fr));
+  gap: var(--s4) var(--s3); padding: 4px; margin: -4px; }
+#estados .gm:focus-visible { outline-offset: 0; }
+@media (max-width: 899px) { #estados .gm { --gm-cols: 3; } }
+@media (max-width: 599px) { #estados .gm { --gm-cols: 2; gap: var(--s3) var(--s2); } }
+#estados .gm-map { min-width: 0; margin: 0; }
+#estados .gm-title { margin: 0 0 var(--s1); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+#estados .gm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--mini-gap); }
+#estados .gm-t { aspect-ratio: 1; background: var(--c); border-radius: 1px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+#estados .gm-t.is-small { background: repeating-linear-gradient(-45deg, rgb(28 27 24 / 0.42) 0 1px, transparent 1px 4px),
+  var(--band-a); }
+#estados .gm-t.is-none { background: transparent; box-shadow: inset 0 0 0 1px var(--context); }
+#estados .gm-t.is-on { position: relative; z-index: 1; box-shadow: 0 0 0 2px var(--ink); }
+/* The pointed state shows its code in every small map. */
+#estados .gm-t { display: grid; place-items: center; overflow: hidden; font-size: var(--fs-axis); font-weight: 600;
+  line-height: 1; color: var(--gm-ink, var(--ink)); }
+#estados .gm-count { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.3; color: var(--ink); }
+#estados #calor .k-controls { align-items: flex-end; gap: var(--s2) var(--s5); }
+#estados #calor [data-calor-table-cap] { margin-top: var(--s5); }
+
+/* ==== styles/screens/estado.css ==== */
+/* Chapter 6, estado: the state picker under the chapter question (in the kicker, before the title), the
+   smoothing switch under the chart and the marks of site/js/charts/state.js. The picker uses .pick from
+   styles/base.css. */
+#estado {
+  --estado-line: 2.5px;          /* the chosen state, red */
+  --estado-line-br: 1.5px;       /* Brazil, grey */
+  --estado-pick-w: 14rem;        /* the longest state name fits the list */
+  --estado-title-w: 22em;        /* desktop title: two lines for every state */
+}
+@media (max-width: 599px) {
+  #estado { --estado-line: 2.25px; }
+}
+
+/* ---------- Kicker: the chapter question, then "Escolha seu estado" and the list ---------- */
+#estado .k-kicker { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1);
+  margin-bottom: var(--s2); }
+#estado .es-pick { font: 400 var(--fs-small)/1.3 var(--sans); letter-spacing: normal; text-transform: none;
+  color: var(--ink); gap: 12px; }
+#estado .es-pick select { font-weight: 600; min-width: var(--estado-pick-w); }
+@media (max-width: 599px) {
+  #estado .es-pick { gap: 4px 12px; }
+}
+
+/* ---------- Switch under the chart (a little closer than the shared 8 px) ---------- */
+#estado [data-controls-for="state"] { margin-top: 4px; }
+
+/* ---------- Desktop: the title of every state in two lines (the longest, "No Rio Grande do Norte, ... mas
+   subiu menos em um ano", needs about 21em against the shared 20em), and the caption (unit, months and "a
+   escala acompanha o estado") in one line under the chart's width; the phone keeps the shared widths ---------- */
+@media (min-width: 600px) {
+  #estado .k-title { max-width: var(--estado-title-w); }
+  #estado .k-figure > .k-caption { max-width: none; }
+}
+
+/* ---------- Marks of the chart ---------- */
+#estado .k-svg .es-line { fill: none; stroke: var(--red); stroke-width: var(--estado-line); stroke-linejoin: round;
+  stroke-linecap: round; }
+#estado .k-svg .es-line-br { fill: none; stroke: var(--ink-2); stroke-width: var(--estado-line-br); stroke-linejoin: round; }
+#estado .k-svg .es-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+#estado .k-svg .es-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
+#estado .k-svg .es-dot { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#estado .k-svg .es-dot-br { fill: var(--ink-2); }
+#estado .k-svg .es-ago { fill: var(--paper); stroke: var(--red); stroke-width: 2; }
+#estado .k-svg .es-focus { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+#estado .k-svg .es-focus-br { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
+#estado .k-svg .es-leader { stroke: var(--ink-2); stroke-width: 1; }
+
+/* ==== styles/screens/juros.css ==== */
+/* Chapter 7, juros: two strips on one time axis (site/js/charts/lags.js) and, inside the detail
+   "Como medimos", the correlation by lag (site/js/charts/lagprofile.js). Only what is particular to this
+   screen; tokens and k- classes come from styles/base.css. Every selector is scoped under #juros.
+   The sentence on unemployment is the figure's screen note ([data-unemployment], k-note at 14 px), right
+   after the caption, so it does not outrank it. */
+#juros {
+  --lag-fig-gap: var(--s1);     /* space around the correlation chart inside the panel */
+}
+
+/* One series per line in the fixed readout, Selic on top and delinquency below, as in the chart. */
+#juros .k-readout .k-ro-rows { flex-direction: column; }
+
+/* The correlation chart keeps the width of the text column inside its panel. */
+#juros .lag-fig { margin: var(--lag-fig-gap) 0 var(--s2); max-width: var(--read); }
+#juros .lag-fig .k-chart[aria-busy="true"] { min-height: 14rem; }
+
+/* ==== styles/screens/lista.css ==== */
+/* Chapter 8, lista: the watch list chart (site/js/charts/watchlist.js), right under it the cards of the
+   groups with the most balance in overdue contracts above normal, one row of detail buttons (the third
+   opens the full list, paged and filtered by site/js/charts/watchgroups.js) and the bridge to the test.
+   Every selector is scoped under #lista; the screen's own dimensions are named once. */
+#lista { --wl-card-min: 260px; --wl-card-pad: var(--s3); --wl-bar-h: 4px; --wl-dot: 8px; --wl-gap-cards: var(--s6);
+  --wl-gap-block: var(--s6); --wl-table-max: 840px; }
+@media (max-width: 599px) {
+  #lista { --wl-card-pad: 12px; --wl-gap-cards: var(--s4); --wl-gap-block: var(--s5); }
+}
+
+/* ---------- Chart: the lines of this screen (the rest is the kit's k- classes) ---------- */
+#lista .k-svg .wl-line { fill: none; stroke: var(--red); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+#lista .k-svg .wl-cross { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+/* The typical level is dotted, so it is never taken for the dashed months of the accounting change. */
+#lista .k-svg .wl-typical { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 0.01 5; stroke-linecap: round; }
+#lista .k-svg .wl-event { stroke: var(--ink-2); stroke-width: 1; }
+
+/* ---------- Cards: the groups with the most balance in overdue contracts above normal ---------- */
+#lista .wl-cards { margin-top: var(--wl-gap-cards); }
+#lista .wl-cards-title { margin: 0; font-size: var(--fs-support); line-height: 1.3; font-weight: 600; max-width: var(--read);
+  text-wrap: balance; }
+#lista .wl-cards-sub { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2);
+  max-width: var(--read); text-wrap: pretty; }
+#lista .wl-grid { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--wl-card-min)), 1fr)); }
+#lista .wl-card { border: 1px solid var(--context); border-radius: 2px; padding: var(--wl-card-pad); display: flex;
+  flex-direction: column; min-width: 0; }
+#lista .wl-card p { margin: 0; }
+#lista .wl-name { line-height: 1.3; }
+#lista .wl-name .wl-state { display: block; font-weight: 600; font-size: var(--fs-body); }
+#lista .wl-name .wl-credit { display: block; margin-top: 4px; font-size: var(--fs-small); line-height: 1.4; color: var(--ink-2);
+  text-wrap: pretty; }
+#lista .wl-card .wl-val { margin-top: var(--s2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s1); }
+#lista .wl-money { font-size: var(--fs-support); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+#lista .wl-unit { font-size: var(--fs-small); color: var(--ink-2); }
+#lista .wl-bar { margin-top: var(--s1); height: var(--wl-bar-h); background: var(--band-a); }
+#lista .wl-bar > span { display: block; height: 100%; background: var(--ink); }
+#lista .wl-card .wl-rise { margin-top: var(--s2); font-size: var(--fs-small); line-height: 1.45; text-wrap: pretty; }
+#lista .wl-card .wl-tag { margin-top: var(--s1); font-size: var(--fs-small); line-height: 1.45; display: flex; gap: var(--s1);
+  align-items: baseline; }
+#lista .wl-dot { flex: none; display: inline-block; width: var(--wl-dot); height: var(--wl-dot); border-radius: 50%;
+  background: var(--ink); }
+#lista .wl-tag .wl-dot, #lista .wl-key .wl-dot { transform: translateY(-1px); }
+/* Cards side by side share their rows (name, value, bar, rise, tag), so values and bars line up. */
+@supports (grid-template-rows: subgrid) {
+  #lista .wl-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+/* Six cards on a wide screen, three on the phone (the title says how many are shown). */
+#lista .wl-narrow { display: none; }
+@media (max-width: 599px) {
+  #lista .wl-cards-title .wl-wide, #lista .wl-card.wl-wide { display: none; }
+  #lista .wl-cards-title .wl-narrow { display: inline; }
+  #lista .wl-grid { margin-top: var(--s2); gap: var(--s1); }
+  /* Compact cards: the state runs into its type of credit, so the name often takes one line less, and the
+     rows sit closer (same content as on a wide screen). */
+  #lista .wl-name { font-size: var(--fs-small); line-height: 1.45; text-wrap: pretty; }
+  #lista .wl-name .wl-state, #lista .wl-name .wl-credit { display: inline; }
+  #lista .wl-name .wl-state { margin-right: 2px; line-height: 1.3; }
+  #lista .wl-card .wl-val, #lista .wl-card .wl-rise { margin-top: var(--s1); }
+  #lista .wl-card .wl-tag { margin-top: 4px; }
+}
+
+/* ---------- Detail panels ---------- */
+#lista .k-panel h3.wl-h-cards { margin-top: var(--s3); }
+#lista .k-panel p b { font-weight: 600; }
+
+/* ---------- Full list: state filter, table, paging ---------- */
+#lista .wl-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0 0 var(--s2); }
+#lista .wl-filter [hidden] { display: none; }
+#lista .wl-key { font-size: var(--fs-small); color: var(--ink-2); display: inline-flex; gap: var(--s1); align-items: baseline; }
+/* Columns: rank, group (row header), above normal, rise, rate today. Cells are styled by position, so the
+   275 rows stay small; the phone keeps the group, the amount and the rise. */
+#lista .wl-table { max-width: var(--wl-table-max); table-layout: fixed; }
+/* Fixed columns, so the widths do not jump when "Mostrar mais" reveals longer names; the group takes the rest. */
+#lista .wl-table thead th:nth-child(1) { width: 3em; }
+#lista .wl-table thead th:nth-child(3) { width: 8.5em; }
+#lista .wl-table thead th:nth-child(4) { width: 11em; }
+#lista .wl-table thead th:nth-child(5) { width: 9em; }
+#lista .wl-table thead th { top: var(--bar-h); z-index: 1; }
+#lista .wl-table tbody td { text-align: right; white-space: nowrap; }
+/* "menos de R$ 1 mi" and "subiu menos de 0,1 ponto" may break between words (the amounts keep no-break spaces). */
+#lista .wl-table tbody td.wl-lt { white-space: normal; }
+#lista .wl-table tbody td:first-child { color: var(--ink-2); }
+#lista .wl-table tbody th { white-space: normal; min-width: 12em; }
+#lista .wl-table tbody th > b { display: block; font-weight: 600; }
+#lista .wl-table tbody th > span { display: block; color: var(--ink-2); }
+#lista .wl-table .wl-dot { margin-right: 6px; transform: translateY(-1px); }
+#lista .wl-table .wl-reclass { margin-top: 2px; }
+#lista .wl-table tr[hidden] { display: none; }
+#lista .wl-more { margin-top: var(--s2); }
+#lista .wl-more[hidden] { display: none; }
+/* Until the paging is wired, a reader with JavaScript sees only the first page (no flash of the whole list). */
+@media (scripting: enabled) {
+  #lista .wl-list:not([data-wired]) .wl-table tbody tr:nth-child(n+21) { display: none; }
+}
+@media (max-width: 599px) {
+  #lista .wl-table tr > :first-child, #lista .wl-table tr > :last-child { display: none; }
+  #lista .wl-table tbody th { min-width: 0; }
+  #lista .wl-table thead th:nth-child(3), #lista .wl-table thead th:nth-child(4) { width: 27%; }
+  #lista .wl-more { width: 100%; }
+  /* The month table keeps month, share and counts; the period is in the ruler and the readout. */
+  #lista [data-table-for="watchlist"] tr > :last-child { display: none; }
+}
+
+/* ---------- Bridge to the next screen: one sentence and a 44 px link ---------- */
+#lista .wl-bridge { margin: var(--wl-gap-block) 0 0; padding-top: var(--s3); border-top: 1px solid var(--context);
+  max-width: var(--read); font-size: var(--fs-body); line-height: 1.5; }
+#lista .wl-bridge p { margin: 0; text-wrap: pretty; }
+#lista .wl-bridge a { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--target); margin-top: var(--s1);
+  font-weight: 600; color: var(--ink); text-decoration: none; }
+#lista .wl-bridge a > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#lista .wl-bridge a:hover > span:first-child { text-decoration-thickness: 2px; }
+
+/* ==== styles/screens/teste.css ==== */
+/* Chapter 9, teste: three bars from zero with the draw line (site/js/charts/backtest.js), and the
+   details written by templates/screens/teste.html.j2 (criteria, the data table, results by period).
+   Every selector is scoped under #teste; the screen's own dimensions are named once below. */
+#teste {
+  --bt-draw-w: 1.5px;         /* the dashed draw line */
+  --bt-dash: 5 4;
+  --bt-row-head: 7em;         /* narrowest row header of the tables before it wraps */
+}
+
+/* ---------- Chart ---------- */
+#teste .k-svg .bt-ink { fill: var(--ink); }
+#teste .k-svg .bt-bar { fill: var(--context); }
+#teste .k-svg .bt-bar-hi { fill: var(--red); }
+#teste .k-svg .bt-scale { stroke: var(--context); stroke-width: 1; shape-rendering: crispEdges; }
+#teste .k-svg .bt-draw { stroke: var(--ink); stroke-width: var(--bt-draw-w); stroke-dasharray: var(--bt-dash); }
+#teste .k-svg .bt-band { fill: var(--hover); opacity: 0; }
+#teste .k-svg .bt-band.is-on { opacity: 1; }
+#teste .k-svg .k-hit { cursor: pointer; }
+
+#teste .k-ro-foot { text-wrap: pretty; }
+
+/* ---------- Details ---------- */
+#teste .k-panel h3:not(:first-child) { margin-top: var(--s4); }
+#teste .bt-dl { margin: 0 0 12px; }
+#teste .bt-dl dt { font-weight: 600; }
+#teste .bt-dl dd { margin: 0 0 12px; text-wrap: pretty; }
+#teste .bt-list { margin: 0 0 12px; padding-left: 1.25em; max-width: var(--read); }
+#teste .bt-list li { margin: 0 0 4px; text-wrap: pretty; }
+#teste .k-panel .k-table-scroll { margin-bottom: var(--s1); max-width: var(--read); }
+#teste .k-panel .bt-after { margin-top: var(--s1); }
+#teste .bt-table tbody th { white-space: normal; min-width: var(--bt-row-head); }
+#teste .bt-table .bt-sub { display: block; color: var(--ink-2); font-weight: 400; }
+#teste .bt-table .is-up { font-weight: 600; }
+@media (max-width: 599px) {
+  #teste .bt-table th, #teste .bt-table td { padding-right: var(--s1); }
+  #teste .bt-table .bt-sub { white-space: normal; }   /* breaks only where teste.py tail() allows */
+  /* By period, the word "sorteio" before each grey draw is read aloud but not shown: the caption says it. */
+  #teste .bt-table .bt-word { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  #teste .bt-table :is(th, td):last-child { padding-right: 0; }
+}
+
+/* ==== styles/screens/metodo.css ==== */
+/* Outside the count, metodo: where the numbers come from and how far they go. One reading column on
+   desktop and phone: glossary, the periods and events (timeline.js), the limits, what the test showed,
+   two closed details and the source line. Every selector is scoped under #metodo. */
+#metodo {
+  --mt-block: var(--s6);          /* between the blocks of the screen */
+  --mt-first: var(--gap-chart);   /* support to the first block */
+  --mt-rule: 1px solid var(--context);
+  --mt-sw-w: 16px;                /* period swatch, as wide as the ruler's hatch key */
+  --mt-sw-h: 10px;                /* as tall as the ruler band */
+  --mt-name-col: 11.5em;          /* period name column of the list */
+  --mt-date-col: 10.5em;          /* period dates column of the list */
+}
+@media (max-width: 599px) { #metodo { --mt-block: var(--s5); } }
+
+#metodo .mt-h { font-size: var(--fs-support); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em;
+  margin: var(--mt-block) 0 var(--s2); max-width: var(--read); text-wrap: balance; }
+#metodo .mt-block:first-of-type .mt-h { margin-top: var(--mt-first); }
+#metodo .mt-lead { margin: 0; font-size: var(--fs-body); max-width: var(--read); text-wrap: pretty; }
+
+/* Glossary: the term in bold at the start of its paragraph; a jump to #glossario-<term> marks it. */
+#metodo .mt-gloss { margin: 0; max-width: var(--read); }
+#metodo .mt-term { padding: 12px 0; border-top: var(--mt-rule); }
+#metodo .mt-term:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-term dt { display: inline; font-weight: 600; }
+#metodo .mt-term dt::after { content: " "; }
+#metodo .mt-term dd { display: inline; margin: 0; text-wrap: pretty; }
+#metodo .mt-term:target { background: var(--band-a); box-shadow: -12px 0 0 var(--band-a), 12px 0 0 var(--band-a); }
+
+/* Timeline: the ruler of the charts with the events above it. */
+#metodo .mt-figure { margin-top: var(--s3); }
+#metodo .mt-svg .mt-dot { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+#metodo .mt-svg .mt-dot-hi { fill: var(--ink); stroke: var(--ink); }
+#metodo .mt-svg .mt-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; pointer-events: none; }
+#metodo .mt-svg .mt-lead { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 1 2; }
+#metodo .mt-svg .mt-name { font-size: var(--fs-small); fill: var(--ink); }
+#metodo .mt-svg .mt-name-on { font-weight: 600; }
+#metodo .mt-ro-src { white-space: nowrap; }
+#metodo .k-readout .k-ro-foot { color: var(--ink); max-width: var(--read); text-wrap: pretty; }
+
+/* The six periods with their dates and the event that opened each one. */
+#metodo .mt-periods { list-style: none; margin: var(--s3) 0 0; padding: 0; max-width: var(--read);
+  font-size: var(--fs-small); line-height: 1.45; }
+#metodo .mt-period { display: grid; grid-template-columns: var(--mt-sw-w) var(--mt-name-col) var(--mt-date-col) minmax(0, 1fr);
+  column-gap: 12px; align-items: baseline; padding: 8px 0; border-top: var(--mt-rule); }
+#metodo .mt-period:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-sw { width: var(--mt-sw-w); height: var(--mt-sw-h); align-self: center; box-shadow: inset 0 0 0 1px var(--context); }
+#metodo .mt-sw-0 { background: var(--band-a); }
+#metodo .mt-sw-1 { background: var(--band-b); }
+#metodo .mt-pname { font-weight: 600; }
+#metodo .mt-pdates { font-variant-numeric: tabular-nums; }
+#metodo .mt-pstart { color: var(--ink-2); }
+@media (max-width: 599px) {
+  #metodo .mt-period { grid-template-columns: var(--mt-sw-w) minmax(0, 1fr) auto; row-gap: 2px; }
+  #metodo .mt-pdates { text-align: right; }
+  #metodo .mt-pstart { grid-column: 2 / -1; }
+  #metodo .mt-pstart:empty { display: none; }
+}
+
+/* Limits and the test, in plain words. */
+#metodo .mt-limits { list-style: none; margin: 0; padding: 0; max-width: var(--read); }
+#metodo .mt-limits li { padding: 12px 0; border-top: var(--mt-rule); text-wrap: pretty; }
+#metodo .mt-limits li:last-child { border-bottom: var(--mt-rule); }
+#metodo .mt-limits strong, #metodo .mt-test strong { font-weight: 600; }
+#metodo .mt-test { margin: var(--s3) 0 0; padding: 4px 0 4px var(--s2); border-left: 3px solid var(--ink);
+  max-width: var(--read); text-wrap: pretty; }
+#metodo .mt-test a { white-space: nowrap; }
+
+/* Closed details: the method step by step (with the table of the check against the SGS) and the events. */
+#metodo .mt-steps { margin: 0; }
+#metodo .mt-step { padding: 12px 0; border-top: var(--mt-rule); }
+#metodo .mt-step:first-child { border-top: 0; padding-top: 0; }
+#metodo .mt-step dt { display: inline; font-weight: 600; }
+#metodo .mt-step dt::after { content: " "; }
+#metodo .mt-step dd { display: inline; margin: 0; text-wrap: pretty; }
+#metodo .mt-step .k-table-cap { margin-top: var(--s2); }
+#metodo .mt-sgs { max-width: 30rem; }
+#metodo .mt-ev-h { margin: var(--s3) 0 var(--s1); }
+#metodo .mt-ev-dates { font-weight: 400; color: var(--ink-2); margin-left: 4px; }
+#metodo .mt-events { list-style: none; margin: 0; padding: 0; font-size: var(--fs-small); line-height: 1.45; }
+#metodo .mt-events li { padding: 8px 0; border-top: var(--mt-rule); text-wrap: pretty; }
+#metodo .mt-ev-when { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 4px; }
+#metodo .mt-ev-label { font-weight: 600; }
+#metodo .mt-ev-src { white-space: nowrap; }
+
+/* Source line, independence and the code link. */
+#metodo .mt-source { margin-top: var(--s5); padding-top: var(--s2); border-top: var(--mt-rule); max-width: var(--read);
+  font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+#metodo .mt-source p { margin: 0 0 var(--s1); }
+#metodo .mt-code { margin: var(--s1) 0 0 !important; }
+#metodo .mt-code a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); font-weight: 600; }
+#metodo .powerbi { margin-top: var(--s4); border: var(--mt-rule); padding: var(--s2); max-width: var(--read); }
