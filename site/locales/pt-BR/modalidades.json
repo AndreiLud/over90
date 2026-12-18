@@ -1,0 +1,198 @@
+{
+  "title": {
+    "two": "{a} e {b} puxam a {rise} {client_of}",
+    "one": "A {rise} {client_of} vem sobretudo de {a}",
+    "spread": "A {rise} {client_of} vem de vários tipos de crédito",
+    "flat": "A taxa {client_of} quase não mudou em 12 meses"
+  },
+  "support": {
+    "two": "Juntos, {a} e {b} somam {x} dos {y} de {rise} da inadimplência {client_of}.",
+    "two_most": "Juntos, {a} e {b} somam quase toda a {rise} de {y} da inadimplência {client_of}.",
+    "two_all": "Juntos, {a} e {b} somam toda a {rise} de {y} da inadimplência {client_of}.",
+    "two_more": "Juntos, {a} e {b} somam {x}, mais que a {rise} de {y} da inadimplência {client_of}: os outros tipos de crédito foram no sentido contrário.",
+    "one": "Dos {y} de {rise} da inadimplência {client_of}, a parte de {a} soma {x}.",
+    "spread": "Dos {y} de {rise} da inadimplência {client_of}, nenhum tipo de crédito se destaca dos outros.",
+    "flat": "Cada barra mostra quanto um tipo de crédito somou ou tirou da inadimplência {client_of}."
+  },
+  "rise": {
+    "up": "alta",
+    "down": "queda",
+    "flat": "variação"
+  },
+  "client_of": {
+    "PF": "das pessoas físicas",
+    "PJ": "das empresas"
+  },
+  "client_in": {
+    "PF": "Nas pessoas físicas",
+    "PJ": "Nas empresas"
+  },
+  "verbs": {
+    "up": "subiu",
+    "down": "caiu"
+  },
+  "count_words": [
+    "zero",
+    "um",
+    "dois",
+    "três",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "dez"
+  ],
+  "sentence": {
+    "join": "{count}: {why}.",
+    "only_why": "{client_in}, {why}.",
+    "only_count": "{count}.",
+    "all": "{client_in}, a taxa {verb} nos {n} tipos de crédito",
+    "some": "{client_in}, a taxa {verb} em {k} dos {n} tipos de crédito",
+    "mixed": "{client_in}, a taxa subiu em {up} e caiu em {down} dos {n} tipos de crédito",
+    "except_one": "{count}; só a de {name} {verb}, {size}",
+    "except_many": "{count}; {verb} em {names}",
+    "flat_one": "{count}; ficou estável em {names}",
+    "why": {
+      "not_mix": "a {rise} não vem de mudança na composição da carteira",
+      "mostly_rate": "a maior parte da {rise} não vem de mudança na composição da carteira",
+      "mix": "boa parte da {rise} vem de mudança na composição da carteira"
+    }
+  },
+  "caption": {
+    "lead": "Quanto cada tipo de crédito somou à variação da taxa em 12 meses, de {prev_month_short} a {month_short}, em pontos; em vermelho, os citados no título.",
+    "plain": "Quanto cada tipo de crédito somou à variação da taxa em 12 meses, de {prev_month_short} a {month_short}, em pontos."
+  },
+  "rounding": "Valores arredondados; a soma pode diferir em {v}.",
+  "total_name": "{client}, total",
+  "tiny": {
+    "up": "menos de {v}",
+    "down": "tirou menos de {v}"
+  },
+  "ro": {
+    "added": "somou",
+    "removed": "tirou",
+    "rate": "taxa",
+    "from_to": "de {from} para {to}",
+    "share": "peso na carteira",
+    "total_foot": "É a soma das barras de baixo, antes do arredondamento.",
+    "hint_fine": "Passe o mouse ou use as setas para ver outro tipo de crédito",
+    "hint_touch": "Toque numa barra para ver outro tipo de crédito",
+    "keys": "Use as setas para cima e para baixo para ler cada tipo de crédito.",
+    "label": "Barras: quanto cada tipo de crédito somou à variação da taxa em 12 meses, com o total em cima."
+  },
+  "ler": {
+    "bars": "Cada barra mostra quanto um tipo de crédito somou à variação da taxa de inadimplência em 12 meses, de {prev_month_short} a {month_short}. A barra de cima, em preto, é a variação total: a soma das barras de baixo, antes do arredondamento.",
+    "depends": "Quanto um tipo de crédito soma depende de duas coisas: do peso dele na carteira e de quanto a taxa dele mudou.",
+    "example": "Nas pessoas físicas, por exemplo: em {a}, com {sa} da carteira, a taxa {ca} e somou {xa}; em {b}, com {sb} da carteira, a taxa só {cb} e somou {xb}.",
+    "point": "Ponto é a diferença entre duas taxas: nas pessoas físicas, a taxa {change}.",
+    "rate": "A taxa de inadimplência é o saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira.",
+    "groups_title": "Os tipos de crédito",
+    "groups": "São os {n} maiores tipos de crédito de cada tipo de cliente, pela carteira em {month_short}, e Outras, com todo o resto. São os mesmos em todo o site.",
+    "groups_no_rest": "São os {n} maiores tipos de crédito de cada tipo de cliente, pela carteira em {month_short}. São os mesmos em todo o site.",
+    "hint": "Passe o mouse para ver qualquer tipo de crédito; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico."
+  },
+  "help_rest": "tudo o mais, sobretudo {names}",
+  "help_rest_plain": "tudo o mais",
+  "help": {
+    "PF": {
+      "emprestimos": "crédito pessoal e consignado, cheque especial e cartão parcelado ou no rotativo",
+      "imobiliario": "financiamento da casa própria",
+      "rural": "crédito para investimento e custeio da produção rural",
+      "financiamentos": "compra a prazo de veículos e de outros bens",
+      "outros": "compras no cartão à vista ou parceladas sem juros",
+      "exportacao": "crédito ligado a vendas ao exterior",
+      "descontos": "desconto de cheques e duplicatas",
+      "adiantamentos": "saldo negativo em conta sem limite contratado",
+      "arrendamento": "arrendamento mercantil",
+      "importacao": "crédito para importar",
+      "infraestrutura": "crédito para infraestrutura",
+      "tvm": "crédito para comprar títulos",
+      "interveniencia": "financiamento com interveniência de outra empresa"
+    },
+    "PJ": {
+      "emprestimos": "capital de giro, conta garantida e cheque especial",
+      "financiamentos": "financiamento de projetos e compra a prazo de veículos e outros bens",
+      "exportacao": "crédito para vendas ao exterior, como o adiantamento de câmbio",
+      "rural": "crédito rural para custeio, investimento, comercialização e industrialização",
+      "imobiliario": "financiamento imobiliário",
+      "outros": "recebíveis comprados de outras empresas",
+      "infraestrutura": "crédito para infraestrutura",
+      "descontos": "desconto de duplicatas e cheques",
+      "adiantamentos": "saldo negativo em conta sem limite contratado",
+      "arrendamento": "arrendamento mercantil",
+      "importacao": "crédito para importar",
+      "tvm": "crédito para comprar títulos",
+      "interveniencia": "financiamento com interveniência de outra empresa"
+    }
+  },
+  "table": {
+    "caption": "Quanto cada tipo de crédito somou à variação da taxa em 12 meses, de {prev_month_short} a {month_short}, com a taxa e o peso de cada um na carteira.",
+    "label": "Tabela: quanto cada tipo de crédito somou à variação da taxa",
+    "col_group": "Tipo de crédito",
+    "col_contrib": "Somou à variação, em pontos",
+    "col_prev": "Taxa em {prev_month_short}",
+    "col_rate": "Taxa em {month_short}",
+    "col_change": "Variação da taxa, em pontos",
+    "col_share": "Peso na carteira em {month_short}"
+  },
+  "mistura": {
+    "button": {
+      "up": "Ver de onde vem a alta",
+      "down": "Ver de onde vem a queda",
+      "flat": "Ver de onde vem a variação"
+    },
+    "title": {
+      "rate_only_up": "A alta vem da taxa que subiu dentro dos grupos de crédito, não de mudança na composição da carteira",
+      "rate_only_down": "A queda vem da taxa que caiu dentro dos grupos de crédito, não de mudança na composição da carteira",
+      "rate_most_up": "A alta vem sobretudo da taxa que subiu dentro dos grupos de crédito",
+      "rate_most_down": "A queda vem sobretudo da taxa que caiu dentro dos grupos de crédito",
+      "mix_up": "A alta vem sobretudo da mudança na composição da carteira",
+      "mix_down": "A queda vem sobretudo da mudança na composição da carteira",
+      "flat": "A taxa quase não mudou em 12 meses"
+    },
+    "where": {
+      "Total": "no Brasil",
+      "PF": "das pessoas físicas",
+      "PJ": "das empresas"
+    },
+    "support": {
+      "main": "Dos {total} de {rise} {where}, {rate_part} e {mix_part}.",
+      "flat": "Em 12 meses, a taxa {where} quase não mudou: {rate_part} e {mix_part}.",
+      "rate_up": "a taxa que subiu dentro dos grupos de crédito somou {v}",
+      "rate_down": "a taxa que caiu dentro dos grupos de crédito tirou {v}",
+      "rate_zero": "a taxa dentro dos grupos de crédito quase não mudou",
+      "mix_up": "a mudança na composição da carteira somou {v}",
+      "mix_down": "a mudança na composição da carteira tirou {v}",
+      "mix_zero": "a mudança na composição da carteira quase não pesou"
+    },
+    "steps": {
+      "rate_up": "A taxa subiu dentro dos grupos de crédito",
+      "rate_down": "A taxa caiu dentro dos grupos de crédito",
+      "mix": "A carteira mudou de composição",
+      "total_up": "Alta em 12 meses",
+      "total_down": "Queda em 12 meses",
+      "total_flat": "Variação em 12 meses"
+    },
+    "help_rate": "Quanto a taxa mudou porque o atraso subiu ou caiu dentro de cada grupo de crédito, com o peso de cada grupo na carteira mantido.",
+    "help_mix": "Quanto a taxa mudou porque a carteira passou a ter mais de uns grupos de crédito e menos de outros, com a taxa de cada grupo mantida.",
+    "total_foot": "A soma das duas partes, antes do arredondamento: a taxa {change}.",
+    "caption": "Em pontos, de {prev_month_short} a {month_short}. A conta é feita em cada grupo de crédito: estado, tipo de cliente, tipo de crédito e faixa de renda ou porte.",
+    "caveat": "A parte de dentro dos grupos de crédito inclui o efeito da regra contábil nova, de {break_month}. A parte de composição também muda quando clientes passam de uma faixa de renda ou de porte para outra.",
+    "chart_label": "Cascata: a variação da taxa em 12 meses separada na parte que vem de dentro dos grupos de crédito e na parte que vem da composição da carteira.",
+    "keys": "Use as setas para ler cada parte.",
+    "hint_fine": "Passe o mouse ou use as setas para ver cada parte",
+    "hint_touch": "Toque numa barra para ver cada parte",
+    "table": {
+      "caption": "Variação da taxa em 12 meses, de {prev_month_short} a {month_short}, separada nas duas partes, em pontos.",
+      "label": "Tabela: de onde vem a variação da taxa",
+      "col_where": "Onde",
+      "col_rate": "Dentro dos grupos de crédito",
+      "col_mix": "Composição da carteira",
+      "col_total": "Variação em 12 meses",
+      "col_prev": "Taxa em {prev_month_short}",
+      "col_now": "Taxa em {month_short}"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "who": {
+    "Total": "Delinquency",
+    "PF": "Delinquency among individuals",
+    "PJ": "Business delinquency"
+  },
+  "title": {
+    "all_up": "{who} rose in all {n} states in a year",
+    "most_up": "{who} rose in {n_up} of the {n} states in a year",
+    "most_up_some_down": "{who} rose in {n_up} of the {n} states and fell in {n_down}, in a year",
+    "most_down": "{who} fell in {n_down} of the {n} states in a year",
+    "most_down_some_up": "{who} fell in {n_down} of the {n} states and rose in {n_up}, in a year",
+    "all_down": "{who} fell in all {n} states in a year"
+  },
+  "support": {
+    "up": "The largest rises were {tops}; {lead}, with the country's largest portfolio, weighed most in the national rise ({share} of it).",
+    "up_other": "The largest rises were {tops}; {lead} weighed most in the national rise ({share} of it).",
+    "down": "The largest falls were {tops}; {lead}, with the country's largest portfolio, weighed most in the national fall ({share} of it).",
+    "down_other": "The largest falls were {tops}; {lead} weighed most in the national fall ({share} of it)."
+  },
+  "groups": {
+    "Total": "Total",
+    "PF": "Individuals",
+    "PJ": "Businesses"
+  },
+  "legend": "Darker, rose more; blue, fell",
+  "legend_up": "Darker, rose more",
+  "legend_br": "Brazil: {change}",
+  "key_title": {
+    "up": "Largest rises",
+    "down": "Largest falls"
+  },
+  "hint": {
+    "fine": "Click a state to see its history",
+    "touch": "Tap a state to see its history",
+    "point": "Hover over a state to see its numbers; click to see its history."
+  },
+  "caption": "Change in the delinquency rate over 12 months, {prev} to {last}, in points",
+  "map_label": "Map of the states as squares. Use the arrow keys to move between states and Enter to see a state's history.",
+  "tile_label": "{name}: {change}, to {rate}",
+  "in_12": "in 12 months",
+  "from_to": "from {from} to {to}",
+  "usual": {
+    "above": "Rose more than it usually rises",
+    "below": "Fell more than it usually falls",
+    "within": "Within its usual change"
+  },
+  "tip_portfolio": "Loans of {value}, {share} of the national total",
+  "portfolio": "Loans of {value}",
+  "tip_pj": "Each business counts in the state of its head office.",
+  "tip_go": "Click to see the state's history.",
+  "how": [
+    "Each square is a state, close to its place on the map of Brazil. All squares are the same size, whatever the size of the portfolio.",
+    "The colour shows how much the delinquency rate changed from {prev} to {last}: darker, rose more; blue, fell; grey, unchanged. Each shade is {step}. The number in the square is the change, in points.",
+    "The black outline marks the largest rises. On a computer, hovering over a state shows its numbers beside the map: its rate, its loans and whether it rose more than it usually rises, that is, more than in {times} of every 10 times in its own past. Clicking or tapping a state opens its history, in the next chapter.",
+    "For businesses, each business counts in the state of its head office, even when the credit is used in another."
+  ],
+  "table_caption": "{group}: delinquency rate by state in {last} and change since {prev}. Change computed before rounding.",
+  "col_state": "State",
+  "col_rate": "Rate",
+  "col_prev": "A year earlier",
+  "col_change": "Change (points)",
+  "col_range": "Usual change (points)",
+  "col_part": "Share of the national change",
+  "col_portfolio": "Loans",
+  "range": "{lo} to {hi}",
+  "calor": {
+    "button": "See by type of credit",
+    "who": {
+      "PF": "Among individuals",
+      "PJ": "Among businesses"
+    },
+    "title": {
+      "all_up": "{who}, delinquency on {names} rose in all {n} states",
+      "lead_up": "{who}, delinquency on {name} rose in {n_up} of the {n} states",
+      "lead_down": "{who}, delinquency on {name} fell in {n_down} of the {n} states"
+    },
+    "support": {
+      "split": "In {name}, {n_up} states rose and {n_down} fell.",
+      "split_flat": "In {name}, {n_up} states rose, {down} and {flat}.",
+      "down": {
+        "one": "1 fell",
+        "other": "{n} fell"
+      },
+      "flat": {
+        "one": "1 stayed the same",
+        "other": "{n} stayed the same"
+      },
+      "same": "Each map is one type of credit, on the same scale as the map above."
+    },
+    "count": "{n_up} of {n} up",
+    "count_small": "{n_up} of {n} up; {n_small} with a small portfolio",
+    "caption": "Change in the rate over 12 months, {prev} to {last}, in points. Hatched: loans below {min}, now or a year earlier, too small to compare.",
+    "small": "small portfolio",
+    "chart_label": "Maps of the states, one per type of credit.",
+    "keys": "Use the arrow keys to move between states.",
+    "hint_fine": "Hover or use the arrow keys to see another state",
+    "hint_touch": "Tap a state to see its numbers",
+    "table_caption": "{client}: change in the rate over 12 months, in points, by state and type of credit, {prev} to {last}. With an asterisk, too small a portfolio to compare.",
+    "col_state": "State",
+    "tip_small": "Loans of {value}, too small to compare",
+    "tip_portfolio": "Loans of {value}"
+  }
+}

@@ -1,0 +1,53 @@
+/* Chapter 4, modalidades: bars of what each type of credit added to the 12-month change (contrib.js) and,
+   inside the detail "Ver de onde vem a alta" (#mistura), the waterfall of the same change (mix.js). Both
+   draw with the layout in contrib.js and the classes below. Every selector is scoped under #modalidades. */
+#modalidades { --mod-seg-max: 26rem; }
+
+/* Selectors (client type above the bars, Brasil / individuals / businesses in the detail): on the phone they
+   span the column in equal parts, so they read as a switch between views rather than a label. */
+@media (max-width: 599px) {
+  #modalidades .k-controls .seg { display: flex; width: 100%; max-width: var(--mod-seg-max); }
+  #modalidades .k-controls .seg button { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
+}
+
+/* Bars: the total in ink, the types the title names in the one red, the others in context grey. */
+#modalidades .k-svg .mod-bar-total { fill: var(--ink); }
+#modalidades .k-svg .mod-bar-hi { fill: var(--red); }
+#modalidades .k-svg .mod-bar-lo { fill: var(--context); }
+#modalidades .k-svg .mod-name, #modalidades .k-svg .mod-val { fill: var(--ink); }
+#modalidades .k-svg .mod-zero { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-rule { stroke: var(--context); stroke-width: 1; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-link { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 3; shape-rendering: crispEdges; }
+#modalidades .k-svg .mod-band { fill: var(--hover); opacity: 0; }
+#modalidades .k-svg .mod-band.is-on { opacity: 1; }
+#modalidades .k-svg .k-hit { cursor: pointer; }
+
+/* Readout: on the phone the short items of a bar (what it added, its share, its rate) wrap in rows
+   instead of one per line, and the "de 5,8% para 8,7%" of the rate follows its value while it fits, so the
+   reading of a tapped bar, sticky at the bottom of the window, hides as little of the bars as it can. */
+@media (max-width: 599px) {
+  #modalidades .k-readout .k-ro-rows { flex-direction: row; }
+  #modalidades .k-readout .k-ro-item > .k-ro-note { flex-basis: auto; padding-left: 0; }
+}
+
+/* The sentence under the chart is a finding: ink, not the secondary grey of the notes. */
+#modalidades > .k-figure > .k-note:not([data-note]) { color: var(--ink); }
+#modalidades .k-note[hidden] { display: none; }
+
+/* How to read: the types of credit of each client type, side by side when there is room. */
+#modalidades .mod-groups { font-size: var(--fs-small); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+  gap: var(--s2) var(--s4); margin: 0 0 var(--s2); }
+#modalidades .mod-dl-head { font-size: var(--fs-small); font-weight: 600; margin: 0 0 var(--s1); }
+#modalidades .mod-group-list dl { margin: 0; font-size: var(--fs-small); line-height: 1.45; }
+#modalidades .mod-group-list dt { font-weight: 600; }
+#modalidades .mod-group-list dd { margin: 0 0 var(--s1); color: var(--ink-2); text-wrap: pretty; }
+#modalidades .k-panel h3:not(:first-child) { margin-top: var(--s4); }
+
+/* Tables: the total of each client type in bold; headers may wrap. */
+#modalidades .k-table .mod-row-total th, #modalidades .k-table .mod-row-total td { font-weight: 600; }
+#modalidades .k-table thead th { min-width: 6em; }
+#modalidades .k-table thead th:first-child { min-width: 0; }
+
+/* The detail: a small screen of its own, with the waterfall. */
+#modalidades .k-detail-screen .k-figure { margin-top: var(--s3); }
+#modalidades .k-detail-screen .k-table-cap { margin-top: var(--s4); }

@@ -1,0 +1,96 @@
+{% import "macros.html.j2" as m with context %}
+{#- Chapter 4: what each type of credit added to the 12-month change, with the selector of client type
+    above the chart. The texts of both client types (and of the three views of the detail) go to
+    contrib.js and mix.js as JSON, so the title, the support (its "ponto" linked to the glossary), the
+    caption (what a bar is, what red means, the rounding) and the sentence follow the selectors with
+    numbers from facts.json. The tables are written here, so they also show without JS. -#}
+{% set M = L.modalidades %}
+{% set X = M.mistura %}
+{% call m.screen(s.title, s.support_html) %}
+{% call m.figure('contrib', caption=s.caption, note=s.sentence, note_attrs={'data-note': 'contrib'}, gradual=true, readout=true) %}
+{{ m.clients('contrib-client') }}
+{% endcall %}
+<script type="application/json" data-mod-variants>{{ s.variants | tojson }}</script>
+{% call(item) m.details(['ler', 'tabela', {'id': 'mistura', 'label': s.mix_button, 'wide': true}, 'fonte']) %}
+{% if item == 'ler' %}
+{% for p in s.how %}
+<p>{{ p }}</p>
+{% endfor %}
+<h3>{{ M.ler.groups_title }}</h3>
+<p>{{ s.groups_intro }}</p>
+<div class="mod-groups">
+{% for c in s.group_lists %}
+<div class="mod-group-list">
+  <p class="mod-dl-head">{{ c.client }}</p>
+  <dl>
+    {% for g in c.groups %}
+    <dt>{{ g.name }}</dt>
+    <dd>{{ g.help }}</dd>
+    {% endfor %}
+  </dl>
+</div>
+{% endfor %}
+</div>
+<p class="k-src">{{ M.ler.hint }}</p>
+{% elif item == 'tabela' %}
+<p class="k-table-cap" id="modalidades-table-cap">{{ s.table.caption }}</p>
+<div class="k-table-scroll" tabindex="0" role="region" aria-labelledby="modalidades-table-cap">
+<table class="k-table mod-table">
+  <thead><tr>
+    <th scope="col">{{ s.table.col_group }}</th>
+    <th scope="col" class="k-n">{{ s.table.col_contrib }}</th>
+    <th scope="col" class="k-n">{{ s.table.col_prev }}</th>
+    <th scope="col" class="k-n">{{ s.table.col_rate }}</th>
+    <th scope="col" class="k-n">{{ s.table.col_change }}</th>
+    <th scope="col" class="k-n">{{ s.table.col_share }}</th>
+  </tr></thead>
+  <tbody>
+  {% for r in s.table_rows %}
+  <tr{% if r.total %} class="mod-row-total"{% endif %}>
+    <th scope="row">{{ r.name }}</th>
+    <td class="k-n">{{ r.contrib }}</td>
+    <td class="k-n">{{ r.prev }}</td>
+    <td class="k-n">{{ r.rate }}</td>
+    <td class="k-n">{{ r.change }}</td>
+    <td class="k-n">{{ r.share }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% elif item == 'mistura' %}
+<div class="k-detail-screen" id="mistura">
+  <h3 class="k-panel-title" data-mix-title>{{ s.mix_title }}</h3>
+  <p class="k-panel-support" data-mix-support>{{ s.mix_support }}</p>
+  {% call m.figure('mix', caption=s.mix_caption, note=s.mix_caveat, readout=true) %}{{ m.segmented('mix-client', 'client', [('Total', L.common.series_total), ('PF', L.common.pf), ('PJ', L.common.pj)], L.common.client_label) }}{% endcall %}
+  <p class="k-table-cap" id="mistura-table-cap">{{ s.mix_table.caption }}</p>
+  <div class="k-table-scroll" tabindex="0" role="region" aria-labelledby="mistura-table-cap">
+  <table class="k-table">
+    <thead><tr>
+      <th scope="col">{{ s.mix_table.col_where }}</th>
+      <th scope="col" class="k-n">{{ s.mix_table.col_rate }}</th>
+      <th scope="col" class="k-n">{{ s.mix_table.col_mix }}</th>
+      <th scope="col" class="k-n">{{ s.mix_table.col_total }}</th>
+      <th scope="col" class="k-n">{{ s.mix_table.col_prev }}</th>
+      <th scope="col" class="k-n">{{ s.mix_table.col_now }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in s.mix_rows %}
+    <tr>
+      <th scope="row">{{ r.name }}</th>
+      <td class="k-n">{{ r.rate_effect }}</td>
+      <td class="k-n">{{ r.mix_effect }}</td>
+      <td class="k-n">{{ r.change }}</td>
+      <td class="k-n">{{ r.prev }}</td>
+      <td class="k-n">{{ r.rate }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% elif item == 'fonte' %}
+{{ m.source_panel() }}
+{% endif %}
+{% endcall %}
+{% endcall %}

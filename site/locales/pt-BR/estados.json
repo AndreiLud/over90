@@ -1,0 +1,104 @@
+{
+  "who": {
+    "Total": "A inadimplência",
+    "PF": "A inadimplência das pessoas físicas",
+    "PJ": "A inadimplência das empresas"
+  },
+  "title": {
+    "all_up": "{who} subiu nos {n} estados em um ano",
+    "most_up": "{who} subiu em {n_up} dos {n} estados em um ano",
+    "most_up_some_down": "{who} subiu em {n_up} dos {n} estados e caiu em {n_down}, em um ano",
+    "most_down": "{who} caiu em {n_down} dos {n} estados em um ano",
+    "most_down_some_up": "{who} caiu em {n_down} dos {n} estados e subiu em {n_up}, em um ano",
+    "all_down": "{who} caiu nos {n} estados em um ano"
+  },
+  "support": {
+    "up": "As maiores altas foram {tops}; {lead}, com a maior carteira do país, foi quem mais pesou na alta ({share} dela).",
+    "up_other": "As maiores altas foram {tops}; {lead} foi quem mais pesou na alta ({share} dela).",
+    "down": "As maiores quedas foram {tops}; {lead}, com a maior carteira do país, foi quem mais pesou na queda ({share} dela).",
+    "down_other": "As maiores quedas foram {tops}; {lead} foi quem mais pesou na queda ({share} dela)."
+  },
+  "groups": {
+    "Total": "Total",
+    "PF": "Pessoas físicas",
+    "PJ": "Empresas"
+  },
+  "legend": "Mais escuro, subiu mais; azul, caiu",
+  "legend_up": "Mais escuro, subiu mais",
+  "legend_br": "Brasil: {change}",
+  "key_title": {
+    "up": "Maiores altas",
+    "down": "Maiores quedas"
+  },
+  "hint": {
+    "fine": "Clique num estado para ver a história dele",
+    "touch": "Toque num estado para ver a história dele",
+    "point": "Passe o mouse num estado para ver os números dele; clique para ver a história."
+  },
+  "caption": "Variação da taxa de inadimplência em 12 meses, de {prev} a {last}, em pontos",
+  "map_label": "Mapa dos estados em quadrados. Use as setas para passar de um estado a outro e Enter para ver a história do estado.",
+  "tile_label": "{name}: {change}, para {rate}",
+  "in_12": "em 12 meses",
+  "from_to": "de {from} para {to}",
+  "usual": {
+    "above": "Subiu mais do que costuma subir",
+    "below": "Caiu mais do que costuma cair",
+    "within": "Dentro do que costuma variar"
+  },
+  "tip_portfolio": "Carteira de {value}, {share} do total do país",
+  "portfolio": "Carteira de {value}",
+  "tip_pj": "Cada empresa conta no estado da sede.",
+  "tip_go": "Clique para ver a história do estado.",
+  "how": [
+    "Cada quadrado é um estado, perto da posição dele no mapa do Brasil. Todos têm o mesmo tamanho, seja qual for a carteira.",
+    "A cor mostra quanto a taxa de inadimplência mudou de {prev} a {last}: mais escuro, subiu mais; azul, caiu; cinza, ficou igual. Cada tom vale {step}. O número no quadrado é a mudança, em pontos.",
+    "O contorno preto marca as maiores altas. No computador, ao passar o mouse sobre um estado, os números dele aparecem ao lado do mapa: a taxa, a carteira e se ele subiu mais do que costuma subir, isto é, mais do que em {times} de cada 10 vezes no próprio passado. Clicar ou tocar num estado leva à história dele, no capítulo seguinte.",
+    "Nas empresas, cada empresa conta no estado da sede, mesmo quando o crédito é usado em outro."
+  ],
+  "table_caption": "{group}: taxa de inadimplência por estado em {last} e variação desde {prev}. Variação calculada antes do arredondamento.",
+  "col_state": "Estado",
+  "col_rate": "Taxa",
+  "col_prev": "Um ano antes",
+  "col_change": "Variação (pontos)",
+  "col_range": "Costuma variar (pontos)",
+  "col_part": "Parte da variação do país",
+  "col_portfolio": "Carteira",
+  "range": "{lo} a {hi}",
+  "calor": {
+    "button": "Ver por tipo de crédito",
+    "who": {
+      "PF": "Nas pessoas físicas",
+      "PJ": "Nas empresas"
+    },
+    "title": {
+      "all_up": "{who}, a inadimplência de {names} subiu nos {n} estados",
+      "lead_up": "{who}, a inadimplência de {name} subiu em {n_up} dos {n} estados",
+      "lead_down": "{who}, a inadimplência de {name} caiu em {n_down} dos {n} estados"
+    },
+    "support": {
+      "split": "Em {name}, {n_up} estados tiveram alta e {n_down}, queda.",
+      "split_flat": "Em {name}, {n_up} estados tiveram alta, {down} e {flat}.",
+      "down": {
+        "one": "1 teve queda",
+        "other": "{n} tiveram queda"
+      },
+      "flat": {
+        "one": "1 ficou igual",
+        "other": "{n} ficaram iguais"
+      },
+      "same": "Cada mapa é um tipo de crédito, na mesma escala do mapa acima."
+    },
+    "count": "{n_up} de {n} em alta",
+    "count_small": "{n_up} de {n} em alta; {n_small} com carteira pequena",
+    "caption": "Variação da taxa em 12 meses, de {prev} a {last}, em pontos. Riscado: carteira abaixo de {min}, agora ou um ano antes, pequena demais para comparar.",
+    "small": "carteira pequena",
+    "chart_label": "Mapas dos estados, um por tipo de crédito.",
+    "keys": "Use as setas para passar de um estado a outro.",
+    "hint_fine": "Passe o mouse ou use as setas para ver outro estado",
+    "hint_touch": "Toque num estado para ver os números dele",
+    "table_caption": "{client}: variação da taxa em 12 meses, em pontos, por estado e tipo de crédito, de {prev} a {last}. Com asterisco, carteira pequena demais para comparar.",
+    "col_state": "Estado",
+    "tip_small": "Carteira de {value}, pequena demais para comparar",
+    "tip_portfolio": "Carteira de {value}"
+  }
+}

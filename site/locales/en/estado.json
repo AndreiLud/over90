@@ -1,0 +1,71 @@
+{
+  "pick": "Choose your state",
+  "title": "{where}, delinquency {level}{join} {change} in a year",
+  "level": {
+    "below": "is lower than Brazil's",
+    "above": "is higher than Brazil's",
+    "same": "is the same as Brazil's"
+  },
+  "join": {
+    "and": " and",
+    "but": ", but"
+  },
+  "change": {
+    "rose_more": "rose more",
+    "rose_less": "rose less",
+    "rose_same": "rose as much",
+    "rose": "rose",
+    "fell_more": "fell more",
+    "fell_less": "fell less",
+    "fell_same": "fell as much",
+    "fell": "fell",
+    "steady": "held steady"
+  },
+  "support": "A rate of {rate} in {month} ({brasil} {br_rate}); it {move} ({brasil} {br_change}){rank}.",
+  "in_year": "in a year",
+  "rank": {
+    "rise": {
+      "more_none": ", the largest rise among the {n} states",
+      "more_none_tie": ", and no state had a larger rise",
+      "more_1": ", and only 1 state had a larger rise",
+      "more": ", and only {k} states had a larger rise",
+      "less_none": ", the smallest rise among the {n} states",
+      "less_none_tie": ", and no state had a smaller rise",
+      "less_1": ", and only 1 state had a smaller rise",
+      "less": ", and only {k} states had a smaller rise",
+      "mid": "; {more} states had a larger rise and {less} a smaller one"
+    },
+    "fall": {
+      "more_none": ", the largest fall among the {n} states",
+      "more_none_tie": ", and no state had a larger fall",
+      "more_1": ", and only 1 state had a larger fall",
+      "more": ", and only {k} states had a larger fall",
+      "less_none": ", the smallest fall among the {n} states",
+      "less_none_tie": ", and no state had a smaller fall",
+      "less_1": ", and only 1 state had a smaller fall",
+      "less": ", and only {k} states had a smaller fall",
+      "mid": "; {more} states had a larger fall and {less} a smaller one"
+    }
+  },
+  "caption": "Balance with an instalment more than 90 days late, as % of the portfolio, from {start} to {end}; the scale follows the state.",
+  "pre_avg": "the state's pre-pandemic average: {rate}",
+  "pre_avg_short": "pre-pandemic average: {rate}",
+  "year_ago": "{month}, a year earlier",
+  "year_ago_short": "a year earlier",
+  "in_12": "in 12 months",
+  "chart_label": "Delinquency month by month from {start} to {end}: {name} in red, Brazil in grey, the state's pre-pandemic average dashed, and the periods.",
+  "table_caption": "In %, from the latest month to the earliest.",
+  "how_state": {
+    "rise": "The hollow circle marks the same month a year earlier: the rise in the title runs from it to the latest month. The sentence under the title counts how many states had a larger or a smaller rise; as it compares only two months, one unusual month can change that position.",
+    "fall": "The hollow circle marks the same month a year earlier: the fall in the title runs from it to the latest month. The sentence under the title counts how many states had a larger or a smaller fall; as it compares only two months, one unusual month can change that position.",
+    "steady": "The hollow circle marks the same month a year earlier; the title compares that month's rate with the latest month's."
+  },
+  "how_to_read": [
+    "The red line is the chosen state; the grey one is Brazil, for comparison. The dashed line is the state's average before the pandemic, from {pre_start} to {pre_end}: it shows how far today's rate is from the level of those years.",
+    "The chart's scale changes with the state, so the whole line shows. To compare two states, use the numbers in the title and in the line under the chart.",
+    "The band under the years shows the site's periods; the hatching marks the months since {break_month}, when the new accounting rule took effect.",
+    "Smoothing the curve replaces each month with the average of the 12 months up to it. The average does not mix months from before and after {break_month}, so the smoothed line starts again in {restart}.",
+    "Each business counts in the state of its head office, even when the credit is used in another one.",
+    "Hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart."
+  ]
+}

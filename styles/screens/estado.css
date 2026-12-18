@@ -1,0 +1,46 @@
+/* Chapter 6, estado: the state picker under the chapter question (in the kicker, before the title), the
+   smoothing switch under the chart and the marks of site/js/charts/state.js. The picker uses .pick from
+   styles/base.css. */
+#estado {
+  --estado-line: 2.5px;          /* the chosen state, red */
+  --estado-line-br: 1.5px;       /* Brazil, grey */
+  --estado-pick-w: 14rem;        /* the longest state name fits the list */
+  --estado-title-w: 22em;        /* desktop title: two lines for every state */
+}
+@media (max-width: 599px) {
+  #estado { --estado-line: 2.25px; }
+}
+
+/* ---------- Kicker: the chapter question, then "Escolha seu estado" and the list ---------- */
+#estado .k-kicker { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1);
+  margin-bottom: var(--s2); }
+#estado .es-pick { font: 400 var(--fs-small)/1.3 var(--sans); letter-spacing: normal; text-transform: none;
+  color: var(--ink); gap: 12px; }
+#estado .es-pick select { font-weight: 600; min-width: var(--estado-pick-w); }
+@media (max-width: 599px) {
+  #estado .es-pick { gap: 4px 12px; }
+}
+
+/* ---------- Switch under the chart (a little closer than the shared 8 px) ---------- */
+#estado [data-controls-for="state"] { margin-top: 4px; }
+
+/* ---------- Desktop: the title of every state in two lines (the longest, "No Rio Grande do Norte, ... mas
+   subiu menos em um ano", needs about 21em against the shared 20em), and the caption (unit, months and "a
+   escala acompanha o estado") in one line under the chart's width; the phone keeps the shared widths ---------- */
+@media (min-width: 600px) {
+  #estado .k-title { max-width: var(--estado-title-w); }
+  #estado .k-figure > .k-caption { max-width: none; }
+}
+
+/* ---------- Marks of the chart ---------- */
+#estado .k-svg .es-line { fill: none; stroke: var(--red); stroke-width: var(--estado-line); stroke-linejoin: round;
+  stroke-linecap: round; }
+#estado .k-svg .es-line-br { fill: none; stroke: var(--ink-2); stroke-width: var(--estado-line-br); stroke-linejoin: round; }
+#estado .k-svg .es-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
+#estado .k-svg .es-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
+#estado .k-svg .es-dot { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
+#estado .k-svg .es-dot-br { fill: var(--ink-2); }
+#estado .k-svg .es-ago { fill: var(--paper); stroke: var(--red); stroke-width: 2; }
+#estado .k-svg .es-focus { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+#estado .k-svg .es-focus-br { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
+#estado .k-svg .es-leader { stroke: var(--ink-2); stroke-width: 1; }

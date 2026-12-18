@@ -1,92 +1,213 @@
-// Screen: 12-month change of the rate by state and modality, for individuals or businesses.
-// Rows (states) and columns (the four largest modalities, then "other") are ordered by value; the
-// diverging scale is centred on zero. Hatched cells have too small a portfolio to compare.
-import { S, fmt, classFill, inkOn, scaleLegend, load, tip, table, segmented, onResize, ready, hoverable } from "../lib.js";
+// Detail "Ver por tipo de crédito" of the screen estados: one small map per credit group (labels.json
+// modality_groups, in that order, "Outras" last), on the same diverging scale as the main map and with
+// no numbers in the squares; "X de N em alta" under each (N: states large enough to compare; the hatched
+// ones counted apart). Pointing at a state (mouse, tap or arrow keys) outlines it in every map with its code
+// and writes its five changes in the fixed line under the maps; on desktop a
+// tip gives the square under the mouse. Title, support and table follow the PF / PJ buttons. The full
+// grid of numbers stays as a table below. Hatched: too small a portfolio to compare.
+import { S, fmt, fill, h, load, onResize, ready, renderReading, segmented } from "../lib.js";
+import { estadosData, showTip, hideTip, usual } from "./map.js";
 
-export async function render(el, d3) {
-  const [heat, states, labels, facts] = await Promise.all([load("heatmap.json"), load("states.json"), load("labels.json"), load("facts.json")]);
-  const support = document.querySelector("#calor .support");
-  const lab = S.lang === "pt" ? "short_pt" : "short_en";
-  const full = S.lang === "pt" ? "label_pt" : "label_en";
+const E = S.estados;
+const C = E.calor;
+const COLS = ["rate", "d", "band_lo_pp", "band_hi_pp", "portfolio", "big_enough", "above_range"];
+
+export async function render(el) {
+  const [heat, labels] = await Promise.all([load("heatmap.json"), load("labels.json")]);
+  const D = estadosData();
+  const P = D.palette;
+  const box = el.closest("#calor");
+  const title = box.querySelector("[data-calor-title]");
+  const support = box.querySelector("[data-calor-support]");
+  const readout = box.querySelector('[data-readout-for="heatmap"]');
+  const tableBox = box.querySelector('[data-table-for="heatmap"]');
+  const tableCap = box.querySelector("[data-calor-table-cap]");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const ufs = Object.keys(labels.uf);
+  const grid = Object.fromEntries(ufs.map((uf) => [uf, [labels.uf[uf].grid_x, labels.uf[uf].grid_y]]));
+  const name = (uf) => labels.uf[uf].name;
+  const colour = (d) => {
+    if (d == null || fmt.signed(d) === fmt.signed(0)) return P.flat;
+    const k = P.breaks.filter((b) => Math.abs(d) >= b).length;
+    return (d > 0 ? P.rise : P.fall)[k];
+  };
   let client = "PF";
+  let current = null;           // selected state (null: Brasil)
+  let touched = false;
 
-  function model() {
-    const nat = (m) => heat.national[`${client}|${m}`];
-    // The modality of the title goes first and orders the states; the others follow by national change.
-    const lead = (facts.heatmap[client.toLowerCase()] || {}).modality || heat.top[client][0];
-    const mods = [lead, ...[...heat.top[client]].filter((m) => m !== lead).sort((a, b) => (nat(b)?.[1] ?? 0) - (nat(a)?.[1] ?? 0))];
-    const cols = [...mods.map((m) => ({ id: m, name: m === "outros" ? labels.modality[m][full] : labels.modality[m][lab], full: labels.modality[m][full], lead: m === lead })),
-      { id: "other", name: S.calor.other, full: S.calor.other }];
-    const cell = (uf, col) => {
-      if (uf === "BR" && col.id !== "other") {
-        const n = nat(col.id);
-        return n ? { rate: n[0], d: n[1], big: true } : { d: null };
+  const cellOf = (uf, g) => {
+    const c = heat.group_cells[client]?.[uf]?.[g];
+    return c ? Object.fromEntries(COLS.map((k, i) => [k, c[i]])) : null;
+  };
+  const groups = () => D.calor[client].groups;
+
+  const reading = (uf) => {
+    const head = [uf ? name(uf) : S.common.series_total, E.groups[client]];
+    const rows = groups().map((g) => {
+      if (!uf) {
+        const n = heat.group_national[`${client}|${g.id}`];
+        return { label: g.short, value: n ? fmt.signedPoints(n[1]) : "" };
       }
-      const c = col.id === "other" ? heat.other[client]?.[uf] : heat.cells[client]?.[uf]?.[col.id];
-      return c ? { rate: c[0], d: c[1], lo: c[2], hi: c[3], portfolio: c[4], big: c[5] } : { d: null };
-    };
-    const leadD = (uf) => heat.cells[client]?.[uf]?.[lead]?.[1] ?? -Infinity;
-    const ufs = Object.keys(states.states).sort((a, b) => leadD(b) - leadD(a));
-    const rows = [{ uf: "BR", name: S.calor.brasil, short: "BR", br: true }, ...ufs.map((uf) => ({ uf, name: labels.uf[uf].name, short: uf }))]
-      .map((r) => ({ ...r, cells: cols.map((c) => cell(r.uf, c)) }));
-    return { cols, rows, lead };
-  }
+      const c = cellOf(uf, g.id);
+      if (!c || c.d == null) return { label: g.short, value: "" };
+      return { label: g.short, value: c.big_enough ? fmt.signedPoints(c.d) : C.small };
+    });
+    return { head, rows };
+  };
+  const hint = () => (touched ? null : fine.matches ? C.hint_fine : C.hint_touch);
+  const write = () => renderReading(readout, reading(current), { hint: hint() });
+
+  let maps = null;
+  // The pointed state is outlined in every map and shows its code, in ink or paper, whichever reads better.
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const inkOn = (hex) => {
+    if (!hex) return P.ink;
+    const l = lum(hex);
+    return (l + 0.05) / (lum(P.ink) + 0.05) >= (lum(P.paper) + 0.05) / (l + 0.05) ? P.ink : P.paper;
+  };
+  const mark = () => {
+    for (const t of maps.querySelectorAll(".gm-t.is-on")) { t.classList.remove("is-on"); t.textContent = ""; }
+    if (current) {
+      for (const t of maps.querySelectorAll(`.gm-t[data-uf="${current}"]`)) {
+        t.classList.add("is-on");
+        t.textContent = current;
+        t.style.setProperty("--gm-ink", inkOn(t.style.getPropertyValue("--c").trim()));
+      }
+    }
+  };
+  const select = (uf) => { current = uf; touched = uf != null; write(); mark(); };
 
   function draw() {
-    tip.hideWithin(el);
-    const { cols, rows, lead } = model();
-    const W = el.clientWidth;
-    const narrow = W < 600;
-    const labelW = narrow ? 34 : 150;
-    const headH = narrow ? 40 : 40;
-    const cw = Math.min(118, Math.floor((W - labelW - 4) / cols.length));
-    const ch = 20;
-    const H = headH + rows.length * (ch + 2) + 12;
-    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", S.calor.chart_label);
-    const pat = svg.append("defs").append("pattern").attr("id", "hatch").attr("width", 6).attr("height", 6)
-      .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-    pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#ECE7DC");
-    pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke", "#B9B1A2").attr("stroke-width", 1.5);
-    cols.forEach((c, j) => {
-      const cx = labelW + j * cw + cw / 2;
-      const words = narrow ? c.name.split(" ") : [c.name];
-      const t = svg.append("text").attr("class", c.lead ? "lbl-strong" : "lbl").attr("x", cx).attr("y", headH - 10 - (words.length - 1) * 12)
-        .attr("text-anchor", "middle").attr("font-size", narrow ? 10 : null);
-      words.forEach((w, k) => t.append("tspan").attr("x", cx).attr("dy", k ? 12 : 0).text(w));
-    });
-    rows.forEach((row, i) => {
-      const y = headH + i * (ch + 2) + (row.br ? 0 : 6);
-      svg.append("text").attr("class", row.br ? "lbl-strong" : "lbl").attr("x", labelW - 8).attr("y", y + ch / 2 + 4)
-        .attr("text-anchor", "end").text(narrow ? row.short : row.name);
-      row.cells.forEach((c, j) => {
-        const x = labelW + j * cw;
-        const show = c.d != null && c.big;
-        const color = show ? classFill(c.d) : null;
-        const rect = svg.append("rect").attr("x", x + 1).attr("y", y).attr("width", cw - 2).attr("height", ch).attr("rx", 1)
-          .attr("fill", show ? color : (c.d == null ? "transparent" : "url(#hatch)")).attr("opacity", cols[j].lead || row.br ? 1 : 0.72);
-        if ((row.br || cols[j].lead) && show) {
-          svg.append("text").attr("x", x + cw / 2).attr("y", y + ch / 2 + 4).attr("text-anchor", "middle")
-            .attr("font-size", 11).attr("font-weight", 600).attr("fill", inkOn(color)).text(fmt.signed(c.d));
-        }
-        if (c.d == null) return;
-        hoverable(rect, (ev) => {
-          const lines = [{ cls: "tip-value", text: `${fmt.pct(c.rate)}  (${fmt.pp(c.d)})` },
-            { cls: "tip-name", text: `${row.name} · ${cols[j].full}` }];
-          if (c.lo != null) lines.push({ text: S.common.range.replace("{lo}", fmt.signed(c.lo)).replace("{hi}", fmt.signed(c.hi)) });
-          if (c.portfolio != null) lines.push({ text: S.common.portfolio.replace("{value}", fmt.money(c.portfolio)) });
-          if (!c.big) lines.push({ text: S.common.small });
-          tip.show(ev.currentTarget, lines, { x: ev.clientX, y: ev.clientY });
-        });
+    hideTip();
+    const v = D.calor[client];
+    if (title) title.textContent = v.title;
+    if (support) support.textContent = v.support;
+    maps = h("div", { class: "gm", role: "group", tabindex: "0", "aria-label": `${C.chart_label} ${C.keys}`,
+      "aria-describedby": readout.id || (readout.id = "calor-readout") });
+    for (const g of v.groups) {
+      const tiles = ufs.map((uf) => {
+        const c = cellOf(uf, g.id);
+        const [x, y] = grid[uf];
+        const cls = !c || c.d == null ? "gm-t is-none" : c.big_enough ? "gm-t" : "gm-t is-small";
+        const style = `grid-area:${y + 1}/${x + 1}` + (c && c.d != null && c.big_enough ? `;--c:${colour(c.d)}` : "");
+        return h("span", { class: cls, style, "data-uf": uf, "data-group": g.id });
       });
-    });
-    el.replaceChildren(scaleLegend({ hatch: S.common.small_key }), svg.node());
-    if (support) support.textContent = S.calor.support.replace("{mod_lc}", (labels.modality[lead][full] || "").toLowerCase());
+      maps.append(h("figure", { class: "gm-map", "data-group": g.id },
+        h("figcaption", { class: "gm-title" }, g.short),
+        h("div", { class: "gm-grid", "aria-hidden": "true" }, tiles),
+        h("p", { class: "gm-count" }, g.count)));
+    }
+    el.replaceChildren(maps);
+    wire();
+    write(); mark();
+    measure();
+    table();
     ready(el);
-    table(document.querySelector('[data-table-for="heatmap"]'), null, [S.common.state, ...cols.map((c) => c.full)],
-      rows.map((r) => [r.name, ...r.cells.map((c) => (c.d == null ? "" : fmt.signed(c.d) + (!c.big ? "*" : "")))]));
   }
 
-  segmented("heat-client", "client", (v) => { client = v; draw(); });
+  // The fixed line keeps the height of its tallest reading, so the page does not jump on a tap.
+  function measure() {
+    readout.style.minHeight = "";
+    const probe = h("div", { class: "k-readout", "aria-hidden": "true", style: `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${readout.clientWidth}px` });
+    readout.after(probe);   // inside the screen, so its readout rules apply
+    let max = 0;
+    for (const uf of [null, ufs[0]]) { renderReading(probe, reading(uf), { hint: uf ? null : hint() }); max = Math.max(max, probe.offsetHeight); }
+    probe.remove();
+    readout.style.minHeight = `${Math.ceil(max)}px`;
+  }
+
+  function cellTip(uf, g) {
+    const c = cellOf(uf, g.id);
+    const head = [name(uf), g.label];
+    if (!c || c.d == null) return { head, rows: [] };
+    if (!c.big_enough) return { head, rows: [{ label: fill(C.tip_small, { value: fmt.money(c.portfolio) }) }] };
+    return { head, rows: [
+      { value: fmt.move(c.d, { span: E.in_12 }), note: fill(E.from_to, { from: fmt.pct(c.rate - c.d), to: fmt.pct(c.rate) }) },
+      { label: usual(c) },
+      { label: fill(C.tip_portfolio, { value: fmt.money(c.portfolio) }) },
+    ], foot: client === "PJ" ? E.tip_pj : null };
+  }
+
+  function wire() {
+    const tileAt = (e) => e.target.closest?.(".gm-t");
+    maps.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const t = tileAt(e);
+      if (!t) { hideTip(); if (!touched) { current = null; mark(); write(); } return; }
+      const g = groups().find((x) => x.id === t.dataset.group);
+      if (current !== t.dataset.uf) { current = t.dataset.uf; mark(); renderReading(readout, reading(current)); }
+      showTip(cellTip(t.dataset.uf, g), e.clientX, e.clientY);
+    });
+    maps.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hideTip();
+      if (!touched) { current = null; write(); mark(); } else { write(); mark(); }
+    });
+    // A tap on a phone: the line under the maps sticks to the bottom of the window while they are in view
+    // (styles/base.css .k-ro-sticky, as chartReadout does), so the numbers show next to the tapped state.
+    maps.addEventListener("click", (e) => {
+      const t = tileAt(e);
+      if (!t) return;
+      select(t.dataset.uf);
+      if (!fine.matches) readout.classList.add("k-ro-sticky");
+    });
+    const step = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+    maps.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); hideTip(); select(null); readout.classList.remove("k-ro-sticky"); return; }
+      if (e.key === "Home" || e.key === "End") { e.preventDefault(); select(e.key === "Home" ? ufs[0] : ufs.at(-1)); return; }
+      const dir = step[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      if (!current) { select(ufs[0]); return; }
+      const [cx, cy] = grid[current];
+      let best = null, bestScore = Infinity;
+      for (const uf of ufs) {
+        if (uf === current) continue;
+        const [x, y] = grid[uf];
+        const along = (x - cx) * dir[0] + (y - cy) * dir[1];
+        if (along <= 0) continue;
+        const score = along + 2 * (Math.abs((x - cx) * dir[1]) + Math.abs((y - cy) * dir[0]));
+        if (score < bestScore) { bestScore = score; best = uf; }
+      }
+      if (best) select(best);
+    });
+  }
+
+  // Full grid of numbers: Brasil, then the states in alphabetical order.
+  function table() {
+    const v = D.calor[client];
+    if (tableCap) tableCap.textContent = v.table_caption;
+    const cols = [C.col_state, ...v.groups.map((g) => g.label)];
+    const nat = (g) => heat.group_national[`${client}|${g}`];
+    const rows = [[S.common.series_total, ...v.groups.map((g) => (nat(g.id) ? fmt.signed(nat(g.id)[1]) : ""))],
+      ...[...ufs].sort((a, b) => name(a).localeCompare(name(b), S.locale)).map((uf) => [name(uf), ...v.groups.map((g) => {
+        const c = cellOf(uf, g.id);
+        return !c || c.d == null ? "" : fmt.signed(c.d) + (c.big_enough ? "" : "*");
+      })])];
+    const t = h("table", { class: "k-table" },
+      h("thead", {}, h("tr", {}, cols.map((c, j) => h("th", { scope: "col", class: j ? "k-n" : null }, c)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, j) => (j ? h("td", { class: "k-n" }, c) : h("th", { scope: "row" }, c)))))));
+    tableBox.replaceChildren(t);
+  }
+
+  const pick = (c) => {
+    if (c === client) return;
+    client = c;
+    for (const b of box.querySelectorAll('[data-seg="heat-client"] button')) b.setAttribute("aria-pressed", String(b.dataset.client === c));
+    draw();
+  };
+  segmented("heat-client", "client", (c) => { client = c; draw(); });
+  // Opening the detail with individuals or businesses picked on the map starts on the same client type.
+  const fromMap = () => document.querySelector('[data-seg="map"] [aria-pressed="true"]')?.dataset.group;
+  box.closest(".k-panel")?.addEventListener("k-open", () => { const g = fromMap(); if (g === "PF" || g === "PJ") pick(g); });
+  const g0 = fromMap();
+  if (g0 === "PF" || g0 === "PJ") {
+    client = g0;
+    for (const b of box.querySelectorAll('[data-seg="heat-client"] button')) b.setAttribute("aria-pressed", String(b.dataset.client === g0));
+  }
   draw();
-  onResize(el, draw);
+  onResize(el, measure);
 }

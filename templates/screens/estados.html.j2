@@ -1,0 +1,72 @@
+{% import "macros.html.j2" as m with context %}
+{% set E = L.estados %}
+{% set V = s.variants.Total %}
+{#- Colour key of the maps: one line of text, the eleven classes with whole points under them (the unit after
+    the last one) and, on the main map, Brazil's change marked on the ramp, its unit linked to the glossary. -#}
+{% macro ramp_key(text, br=none, hatch='') %}
+<div class="map-key{{ ' is-none-down' if br and br.none_down }}"{% if br %} data-map-key{% endif %}>
+  <p class="map-key-text"{% if br %} data-map-legend{% endif %}>{{ text }}</p>
+  <div class="map-ramp"{% if br %} style="--br: {{ br.br_at }}%"{% endif %}>
+    {% if br %}<p class="map-br{{ ' is-end' if br.br_at >= 50 }}" data-map-br><span>{{ br.br_parts[0] }}{% if br.br_parts[1] %}{{ m.term('ponto', br.br_parts[1]) }}{% endif %}{{ br.br_parts[2] }}</span></p>{% endif %}
+    <div class="map-chips" aria-hidden="true">{% for c in s.ramp %}<span class="map-chip{{ ' is-fall' if c.fall }}" style="background:{{ c.fill }}"></span>{% endfor %}{% if br %}<span class="map-br-mark"></span>{% endif %}</div>
+    <div class="map-ticks" aria-hidden="true">{% for t in s.ticks %}<span style="left:{{ t.at }}%">{{ t.text }}</span>{% endfor %}<span class="map-unit">{{ s.unit }}</span></div>
+  </div>
+  {% if hatch %}<p class="map-key-hatch"><span class="map-hatch" aria-hidden="true"></span>{{ hatch }}</p>{% endif %}
+</div>
+{% endmacro %}
+{#- The map figure. From 760 px two columns: the map on the left; on the right the client type, the key, the
+    largest rises and a fixed readout of the state under the mouse or the keyboard (site/js/charts/map.js).
+    Narrower, one column: client type, map (the hint and the largest rises in its empty corners), key. -#}
+{% call m.screen(s.title, s.support, title_attrs={'data-map-title': ''}, support_attrs={'data-map-support': ''}) %}
+<figure class="k-figure map-fig">
+  <div class="map-body" data-chart="map">
+    <div class="map-ctl">{{ m.segmented('map', 'group', s.seg, L.common.client_label) }}</div>
+    <div class="map" data-map role="group" aria-label="{{ E.map_label }}">
+      {% for tile in s.tiles %}
+      <button type="button" class="tile{{ ' is-top' if tile.top }}" data-uf="{{ tile.uf }}" data-x="{{ tile.x }}" data-y="{{ tile.y }}" style="grid-area:{{ tile.y }}/{{ tile.x }};--fill:{{ tile.fill }};--tile-ink:{{ tile.ink }};--i:{{ loop.index0 }}" aria-label="{{ tile.label }}"><span class="tile-uf" aria-hidden="true">{{ tile.uf }}</span><span class="tile-val" aria-hidden="true">{{ tile.value }}</span></button>
+      {% endfor %}
+    </div>
+    <p class="map-hint"><span class="map-hint-fine">{{ E.hint.fine }}</span><span class="map-hint-touch">{{ E.hint.touch }}</span></p>
+    <div class="map-top">
+      <p class="map-top-title" data-map-top-title>{{ V.key_title }}</p>
+      <ol class="map-top-list" data-map-top-list>
+        {% for k in V.key %}<li><span class="map-top-chip" style="background:{{ k.fill }};color:{{ k.ink }}" aria-hidden="true">{{ k.uf }}</span><span class="map-top-name">{{ k.name }}</span><span class="map-top-val">{{ k.value }}</span></li>{% endfor %}
+      </ol>
+    </div>
+    {{ ramp_key(V.legend, br=V) }}
+    <div class="k-readout map-readout" data-readout-for="map"></div>
+  </div>
+  <figcaption class="k-caption">{{ s.caption }}</figcaption>
+  <p class="k-note" data-note="gradual">{{ ctx.note_gradual }}</p>
+</figure>
+<script type="application/json" data-estados-data>{{ s.data_json }}</script>
+{% call(item) m.details(['ler', 'tabela', {'id': 'calor', 'label': E.calor.button, 'wide': true}, 'fonte']) %}
+{% if item == 'ler' %}
+{% for p in s.how_to_read %}<p>{{ p }}</p>
+{% endfor %}
+{% elif item == 'tabela' %}
+{% for g in s.groups %}
+<p class="k-table-cap" data-table-caption="{{ g.id }}"{% if not loop.first %} hidden{% endif %}>{{ s.variants[g.id].table_caption }}</p>
+{% endfor %}
+<div class="k-table-scroll" tabindex="0" role="region" aria-label="{{ L.common.table_label }}"><table class="k-table" data-table="states">
+  <thead><tr><th scope="col">{{ E.col_state }}</th><th scope="col" class="k-n">{{ E.col_rate }}</th><th scope="col" class="k-n">{{ E.col_prev }}</th><th scope="col" class="k-n">{{ E.col_change }}</th><th scope="col" class="k-n">{{ E.col_range }}</th><th scope="col" class="k-n">{{ E.col_part }}</th><th scope="col" class="k-n">{{ E.col_portfolio }}</th></tr></thead>
+  {% for g in s.groups %}
+  <tbody data-group="{{ g.id }}"{% if not loop.first %} hidden{% endif %}>
+  {% for r in s.tables[g.id] %}<tr><th scope="row">{{ r.name }}</th><td class="k-n">{{ r.rate }}</td><td class="k-n">{{ r.prev }}</td><td class="k-n">{{ r.d }}</td><td class="k-n">{{ r.range }}</td><td class="k-n">{{ r.part }}</td><td class="k-n">{{ r.portfolio }}</td></tr>
+  {% endfor %}
+  </tbody>
+  {% endfor %}
+</table></div>
+{% elif item == 'calor' %}
+<div class="k-detail-screen" id="calor">
+  <h3 class="k-panel-title" data-title data-calor-title>{{ s.calor.PF.title }}</h3>
+  <p class="k-panel-support" data-support data-calor-support>{{ s.calor.PF.support }}</p>
+  {% call m.figure('heatmap', caption=s.calor_caption, readout=true, size='tall') %}{{ m.clients('heat-client') }}{{ ramp_key(E.legend, hatch=E.calor.small) }}{% endcall %}
+  <p class="k-table-cap" data-calor-table-cap>{{ s.calor.PF.table_caption }}</p>
+  <div class="k-table-scroll" data-table-for="heatmap" tabindex="0" role="region" aria-label="{{ L.common.table_label }}"></div>
+</div>
+{% elif item == 'fonte' %}
+{{ m.source_panel() }}
+{% endif %}
+{% endcall %}
+{% endcall %}

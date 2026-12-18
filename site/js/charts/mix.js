@@ -1,58 +1,109 @@
-// Screen: the 12-month change split into worse rates inside the segments and a different mix of the
-// portfolio. Three bars from zero per group (rate effect, mix effect, total), in small multiples on
-// one scale: Brazil first, then individuals and businesses. Names sit on the same line as their bar.
-import { S, fmt, COLORS, load, tip, table, onResize, ready, hoverable } from "../lib.js";
+// Detail "Ver de onde vem a alta" of chapter 4 (wrapper #mistura): a horizontal waterfall of the 12-month
+// change of the rate. It starts at zero, adds the part that comes from the rate within the types of credit,
+// adds or takes the part that comes from the make-up of the portfolio, and ends at the total change in red.
+// Brazil by default; individuals and businesses through the selector. Values from decomposition.json; the
+// title and support of each view come from render (JSON in the template), with numbers from facts.json.
+import { S, fmt, fill, el, load, fontsReady, chartReadout, segmented, onResize, ready } from "../lib.js";
+import { barLayout, drawBars, nearestRow, amount, amountPoints, isZero } from "./contrib.js";
 
-export async function render(el, d3) {
+const X = S.modalidades.mistura;
+const R = S.modalidades.ro;
+
+export async function render(box) {
   const dec = await load("decomposition.json");
-  const sum = Object.fromEntries(dec.summary.map((r) => [r.grp, r]));
-  const groups = [["Total", S.brasil.series_total], ["PF", S.common.pf], ["PJ", S.common.pj]].filter(([g]) => sum[g]);
-  const bars = (g) => [
-    { k: S.mistura.rate_effect, v: sum[g].rate_effect, color: "#C75530" },
-    { k: S.mistura.mix_effect, v: sum[g].mix_effect, color: "#A39B8C" },
-    { k: S.mistura.total, v: sum[g].rate_effect + sum[g].mix_effect, color: COLORS.Total, total: true },
-  ];
+  await fontsReady();
+  const detail = box.closest(".k-detail-screen");
+  const fig = box.closest("figure");
+  const V = JSON.parse(box.closest("section").querySelector("script[data-mod-variants]").textContent).mix;
+  const readout = fig.querySelector('[data-readout-for="mix"]');
+  const title = detail.querySelector("[data-mix-title]");
+  const support = detail.querySelector("[data-mix-support]");
+  const where = { Total: S.common.series_total, PF: S.common.pf, PJ: S.common.pj };
+  let view = "Total";
+  let ro = null;
 
-  function draw() {
-    tip.hideWithin(el);
-    const W = el.clientWidth;
-    const narrow = W < 640;
-    const cols = narrow ? 1 : 3;
-    const gap = 30, pw = (W - gap * (cols - 1)) / cols;
-    const barH = narrow ? 16 : 20, rowGap = narrow ? 22 : 12, head = 26;
-    const nameW = narrow ? 0 : Math.max(...bars(groups[0][0]).map((b) => b.k.length)) * 6.8 + 12;
-    const ph = head + 3 * (barH + rowGap) + (narrow ? 3 * 14 : 0) + 6;
-    const H = Math.ceil(groups.length / cols) * (ph + 26);
-    const vals = groups.flatMap(([g]) => bars(g).map((b) => b.v));
-    const x0 = nameW + 34, x1 = pw - 64;
-    const x = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).range([x0, x1]);
-    const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", S.mistura.chart_label);
-    groups.forEach(([g, name], i) => {
-      const gg = svg.append("g").attr("transform", `translate(${(i % cols) * (pw + gap)},${Math.floor(i / cols) * (ph + 26)})`);
-      gg.append("text").attr("class", "lbl-strong").attr("x", 0).attr("y", 16).text(name);
-      bars(g).forEach((b, j) => {
-        const yy = head + j * (barH + rowGap) + (narrow ? (j + 1) * 14 : 0);
-        if (b.total) gg.append("line").attr("stroke", "#CFC8BA").attr("x1", 0).attr("x2", x1 + 40).attr("y1", yy - rowGap / 2 - (narrow ? 14 : 0)).attr("y2", yy - rowGap / 2 - (narrow ? 14 : 0));
-        gg.append("text").attr("class", b.total ? "lbl-strong" : "lbl").attr("x", narrow ? 0 : nameW - 8)
-          .attr("y", narrow ? yy - 4 : yy + barH / 2 + 4).attr("text-anchor", narrow ? "start" : "end").text(b.k);
-        gg.append("line").attr("class", "zero-line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", yy - 2).attr("y2", yy + barH + 2);
-        const a = x(0), c = x(b.v);
-        const rect = gg.append("rect").attr("x", Math.min(a, c)).attr("y", yy).attr("width", Math.max(3, Math.abs(c - a)))
-          .attr("height", barH).attr("rx", 2).attr("fill", b.color);
-        hoverable(rect, (ev) => tip.show(ev.currentTarget, [{ cls: "tip-value", text: fmt.pp(b.v, 2) }, { cls: "tip-name", text: `${name} · ${b.k}` }],
-          { x: ev.clientX, y: ev.clientY }));
-        const label = i === 0 && b.total ? fmt.pp(b.v, 2) : fmt.signed(b.v, 2);
-        gg.append("text").attr("class", b.total ? "lbl-strong" : "lbl").attr("x", b.v >= 0 ? Math.max(a, c) + 6 : Math.min(a, c) - 6)
-          .attr("y", yy + barH / 2 + 4).attr("text-anchor", b.v >= 0 ? "start" : "end").text(label);
-      });
+  const rowsOf = (g) => {
+    const s = dec.summary.find((q) => q.grp === g);
+    const r = s.rate_effect, m = s.mix_effect, t = s.change_pp;
+    const dir = isZero(fmt.num(t)) ? "flat" : t > 0 ? "up" : "down";
+    return [
+      { key: "rate", name: r < 0 ? X.steps.rate_down : X.steps.rate_up, nameCls: "mod-name", a: 0, b: r,
+        barCls: "mod-bar-lo", label: amount(r), labelCls: "mod-val", v: r, help: X.help_rate },
+      { key: "mix", name: X.steps.mix, nameCls: "mod-name", a: r, b: t, barCls: "mod-bar-lo", label: amount(m),
+        labelCls: "mod-val", v: m, help: X.help_mix },
+      { key: "total", name: X.steps[`total_${dir}`], nameCls: "k-label-hi", a: 0, b: t, barCls: "mod-bar-hi",
+        label: fmt.signed(t), labelCls: "k-value", v: t, sepBefore: true, s },
+    ];
+  };
+
+  const reading = (rows, k) => {
+    const r = rows.find((q) => q.key === k) || rows.at(-1);
+    if (r.key === "total") {
+      return { head: [r.name, where[view]], rows: [{ key: "var(--red)", box: true, value: fmt.signedPoints(r.v) }],
+        foot: fill(X.total_foot, { change: fmt.change(r.s.rate_before, r.s.rate_now) }) };
+    }
+    return { head: [r.name, where[view]],
+      rows: [{ key: "var(--context)", box: true, label: r.v < 0 ? R.removed : R.added, value: amountPoints(r.v) }], foot: r.help };
+  };
+
+  const setTexts = () => {
+    const v = V[view];
+    if (!v) return;
+    title.textContent = v.title;
+    support.textContent = v.support;
+  };
+
+  const draw = () => {
+    const W = Math.round(box.clientWidth);
+    if (!W) return;
+    const rows = rowsOf(view);
+    const svg = el("svg", { class: "k-svg mod-svg", viewBox: `0 0 ${W} 100` });
+    box.replaceChildren(svg);
+    // One scale for the three views (the largest that fits each), so a smaller change looks smaller.
+    const k = Math.min(...Object.keys(V).filter((g) => g !== view).map((g) => barLayout(svg, W, rowsOf(g)).k));
+    const lay = barLayout(svg, W, rows, { k });
+    svg.setAttribute("viewBox", `0 0 ${W} ${lay.H}`);
+    svg.dataset.mode = lay.wide ? "wide" : "stack";
+    svg.dataset.view = view;
+    const { bands, gExtra } = drawBars(svg, lay, W);
+    // Connectors: from the end of each step to the start of the next one, with gaps where a name crosses.
+    const boxes = [...svg.querySelectorAll("text")].map((t) => t.getBBox());
+    for (let i = 0; i < rows.length - 1; i++) {
+      const a = rows[i], b = rows[i + 1];
+      const xv = Math.round(lay.x(a.b)) + 0.5;
+      const cuts = boxes.filter((q) => xv > q.x - 4 && xv < q.x + q.width + 4).map((q) => [q.y - 2, q.y + q.height + 2])
+        .sort((p, q) => p[0] - q[0]);
+      let cur = a.bottom;
+      for (const [y1, y2] of [...cuts, [b.barY, b.barY]]) {
+        if (y2 <= cur || y1 > b.barY) continue;
+        if (y1 - cur >= 3) el("line", { class: "mod-link", x1: xv, x2: xv, y1: cur, y2: Math.min(y1, b.barY) }, gExtra);
+        cur = Math.max(cur, y2);
+      }
+    }
+    const state = ro?.state();
+    ro?.destroy();
+    ro = chartReadout({
+      svg, readout,
+      points: rows.map((r) => r.key),                // the total, at the bottom, is the default reading
+      nearest: (px, py) => nearestRow(lay.rows, py),
+      crosshair: false,
+      plot: { left: 0, right: W, top: 0, bottom: lay.H },
+      label: X.chart_label, keysHelp: X.keys, hints: { fine: X.hint_fine, touch: X.hint_touch },
+      render: (k) => reading(rows, k),
+      mark: (k, st) => bands.forEach((b, key) => b.classList.toggle("is-on", st === "active" && key === k)),
+      state,
     });
-    el.replaceChildren(svg.node());
-    ready(el);
-    table(document.querySelector('[data-table-for="mix"]'), null,
-      [S.mistura.col_group, S.mistura.rate_effect, S.mistura.mix_effect, S.mistura.total],
-      groups.map(([g, name]) => [name, ...bars(g).map((b) => fmt.pp(b.v, 2))]));
-  }
+  };
 
+  segmented("mix-client", "client", (g) => {
+    if (g === view || !V[g]) return;
+    view = g;
+    setTexts();
+    ro?.destroy();
+    ro = null;
+    draw();
+  });
   draw();
-  onResize(el, draw);
+  ready(box);
+  onResize(box, draw);
 }

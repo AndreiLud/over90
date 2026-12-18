@@ -1,0 +1,71 @@
+{
+  "pick": "Escolha seu estado",
+  "title": "{where}, a inadimplência {level}{join} {change} em um ano",
+  "level": {
+    "below": "é menor que a do Brasil",
+    "above": "é maior que a do Brasil",
+    "same": "é igual à do Brasil"
+  },
+  "join": {
+    "and": " e",
+    "but": ", mas"
+  },
+  "change": {
+    "rose_more": "subiu mais",
+    "rose_less": "subiu menos",
+    "rose_same": "subiu o mesmo",
+    "rose": "subiu",
+    "fell_more": "caiu mais",
+    "fell_less": "caiu menos",
+    "fell_same": "caiu o mesmo",
+    "fell": "caiu",
+    "steady": "ficou estável"
+  },
+  "support": "Taxa de {rate} em {month} ({brasil} {br_rate}); {move} ({brasil} {br_change}){rank}.",
+  "in_year": "em um ano",
+  "rank": {
+    "rise": {
+      "more_none": ", a maior alta entre os {n} estados",
+      "more_none_tie": ", e nenhum estado teve alta maior",
+      "more_1": ", e só 1 estado teve alta maior",
+      "more": ", e só {k} estados tiveram alta maior",
+      "less_none": ", a menor alta entre os {n} estados",
+      "less_none_tie": ", e nenhum estado teve alta menor",
+      "less_1": ", e só 1 estado teve alta menor",
+      "less": ", e só {k} estados tiveram alta menor",
+      "mid": "; {more} estados tiveram alta maior e {less}, menor"
+    },
+    "fall": {
+      "more_none": ", a maior queda entre os {n} estados",
+      "more_none_tie": ", e nenhum estado teve queda maior",
+      "more_1": ", e só 1 estado teve queda maior",
+      "more": ", e só {k} estados tiveram queda maior",
+      "less_none": ", a menor queda entre os {n} estados",
+      "less_none_tie": ", e nenhum estado teve queda menor",
+      "less_1": ", e só 1 estado teve queda menor",
+      "less": ", e só {k} estados tiveram queda menor",
+      "mid": "; {more} estados tiveram queda maior e {less}, menor"
+    }
+  },
+  "caption": "Saldo com parcela atrasada há mais de 90 dias, em % da carteira, de {start} a {end}; a escala acompanha o estado.",
+  "pre_avg": "média do estado antes da pandemia: {rate}",
+  "pre_avg_short": "média antes da pandemia: {rate}",
+  "year_ago": "{month}, um ano antes",
+  "year_ago_short": "um ano antes",
+  "in_12": "em 12 meses",
+  "chart_label": "Inadimplência mês a mês de {start} a {end}: {name} em vermelho, o Brasil em cinza, a média do estado antes da pandemia tracejada e os períodos.",
+  "table_caption": "Em %, do mês mais recente ao mais antigo.",
+  "how_state": {
+    "rise": "O círculo vazado marca o mesmo mês um ano antes: a alta do título vai dele até o último mês. A frase abaixo do título conta quantos estados tiveram alta maior ou menor; como a conta compara só dois meses, um mês fora do comum pode mudar essa posição.",
+    "fall": "O círculo vazado marca o mesmo mês um ano antes: a queda do título vai dele até o último mês. A frase abaixo do título conta quantos estados tiveram queda maior ou menor; como a conta compara só dois meses, um mês fora do comum pode mudar essa posição.",
+    "steady": "O círculo vazado marca o mesmo mês um ano antes; o título compara a taxa desse mês com a do último mês."
+  },
+  "how_to_read": [
+    "A linha vermelha é o estado escolhido; a cinza é o Brasil, para comparar. A linha tracejada é a média do estado antes da pandemia, de {pre_start} a {pre_end}: mostra quanto a taxa de hoje se afasta do nível daqueles anos.",
+    "A escala do gráfico muda com o estado, para mostrar a linha inteira. Para comparar dois estados, use os números do título e da linha abaixo do gráfico.",
+    "A faixa sob os anos mostra os períodos do site; o hachurado marca os meses desde {break_month}, quando passou a valer a regra contábil nova.",
+    "Suavizar a curva troca cada mês pela média dos 12 meses até ele. A média não mistura meses de antes e de depois de {break_month}, por isso a linha suavizada recomeça em {restart}.",
+    "Cada empresa conta no estado da sede, mesmo quando o crédito é usado em outro.",
+    "Passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico."
+  ]
+}

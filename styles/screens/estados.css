@@ -1,0 +1,157 @@
+/* Chapter 5, estados: the map of the states in squares (site/js/charts/map.js) and, inside the detail
+   "Ver por tipo de crédito" (#calor), one small map per credit group (site/js/charts/heatmap.js).
+   From 760 px the figure has two columns: the map on the left; on the right the client type, the colour
+   key, the largest rises and a fixed readout of the state under the mouse or the keyboard. Narrower, one
+   column: client type, map (the hint and the largest rises sit in its empty corners), key. map.js sizes the
+   squares so that kicker to detail buttons fit a 900 px window on a computer, and title and map show
+   together on a phone; the values below are the start before it runs. Every selector is scoped under
+   #estados; the screen's own dimensions are named once below. */
+#estados {
+  --tile-gap: 4px;            /* between squares; the outline of the largest rises sits in it */
+  --tile-max: 64px;
+  --tile-min: 44px;           /* from 600 px */
+  --tile-min-phone: 38px;     /* the value (14 px) and the largest rises in two rows still fit */
+  --map-rest: 520px;          /* kicker, title, support, caption, note and buttons at 1440 x 900 */
+  --side-min: 320px;          /* right column of the map from 760 px */
+  --side-gap: 64px;           /* between the map and that column */
+  --chip: 22px;               /* one class of the colour key */
+  --unit-w: 48px;             /* room for the unit ("pontos", "points") after the end of the ramp */
+  --top-chip: 20px;           /* the small squares next to the names of the largest rises */
+  --mini-gap: 2px;            /* between the squares of the small maps */
+}
+#estados .map-fig {
+  --tile: min(calc((100vw - 2 * var(--pad) - 5 * var(--tile-gap)) / 6), calc((60svh - 7 * var(--tile-gap)) / 8),
+    var(--tile-max));
+}
+@media (min-width: 600px) {
+  #estados .map-fig { --tile: clamp(var(--tile-min), (100svh - var(--map-rest) - 7 * var(--tile-gap)) / 8, var(--tile-max)); }
+}
+/* Two columns: the squares also leave room for the right column (16 px for a scroll bar), so nothing runs
+   past the page before map.js sizes them. */
+@media (min-width: 760px) {
+  #estados .map-fig { --tile: clamp(var(--tile-min), min((100svh - var(--map-rest) - 7 * var(--tile-gap)) / 8,
+    (min(var(--content), 100vw - 2 * var(--pad) - 16px) - var(--side-min) - var(--side-gap) - 5 * var(--tile-gap)) / 6),
+    var(--tile-max)); }
+}
+
+/* ---------- Layout of the figure ---------- */
+#estados .map-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "map" "key" "ro";
+  align-items: start; }
+#estados .map-ctl { grid-area: ctl; margin: 0 0 var(--s2); }
+#estados .map { grid-area: map; justify-self: start; }
+#estados .map-key { grid-area: key; margin-top: var(--s3); }
+#estados .map-readout { grid-area: ro; display: none; }
+/* One fact per line: the change, the usual change, the portfolio. */
+#estados .map-readout .k-ro-rows { flex-direction: column; }
+/* One column: the hint in the empty corner at the top right of the map, the largest rises in the one at the
+   bottom right (both are empty in the layout of labels.json). */
+#estados .map-hint { grid-area: map; justify-self: start; display: flex; align-items: center; min-height: var(--tile);
+  margin: 0 0 0 calc(3 * (var(--tile) + var(--tile-gap))); padding-left: var(--s1);
+  font-size: var(--fs-small); line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
+#estados .map-hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  #estados .map-hint-fine { display: none; }
+  #estados .map-hint-touch { display: inline; }
+}
+#estados .map-top { grid-area: map; align-self: end; justify-self: start; font-size: var(--fs-small);
+  margin-left: calc(2 * (var(--tile) + var(--tile-gap))); padding-left: var(--s1); }
+/* From 600 px the readout takes the place of the hint (its first reading ends with it). */
+@media (min-width: 600px) {
+  #estados .map-hint { display: none; }
+  #estados .map-readout { display: block; }
+}
+
+/* ---------- Colour key ---------- */
+#estados .map-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+#estados .map-key-text { margin: 4px 0 0; font-size: var(--fs-small); line-height: 20px; color: var(--ink); }
+#estados .map-ramp { position: relative; width: calc(11 * var(--chip) + 20px); flex: none; margin-right: var(--unit-w); }
+#estados .map-br { position: relative; height: 22px; margin: 0; font-size: var(--fs-small); line-height: 20px; white-space: nowrap; }
+#estados .map-br > span { position: absolute; left: var(--br); top: 0; padding-left: 7px; font-weight: 600; color: var(--ink); }
+#estados .map-br.is-end > span { padding: 0 7px 0 0; transform: translateX(-100%); }
+#estados .map-chips { position: relative; display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; height: 10px;
+  align-items: center; }
+#estados .map-chip { display: block; height: 10px; border-radius: 1px; }
+/* No state fell: the cold half stays, thin, so the scale still reads as centred on zero. */
+#estados .map-key.is-none-down .map-chip.is-fall { height: 3px; }
+#estados .map-br-mark { position: absolute; left: calc(var(--br) - 1px); top: -14px; bottom: -3px; width: 2px;
+  background: var(--ink); }
+#estados .map-ticks { position: relative; height: 18px; }
+#estados .map-ticks > span { position: absolute; top: 3px; transform: translateX(-50%); font-size: var(--fs-axis);
+  line-height: 14px; color: var(--ink-2); white-space: nowrap; }
+/* The unit after the last whole point, past the end of the ramp. */
+#estados .map-ticks > .map-unit { left: 100%; transform: none; padding-left: 4px; }
+#estados .map-key-hatch { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: var(--fs-small);
+  line-height: 20px; color: var(--ink); }
+#estados .map-hatch { flex: none; width: 18px; height: 12px; border-radius: 1px; background:
+  repeating-linear-gradient(-45deg, rgb(28 27 24 / 0.42) 0 1px, transparent 1px 4px), var(--band-a); }
+@media (max-width: 599px) {
+  #estados { --chip: 20px; }
+  #estados .map-key { width: 100%; }
+  #estados .map-key-text { flex-basis: 100%; margin: 0; }
+}
+
+/* ---------- The map ---------- */
+#estados .map { display: grid; grid-template-columns: repeat(6, var(--tile)); grid-template-rows: repeat(8, var(--tile));
+  gap: var(--tile-gap); width: max-content; }
+/* Padding 6 px, down to 3 px on the smallest squares, so the value always fits. */
+#estados .tile { position: relative; border: 0; margin: 0; padding: max(3px, min(6px, calc((var(--tile) - 30px) / 2)));
+  cursor: pointer; font: inherit;
+  font-family: var(--sans); font-variant-numeric: tabular-nums; background: var(--fill); color: var(--tile-ink);
+  border-radius: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  text-align: left; -webkit-tap-highlight-color: transparent; }
+#estados .tile-uf { font-size: var(--fs-axis); line-height: 1; }
+#estados .tile-val { font-weight: 600; font-size: var(--fs-small); line-height: 1; }
+#estados .tile.is-top { box-shadow: 0 0 0 2px var(--ink); }
+#estados .tile:hover, #estados .tile:focus-visible { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  outline: 0; z-index: 1; }
+#estados .map-top-title { margin: 0 0 4px; font-weight: 600; line-height: 18px; }
+#estados .map-top-list { margin: 0; padding: 0 0 2px 2px; list-style: none; display: grid; gap: 8px; }
+#estados .map-top-list li { display: flex; align-items: center; gap: 10px; min-height: var(--top-chip); line-height: 1.2; }
+#estados .map-top-chip { flex: none; display: grid; place-items: center; width: var(--top-chip); height: var(--top-chip);
+  border-radius: 1px; box-shadow: 0 0 0 2px var(--ink); font-size: var(--fs-axis); line-height: 1; }
+#estados .map-top-name { white-space: nowrap; }
+#estados .map-top-val { font-weight: 600; white-space: nowrap; }
+/* In the corner of the map, two rows of squares hold the title and three lines down to the smallest square. */
+@media (max-width: 759px) {
+  #estados { --top-chip: 18px; }
+  #estados .map-top-title { margin-bottom: 2px; }
+  #estados .map-top-list { gap: clamp(2px, calc(var(--tile) - 44px), 8px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #estados .tile { transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.15s ease;
+    animation: estados-tile-in 0.5s ease both; animation-delay: calc(var(--i, 0) * 12ms); }
+  #estados .map-br > span, #estados .map-br-mark { transition: left 0.35s ease; }
+  @keyframes estados-tile-in { from { opacity: 0; transform: translateY(4px); } }
+}
+
+/* ---------- Two columns from 760 px ---------- */
+@media (min-width: 760px) {
+  #estados .map-body { grid-template-columns: max-content minmax(var(--side-min), 1fr); column-gap: var(--side-gap);
+    grid-template-rows: auto auto auto 1fr; grid-template-areas: "map ctl" "map key" "map top" "map ro"; }
+  #estados .map-ctl { margin: 0; }
+  #estados .map-key { margin-top: var(--s3); }
+  #estados .map-top { grid-area: top; align-self: start; margin: var(--s3) 0 0; padding: 0; }
+  #estados .map-readout { margin-top: var(--s3); }
+}
+
+/* ---------- Detail "Ver por tipo de crédito": one small map per credit group ---------- */
+#estados .gm { --gm-cols: 5; display: grid; grid-template-columns: repeat(var(--gm-cols), minmax(0, 1fr));
+  gap: var(--s4) var(--s3); padding: 4px; margin: -4px; }
+#estados .gm:focus-visible { outline-offset: 0; }
+@media (max-width: 899px) { #estados .gm { --gm-cols: 3; } }
+@media (max-width: 599px) { #estados .gm { --gm-cols: 2; gap: var(--s3) var(--s2); } }
+#estados .gm-map { min-width: 0; margin: 0; }
+#estados .gm-title { margin: 0 0 var(--s1); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
+#estados .gm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--mini-gap); }
+#estados .gm-t { aspect-ratio: 1; background: var(--c); border-radius: 1px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+#estados .gm-t.is-small { background: repeating-linear-gradient(-45deg, rgb(28 27 24 / 0.42) 0 1px, transparent 1px 4px),
+  var(--band-a); }
+#estados .gm-t.is-none { background: transparent; box-shadow: inset 0 0 0 1px var(--context); }
+#estados .gm-t.is-on { position: relative; z-index: 1; box-shadow: 0 0 0 2px var(--ink); }
+/* The pointed state shows its code in every small map. */
+#estados .gm-t { display: grid; place-items: center; overflow: hidden; font-size: var(--fs-axis); font-weight: 600;
+  line-height: 1; color: var(--gm-ink, var(--ink)); }
+#estados .gm-count { margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.3; color: var(--ink); }
+#estados #calor .k-controls { align-items: flex-end; gap: var(--s2) var(--s5); }
+#estados #calor [data-calor-table-cap] { margin-top: var(--s5); }

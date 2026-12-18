@@ -1,0 +1,198 @@
+{
+  "title": {
+    "two": "{a} and {b} drive the {rise} {client_of}",
+    "one": "The {rise} {client_of} comes mostly from {a}",
+    "spread": "The {rise} {client_of} comes from several types of credit",
+    "flat": "The rate {client_of} barely changed in 12 months"
+  },
+  "support": {
+    "two": "Together, {a} and {b} add up to {x} of the {y} of the {rise} in delinquency {client_of}.",
+    "two_most": "Together, {a} and {b} make up almost all of the {rise} in delinquency {client_of}, {y}.",
+    "two_all": "Together, {a} and {b} make up all of the {rise} in delinquency {client_of}, {y}.",
+    "two_more": "Together, {a} and {b} add up to {x}, more than the whole {rise} in delinquency {client_of}, {y}: the other types of credit went the other way.",
+    "one": "Of the {y} of the {rise} in delinquency {client_of}, {x} comes from {a}.",
+    "spread": "Of the {y} of the {rise} in delinquency {client_of}, no type of credit stands out from the others.",
+    "flat": "Each bar shows how much a type of credit added to or took from delinquency {client_of}."
+  },
+  "rise": {
+    "up": "rise",
+    "down": "fall",
+    "flat": "change"
+  },
+  "client_of": {
+    "PF": "among individuals",
+    "PJ": "among businesses"
+  },
+  "client_in": {
+    "PF": "Among individuals",
+    "PJ": "Among businesses"
+  },
+  "verbs": {
+    "up": "rose",
+    "down": "fell"
+  },
+  "count_words": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten"
+  ],
+  "sentence": {
+    "join": "{count}: {why}.",
+    "only_why": "{client_in}, {why}.",
+    "only_count": "{count}.",
+    "all": "{client_in}, the rate {verb} in all {n} types of credit",
+    "some": "{client_in}, the rate {verb} in {k} of the {n} types of credit",
+    "mixed": "{client_in}, the rate rose in {up} and fell in {down} of the {n} types of credit",
+    "except_one": "{count}; only {name} {verb}, by {size}",
+    "except_many": "{count}; it {verb} in {names}",
+    "flat_one": "{count}; it held steady in {names}",
+    "why": {
+      "not_mix": "the {rise} does not come from a change in the make-up of the portfolio",
+      "mostly_rate": "most of the {rise} does not come from a change in the make-up of the portfolio",
+      "mix": "a good part of the {rise} comes from a change in the make-up of the portfolio"
+    }
+  },
+  "caption": {
+    "lead": "How much each type of credit added to the 12-month change of the rate, from {prev_month_short} to {month_short}, in points; in red, those named in the title.",
+    "plain": "How much each type of credit added to the 12-month change of the rate, from {prev_month_short} to {month_short}, in points."
+  },
+  "rounding": "Rounded values; the sum may differ by {v}.",
+  "total_name": "{client}, total",
+  "tiny": {
+    "up": "less than {v}",
+    "down": "cut less than {v}"
+  },
+  "ro": {
+    "added": "added",
+    "removed": "cut",
+    "rate": "rate",
+    "from_to": "from {from} to {to}",
+    "share": "share of the portfolio",
+    "total_foot": "It is the sum of the bars below, before rounding.",
+    "hint_fine": "Hover or use the arrow keys to see another type of credit",
+    "hint_touch": "Tap a bar to see another type of credit",
+    "keys": "Use the up and down arrow keys to read each type of credit.",
+    "label": "Bars: how much each type of credit added to the 12-month change of the rate, with the total on top."
+  },
+  "ler": {
+    "bars": "Each bar shows how much a type of credit added to the 12-month change of the delinquency rate, from {prev_month_short} to {month_short}. The top bar, in black, is the total change: the sum of the bars below, before rounding.",
+    "depends": "How much a type of credit adds depends on two things: its share of the portfolio and how much its rate changed.",
+    "example": "Among individuals, for example: in {a}, with {sa} of the portfolio, the rate {ca} and added {xa}; in {b}, with {sb} of the portfolio, the rate only {cb} and added {xb}.",
+    "point": "A point is the difference between two rates: among individuals, the rate {change}.",
+    "rate": "The delinquency rate is the balance of loans with an instalment more than 90 days late, over the active portfolio.",
+    "groups_title": "The types of credit",
+    "groups": "They are the {n} largest types of credit of each client type, by portfolio in {month_short}, and Other, with everything else. They are the same across the site.",
+    "groups_no_rest": "They are the {n} largest types of credit of each client type, by portfolio in {month_short}. They are the same across the site.",
+    "hint": "Hover to see any type of credit; click, tap or use the arrow keys to fix it in the line under the chart."
+  },
+  "help_rest": "everything else, mostly {names}",
+  "help_rest_plain": "everything else",
+  "help": {
+    "PF": {
+      "emprestimos": "personal and payroll loans, overdrafts and card bills in instalments or revolving",
+      "imobiliario": "home loans",
+      "rural": "loans to invest in and run farm production",
+      "financiamentos": "instalment purchases of vehicles and other goods",
+      "outros": "card purchases paid in full or in interest-free instalments",
+      "exportacao": "credit tied to sales abroad",
+      "descontos": "discounted cheques and trade bills",
+      "adiantamentos": "negative account balances without an agreed limit",
+      "arrendamento": "leasing",
+      "importacao": "import loans",
+      "infraestrutura": "infrastructure loans",
+      "tvm": "loans to buy securities",
+      "interveniencia": "financing with another company as intervening party"
+    },
+    "PJ": {
+      "emprestimos": "working capital, credit lines and overdrafts",
+      "financiamentos": "project finance and instalment purchases of vehicles and other goods",
+      "exportacao": "credit for sales abroad, such as exchange contract advances",
+      "rural": "farm credit for production, investment, sales and processing",
+      "imobiliario": "real estate financing",
+      "outros": "receivables bought from other companies",
+      "infraestrutura": "infrastructure loans",
+      "descontos": "discounted trade bills and cheques",
+      "adiantamentos": "negative account balances without an agreed limit",
+      "arrendamento": "leasing",
+      "importacao": "import loans",
+      "tvm": "loans to buy securities",
+      "interveniencia": "financing with another company as intervening party"
+    }
+  },
+  "table": {
+    "caption": "How much each type of credit added to the 12-month change of the rate, from {prev_month_short} to {month_short}, with the rate and the share of each in the portfolio.",
+    "label": "Table: how much each type of credit added to the change of the rate",
+    "col_group": "Type of credit",
+    "col_contrib": "Added to the change, in points",
+    "col_prev": "Rate in {prev_month_short}",
+    "col_rate": "Rate in {month_short}",
+    "col_change": "Change of the rate, in points",
+    "col_share": "Share of the portfolio in {month_short}"
+  },
+  "mistura": {
+    "button": {
+      "up": "See where the rise comes from",
+      "down": "See where the fall comes from",
+      "flat": "See where the change comes from"
+    },
+    "title": {
+      "rate_only_up": "The rise comes from the rate that rose within the credit groups, not from a change in the make-up of the portfolio",
+      "rate_only_down": "The fall comes from the rate that fell within the credit groups, not from a change in the make-up of the portfolio",
+      "rate_most_up": "The rise comes mostly from the rate that rose within the credit groups",
+      "rate_most_down": "The fall comes mostly from the rate that fell within the credit groups",
+      "mix_up": "The rise comes mostly from a change in the make-up of the portfolio",
+      "mix_down": "The fall comes mostly from a change in the make-up of the portfolio",
+      "flat": "The rate barely changed in 12 months"
+    },
+    "where": {
+      "Total": "in Brazil",
+      "PF": "among individuals",
+      "PJ": "among businesses"
+    },
+    "support": {
+      "main": "Of the {total} of the {rise} {where}, {rate_part} and {mix_part}.",
+      "flat": "In 12 months, the rate {where} barely changed: {rate_part} and {mix_part}.",
+      "rate_up": "the rate that rose within the credit groups added {v}",
+      "rate_down": "the rate that fell within the credit groups took off {v}",
+      "rate_zero": "the rate within the credit groups barely changed",
+      "mix_up": "the change in the make-up of the portfolio added {v}",
+      "mix_down": "the change in the make-up of the portfolio took off {v}",
+      "mix_zero": "the change in the make-up of the portfolio barely counted"
+    },
+    "steps": {
+      "rate_up": "The rate rose within the credit groups",
+      "rate_down": "The rate fell within the credit groups",
+      "mix": "The portfolio changed its make-up",
+      "total_up": "Rise in 12 months",
+      "total_down": "Fall in 12 months",
+      "total_flat": "Change in 12 months"
+    },
+    "help_rate": "How much the rate changed because late payments rose or fell within each credit group, with the weight of each group in the portfolio held.",
+    "help_mix": "How much the rate changed because the portfolio came to hold more of some credit groups and less of others, with the rate of each group held.",
+    "total_foot": "The sum of the two parts, before rounding: the rate {change}.",
+    "caption": "In points, from {prev_month_short} to {month_short}. The sum is made in each credit group: state, client type, type of credit and income or size band.",
+    "caveat": "The part from within the credit groups includes the effect of the new accounting rule of {break_month}. The make-up part also moves when clients pass from one income or size band to another.",
+    "chart_label": "Waterfall: the 12-month change of the rate split into the part that comes from within the credit groups and the part that comes from the make-up of the portfolio.",
+    "keys": "Use the arrow keys to read each part.",
+    "hint_fine": "Hover or use the arrow keys to see each part",
+    "hint_touch": "Tap a bar to see each part",
+    "table": {
+      "caption": "12-month change of the rate, from {prev_month_short} to {month_short}, split into the two parts, in points.",
+      "label": "Table: where the change of the rate comes from",
+      "col_where": "Where",
+      "col_rate": "Within the credit groups",
+      "col_mix": "Make-up of the portfolio",
+      "col_total": "Change in 12 months",
+      "col_prev": "Rate in {prev_month_short}",
+      "col_now": "Rate in {month_short}"
+    }
+  }
+}
