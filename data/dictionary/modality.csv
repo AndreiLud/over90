@@ -1,0 +1,14 @@
+raw;id;sort;label_pt;label_en;short_pt;short_en
+Empréstimos;emprestimos;1;Empréstimos;Loans;Empréstimos;Loans
+Financiamentos;financiamentos;2;Financiamentos;Financing;Financiamentos;Financing
+Financiamentos imobiliários;imobiliario;3;Financiamento imobiliário;Real estate financing;Imobiliário;Real estate
+Financiamentos rurais  (ex-financiamentos rurais e agroindustriais);rural;4;Crédito rural;Rural credit;Rural;Rural
+Outros créditos;outros;5;Outros créditos;Other credit;Outros;Other
+Direitos creditórios descontados;descontos;6;Desconto de recebíveis;Discounted receivables;Recebíveis;Receivables
+Adiantamentos a depositantes;adiantamentos;7;Adiantamento a depositantes;Advances to depositors;Adiantamentos;Advances
+Operações de arrendamento;arrendamento;8;Arrendamento mercantil;Leasing;Arrendamento;Leasing
+Financiamentos à exportação;exportacao;9;Financiamento à exportação;Export financing;Exportação;Exports
+Financiamentos à importação;importacao;10;Financiamento à importação;Import financing;Importação;Imports
+Financiamentos de infraestrutura e desenvolvimento;infraestrutura;11;Infraestrutura e desenvolvimento;Infrastructure and development;Infraestrutura;Infrastructure
+Financiamentos de títulos e valores mobiliários;tvm;12;Títulos e valores mobiliários;Securities financing;Títulos;Securities
+Financiamentos com interveniência;interveniencia;13;Financiamento com interveniência;Financing with an intervening party;Interveniência;Intervening party

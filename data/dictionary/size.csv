@@ -1,0 +1,15 @@
+client;raw;id;sort;unavailable;label_pt;label_en;short_pt;short_en
+PF;Sem rendimento;pf_sem_renda;1;false;Sem rendimento;No income;Sem renda;No income
+PF;Até 1 salário mínimo;pf_ate1;2;false;Até 1 salário mínimo;Up to 1 minimum wage;Até 1 SM;Up to 1 MW
+PF;Mais de 1 a 2 salários mínimos;pf_1a2;3;false;De 1 a 2 salários mínimos;1 to 2 minimum wages;1 a 2 SM;1 to 2 MW
+PF;Mais de 2 a 3 salários mínimos;pf_2a3;4;false;De 2 a 3 salários mínimos;2 to 3 minimum wages;2 a 3 SM;2 to 3 MW
+PF;Mais de 3 a 5 salários mínimos;pf_3a5;5;false;De 3 a 5 salários mínimos;3 to 5 minimum wages;3 a 5 SM;3 to 5 MW
+PF;Mais de 5 a 10 salários mínimos;pf_5a10;6;false;De 5 a 10 salários mínimos;5 to 10 minimum wages;5 a 10 SM;5 to 10 MW
+PF;Mais de 10 a 20 salários mínimos;pf_10a20;7;false;De 10 a 20 salários mínimos;10 to 20 minimum wages;10 a 20 SM;10 to 20 MW
+PF;Acima de 20 salários mínimos;pf_acima20;8;false;Acima de 20 salários mínimos;Over 20 minimum wages;Acima de 20 SM;Over 20 MW
+PF;Indisponível;pf_indisp;9;true;Renda não informada;Income not reported;Não informada;Not reported
+PJ;Micro;pj_micro;1;false;Microempresa;Micro business;Micro;Micro
+PJ;Pequeno;pj_pequeno;2;false;Pequena empresa;Small business;Pequena;Small
+PJ;Médio;pj_medio;3;false;Média empresa;Medium business;Média;Medium
+PJ;Grande;pj_grande;4;false;Grande empresa;Large business;Grande;Large
+PJ;Indisponível;pj_indisp;5;true;Porte não informado;Size not reported;Não informado;Not reported

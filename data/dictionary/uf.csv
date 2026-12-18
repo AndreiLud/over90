@@ -1,0 +1,28 @@
+uf;name;region_id;region_pt;region_en;sgs_pf;sgs_pj;sgs_total;grid_x;grid_y
+AC;Acre;N;Norte;North;15861;15893;15925;0;2
+AL;Alagoas;NE;Nordeste;Northeast;15862;15894;15926;5;3
+AM;Amazonas;N;Norte;North;15864;15896;15928;1;1
+AP;Amapá;N;Norte;North;15863;15895;15927;2;0
+BA;Bahia;NE;Nordeste;Northeast;15865;15897;15929;3;3
+CE;Ceará;NE;Nordeste;Northeast;15866;15898;15930;4;1
+DF;Distrito Federal;CO;Centro-Oeste;Central-West;15867;15899;15931;2;4
+ES;Espírito Santo;SE;Sudeste;Southeast;15868;15900;15932;4;4
+GO;Goiás;CO;Centro-Oeste;Central-West;15869;15901;15933;2;3
+MA;Maranhão;NE;Nordeste;Northeast;15870;15902;15934;3;1
+MG;Minas Gerais;SE;Sudeste;Southeast;15873;15905;15937;3;4
+MS;Mato Grosso do Sul;CO;Centro-Oeste;Central-West;15872;15904;15936;1;4
+MT;Mato Grosso;CO;Centro-Oeste;Central-West;15871;15903;15935;1;3
+PA;Pará;N;Norte;North;15874;15906;15938;2;1
+PB;Paraíba;NE;Nordeste;Northeast;15875;15907;15939;5;2
+PE;Pernambuco;NE;Nordeste;Northeast;15877;15909;15941;4;2
+PI;Piauí;NE;Nordeste;Northeast;15878;15910;15942;3;2
+PR;Paraná;S;Sul;South;15876;15908;15940;1;5
+RJ;Rio de Janeiro;SE;Sudeste;Southeast;15879;15911;15943;3;5
+RN;Rio Grande do Norte;NE;Nordeste;Northeast;15880;15912;15944;5;1
+RO;Rondônia;N;Norte;North;15882;15914;15946;1;2
+RR;Roraima;N;Norte;North;15883;15915;15947;1;0
+RS;Rio Grande do Sul;S;Sul;South;15881;15913;15945;1;7
+SC;Santa Catarina;S;Sul;South;15884;15916;15948;1;6
+SE;Sergipe;NE;Nordeste;Northeast;15886;15918;15950;4;3
+SP;São Paulo;SE;Sudeste;Southeast;15885;15917;15949;2;5
+TO;Tocantins;N;Norte;North;15887;15919;15951;2;2

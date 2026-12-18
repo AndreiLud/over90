@@ -1,0 +1,128 @@
+{
+  "source": "SCR.data, Banco Central do Brasil (version 2 monthly files)",
+  "dataset_page": "https://dadosabertos.bcb.gov.br/dataset/scr_data",
+  "license": "Open Database License (ODbL) 1.0",
+  "zips": [
+    {
+      "year": 2016,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2016.zip",
+      "bytes": 122061842,
+      "last_modified": "Tue, 14 Apr 2026 03:49:30 GMT",
+      "sha256": "3c75ab4fa0a59e9ae95dc0afc025400094fcec298e0244f1574870a62c1b1ed8",
+      "first_month": "2016-01",
+      "last_month": "2016-12",
+      "months": 12
+    },
+    {
+      "year": 2017,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2017.zip",
+      "bytes": 125712159,
+      "last_modified": "Fri, 10 Apr 2026 22:50:35 GMT",
+      "sha256": "d01dcf132d4da541354debfc22471c360e114675def01aeab30aab99713f026c",
+      "first_month": "2017-01",
+      "last_month": "2017-12",
+      "months": 12
+    },
+    {
+      "year": 2018,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2018.zip",
+      "bytes": 126106733,
+      "last_modified": "Thu, 09 Apr 2026 02:31:14 GMT",
+      "sha256": "3721e879c88c250aa4c0b07c6456b8a71cd070a7953e16348b118c249ea5e887",
+      "first_month": "2018-01",
+      "last_month": "2018-12",
+      "months": 12
+    },
+    {
+      "year": 2019,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2019.zip",
+      "bytes": 138829442,
+      "last_modified": "Wed, 08 Apr 2026 13:47:59 GMT",
+      "sha256": "ebfaeff4b0a6e88ee3b2e50058db698225ec7000d4bb17466e79e697384e7b90",
+      "first_month": "2019-01",
+      "last_month": "2019-12",
+      "months": 12
+    },
+    {
+      "year": 2020,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2020.zip",
+      "bytes": 143249287,
+      "last_modified": "Tue, 07 Apr 2026 16:23:43 GMT",
+      "sha256": "2b1b4162c4961052d3397f4dd0cc6fd7d0894acbc1a91ceda2b8b42d0e229d9a",
+      "first_month": "2020-01",
+      "last_month": "2020-12",
+      "months": 12
+    },
+    {
+      "year": 2021,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2021.zip",
+      "bytes": 151079788,
+      "last_modified": "Mon, 06 Apr 2026 22:46:51 GMT",
+      "sha256": "2c15f07b8b2dd772b5a1b5e37272c4da7a3d0130127c43836d28869a3e534132",
+      "first_month": "2021-01",
+      "last_month": "2021-12",
+      "months": 12
+    },
+    {
+      "year": 2022,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2022.zip",
+      "bytes": 163892361,
+      "last_modified": "Thu, 02 Apr 2026 01:24:41 GMT",
+      "sha256": "530dbca38199feb0c8623b11452d732b37f1e63fba42b4d3a25299268bd0a354",
+      "first_month": "2022-01",
+      "last_month": "2022-12",
+      "months": 12
+    },
+    {
+      "year": 2023,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2023.zip",
+      "bytes": 173569991,
+      "last_modified": "Fri, 27 Mar 2026 22:10:32 GMT",
+      "sha256": "015cffedbb80575b9e105b62966c221693dc55cad55e87fa793b5616701cc160",
+      "first_month": "2023-01",
+      "last_month": "2023-12",
+      "months": 12
+    },
+    {
+      "year": 2024,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2024.zip",
+      "bytes": 176189343,
+      "last_modified": "Wed, 09 Dec 2026 05:47:09 GMT",
+      "sha256": "f382ed35824804429d87f8022a1ce8d68a428d30a7f1c741448ff1e7703db787",
+      "first_month": "2024-01",
+      "last_month": "2024-12",
+      "months": 12
+    },
+    {
+      "year": 2025,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2025.zip",
+      "bytes": 180132994,
+      "last_modified": "Sat, 12 Dec 2026 05:58:00 GMT",
+      "sha256": "4317eccce7f84b44ba1e1bb1d447fb7823318fa99f28cbec4422719ad66e2d62",
+      "first_month": "2025-01",
+      "last_month": "2025-12",
+      "months": 12
+    },
+    {
+      "year": 2026,
+      "url": "https://www.bcb.gov.br/pda/desig/scrdata_2026.zip",
+      "bytes": 151333848,
+      "last_modified": "Wed, 16 Dec 2026 08:43:30 GMT",
+      "sha256": "3e72a4d8ac513d0e4846a9760ea2a269f7845c20ccc588e17e7dfa4563f4219b",
+      "first_month": "2026-01",
+      "last_month": "2026-10",
+      "months": 10
+    }
+  ],
+  "sgs": {
+    "national_codes": {
+      "Total": 21082,
+      "PF": 21084,
+      "PJ": 21083
+    },
+    "state_codes": "15861 to 15951, 27 codes each for PF, PJ and total (see data/dictionary/uf.csv)",
+    "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json",
+    "last_month": "2026-10-01",
+    "values_sha256": "4525824a2622e8d16f825930b31276a349b6ede1e304fbb5232ba0e30944e1b3"
+  }
+}
