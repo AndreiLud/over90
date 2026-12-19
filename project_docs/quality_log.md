@@ -26,10 +26,10 @@ monthly update publishes nothing. Status `alert` and
 | `labels_stable_model` | pass | 0 | state, client type, modality and size labels are spelled the same in every month |
 | `labels_stable_other` | info | 10 | indexador: `TCR/TRFC` (87 months) / segmento: `Fintech` (90 months) / segmento: `Instituição de pagamento` (106 months) / submodalidade: `ARO - adiantamento de receitas orçamentárias` (9 months) / submodalidade: `Aquisição de bens com interveniência - veículos autom.` (70 months) / submodalidade: `Capital de giro com teto rotativo` (114 months) / submodalidade: `Cartão de crédito - não migrado` (114 months) / submodalidade: `Financiamentos agroindustriais` (112 months) / submodalidade: `Industrialização` (112 months) / submodalidade: `Outros direitos creditórios descontados` (122 months) |
 | `no_duplicates_model_grain` | pass | 0 | 416615 rows in fact_credit |
-| `model_keeps_all_amounts` | pass | 0 | portfolio summed over the panel: staged R$ 606416028391806.50, model R$ 606416028391806.62; rows without a month: 0 |
+| `model_keeps_all_amounts` | pass | 10 | portfolio summed over the panel: staged R$ 606416028391806.50, model R$ 606416028391816.88; rows without a month: 0 |
 | `sgs_gap_range` | alert | 3 | PF: mean +0.05 p.p., from −0.09 to +0.32 (range 0.42) / PJ: mean −0.25 p.p., from −0.60 to +0.00 (range 0.60) / Total: mean −0.10 p.p., from −0.26 to +0.11 (range 0.37) |
 | `sgs_gap_latest` | pass | 0 | PF 2026-10: +0.21 p.p. against +0.18 in the previous 12 months / PJ 2026-10: −0.21 p.p. against −0.20 in the previous 12 months / Total 2026-10: +0.00 p.p. against +0.00 in the previous 12 months |
-| `decomposition_adds_up` | pass | 0 | rate effect plus mix effect against the national change: largest gap 7.5e-15 p.p. |
+| `decomposition_adds_up` | pass | 0 | rate effect plus mix effect against the national change: largest gap 4.1e-15 p.p. |
 | `modality_groups_same` | pass | 0 | same groups and order as the previous run: PF: emprestimos, imobiliario, rural, financiamentos, outras; PJ: emprestimos, financiamentos, exportacao, rural, outras |
 
 ### National rate against the SGS (SCR.data minus SGS, p.p.)
