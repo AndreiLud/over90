@@ -4,7 +4,7 @@ Monitor da inadimplência do crédito no Brasil. Mostra onde sobe a parcela das 
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Read in English](README.md)
 
-![Gráfico de abertura do site: a inadimplência do Brasil desde junho de 2016 em vermelho, as pessoas físicas e as empresas em cinza, os períodos sob os anos e, num painel embaixo, a Selic e o desemprego; a caixa e a leitura abaixo do gráfico acompanham o mouse](project_docs/img/over90-pt.gif)
+![Gráfico de abertura do site: a inadimplência do Brasil desde junho de 2016 em linha vermelha, as pessoas físicas em traços azuis e as empresas em pontos pretos, os períodos sob os anos e, embaixo, para comparar, a Selic em degraus e o desemprego na mesma escala em %; a caixa e a leitura abaixo do gráfico acompanham o mouse](project_docs/img/over90-pt.gif)
 
 ## Pergunta e resposta
 
@@ -20,7 +20,7 @@ Monitor da inadimplência do crédito no Brasil. Mostra onde sobe a parcela das 
 
 Uma pergunta por capítulo, na ordem de leitura. Cada capítulo tem um título com um achado, um gráfico e detalhes fechados (como ler, os dados em tabela, a fonte).
 
-* **1. Quanto?** A taxa do Brasil desde junho de 2016 em vermelho, as pessoas físicas e as empresas em cinza, a média de antes da pandemia, os períodos e os principais eventos; embaixo, num painel à parte, a Selic e o desemprego.
+* **1. Quanto?** A taxa do Brasil desde junho de 2016 em vermelho, as pessoas físicas em traços azuis, as empresas em pontos pretos, a média de antes da pandemia, os períodos e os principais eventos; embaixo, para comparar, a Selic e o desemprego na mesma escala em %.
 * **2. Quem piorou mais?** A inadimplência média das pessoas físicas e das empresas antes da pandemia e no período atual; os períodos do meio ficam na tabela.
 * **3. Que crédito piorou mais?** Cada tipo de crédito mês a mês, como múltiplo da própria média de antes da pandemia.
 * **4. O que puxou a alta?** Quanto cada tipo de crédito somou à variação da taxa em 12 meses. O detalhe “Ver de onde vem a alta” separa a variação em taxa dentro dos grupos de crédito e composição da carteira.

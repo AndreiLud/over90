@@ -4,7 +4,7 @@ Brazil credit delinquency monitor. It shows where the share of loans more than 9
 
 **Site:** [over90.andreiludescher.com](https://over90.andreiludescher.com) · [Leia em português](README.pt-BR.md)
 
-![The site's opening chart: the over 90 rate of Brazil since June 2016 in red, individuals and businesses in grey, the periods under the years and, in a panel below, the Selic rate and unemployment; the tip and the reading under the chart follow the mouse](project_docs/img/over90-en.gif)
+![The site's opening chart: the over 90 rate of Brazil since June 2016 as a red line, individuals in blue dashes and businesses in black dots, the periods under the years and, below, for comparison, the Selic rate in steps and unemployment on the same % scale; the tip and the reading under the chart follow the mouse](project_docs/img/over90-en.gif)
 
 ## Question and answer
 
@@ -20,7 +20,7 @@ Brazil credit delinquency monitor. It shows where the share of loans more than 9
 
 One question per chapter, in reading order. Each chapter has a title with one finding, one chart and closed details (how to read it, the data as a table, the source).
 
-* **1. How much?** The national rate since June 2016 in red, individuals and businesses in grey, the average before the pandemic, the periods and the main events; below, in a panel of its own, the Selic rate and unemployment.
+* **1. How much?** The national rate since June 2016 in red, individuals in blue dashes, businesses in black dots, the average before the pandemic, the periods and the main events; below, for comparison, the Selic rate and unemployment on the same % scale.
 * **2. Who got worse?** The average rate of individuals and businesses before the pandemic and in the current period; the periods in between are in the table.
 * **3. Which credit got worse?** Each type of credit month by month, as a multiple of its own average before the pandemic.
 * **4. What drove the rise?** How much each type of credit added to the 12-month change of the rate. The detail “See where the rise comes from” splits the change into the rate within credit groups and the make-up of the portfolio.
