@@ -53,7 +53,7 @@
   "year_ago": "{month}, um ano antes",
   "year_ago_short": "um ano antes",
   "in_12": "em 12 meses",
-  "chart_label": "Inadimplência mês a mês de {start} a {end}: {name} em vermelho, o Brasil em cinza, a média do estado antes da pandemia tracejada e os períodos.",
+  "chart_label": "Inadimplência mês a mês de {start} a {end}: {name} em linha vermelha, o Brasil em linha cinza-escura mais fina, a média do estado antes da pandemia numa linha cinza-clara e reta, e os períodos.",
   "table_caption": "Em %, do mês mais recente ao mais antigo.",
   "how_state": {
     "rise": "O círculo vazado marca o mesmo mês um ano antes: a alta do título vai dele até o último mês. A frase abaixo do título conta quantos estados tiveram alta maior ou menor; como a conta compara só dois meses, um mês fora do comum pode mudar essa posição.",
@@ -61,7 +61,7 @@
     "steady": "O círculo vazado marca o mesmo mês um ano antes; o título compara a taxa desse mês com a do último mês."
   },
   "how_to_read": [
-    "A linha vermelha é o estado escolhido; a cinza é o Brasil, para comparar. A linha tracejada é a média do estado antes da pandemia, de {pre_start} a {pre_end}: mostra quanto a taxa de hoje se afasta do nível daqueles anos.",
+    "A linha vermelha é o estado escolhido; a cinza-escura, mais fina, é o Brasil, para comparar. A linha cinza-clara e reta é a média do estado antes da pandemia, de {pre_start} a {pre_end}: mostra quanto a taxa de hoje se afasta do nível daqueles anos.",
     "A escala do gráfico muda com o estado, para mostrar a linha inteira. Para comparar dois estados, use os números do título e da linha abaixo do gráfico.",
     "A faixa sob os anos mostra os períodos do site; o hachurado marca os meses desde {break_month}, quando passou a valer a regra contábil nova.",
     "Suavizar a curva troca cada mês pela média dos 12 meses até ele. A média não mistura meses de antes e de depois de {break_month}, por isso a linha suavizada recomeça em {restart}.",

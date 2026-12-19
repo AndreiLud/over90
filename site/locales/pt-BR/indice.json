@@ -33,7 +33,7 @@
   "col_diff": "Diferença",
   "how_to_read": [
     "Cada quadro é um tipo de crédito do tipo de cliente escolhido. A linha mostra a inadimplência de cada mês dividida pela média do próprio tipo de crédito antes da pandemia, de {base_start} a {base_end}. Em {one}, ele está como antes; em {two}, no dobro; abaixo de {one}, melhor que antes.",
-    "Todos os quadros vão de {zero} a {top}; compare pelas marcas de {one} e {top}, porque o quadro em destaque é maior. Em vermelho, o tipo de crédito mais acima do próprio nível de antes; a linha cinza clara, igual em todos os quadros, é o total do tipo de cliente.",
+    "Todos os quadros vão de {zero} a {top}; compare pelas marcas de {one} e {top}, porque o quadro em destaque é maior. Em vermelho, o tipo de crédito mais acima do próprio nível de antes; os outros tipos ficam em cinza escuro. A linha que se repete em todos os quadros é o total do tipo de cliente, como no resto do site: azul, em traços, para pessoas físicas e preta, em pontos, para empresas. A linha cinza fina e reta é a de {one}, a média de antes da pandemia.",
     "Vezes não mostram o tamanho da taxa: uma taxa pequena dobra com pouco. Por isso o rótulo no fim da linha vermelha traz também a taxa de hoje, de {month_short}, e a de antes da pandemia, e a linha abaixo do gráfico traz as duas taxas de qualquer mês.",
     "A taxa é o saldo das operações com parcela atrasada há mais de 90 dias, sobre a carteira. Os tipos de crédito são os mesmos do resto do site: os {n_named} maiores de cada tipo de cliente pela carteira em {month_short} e Outras, com todo o resto.",
     "A faixa hachurada sob o quadro em destaque marca a regra contábil nova, em vigor desde {break_month}: ela mantém os atrasos mais tempo na carteira e eleva a taxa medida.",

@@ -2,8 +2,8 @@
 // and the 12-month change of the Selic k months before, for each k from 0 to the maximum lag (lags.json, Brazil
 // total). Bars from zero on a 0 to 1 scale (−1 to 1 if a correlation is negative), with ticks on the left
 // (0, 0,5 and 1, as the other charts), the best lag in red, the others in a context tone, the likely range of
-// the lag (facts.associations.selic.total lag_low to lag_high) tinted behind them. Drawn when the panel opens,
-// at the panel's real width.
+// the lag (facts.associations.selic.total lag_low to lag_high) tinted behind them in the darker ruler tone.
+// Drawn when the panel opens, at the panel's real width.
 import { S, fmt, fill, el, load, fontsReady, textWidth, pointLabel, mi, COLORS, TONES, ready, onResize } from "../lib.js";
 
 export async function render(box, d3) {
@@ -38,9 +38,11 @@ export async function render(box, d3) {
     const bx = (lag) => gut + (lag - profile[0].lag) * band;
     const gap = Math.max(2, Math.round(band * 0.18));
 
-    // Likely range of the lag, tinted behind the bars, with its label above.
+    // Likely range of the lag, tinted behind the bars, with its label above. It takes the darker ruler tone:
+    // the lighter one (TONES[0]) is too close to the paper (delta E 1.8) for a range that the label names.
     if (A.lag_low != null && A.lag_high != null) {
-      el("rect", { x: bx(A.lag_low), y: 22, width: bx(A.lag_high + 1) - bx(A.lag_low), height: bottom - 22, fill: TONES[0] }, svg);
+      el("rect", { x: bx(A.lag_low), y: 22, width: bx(A.lag_high + 1) - bx(A.lag_low), height: bottom - 22, fill: TONES[1],
+        "data-k": "range" }, svg);
       const text = fill(J.profile_band, { lag_low: fmt.int(A.lag_low), lag_high: fmt.int(A.lag_high) });
       const w = textWidth(text, { svg, cls: "k-label" });
       const t = el("text", { class: "k-label", x: Math.max(gut, Math.min(bx(A.lag_low), W - w)), y: 14 }, svg);

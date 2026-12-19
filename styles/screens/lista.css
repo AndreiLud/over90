@@ -8,12 +8,12 @@
   #lista { --wl-card-pad: 12px; --wl-gap-cards: var(--s4); --wl-gap-block: var(--s5); }
 }
 
-/* ---------- Chart: the lines of this screen (the rest is the kit's k- classes) ---------- */
-#lista .k-svg .wl-line { fill: none; stroke: var(--red); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
-#lista .k-svg .wl-cross { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
-/* The typical level is dotted, so it is never taken for the dashed months of the accounting change. */
-#lista .k-svg .wl-typical { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 0.01 5; stroke-linecap: round; }
-#lista .k-svg .wl-event { stroke: var(--ink-2); stroke-width: 1; }
+/* ---------- Chart: the share takes the red series style, its dots the red marks, the typical level the
+   reference line and the event the ring and hairline of base.css (k-s-subject, k-mark-subject, k-s-ref,
+   k-event-ring, k-event-leader). Only the months that compare the two rules are drawn here: secondary ink in
+   short dashes at the width of a series, as the same months in juros. ---------- */
+#lista .k-svg .wl-cross { fill: none; stroke: var(--ink-2); stroke-width: var(--w-series); stroke-dasharray: 4 3;
+  stroke-linejoin: round; }
 
 /* ---------- Cards: the groups with the most balance in overdue contracts above normal ---------- */
 #lista .wl-cards { margin-top: var(--wl-gap-cards); }

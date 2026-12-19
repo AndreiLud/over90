@@ -1,12 +1,18 @@
 // Screen periodos (chapter 2): the two-column slope chart of the average before the pandemic and now, its
 // scale, its readout line (the two columns only), the shared note on the accounting rule, the glossary links
 // of the support, Como ler, the table of every period written by the template, and the fit of the screen.
+// Colours and forms: the site-wide pair (individuals blue in long dashes, businesses ink in dots), Brasil thin
+// and solid in secondary ink, the series the title talks about thicker with a bold name, and nothing red.
 import { test, expect } from "@playwright/test";
 import { PAGES, watch, openScreen, expectDrawn, openDetail } from "./helpers.mjs";
 
 const CHART = '#periodos [data-chart="periods"]';
 const READOUT = '#periodos [data-readout-for="periods"]';
 const strings = (page) => page.evaluate(() => JSON.parse(document.getElementById("strings").textContent));
+// Series colours as the browser paints them (the same values as in brasil.spec.mjs and styles/base.css).
+const RGB = { PF: "rgb(55, 111, 166)", PJ: "rgb(28, 27, 24)", Total: "rgb(87, 83, 75)", red: "rgb(199, 85, 48)" };
+// Who the title talks about, by its variant (the chart reads it from data-variant on the title).
+const SUBJECT = { pf: ["PF"], pf_only: ["PF"], pj: ["PJ"], pj_only: ["PJ"], both: ["PF", "PJ"], none: ["PF", "PJ"] };
 
 // Title variant, as src/over90/screens/periodos.py picks it (changes as the page shows them, one decimal).
 const shown = (v) => Math.round(Math.abs(v) * 10) / 10 * Math.sign(v);
@@ -82,7 +88,41 @@ for (const p of PAGES) {
       await expect(svg.locator("[data-end]")).toHaveCount(6);
       await expect(svg.locator("circle")).toHaveCount(6);
       await expect(svg.locator('[data-k="mid"], .pd-mid')).toHaveCount(0);
-      await expect(svg.locator('line[data-series="PF"]')).toHaveAttribute("stroke", "#C75530");
+      // Each line in its colour and form: individuals blue in long dashes, businesses ink in dots, Brasil
+      // solid in secondary ink and the thinnest. The series of the title is thicker and its name bold, in its
+      // own colour; the others have regular names. Nothing in the chart is red. The grid of a time chart.
+      await expect(page.locator("#periodos [data-title]")).toHaveAttribute("data-variant", v);
+      const look = await svg.evaluate((sv) => {
+        const cs = (e) => getComputedStyle(e);
+        const line = (k) => { const l = sv.querySelector(`line[data-series="${k}"]`); return { stroke: cs(l).stroke, dash: cs(l).strokeDasharray, width: parseFloat(cs(l).strokeWidth) }; };
+        const name = (k) => {
+          const t = [...sv.querySelectorAll(`[data-k="end"][data-side="R"][data-series="${k}"] tspan`)].find((q) => !/\d/.test(q.textContent));
+          return { fill: cs(t).fill, weight: +cs(t).fontWeight };
+        };
+        const dot = (k) => +sv.querySelector(`circle[data-series="${k}"][data-end="R"]`).getAttribute("r");
+        const keys = ["PF", "PJ", "Total"];
+        return { ...Object.fromEntries(keys.map((k) => [k, { ...line(k), name: name(k), r: dot(k) }])),
+          red: [...sv.querySelectorAll("*")].filter((e) => [cs(e).stroke, cs(e).fill].includes("rgb(199, 85, 48)")).length,
+          time: sv.classList.contains("k-time"), grid: +cs(sv.querySelector(".k-grid")).strokeOpacity };
+      });
+      for (const k of ["PF", "PJ", "Total"]) {
+        expect(look[k].stroke, k).toBe(RGB[k]);
+        expect(look[k].name.fill, `${k} name`).toBe(RGB[k]);
+      }
+      expect(look.PF.dash).not.toBe("none");
+      expect(look.PJ.dash).not.toBe("none");
+      expect(look.PF.dash).not.toBe(look.PJ.dash);
+      expect(look.Total.dash).toBe("none");
+      for (const k of ["PF", "PJ"]) {
+        const hi = SUBJECT[v].includes(k);
+        expect(look[k].name.weight >= 600, `${k} name bold`).toBe(hi);
+        expect(look[k].width, `${k} wider than Brasil`).toBeGreaterThan(look.Total.width);
+        if (hi) expect(look[k].r, `${k} end dot`).toBeGreaterThan(look.Total.r);
+      }
+      expect(look.Total.name.weight).toBeLessThan(600);
+      expect(look.red).toBe(0);
+      expect(look.time).toBe(true);
+      expect(look.grid).toBeLessThanOrEqual(0.4);
       // The scale: the zero line and a faint line every 2 points, each labelled (0%, 2%, 4%...).
       const ticks = await svg.locator('[data-k="tick"]').allTextContents();
       expect(ticks.length).toBeGreaterThanOrEqual(3);
@@ -94,6 +134,13 @@ for (const p of PAGES) {
       await expect(page.locator(READOUT)).toContainText(S.periodos.now);
       await expect(page.locator(READOUT)).toContainText(lastName);
       await expect(page.locator(READOUT)).toContainText(S.periodos.rule_all);
+      // The readout keys repeat each line's form; the series of the title comes first.
+      const keys = await page.locator(`${READOUT} .k-ro-item`).evaluateAll((items) => items.map((it) => [
+        it.querySelector(".k-ro-label").textContent, [...it.querySelector(".k-key").classList].filter((c) => c !== "k-key").join(" ")]));
+      const form = { [S.common.pf]: "k-key-longdash", [S.common.pj]: "k-key-dot", [S.common.series_total]: "" };
+      expect(keys.map(([label]) => label)).toHaveLength(3);
+      for (const [label, cls] of keys) expect(cls, label).toBe(form[label]);
+      expect(keys[0][0]).toBe(SUBJECT[v][0] === "PF" ? S.common.pf : S.common.pj);
       await expect(page.locator('#periodos .k-note[data-note="gradual"]')).toHaveText(S.common.note_gradual);
       // Como ler: the periods in between are in the table, the monthly curve in chapter 1, the method.
       await openDetail(page, "periodos", "ler");

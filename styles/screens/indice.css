@@ -1,28 +1,19 @@
-/* Chapter 3, indice: the small multiples of site/js/charts/index.js (one red type of credit, the others in thin
-   ink, the client type in light grey behind, the 1x line dashed; the 1x and grey lines labelled at their ends
-   in the red panel, the new rule marked only in the period ruler) and the smoothing switch, on the readout row
-   on a wide screen and under the chart on a phone. Tokens and k- classes come from styles/base.css. */
+/* Chapter 3, indice: the small multiples of site/js/charts/index.js and the smoothing switch, on the readout row
+   on a wide screen and under the chart on a phone. The lines and dots come from styles/base.css (SERIES_STYLE
+   in lib.js): the red type of the title in the subject style (k-s-subject, k-mark-subject), the client type as
+   a whole in its site-wide style (k-s-pf, blue long dashes; k-s-pj, ink dots), the other types muted
+   (k-s-muted, secondary ink), the 1x line a reference level (k-s-ref, thin, solid and light), the grid and the
+   zero line of a time chart (k-time). This file adds only the panel names, the raw line under the smoothed one
+   and the crosshair. */
 #indice {
-  --idx-line-hi: 2.5px;        /* the red type of credit */
-  --idx-line: 1.25px;          /* the other types */
-  --idx-line-all: 2.25px;      /* the client type as a whole, light grey behind */
+  --w-series: 1.25px;          /* the client type's line as thin as the other types, also on a wide screen */
 }
 
 /* ---------- Marks of the small multiples ---------- */
-#indice .k-svg .idx-line { fill: none; stroke: var(--ink); stroke-width: var(--idx-line); stroke-linejoin: round; }
-#indice .k-svg .idx-line-hi { stroke: var(--red); stroke-width: var(--idx-line-hi); stroke-linecap: round; }
-#indice .k-svg .idx-all { fill: none; stroke: var(--context); stroke-width: var(--idx-line-all); stroke-linejoin: round;
-  stroke-linecap: round; }
 #indice .k-svg .idx-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
-#indice .k-svg .idx-ref { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
 #indice .k-svg .idx-title { font-weight: 600; fill: var(--ink); }
 #indice .k-svg .idx-tick-ref { fill: var(--ink); }
-#indice .k-svg .idx-dot { fill: var(--ink); }
-#indice .k-svg .idx-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
 #indice .k-svg .idx-cross { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.55; }
-#indice .k-svg .idx-focus { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
-#indice .k-svg .idx-focus-hi { fill: var(--red); stroke-width: 2; }
-#indice .k-svg .idx-focus-all { fill: var(--context); stroke: var(--paper); stroke-width: 1; }
 
 /* ---------- Wide screens: the smoothing switch on the readout's first line, at its right end ----------
    The figure becomes a one-column grid whose readout row also holds the switch; the readout keeps the

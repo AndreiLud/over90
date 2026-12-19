@@ -2,8 +2,9 @@
 {#- Chapter 2: a two-column slope chart of the average before the pandemic and now (site/js/charts/periods.js),
     its readout line, the caption and the shared note on the accounting rule (the latest column is all under
     it), then Como ler, the table of every period (written here from facts.json, so it also shows without
-    JavaScript) and Fonte. The support links its first "pontos" and "inadimplência" to the glossary. -#}
-{% call m.screen(s.title, s.support | term('ponto') | term('over90')) %}
+    JavaScript) and Fonte. The support links its first "pontos" and "inadimplência" to the glossary. The title
+    carries its variant (data-variant: pf, pj, both...), so the chart thickens the line the title talks about. -#}
+{% call m.screen(s.title, s.support | term('ponto') | term('over90'), title_attrs={'data-variant': s.variant}) %}
 {{ m.figure('periods', caption=s.caption, gradual=true, readout=true) }}
 {% call(item) m.details(['ler', 'tabela', 'fonte']) %}
 {% if item == 'ler' %}

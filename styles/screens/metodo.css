@@ -44,8 +44,8 @@
   column-gap: 12px; align-items: baseline; padding: 8px 0; border-top: var(--mt-rule); }
 #metodo .mt-period:last-child { border-bottom: var(--mt-rule); }
 #metodo .mt-sw { width: var(--mt-sw-w); height: var(--mt-sw-h); align-self: center; box-shadow: inset 0 0 0 1px var(--context); }
-#metodo .mt-sw-0 { background: var(--band-a); }
-#metodo .mt-sw-1 { background: var(--band-b); }
+#metodo .mt-sw-0 { background: var(--ruler-a); }
+#metodo .mt-sw-1 { background: var(--ruler-b); }
 #metodo .mt-pname { font-weight: 600; }
 #metodo .mt-pdates { font-variant-numeric: tabular-nums; }
 #metodo .mt-pstart { color: var(--ink-2); }

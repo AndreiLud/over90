@@ -3,22 +3,31 @@
 // linear axis shared by every panel and by both client types, from 0x to the highest value of either (so the
 // businesses' panels keep the individuals' axis and read as low). The type furthest above its level before
 // (facts.periods.index_by_group, "top") is the red panel, full width on top, with its final label and the two
-// rates; the other types are thin ink lines in smaller panels below, in the site's order (labels.json
-// modality_groups, Outras last). The client type as a whole is a light grey line behind every panel. In the red
-// panel the dashed 1x line and the grey line carry their own labels at their ends (no key), and the period
-// ruler sits under it with the only mark of the new accounting rule. A switch smooths the lines with a
-// 12-month average that never mixes the two accounting regimes. The title, the support line, the readout and
-// the table follow the client selector.
+// rates; the other types are thin lines in secondary ink (SERIES_STYLE.muted) in smaller panels below, in the
+// site's order (labels.json modality_groups, Outras last). The client type as a whole is a thin line in every
+// panel in its site-wide colour and form (SERIES_STYLE.pf, blue long dashes, or SERIES_STYLE.pj, ink dots), with
+// the same readout key as on every screen. The 1x line is a reference level (SERIES_STYLE.ref: thin, solid,
+// lighter than every series), so no dash or dot names anything but a series. In the red panel the 1x line and
+// the client type's line carry their own labels at their ends (no key), and the period ruler sits under it with
+// the only mark of the new accounting rule. A switch smooths the lines with a 12-month average that never mixes
+// the two accounting regimes. The title, the support line, the readout and the table follow the client selector.
 // Numbers come from site/data (periods.json group_index and group_rates, facts.json); words from S.indice and
 // S.common.
 import { S, fmt, fill, el, load, fontsReady, textWidth, mi, yearAxis, periodRuler, periodNameAt,
-  chartReadout, dataTable, COLORS, NARROW, ready, onResize, segmented } from "../lib.js";
+  chartReadout, dataTable, SERIES_STYLE, NARROW, ready, onResize, segmented } from "../lib.js";
 
 const I = S.indice;
 const OTHER = "outras";           // the catch-all group, always last
 const LH = 17;                    // line height of the labels in several lines
 const ASC = 11, DESC = 4;         // text box above and below the baseline at 14 px
 const STEP = 1000;                // reading key: panel * STEP + month offset
+// Lines (styles/base.css through SERIES_STYLE): the red type of the title in the subject style (red, solid,
+// --w-hi), the client type as a whole in its site-wide style, the types without emphasis muted, the 1x line a
+// reference level.
+const LEAD = SERIES_STYLE.subject;
+const MUTED = SERIES_STYLE.muted;
+const REF = SERIES_STYLE.ref;
+const clientStyle = (c) => (c === "PF" ? SERIES_STYLE.pf : SERIES_STYLE.pj);
 
 // "vez" below 2 and "vezes" from 2 (pt), on the value as shown with one decimal; screens/indice.py does the same.
 const nf1 = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false });
@@ -159,22 +168,23 @@ export async function render(el0, d3) {
     const W = Math.round(el0.clientWidth);
     if (!W) return;
     const narrow = W < NARROW;
-    const svg = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 600`);
+    const svg = d3.create("svg").attr("class", "k-svg k-time").attr("viewBox", `0 0 ${W} 600`);
     el0.replaceChildren(svg.node());
     const sv = svg.node();
     const tw = (t, cls) => textWidth(t, { svg: sv, cls });
     const panels = panelsOf(client);
     const allKey = `${client}|`;
     const all = raw.get(allKey);
+    const ST = clientStyle(client);
     const Lm = Math.ceil(Math.max(...ticksLead.map((v) => tw(tickText(v), "k-tick")))) + 8;
 
     /* -- drawing helpers -- */
-    // Grid lines at the ticks (zero is the baseline, 1x the dashed reference); labels only where asked.
+    // Grid lines at the ticks (zero is the baseline, 1x the reference level); labels only where asked.
     const grid = (y, left, right, ticks, labelled = ticks) => {
       const g = el("g", { class: "idx-grid" }, sv);
       for (const v of ticks) {
         const yy = Math.round(y(v)) + 0.5;
-        el("line", { class: v === 0 ? "k-baseline" : v === 1 ? "idx-ref" : "k-grid", x1: left, x2: right, y1: yy, y2: yy }, g);
+        el("line", { class: v === 0 ? "k-baseline" : v === 1 ? `idx-ref ${REF.line}` : "k-grid", x1: left, x2: right, y1: yy, y2: yy }, g);
         if (labelled.includes(v)) {
           const t = el("text", { class: v === 1 ? "k-tick idx-tick-ref" : "k-tick", x: left - 6, y: yy + 4, "text-anchor": "end" }, g);
           t.textContent = tickText(v);
@@ -206,7 +216,7 @@ export async function render(el0, d3) {
     const wX = tw(endX, "k-value");
     const wOne = wX + 5 + tw(restOne, "k-label");
     const wTwo = Math.max(wX, tw(endRest, "k-label"));
-    // The labels of the dashed 1x line and of the grey line of the client type, at their right ends, one line
+    // The labels of the 1x line and of the client type's line, at their right ends, one line
     // each: the full words on a wide screen, the short ones on a phone ("1x: antes", as the ruler's "Antes",
     // and "total", as the table's last row there).
     const refs = [
@@ -241,15 +251,15 @@ export async function render(el0, d3) {
     const PB = PT + PH;
     const plotR = W - RmLead;
     grid(yL, Lm, plotR, ticksLead);
-    path(xL, yL, allVals, "idx-all", "all");
+    path(xL, yL, allVals, `idx-all ${ST.line}`, "all");
     if (smoothOn) path(xL, yL, lead.s.idx, "idx-raw", `${lead.g}-raw`);
-    path(xL, yL, leadVals, "idx-line idx-line-hi", lead.g);
+    path(xL, yL, leadVals, `idx-line idx-line-hi ${LEAD.line}`, lead.g);
     const ax = yearAxis(sv, xL, { top: PB, first: i0, last: i1 });
     // The ruler's names may use the label column on a phone (the hatch label ends the row there).
     const ruler = periodRuler(sv, xL, { top: PB + ax.height + 2, periods: per, accountingMonth: brk, first: i0, last: i1, narrow,
       bounds: narrow ? [xL(i0 - 0.5), W - 1] : undefined });
     const pxEnd = xL(months[jl]), pyEnd = yL(leadVals[jl]);
-    el("circle", { class: "idx-dot-hi", cx: pxEnd, cy: pyEnd, r: 4.5 }, sv);
+    el("circle", { class: LEAD.mark, cx: pxEnd, cy: pyEnd, r: 4.5 }, sv);
 
     // Labels right of the plot, dodged so they never touch: on a wide screen the red one joins the column; on
     // a phone it stays above the end of its line and the column starts under it.
@@ -265,7 +275,8 @@ export async function render(el0, d3) {
         const a = el("tspan", { class: "k-value k-halo" }, t); a.textContent = endX;
         const b = el("tspan", { class: "k-label k-halo", dx: 5 }, t); b.textContent = restOne;
       } else {
-        t.setAttribute("class", "k-label k-halo");
+        // The client type's name in its colour (k-name-pf blue, k-name-pj ink); the 1x line's in secondary ink.
+        t.setAttribute("class", c.k === "all" ? `k-label k-halo ${ST.name}` : "k-label k-halo");
         t.textContent = c.text;
       }
     }
@@ -285,7 +296,7 @@ export async function render(el0, d3) {
     const sPH = narrow ? 42 : 58;
     const LmS = Math.ceil(Math.max(...ticksSmall.map((v) => tw(tickText(v), "k-tick")))) + 6;
     const ends = rest.map((p) => { const v = shownOf(p.k); const j = lastShown(v); return { j, text: xText(v[j]) }; });
-    const RmS = Math.ceil(Math.max(...ends.map((e) => tw(e.text, "k-value")))) + 10;
+    const RmS = Math.ceil(Math.max(...ends.map((e) => tw(e.text, "k-label")))) + 10;
     let rowTop = ruler.bottom + 12;
     let H = rowTop;
     for (let r = 0; r < nRows; r++) {
@@ -303,13 +314,13 @@ export async function render(el0, d3) {
         t.textContent = name;
         grid(y, x0 + LmS, x0 + pw - RmS, ticksSmall, ticksSmall.filter((v) => v > 0));
         const vals = shownOf(p.k);
-        path(x, y, allVals, "idx-all", "all");
+        path(x, y, allVals, `idx-all ${ST.line}`, "all");
         if (smoothOn) path(x, y, p.s.idx, "idx-raw", `${p.g}-raw`);
-        path(x, y, vals, "idx-line", p.g);
+        path(x, y, vals, `idx-line ${MUTED.line}`, p.g);
         const e = ends[r * cols + c];
         const ex = x(months[e.j]), ey = y(vals[e.j]);
-        el("circle", { class: "idx-dot", cx: ex, cy: ey, r: 3 }, sv);
-        const lt = el("text", { class: "k-value k-halo", x: ex + 6, y: Math.max(sPT + ASC - 2, Math.min(sPB + 2, ey + 5)), "data-k": "end" }, sv);
+        el("circle", { class: MUTED.mark, cx: ex, cy: ey, r: 3 }, sv);
+        const lt = el("text", { class: "k-label k-halo", x: ex + 6, y: Math.max(sPT + ASC - 2, Math.min(sPB + 2, ey + 5)), "data-k": "end" }, sv);
         lt.textContent = e.text;
         // Years under the bottom row only; a label may use the panel's right margin.
         if (lastRow) yearAxis(sv, x, { top: sPB, first: i0, last: i1, minGap: 16, bounds: [x0, x0 + pw] });
@@ -324,8 +335,8 @@ export async function render(el0, d3) {
 
     /* -- reading: any month of any panel; the default is the latest month of the red panel -- */
     const focusCross = el("line", { class: "idx-cross", style: "display:none" }, sv);
-    const focusAll = el("circle", { class: "idx-focus-all", r: 3, style: "display:none" }, sv);
-    const focus = el("circle", { class: "idx-focus", r: 4.5, style: "display:none" }, sv);
+    const focusAll = el("circle", { class: ST.mark, r: 3.25, style: "display:none" }, sv);
+    const focus = el("circle", { class: MUTED.mark, r: 4.5, style: "display:none" }, sv);
     geo = geoList;
     const keyOf = (pi, j) => pi * STEP + j;
     const split = (k) => [Math.floor(k / STEP), k % STEP];
@@ -348,13 +359,13 @@ export async function render(el0, d3) {
       const g = geo[pi], p = g.p, i = months[j];
       const v = p.s.idx[j], r = p.s.rate[j];
       const rows = [{
-        key: p.lead ? COLORS.red : COLORS.ink, label: p.name,
+        ...(p.lead ? LEAD.row : MUTED.row), label: p.name,
         value: fill(I.ro_value, { times: fmt.num(v), times_word: timesWord(v) }),
         note: fill(I.ro_note, { rate: fmt.pct(r), base: fmt.pct(p.base), diff: fmt.signedPoints(r - p.base) }),
       }];
       if (smoothOn && g.vals[j] != null) rows[0].note += ` · ${fill(I.ro_ma, { times: fmt.num(g.vals[j]), times_word: timesWord(g.vals[j]) })}`;
       const va = all.idx[j];
-      rows.push({ key: COLORS.context, label: I.all_short, value: fill(I.ro_value, { times: fmt.num(va), times_word: timesWord(va) }) });
+      rows.push({ ...ST.row, label: I.all_short, value: fill(I.ro_value, { times: fmt.num(va), times_word: timesWord(va) }) });
       return { head: [fmt.month(i), periodNameAt(per, i)], rows };
     };
     const mark = (k, st) => {
@@ -368,7 +379,7 @@ export async function render(el0, d3) {
       focusCross.setAttribute("x1", xx); focusCross.setAttribute("x2", xx);
       focusCross.setAttribute("y1", plotTop); focusCross.setAttribute("y2", plotBottom);
       focus.setAttribute("cx", xx); focus.setAttribute("cy", g.y(valueAt(g, j)));
-      focus.setAttribute("class", g.p.lead ? "idx-focus idx-focus-hi" : "idx-focus");
+      focus.setAttribute("class", g.p.lead ? LEAD.mark : MUTED.mark);
       const va = g.all[j] ?? all.idx[j];
       focusAll.setAttribute("cx", xx); focusAll.setAttribute("cy", g.y(va));
     };

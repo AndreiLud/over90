@@ -23,9 +23,9 @@
     "indistinct": "With unemployment, the link cannot be told apart from a random draw: the two cannot be tied."
   },
   "read": {
-    "lines": "Each line shows how much the rate rose or fell compared with {span} months earlier. Above the middle line, it rose; below, it fell. The farther from the line, the larger the change. Each strip has its own scale.",
+    "lines": "The top line, rust-coloured, shows the Selic, and the bottom one, red, delinquency. Each shows how much the rate rose or fell compared with {span} months earlier. Above the middle line, it rose; below, it fell. The farther from the line, the larger the change. Each strip has its own scale.",
     "use": "Hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart.",
-    "selic": "The Selic is Brazil's base interest rate, set by the Central Bank. It is the reference for the interest on loans.",
+    "selic": "The Selic is Brazil's policy rate, set by the Copom at the Central Bank. It is the reference for the interest on loans and only changes at Copom meetings, so its line moves in steps.",
     "shift": "The interest rate line is shifted by {lag} months: in {month}, it shows how much the Selic had changed up to {month_lag}. With this delay, the turns of the two lines match best.",
     "shift_range": "That is why the title says {lag_low} to {lag_high} months: {lag} is the best match, and the range shows where it falls most of the time when the calculation is redone.",
     "points": "A point is the unit of the changes, the difference between two rates in %: in {span} months, delinquency {change}.",
@@ -54,7 +54,7 @@
     "unemployment_other": "Unemployment: the best match is at {lag} months, a correlation of {r}; {n_strong} of the {shifts} shifts reached a match as strong."
   },
   "chart": {
-    "selic_name": "Base rate (Selic), {lag} months earlier",
+    "selic_name": "Policy rate (Selic), {lag} months earlier",
     "selic_sub": "in {month}, the line shows the Selic of {month_lag}",
     "rate_name": "Delinquency",
     "up": "rises",
@@ -65,7 +65,7 @@
     "from_to": "over {span} months, from {from} to {to}",
     "steady_at": "at {to}, as {span} months earlier",
     "ro_out": "left out: {rule}",
-    "aria": "Two strips on one time axis, from {first} to {last}. On top, how much the Selic of {lag} months earlier changed in {span} months. Below, how much delinquency changed in {span} months.",
+    "aria": "Two strips on one time axis, from {first} to {last}. On top, as a rust-coloured line in steps, how much the Selic of {lag} months earlier changed in {span} months. Below, as a red line, how much delinquency changed in {span} months, with the months left out of the calculation as a dashed grey line.",
     "col_month": "Month",
     "col_rate": "Delinquency",
     "col_selic": "Selic, {lag} months earlier",

@@ -7,6 +7,14 @@
   --lag-fig-gap: var(--s1);     /* space around the correlation chart inside the panel */
 }
 
+/* Lines: the Selic and the rate take their classes from base.css (k-s-selic, k-s-subject). The changes that
+   cross the accounting rule stay out of the calculation: secondary ink in short dashes, at the width of a
+   series; their focus dot is an open ring. The keys before the strip names are a little heavier than the lines,
+   as the readout keys are. */
+#juros .k-svg .lag-out { fill: none; stroke: var(--ink-2); stroke-width: var(--w-series); stroke-dasharray: 4 3; }
+#juros .k-svg .lag-mark-out { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; }
+#juros .k-svg .lag-key { stroke-width: 2px; }
+
 /* One series per line in the fixed readout, Selic on top and delinquency below, as in the chart. */
 #juros .k-readout .k-ro-rows { flex-direction: column; }
 

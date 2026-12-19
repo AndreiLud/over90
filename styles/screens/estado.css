@@ -1,14 +1,11 @@
 /* Chapter 6, estado: the state picker under the chapter question (in the kicker, before the title), the
-   smoothing switch under the chart and the marks of site/js/charts/state.js. The picker uses .pick from
-   styles/base.css. */
+   smoothing switch under the chart and the marks particular to site/js/charts/state.js. The picker uses .pick
+   from styles/base.css; the lines, their end and focus dots and the readout keys use the shared series styles
+   (.k-s-*, .k-mark-*, .k-key-*: the state red and thick, Brazil in secondary ink and thin, the pre-pandemic
+   average the light reference line). */
 #estado {
-  --estado-line: 2.5px;          /* the chosen state, red */
-  --estado-line-br: 1.5px;       /* Brazil, grey */
   --estado-pick-w: 14rem;        /* the longest state name fits the list */
   --estado-title-w: 22em;        /* desktop title: two lines for every state */
-}
-@media (max-width: 599px) {
-  #estado { --estado-line: 2.25px; }
 }
 
 /* ---------- Kicker: the chapter question, then "Escolha seu estado" and the list ---------- */
@@ -32,15 +29,10 @@
   #estado .k-figure > .k-caption { max-width: none; }
 }
 
-/* ---------- Marks of the chart ---------- */
-#estado .k-svg .es-line { fill: none; stroke: var(--red); stroke-width: var(--estado-line); stroke-linejoin: round;
-  stroke-linecap: round; }
-#estado .k-svg .es-line-br { fill: none; stroke: var(--ink-2); stroke-width: var(--estado-line-br); stroke-linejoin: round; }
+/* ---------- Marks of the chart that only this screen has ---------- */
+/* When smoothed, the monthly lines stay behind as context hairlines (as in the opening chart). */
 #estado .k-svg .es-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
-#estado .k-svg .es-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
-#estado .k-svg .es-dot { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
-#estado .k-svg .es-dot-br { fill: var(--ink-2); }
-#estado .k-svg .es-ago { fill: var(--paper); stroke: var(--red); stroke-width: 2; }
-#estado .k-svg .es-focus { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
-#estado .k-svg .es-focus-br { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
-#estado .k-svg .es-leader { stroke: var(--ink-2); stroke-width: 1; }
+/* The same month a year earlier: a hollow circle on the red line, and a hairline up to its label in the
+   context tone, like the event leaders of the opening chart. */
+#estado .k-svg .es-ago { fill: var(--paper); stroke: var(--c-subject); stroke-width: 1.75; }
+#estado .k-svg .es-leader { stroke: var(--context); stroke-width: 1; }

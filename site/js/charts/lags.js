@@ -1,14 +1,21 @@
-// Chapter 7, juros: two thin strips on one time axis, with no dual axis. On top, in ink, the 12-month change
-// of the Selic target shifted forward by the best lag (facts.associations.selic.total.best_lag) and cut at the
-// last data month; below, in red, the 12-month change of the national delinquency rate. Each strip has its
-// own scale around a marked zero, with the words "sobe" and "cai" inside it, just above and below the zero,
-// and the last value as a direct label at the line end. The changes that cross the accounting rule
-// (history.json excluded_first to excluded_last) are a grey dashed line, labelled once over the lower strip,
-// and stay out of the calculation; the only hatch is the one of the period ruler (the new rule itself).
-// Readout: the latest month by default, any month after a click, a tap or the arrows (tip on hover).
+// Chapter 7, juros: two thin strips on one time axis, with no dual axis. On top, in the Selic's own colour and
+// form (rust, in steps: the target only changes at Copom meetings, so its 12-month change moves in steps too),
+// the 12-month change of the Selic target shifted forward by the best lag
+// (facts.associations.selic.total.best_lag) and cut at the last data month; below, as the red line of the
+// subject, the 12-month change of the national delinquency rate. Colours, widths and keys come from
+// SERIES_STYLE (lib.js) and styles/base.css, the same as on the opening. Each strip has its own scale around a
+// marked zero, with the words "sobe" and "cai" inside it, just above and below the zero, and the last value
+// as a direct label at the line end. The changes that cross the accounting rule (history.json excluded_first
+// to excluded_last) are a grey dashed line, labelled once over the lower strip, and stay out of the
+// calculation; the only hatch is the one of the period ruler (the new rule itself). A time chart (k-time):
+// the year lines almost invisible, the zero lines in the context tone.
+// Readout: the latest month by default, any month after a click, a tap or the arrows (tip on hover); each key
+// repeats its line (a step for the Selic, a solid red stroke for the rate, grey dashes out of the calculation).
 // The table under "Ver os dados em tabela" lists both changes month by month.
 import { S, fmt, fill, load, fontsReady, textWidth, mi, yearAxis, periodRuler, periodNameAt,
-  chartReadout, dataTable, COLORS, NARROW, ready, onResize } from "../lib.js";
+  chartReadout, dataTable, COLORS, SERIES_STYLE, NARROW, ready, onResize } from "../lib.js";
+
+const SEL = SERIES_STYLE.selic, RATE = SERIES_STYLE.subject;   // the rate: the red series of the title
 
 export async function render(box, d3) {
   const [facts, history, per] = await Promise.all(["facts.json", "history.json", "periods.json"].map(load));
@@ -50,9 +57,9 @@ export async function render(box, d3) {
     return {
       head: [fmt.month(i), periodNameAt(per, i)],
       rows: [
-        { key: COLORS.ink, label: fill(J.ro_selic, { month: fmt.month(r.si) }),
+        { ...SEL.row, label: fill(J.ro_selic, { month: fmt.month(r.si) }),
           value: fmt.move(r.dS, { d: fmt.selicDecimals(r.dS) }), note: fromTo(r.s0, r.s1, (v) => fmt.selic(v)) },
-        { key: r.out ? COLORS.ink2 : COLORS.red, dash: r.out, label: J.ro_rate,
+        { ...(r.out ? { key: COLORS.ink2, dash: true } : RATE.row), label: J.ro_rate,
           value: fmt.move(r.dR),
           note: `${fromTo(r.r0, r.r1, (v) => fmt.pct(v))}${r.out ? `; ${RO_OUT}` : ""}` },
       ],
@@ -78,7 +85,7 @@ export async function render(box, d3) {
     const W = Math.round(box.clientWidth);
     if (!W) return;
     const narrow = W < NARROW;
-    const svg = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 600`);
+    const svg = d3.create("svg").attr("class", "k-svg k-time").attr("viewBox", `0 0 ${W} 600`);
     box.replaceChildren(svg.node());                     // attached before measuring text
     const sv = svg.node();
     const tw = (t, cls) => textWidth(t, { svg: sv, cls });
@@ -166,20 +173,22 @@ export async function render(box, d3) {
       return z;
     });
 
-    // Strip names with their key stroke.
-    const key = (y, color) => svg.append("line").attr("x1", 0).attr("x2", 16).attr("y1", y - 4.5).attr("y2", y - 4.5)
-      .attr("stroke", color).attr("stroke-width", 2.5);
-    key(h1, COLORS.ink);
+    // Strip names with their key, drawn in the line's own form: a small step in rust for the Selic (its name
+    // in rust too), a solid red stroke for the rate (its name in ink: red text is too light at 14 px).
+    svg.append("path").attr("class", `${SEL.line} lag-key`).attr("data-k", "key-selic")
+      .attr("d", `M0,${h1 - 2}L8,${h1 - 2}L8,${h1 - 8}L16,${h1 - 8}`);
     if (oneRow) {
-      svg.append("text").attr("class", "k-label-hi").attr("x", keyW).attr("y", h1).text(nameText);
+      svg.append("text").attr("class", `k-label-hi ${SEL.name}`).attr("data-k", "name-selic").attr("x", keyW).attr("y", h1).text(nameText);
       svg.append("text").attr("class", "k-label").attr("x", keyW + tw(nameText, "k-label-hi") + nameGap).attr("y", h1).text(subText);
     } else {
-      nameLines.forEach((t, j) => svg.append("text").attr("class", "k-label-hi").attr("x", keyW).attr("y", h1 + LH * j).text(t));
+      nameLines.forEach((t, j) => svg.append("text").attr("class", `k-label-hi ${SEL.name}`).attr("data-k", "name-selic")
+        .attr("x", keyW).attr("y", h1 + LH * j).text(t));
       subLines.forEach((t, j) => svg.append("text").attr("class", "k-label").attr("x", keyW)
         .attr("y", h1 + LH * (nameLines.length + j)).text(t));
     }
-    key(h2, COLORS.red);
-    const rName = svg.append("text").attr("class", "k-label-hi k-halo").attr("x", keyW).attr("y", h2).text(J.rate_name);
+    svg.append("line").attr("class", `${RATE.line} lag-key`).attr("data-k", "key-rate")
+      .attr("x1", 1).attr("x2", 15).attr("y1", h2 - 4.5).attr("y2", h2 - 4.5);
+    const rName = svg.append("text").attr("class", `${RATE.name} k-halo`).attr("data-k", "name-rate").attr("x", keyW).attr("y", h2).text(J.rate_name);
     // Label of the months out of the calculation, centred over them, clear of the strip name.
     const outLabel = [];
     if (outLines.length) {
@@ -190,17 +199,16 @@ export async function render(box, d3) {
         .attr("x", ox).attr("y", h2 + OLH * j).text(t)));
     }
 
-    // Lines: Selic in ink; delinquency in red; the changes that cross the rule in grey dashes.
-    const line = (y, k) => d3.line().curve(d3.curveMonotoneX).x((d) => x(d.i)).y((d) => y(d[k]));
-    svg.append("path").attr("class", "k-line").attr("data-series", "selic").attr("fill", "none").attr("stroke", COLORS.ink)
-      .attr("stroke-width", 2).attr("stroke-linejoin", "round").attr("d", line(ys, "dS")(rows));
+    // Lines: the Selic in rust and in steps; delinquency in red, smooth; the changes that cross the rule in
+    // grey dashes (class lag-out, styles/screens/juros.css).
+    const line = (y, k, curve = d3.curveMonotoneX) => d3.line().curve(curve).x((d) => x(d.i)).y((d) => y(d[k]));
+    svg.append("path").attr("class", SEL.line).attr("data-series", "selic")
+      .attr("d", line(ys, "dS", SEL.step ? d3.curveStepAfter : d3.curveMonotoneX)(rows));
     const outRows = rows.filter((d) => d.i >= xFirst - 1 && d.i <= xLast + 1);
     if (outRows.length) {
-      svg.append("path").attr("class", "k-line").attr("data-series", "out").attr("fill", "none").attr("stroke", COLORS.ink2)
-        .attr("stroke-width", 1.75).attr("stroke-dasharray", "4 3").attr("d", line(yr, "dR")(outRows));
+      svg.append("path").attr("class", "lag-out").attr("data-series", "out").attr("d", line(yr, "dR")(outRows));
     }
-    svg.append("path").attr("class", "k-line k-line-hi").attr("data-series", "rate").attr("fill", "none")
-      .attr("stroke", COLORS.red).attr("stroke-width", 2.25).attr("stroke-linejoin", "round").attr("stroke-linecap", "round")
+    svg.append("path").attr("class", RATE.line).attr("data-series", "rate")
       .attr("d", line(yr, "dR").defined((d) => !d.out)(rows));
 
     // "sobe" just above each zero and "cai" just below it, at the left, with a paper halo. Where the line
@@ -230,16 +238,16 @@ export async function render(box, d3) {
     };
     endLabel(ys, last.dS, s1Top, s1Bot, endS);
     endLabel(yr, last.dR, s2Top, s2Bot, endR);
-    svg.append("circle").attr("cx", xEnd).attr("cy", ys(last.dS)).attr("r", 3).attr("fill", COLORS.ink);
-    svg.append("circle").attr("cx", xEnd).attr("cy", yr(last.dR)).attr("r", 3.5).attr("fill", last.out ? COLORS.ink2 : COLORS.red);
+    svg.append("circle").attr("class", SEL.mark).attr("cx", xEnd).attr("cy", ys(last.dS)).attr("r", 3);
+    svg.append("circle").attr("class", last.out ? "lag-mark-out" : RATE.mark).attr("cx", xEnd).attr("cy", yr(last.dR)).attr("r", 3.5);
 
     // The latest month: one label at the top right with a faint guide through both ends (only at rest).
     const guide = svg.append("line").attr("stroke", COLORS.context).attr("stroke-width", 1).attr("stroke-dasharray", "2 3")
       .attr("x1", xEnd).attr("x2", xEnd).attr("y1", h1 + 6).attr("y2", s2Bot);
     const monthLabel = svg.append("text").attr("class", "k-label k-halo").attr("x", W).attr("y", h1)
       .attr("text-anchor", "end").text(monthText);
-    const dotS = svg.append("circle").attr("r", 4).attr("fill", COLORS.ink).attr("stroke", COLORS.paper).attr("stroke-width", 2);
-    const dotR = svg.append("circle").attr("r", 4.5).attr("stroke-width", 2);
+    const dotS = svg.append("circle").attr("class", SEL.mark).attr("r", 4);
+    const dotR = svg.append("circle").attr("r", 4.5);
 
     const state = ro?.state();
     ro?.destroy();
@@ -252,8 +260,7 @@ export async function render(box, d3) {
       mark: (i, st) => {
         const r = byI.get(i);
         dotS.attr("cx", x(i)).attr("cy", ys(r.dS));
-        dotR.attr("cx", x(i)).attr("cy", yr(r.dR))
-          .attr("fill", r.out ? COLORS.paper : COLORS.red).attr("stroke", r.out ? COLORS.ink2 : COLORS.paper);
+        dotR.attr("cx", x(i)).attr("cy", yr(r.dR)).attr("class", r.out ? "lag-mark-out" : RATE.mark);
         const idle = st === "idle";
         guide.style("display", idle ? null : "none");
         monthLabel.style("display", idle ? null : "none");

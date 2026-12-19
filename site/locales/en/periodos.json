@@ -11,7 +11,7 @@
   "caption": "Average delinquency of each period, in %: {first_range} and {last_range}.",
   "read": {
     "rate": "Delinquency is the balance of loans with an instalment more than 90 days late, over the active portfolio.",
-    "lines": "Each line joins the average before the pandemic, {first_range}, to the average now, {last_range}. The more a line climbs, the more delinquency worsened.",
+    "lines": "Each line joins the average before the pandemic, {first_range}, to the average now, {last_range}: individuals in blue dashes, businesses in black dots and Brazil as a thin grey line. The more a line climbs, the more delinquency worsened.",
     "middle_one": "The period in between is in the table; the monthly curve is in {chapter}.",
     "middle_many": "The {n_middle} periods in between are in the table; the monthly curve is in {chapter}.",
     "chapter": "chapter {n}",

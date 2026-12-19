@@ -1,9 +1,10 @@
 {% import "macros.html.j2" as m with context %}
 {#- Chapter 3, "Que crédito piorou mais?": small multiples of each type of credit against its own average before
     the pandemic, in "vezes" (site/js/charts/index.js). The client selector stays above the chart; the chart
-    labels its 1x line and the grey line of the client type itself (no key); the smoothing switch sits on the
-    readout row on a wide screen and under the chart on a phone (styles/screens/indice.css). The title, the
-    support, the chart, the readout and the table follow the selector. -#}
+    labels its 1x line and the line of the client type as a whole, in that client type's site-wide colour and
+    form (no key); the smoothing switch sits on the readout row on a wide screen and under the chart on a phone
+    (styles/screens/indice.css). The title, the support, the chart, the readout and the table follow the
+    selector. -#}
 {% call m.screen(s.title, s.support, support_attrs={'data-support-for': 'index'}) %}
 {% call m.figure('index', caption=s.caption, gradual=true, readout=true, size='tall', below=m.check('index', L.common.ma)) %}{{ m.clients('index-client') }}{% endcall %}
 {% call(item) m.details(['ler', 'tabela', 'fonte']) %}

@@ -8,6 +8,9 @@ const CHART = '#lista [data-chart="watchlist"]';
 const READOUT = '#lista [data-readout-for="watchlist"]';
 const FIT = 836;           // 900 px window under the 48 px bar, 16 px to spare (ESPEC); lista: kicker to caption
 const strings = () => JSON.parse(document.getElementById("strings").textContent);
+// The site's series colours (the same values as tests/site/brasil.spec.mjs and styles/base.css).
+const RGB = { red: "rgb(199, 85, 48)", ink2: "rgb(87, 83, 75)", ref: "rgb(143, 139, 132)", context: "rgb(207, 200, 186)",
+  ink: "rgb(28, 27, 24)", paper: "rgb(245, 242, 235)" };
 
 // Text boxes of the chart that overlap each other or leave the window (1.5 px of tolerance).
 const labelProblems = () => {
@@ -51,6 +54,66 @@ for (const p of PAGES) {
       await openDetail(page, "lista", "ler");
       await expect(page.locator("#lista-ler p").first()).toBeVisible();
       expect(problems).toEqual([]);
+    });
+
+    test("the site's line styles: the share red and solid, 2025 in grey dashes, the typical level the light reference line, the event a ring", async ({ page, isMobile }) => {
+      await openScreen(page, p, "lista");
+      await expectDrawn(page, "watchlist");
+      const look = await page.locator(`${CHART} svg`).evaluate((s) => {
+        const cs = (e) => e && getComputedStyle(e);
+        const of = (e) => e && ({ stroke: cs(e).stroke, fill: cs(e).fill, dash: cs(e).strokeDasharray, width: parseFloat(cs(e).strokeWidth),
+          op: parseFloat(cs(e).strokeOpacity), r: +e.getAttribute("r") });
+        const ring = s.querySelector('[data-k="event-ring"]'), leader = s.querySelector('[data-k="event-leader"]');
+        const share = s.querySelector('path[data-series="share"]');
+        // The ring sits on the red line at the event month: its centre is on the path, to within a pixel.
+        let onLine = Infinity;
+        if (ring && share) {
+          const cx = +ring.getAttribute("cx"), cy = +ring.getAttribute("cy"), len = share.getTotalLength();
+          for (let d = 0; d <= len; d += 0.5) { const q = share.getPointAtLength(d); onLine = Math.min(onLine, Math.hypot(q.x - cx, q.y - cy)); }
+        }
+        return { time: s.classList.contains("k-time"), share: of(share), cross: of(s.querySelector('path[data-series="cross"]')),
+          ref: of(s.querySelector('[data-k="typical-line"]')), ring: of(ring), leader: of(leader), onLine,
+          leaderBelowRing: leader && ring ? +ring.getAttribute("cy") - +ring.getAttribute("r") - +leader.getAttribute("y2") : null,
+          grid: of(s.querySelector(".k-grid")), base: of(s.querySelector(".k-baseline")),
+          dots: [...s.querySelectorAll('[data-k="peak-dot"], [data-k="now-dot"]')].map(of),
+          dotted: [...s.querySelectorAll("path, line")].filter((e) => /^0(\.\d+)?px,/.test(cs(e).strokeDasharray)).length };
+      });
+      // A time chart: the grid almost invisible, the zero line in the context tone.
+      expect(look.time).toBe(true);
+      expect(look.grid.op).toBeLessThan(0.5);
+      expect(look.base.stroke).toBe(RGB.context);
+      // The share: red, solid, 2 px; its peak and latest dots red with a paper ring.
+      expect(look.share).toMatchObject({ stroke: RGB.red, dash: "none", width: 2 });
+      expect(look.dots).toHaveLength(2);
+      for (const d of look.dots) expect(d).toMatchObject({ fill: RGB.red, stroke: RGB.paper });
+      // The months that compare the two rules: secondary ink in dashes, thinner than the share.
+      expect(look.cross.stroke).toBe(RGB.ink2);
+      expect(look.cross.dash).not.toBe("none");
+      expect(look.cross.width).toBeLessThan(look.share.width);
+      expect(look.cross.width).toBe(isMobile ? 1.25 : 1.5);
+      // The typical level: the reference line, solid, light and thinner than both.
+      expect(look.ref).toMatchObject({ stroke: RGB.ref, dash: "none" });
+      expect(look.ref.width).toBeLessThan(look.cross.width);
+      // Nothing dotted (dots name businesses on this site).
+      expect(look.dotted).toBe(0);
+      // The event as on the opening chart: a paper ring on the red line and a solid context hairline that
+      // stops short of it.
+      expect(look.ring).toMatchObject({ fill: RGB.paper, stroke: RGB.ink, r: isMobile ? 3.25 : 3.5 });
+      expect(look.onLine).toBeLessThan(1);
+      expect(look.leader).toMatchObject({ stroke: RGB.context, dash: "none", width: 1 });
+      expect(look.leaderBelowRing).toBeGreaterThan(0);
+      // The readout keys repeat the line: solid red today, dashed grey on a month of 2025.
+      const key = page.locator(`${READOUT} .k-key`).first();
+      expect(await key.evaluate((k) => [getComputedStyle(k).borderTopColor, getComputedStyle(k).borderTopStyle])).toEqual([RGB.red, "solid"]);
+      const per = await (await page.request.get("/data/periods.json")).json();
+      const back = per.watch_list.length - 1 - per.watch_list.findLastIndex((r) => r[4]);
+      await page.locator(`${CHART} svg`).focus();
+      await page.keyboard.press("End");
+      for (let k = 0; k < back; k++) await page.keyboard.press("ArrowLeft");
+      expect(await key.evaluate((k) => [getComputedStyle(k).borderTopColor, getComputedStyle(k).borderTopStyle])).toEqual([RGB.ink2, "dashed"]);
+      const focus = page.locator(`${CHART} svg [data-k="focus"]`);
+      await expect(focus).toBeVisible();
+      expect(await focus.evaluate((c) => getComputedStyle(c).fill)).toBe(RGB.ink2);
     });
 
     test("the readout follows the keyboard, the mouse and a tap", async ({ page, isMobile }) => {

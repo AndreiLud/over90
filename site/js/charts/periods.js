@@ -1,23 +1,38 @@
 // Screen periodos (chapter 2, "Quem piorou mais?"): a slope chart of the delinquency rate, two columns only.
 // The average of the period before the pandemic and the average of the latest period, joined by straight
-// lines: individuals in red (the series the title talks about), businesses in ink, Brasil thin in the context
-// grey, with the value written at both ends and the column headers saying what the values are (the average
-// of which months). A few faint grid lines (2%, 4%, 6%...) give the scale, labelled inside the plot where no
+// lines in the site-wide forms (SERIES_STYLE in lib.js): individuals blue in long dashes, businesses ink in
+// dots, Brasil thin and solid in secondary ink. The series the title talks about (data-variant on the title,
+// picked in src/over90/screens/periodos.py) keeps its colour and form and gets the thicker line, the larger end
+// dot and a bold name; it is never red. The value is written at both ends and the column headers say what the
+// values are (the average of which months). A few faint grid lines (2%, 4%, 6%...) give the scale, labelled inside the plot where no
 // line crosses them. The periods in between are not drawn: they are in the table of the screen, written by
 // the template (templates/screens/periodos.html.j2). The mouse, a tap or the arrow keys read either column in
 // the fixed line under the chart: its dates, months, the event that opened it and the three rates. The
 // latest column carries the hatch of the new accounting rule (the ruler of this chart).
 import { S, fmt, fill, el, load, fontsReady, textWidth, chartReadout, periodList, hatchPattern, mi,
-  COLORS, TONES, NARROW, ready, onResize } from "../lib.js";
+  COLORS, TONES, NARROW, SERIES_STYLE, ready, onResize } from "../lib.js";
 
 const T = S.periodos;
 const NBSP = "\u00a0";
-// Drawn in this order (the subject on top); the readout lists them the other way round.
-const SERIES = [
-  { key: "Total", name: S.common.series_total, color: COLORS.context, width: 1.5, r: 3, nameCls: "k-label", valCls: "k-label" },
-  { key: "PJ", name: S.common.pj, color: COLORS.ink, width: 2, r: 4, nameCls: "", valCls: "k-value" },
-  { key: "PF", name: S.common.pf, color: COLORS.red, width: 2.5, r: 4.5, nameCls: "k-label-hi", valCls: "k-value" },
+// The three lines; Brasil is not what this title talks about, so it is the muted line.
+const BASE = [
+  { key: "Total", name: S.common.series_total, st: SERIES_STYLE.muted },
+  { key: "PJ", name: S.common.pj, st: SERIES_STYLE.pj },
+  { key: "PF", name: S.common.pf, st: SERIES_STYLE.pf },
 ];
+// Who the title talks about, by its variant: individuals, businesses, or both when it names the two.
+const SUBJECT = { pf: ["PF"], pf_only: ["PF"], pj: ["PJ"], pj_only: ["PJ"], both: ["PF", "PJ"], none: ["PF", "PJ"] };
+/** The lines with their classes, drawn in this order (the subject last, on top); the readout lists them the
+ *  other way round. The subject: k-s-hi, bold name in its colour, value in bold ink; the others: name in
+ *  their colour (Brasil in secondary ink), value in secondary ink. */
+function seriesFor(variant) {
+  const subject = SUBJECT[variant] || SUBJECT.pf;
+  return BASE.map((s) => {
+    const hi = subject.includes(s.key);
+    return { ...s, hi, lineCls: hi ? `${s.st.line} k-s-hi` : s.st.line,
+      nameCls: hi ? `k-label-hi ${s.st.name}` : s.st.name, valCls: hi ? "k-value" : "k-label" };
+  }).sort((a, b) => a.hi - b.hi);
+}
 const LH = 20, BL = 15;          // line height and baseline of 14 px text
 const SPAN = 480;                // desktop distance between the two columns
 
@@ -61,6 +76,7 @@ export async function render(root, d3) {
   const [per, facts] = await Promise.all(["periods.json", "facts.json"].map(load));
   await fontsReady();
   const readout = root.closest("figure").querySelector('[data-readout-for="periods"]');
+  const SERIES = seriesFor(root.closest("section")?.querySelector("[data-title]")?.dataset.variant);
 
   /* ---------- data: the period before the pandemic, the latest one, and the rate of each ---------- */
   const all = periodList(per);
@@ -86,7 +102,7 @@ export async function render(root, d3) {
     const head = [...(k === n - 1 ? [T.now] : []), p.name, range(p), m === 1 ? T.month_one : fill(T.months_n, { n: fmt.int(m) })];
     const rowsOut = [...SERIES].reverse().map((s) => {
       const v = val(s.key, k);
-      return { key: s.color, label: s.name, value: v == null ? "" : fmt.pct(v) };
+      return { ...s.st.row, label: s.name, value: v == null ? "" : fmt.pct(v) };
     });
     const ev = p.starts_with_event ? events.get(p.starts_with_event) : null;
     const opened = ev ? fill(T.opened_by, { event: S.lang === "pt" ? ev.label_pt : ev.label_en }) : k === 0 ? T.no_event : null;
@@ -101,7 +117,7 @@ export async function render(root, d3) {
     const W = Math.round(root.clientWidth);
     if (!W || n < 2) return;
     const narrow = W < NARROW;
-    const svg = el("svg", { class: "k-svg", viewBox: `0 0 ${W} 400` });
+    const svg = el("svg", { class: "k-svg k-time", viewBox: `0 0 ${W} 400` });
     root.replaceChildren(svg);                      // attached before measuring text
     const tw = (t, cls) => textWidth(t, { svg, cls });
     const text = (parent, s, attrs) => { const t = el("text", attrs, parent); t.textContent = s; return t; };
@@ -181,13 +197,30 @@ export async function render(root, d3) {
     strip(xL, TONES[0], false);
     strip(xR, ruled ? TONES[1] : TONES[0], ruled);
 
+    // Lines from the first column to the last (colour, width and dashes from the series classes), with a dot
+    // at both ends: larger for the subject.
+    const width = {};
+    for (const s of SERIES) {
+      const a = val(s.key, 0), b = val(s.key, n - 1);
+      if (a == null || b == null) continue;
+      const line = el("line", { class: s.lineCls, x1: xL, y1: yOf(a), x2: xR, y2: yOf(b), "data-series": s.key }, gLines);
+      width[s.key] = parseFloat(getComputedStyle(line).strokeWidth) || 2;
+    }
+    const dotR = (s) => (s.hi ? (narrow ? 4 : 4.25) : s.st === SERIES_STYLE.muted ? 3 : 3.25);
+    for (const s of SERIES) {
+      for (const k of ends) {
+        const v = val(s.key, k);
+        if (v != null) el("circle", { class: s.st.mark, cx: xOf(k), cy: yOf(v), r: dotR(s), "data-series": s.key, "data-end": k ? "R" : "L" }, gDots);
+      }
+    }
+
     // Scale: a faint line every 2 points and the zero line. The labels sit inside the plot, just above
     // their line, by the left column or else by the right one, wherever no series line runs through them;
     // a label that would touch a line on both sides is left out (its grid line stays).
     const ticks = [0];
     for (let v = 2; v <= top; v += 2) ticks.push(v);
     const tickH = 12, tickW = (t) => tw(t, "k-tick");
-    const segs = SERIES.map((s) => ({ a: val(s.key, 0), b: val(s.key, n - 1), hw: s.width / 2 + 1.5 }))
+    const segs = SERIES.map((s) => ({ a: val(s.key, 0), b: val(s.key, n - 1), hw: (width[s.key] || 2) / 2 + 1.5 }))
       .filter((q) => q.a != null && q.b != null);
     const lineYAt = (q, x) => yOf(q.a + ((q.b - q.a) * (x - xL)) / (xR - xL));
     const box = (v, side) => {
@@ -207,19 +240,6 @@ export async function render(root, d3) {
       el("line", { class: b.v === 0 ? "k-baseline" : "k-grid", x1: xL - 5, x2: xR + 5, y1: b.yy, y2: b.yy, "data-k": "grid" }, gGrid);
       if (hits(b)) continue;
       text(gGrid, b.t, { class: "k-tick", x: b.side === "L" ? b.x0 : b.x1, y: b.yy - 4, "text-anchor": b.side === "L" ? "start" : "end", "data-k": "tick" });
-    }
-
-    // Lines from the first column to the last, with dots at both ends.
-    for (const s of SERIES) {
-      const a = val(s.key, 0), b = val(s.key, n - 1);
-      if (a == null || b == null) continue;
-      el("line", { x1: xL, y1: yOf(a), x2: xR, y2: yOf(b), stroke: s.color, "stroke-width": s.width, "stroke-linecap": "round", "data-series": s.key }, gLines);
-    }
-    for (const s of SERIES) {
-      for (const k of ends) {
-        const v = val(s.key, k);
-        if (v != null) el("circle", { cx: xOf(k), cy: yOf(v), r: s.r, fill: s.color, stroke: COLORS.paper, "stroke-width": 1.5, "data-series": s.key, "data-end": k ? "R" : "L" }, gDots);
-      }
     }
 
     // End labels, kept apart.

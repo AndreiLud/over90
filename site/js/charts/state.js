@@ -1,9 +1,12 @@
 // Screen 6 (estado): the chosen state in red against Brazil in grey, month by month over the whole window,
-// with the state's own average before the pandemic (dashed, its key in the empty band over zero), the same
-// month a year earlier (hollow circle, labelled), the last values beside the line ends, the years and the
-// period ruler with the hatch of the new accounting rule. A switch under the chart smooths both lines with a
-// 12-month average that never mixes months of the old and the new rule. Every number comes from site/data;
-// every word from S.estado and S.common. The title, the support (with its glossary link), the paragraph of
+// with the state's own average before the pandemic (a thin solid line lighter than both, its key in the empty
+// band over zero), the same month a year earlier (hollow circle, labelled), the last values beside the line
+// ends, the years and the period ruler with the hatch of the new accounting rule. Lines, dots and readout keys
+// take the site's series styles (SERIES_STYLE in lib.js, drawn by styles/base.css): the state is the series
+// the title talks about (red, solid, the thick line), Brazil the muted one (secondary ink, thin, solid), the
+// average the reference level. A switch under the chart smooths both lines with a 12-month average that never
+// mixes months of the old and the new rule. Every number comes from site/data; every word from S.estado and
+// S.common. The title, the support (with its glossary link), the paragraph of
 // "Como ler" on the year-ago circle and the choice of the shared note on the accounting rule are written per
 // state by src/over90/screens/estado.py (the JSON in [data-estado-data]); this module only swaps them.
 //
@@ -12,9 +15,12 @@
 // read here: the hash on load and on hashchange, the event whenever it fires. A pick in the list writes
 // the same hash (replaceState), so a reload or a shared link opens the same state.
 import { S, fmt, fill, el, load, fontsReady, textWidth, mi, yearAxis, yGrid, periodRuler, periodNameAt,
-  pointLabel, chartReadout, dataTable, COLORS, NARROW, ready, onResize } from "../lib.js";
+  pointLabel, chartReadout, dataTable, SERIES_STYLE, NARROW, ready, onResize } from "../lib.js";
 
 const E = S.estado;
+// The chosen state is what the title talks about: the red style. Brazil is the muted line; the average the
+// reference level.
+const ST = { state: SERIES_STYLE.subject, br: SERIES_STYLE.muted, ref: SERIES_STYLE.ref };
 const LH = 17;                 // line height of the two-line labels
 const ASC = 11, DESC = 4;      // text box above and below the baseline at 14 px
 const GAP_R = 8;               // between a line end and its label
@@ -65,8 +71,8 @@ export async function render(el0, d3) {
   const reading = (i) => {
     const j = i - i0;
     const rows = [
-      { key: COLORS.red, label: cur.name, value: cur.raw[j] == null ? "" : fmt.pct(cur.raw[j]), note: note(cur.raw, cur.smooth, j) },
-      { key: COLORS.ink2, label: S.common.series_total, value: fmt.pct(rawB[j]), note: note(rawB, smoothB, j) },
+      { ...ST.state.row, label: cur.name, value: cur.raw[j] == null ? "" : fmt.pct(cur.raw[j]), note: note(cur.raw, cur.smooth, j) },
+      { ...ST.br.row, label: S.common.series_total, value: fmt.pct(rawB[j]), note: note(rawB, smoothB, j) },
     ];
     return { head: [fmt.month(i), periodNameAt(per, i)], rows };
   };
@@ -91,7 +97,8 @@ export async function render(el0, d3) {
     const W = Math.round(el0.clientWidth);
     if (!W) return;
     const narrow = W < NARROW;
-    const svg = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 400`);
+    // k-time: the grid almost invisible and the zero line in the context tone (styles/base.css).
+    const svg = d3.create("svg").attr("class", "k-svg k-time").attr("viewBox", `0 0 ${W} 400`);
     el0.replaceChildren(svg.node());
     const sv = svg.node();
     const tw = (t, cls) => textWidth(t, { svg: sv, cls });
@@ -175,8 +182,9 @@ export async function render(el0, d3) {
         out.ma = { x: W, y: base };
       }
 
-      /* the state's average before the pandemic: a key (dashed swatch and label) in the empty band over zero,
-         at the left, the same place for every state and the same as the national chart of chapter 1 */
+      /* the state's average before the pandemic: a key (a short stretch of its line and the label) in the
+         empty band over zero, at the left, the same place for every state and the same as the national chart
+         of chapter 1 */
       if (cur.pre != null) {
         // The short form ("média antes da pandemia: 3,1%") where the full one would run past the plot.
         const full = fill(E.pre_avg, { rate: fmt.pct(cur.pre) });
@@ -248,12 +256,13 @@ export async function render(el0, d3) {
     const H = Math.ceil(ruler.bottom + 4);
     svg.attr("viewBox", `0 0 ${W} ${H}`);
 
-    /* -- dashed average and its key over zero (a paper halo in case a line ever runs that low) -- */
+    /* -- the average: a thin solid line lighter than both series (dashes and dots name series on this site),
+       and its key over zero (a paper halo in case a line ever runs that low) -- */
     const labels = [];
     if (cur.pre != null) {
       const yT = Math.round(y(cur.pre)) + 0.5;
-      el("line", { class: "es-ref", x1: Lm, x2: R, y1: yT, y2: yT, "data-k": "pre-line" }, sv);
-      el("line", { class: "es-ref", x1: Lm + 6, x2: Lm + 26, y1: P.pre.base - 4.5, y2: P.pre.base - 4.5, "data-k": "pre-key" }, sv);
+      el("line", { class: ST.ref.line, x1: Lm, x2: R, y1: yT, y2: yT, "data-k": "pre-line" }, sv);
+      el("line", { class: ST.ref.line, x1: Lm + 6, x2: Lm + 26, y1: P.pre.base - 4.5, y2: P.pre.base - 4.5, "data-k": "pre-key" }, sv);
       const t = el("text", { class: "k-label k-halo", x: P.pre.x, y: P.pre.base, "data-k": "pre" }, sv);
       t.textContent = P.pre.text;
       labels.push(t);
@@ -266,13 +275,13 @@ export async function render(el0, d3) {
       svg.append("path").attr("class", "es-raw").attr("data-series", "state-raw").attr("d", line(P.polys[2]));
       svg.append("path").attr("class", "es-raw").attr("data-series", "br-raw").attr("d", line(P.polys[3]));
     }
-    svg.append("path").attr("class", "es-line-br").attr("data-series", "br").attr("d", line(polyB));
-    svg.append("path").attr("class", "es-line").attr("data-series", "state").attr("d", line(polyS));
+    svg.append("path").attr("class", ST.br.line).attr("data-series", "br").attr("d", line(polyB));
+    svg.append("path").attr("class", ST.state.line).attr("data-series", "state").attr("d", line(polyS));
 
     /* -- a year earlier: hollow circle on the red line -- */
     if (P.ago) {
       if (P.ago.leader) el("line", { class: "es-leader", x1: P.ago.px, x2: P.ago.px, y1: P.ago.leader[0], y2: P.ago.leader[1], "data-k": "ago-leader" }, sv);
-      el("circle", { class: "es-ago", cx: P.ago.px, cy: P.ago.py, r: 4.5, "data-k": "ago-dot" }, sv);
+      el("circle", { class: "es-ago", cx: P.ago.px, cy: P.ago.py, r: 4, "data-k": "ago-dot" }, sv);
       const t = pointLabel(sv, { x: P.ago.x, y: P.ago.y, anchor: P.ago.anchor, lines: P.ago.lines, lineHeight: LH });
       t.dataset.k = "ago";
       labels.push(t);
@@ -280,8 +289,8 @@ export async function render(el0, d3) {
 
     /* -- the line ends: dots and the two-line labels -- */
     const [iS] = lastOf(S1), [iB] = lastOf(B1);
-    el("circle", { class: "es-dot-br", cx: x(iB), cy: y(B1[iB - i0]), r: 3.5 }, sv);
-    el("circle", { class: "es-dot", cx: x(iS), cy: y(S1[iS - i0]), r: 4.5 }, sv);
+    el("circle", { class: ST.br.mark, cx: x(iB), cy: y(B1[iB - i0]), r: 3.25, "data-k": "dot-br" }, sv);
+    el("circle", { class: ST.state.mark, cx: x(iS), cy: y(S1[iS - i0]), r: narrow ? 4 : 4.25, "data-k": "dot-state" }, sv);
     for (const e of P.ends) {
       const t = pointLabel(sv, { x: e.x, y: e.yLast, anchor: "start", lines: e.lines, lineHeight: LH });
       t.dataset.k = e.k;
@@ -294,8 +303,8 @@ export async function render(el0, d3) {
     }
 
     /* -- the reading: crosshair, focus dots, tip, keyboard -- */
-    const focusB = el("circle", { class: "es-focus-br", r: 3.5, style: "display:none" }, sv);
-    const focusS = el("circle", { class: "es-focus", r: 5, style: "display:none" }, sv);
+    const focusB = el("circle", { class: ST.br.mark, r: 3.5, style: "display:none" }, sv);
+    const focusS = el("circle", { class: ST.state.mark, r: 5, style: "display:none" }, sv);
     const state = ro?.state();
     ro?.destroy();
     ro = chartReadout({

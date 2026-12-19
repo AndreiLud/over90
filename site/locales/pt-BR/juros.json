@@ -23,9 +23,9 @@
     "indistinct": "Com o desemprego, a relação não se separa do sorteio: não dá para ligar os dois."
   },
   "read": {
-    "lines": "Cada linha mostra quanto a taxa subiu ou caiu em relação a {span} meses antes. Acima da linha do meio, ela subiu; abaixo, caiu. Quanto mais longe da linha, maior a mudança. Cada faixa tem a sua escala.",
+    "lines": "A linha de cima, cor de ferrugem, mostra a Selic, e a de baixo, vermelha, a inadimplência. Cada uma mostra quanto a taxa subiu ou caiu em relação a {span} meses antes. Acima da linha do meio, ela subiu; abaixo, caiu. Quanto mais longe da linha, maior a mudança. Cada faixa tem a sua escala.",
     "use": "Passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico.",
-    "selic": "Selic é a taxa básica de juros do país, definida pelo Banco Central. Ela serve de referência para os juros dos empréstimos.",
+    "selic": "Selic é a taxa básica de juros do país, definida pelo Copom, do Banco Central. Ela serve de referência para os juros dos empréstimos e só muda nas reuniões do Copom; por isso a linha dela anda em degraus.",
     "shift": "A linha dos juros está deslocada {lag} meses: em {month}, ela mostra quanto a Selic tinha mudado até {month_lag}. Com esse atraso, as mudanças de rumo das duas linhas mais coincidem.",
     "shift_range": "Por isso o título fala de {lag_low} a {lag_high} meses: {lag} é o encaixe mais forte, e a faixa mostra onde ele cai na maior parte das vezes quando a conta é refeita.",
     "points": "Ponto é a unidade das mudanças, a diferença entre duas taxas em %: em {span} meses, a inadimplência {change}.",
@@ -65,7 +65,7 @@
     "from_to": "em {span} meses, de {from} para {to}",
     "steady_at": "em {to}, como {span} meses antes",
     "ro_out": "fora da conta: {rule}",
-    "aria": "Duas faixas no mesmo eixo de tempo, de {first} a {last}. Em cima, quanto a Selic de {lag} meses antes mudou em {span} meses. Embaixo, quanto a inadimplência mudou em {span} meses.",
+    "aria": "Duas faixas no mesmo eixo de tempo, de {first} a {last}. Em cima, em linha cor de ferrugem e em degraus, quanto a Selic de {lag} meses antes mudou em {span} meses. Embaixo, em linha vermelha, quanto a inadimplência mudou em {span} meses, com os meses fora da conta em cinza tracejado.",
     "col_month": "Mês",
     "col_rate": "Inadimplência",
     "col_selic": "Selic, {lag} meses antes",

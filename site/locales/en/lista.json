@@ -44,7 +44,7 @@
       "text": "the group's delinquency rate (balance of loans with an instalment more than 90 days late, over the active portfolio) rose over {span} months, and the rise beat {q_hi} in every {q_of} of its own past {span}-month changes, that is, it was above the {pctl}th percentile of those changes."
     },
     "typical": {
-      "lead": "The dotted line",
+      "lead": "The straight light grey line",
       "text": "marks the typical level: the median share over the {typ_n} months from {first} to {last}, without those of {break_year}. In half of those months the share was above {typical}, and in the other half below."
     },
     "cross": {

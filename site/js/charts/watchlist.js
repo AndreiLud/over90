@@ -1,11 +1,20 @@
 // Chapter 8, lista: share of the tracked credit groups that are on the watch list, month by month, as one
-// red line. The months that compare the two accounting rules are a grey dashed stretch joined to both
-// sides (their reading says so with the shared words, common.across_rule); the typical level is a dotted
-// line with a direct label that names the year left out; the pandemic peak, Novo Desenrola and the latest
-// value are annotated. Readout line under the chart (tip on desktop), and the month table of "Ver os dados
-// em tabela". Every number comes from facts.json and periods.json; every word from S.lista and S.common.
+// red line (the series the title talks about: SERIES_STYLE.subject, red, solid, the thick line). The months
+// that compare the two accounting rules are a stretch in secondary ink and short dashes joined to both sides,
+// as in juros (their reading says so with the shared words, common.across_rule); the typical level is the
+// site's reference line (thin, solid, lighter than any series: dashes and dots name series on this site)
+// with a direct label that names the year left out; the pandemic peak, Novo Desenrola and the latest value
+// are annotated. The event is drawn as on the opening chart: a small paper ring on the red line and a
+// hairline in the context tone up to its label. A time chart (k-time): the grid almost invisible and the zero
+// line in the context tone. Readout line under the chart (tip on desktop), and the month table of "Ver os
+// dados em tabela". Every number comes from facts.json and periods.json; every word from S.lista and S.common.
 import { S, LANG, fmt, fill, load, fontsReady, textWidth, mi, periodNameAt, yearAxis, yGrid, periodRuler,
-  chartReadout, dataTable, COLORS, NARROW, ready, onResize } from "../lib.js";
+  chartReadout, dataTable, SERIES_STYLE, NARROW, ready, onResize } from "../lib.js";
+
+// Line styles (styles/base.css): the share is the subject, the months across the rule are muted and dashed
+// (class wl-cross, styles/screens/lista.css), the typical level is the reference line.
+const ST = { share: SERIES_STYLE.subject, cross: SERIES_STYLE.muted, ref: SERIES_STYLE.ref };
+const CROSS_KEY = { key: SERIES_STYLE.muted.color, dash: true };   // readout key of a month across the rule
 
 const T = S.lista;
 const EVENT_ID = "novo_desenrola_mp1355";   // the event marked on the chart (periods.json events)
@@ -48,7 +57,7 @@ export async function render(el, d3) {
     const r = byI.get(i);
     return {
       head: [fmt.month(i), periodNameAt(per, i)],
-      rows: [{ key: r.cross ? "var(--ink-2)" : "var(--red)", dash: r.cross, label: T.on_list, value: fmt.pct(r.v),
+      rows: [{ ...(r.cross ? CROSS_KEY : ST.share.row), label: T.on_list, value: fmt.pct(r.v),
         note: r.cross ? fill(S.common.fmt.with_note, { text: count(r), note: S.common.across_rule }) : count(r) }],
       foot: showEvent && i === iEv ? fill(T.foot_event, { event: EV_LABEL }) : null,
     };
@@ -62,7 +71,7 @@ export async function render(el, d3) {
     const W = Math.round(el.clientWidth);
     if (!W) return;
     const narrow = W < NARROW;
-    const svgSel = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 600`);
+    const svgSel = d3.create("svg").attr("class", "k-svg k-time").attr("viewBox", `0 0 ${W} 600`);
     const svg = svgSel.node();
     el.replaceChildren(svg);                         // attached first, so text is measured in its own SVG
     const tw = (t, cls) => textWidth(t, { svg, cls });
@@ -75,6 +84,7 @@ export async function render(el, d3) {
     const m = { l: Math.ceil(tickW) + 8, r: Math.ceil(endW) + 12 };
     const x = d3.scaleLinear().domain([first.i - 0.5, last.i + 0.5]).range([m.l, W - m.r]);
     const dx = x(1) - x(0);
+    const ringR = narrow ? 3.25 : 3.5;               // the event ring, as on the opening chart
     let evRow = null;                                // header row for the event, only when the plot has no room
 
     // Label plan for a plot top (mt). Everything is relative to the top, so it can be redone with one more
@@ -118,7 +128,8 @@ export async function render(el, d3) {
           evt = { lines: [EV_LABEL], b: { x0: x1 - w, x1, y0: evRow - 11, y1: evRow + 4 }, base: evRow };
         }
         if (evt) {
-          evt.rule = { x: Math.round(pe.x) + 0.5, y0: evt.b.y1 + 2, y1: pe.y - 7 };
+          evt.ring = pe;
+          evt.rule = { x: Math.round(pe.x) + 0.5, y0: evt.b.y1 + 2, y1: pe.y - ringR - 1.5 };
           boxes.push(evt.b, { x0: pe.x - 2, x1: pe.x + 2, y0: evt.rule.y0, y1: evt.rule.y1 });
         }
       }
@@ -164,8 +175,8 @@ export async function render(el, d3) {
 
     svgSel.append("text").attr("class", "k-label").attr("x", 0).attr("y", rowBase(0)).attr("data-k", "unit").text(UNIT);
     if (keyed) {
-      const yy = rowBase(1) - 4.5;
-      svgSel.append("line").attr("class", "wl-typical").attr("x1", 1).attr("x2", 19).attr("y1", yy).attr("y2", yy);
+      const yy = Math.round(rowBase(1) - 4.5) + 0.5;
+      svgSel.append("line").attr("class", ST.ref.line).attr("data-k", "typical-key").attr("x1", 1).attr("x2", 19).attr("y1", yy).attr("y2", yy);
       svgSel.append("text").attr("class", "k-label").attr("x", 26).attr("y", rowBase(1)).attr("data-k", "typical").text(TYP);
     }
 
@@ -178,28 +189,37 @@ export async function render(el, d3) {
 
     if (typical != null) {
       const yy = Math.round(yT) + 0.5;
-      svgSel.append("line").attr("class", "wl-typical").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yy).attr("y2", yy);
+      svgSel.append("line").attr("class", ST.ref.line).attr("data-k", "typical-line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", yy).attr("y2", yy);
     }
 
-    // The series: red outside the months that compare the two rules; those months grey and dashed, joined
-    // to the month before and the month after.
+    // The series: red outside the months that compare the two rules; those months in secondary ink and short
+    // dashes, joined to the month before and the month after.
     const line = d3.line().x((r) => x(r.i)).y((r) => y(r.v));
     const c0 = rows.findIndex((r) => r.cross), c1 = rows.findLastIndex((r) => r.cross);
-    if (c0 >= 0) svgSel.append("path").attr("class", "wl-cross").attr("d", line(rows.slice(Math.max(0, c0 - 1), c1 + 2)));
-    svgSel.append("path").attr("class", "wl-line").attr("d", line.defined((r) => !r.cross)(rows));
+    if (c0 >= 0) {
+      svgSel.append("path").attr("class", "wl-cross").attr("data-series", "cross")
+        .attr("d", line(rows.slice(Math.max(0, c0 - 1), c1 + 2)));
+    }
+    svgSel.append("path").attr("class", ST.share.line).attr("data-series", "share").attr("d", line.defined((r) => !r.cross)(rows));
 
+    // The event: a hairline from its label down to a small paper ring on the red line.
     const e = Lp.evt;
     if (e) {
-      svgSel.append("line").attr("class", "wl-event").attr("x1", e.rule.x).attr("x2", e.rule.x).attr("y1", e.rule.y0).attr("y2", e.rule.y1);
+      svgSel.append("line").attr("class", "k-event-leader").attr("data-k", "event-leader")
+        .attr("x1", e.rule.x).attr("x2", e.rule.x).attr("y1", e.rule.y0).attr("y2", e.rule.y1);
       e.lines.forEach((t, j) => svgSel.append("text").attr("class", "k-label k-halo").attr("x", e.b.x1).attr("y", e.base + j * LH)
         .attr("text-anchor", "end").attr("data-k", "event").text(t));
+      svgSel.append("circle").attr("class", "k-event-ring").attr("data-k", "event-ring")
+        .attr("cx", e.ring.x).attr("cy", e.ring.y).attr("r", ringR);
     }
     if (Lp.typ) svgSel.append("text").attr("class", "k-label k-halo").attr("x", Lp.typ.x).attr("y", Lp.typ.base).attr("data-k", "typical").text(TYP);
 
-    const dot = (p) => svgSel.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", 4.5).attr("fill", COLORS.red)
-      .attr("stroke", COLORS.paper).attr("stroke-width", 2);
-    dot(Lp.pp);
-    dot(Lp.pl);
+    // Peak and latest value: dots in the series colour with a paper ring (the latest a little larger, as the
+    // end dot of the opening chart).
+    const dot = (p, r, k) => svgSel.append("circle").attr("class", ST.share.mark).attr("data-k", k)
+      .attr("cx", p.x).attr("cy", p.y).attr("r", r);
+    dot(Lp.pp, 3.5, "peak-dot");
+    dot(Lp.pl, narrow ? 4 : 4.25, "now-dot");
     const two = (pos, lines, k) => {
       const t = svgSel.append("text").attr("data-k", k);
       t.append("tspan").attr("class", "k-halo k-label").attr("x", pos.x).attr("y", pos.y1).text(lines[0]);
@@ -208,8 +228,8 @@ export async function render(el, d3) {
     two(Lp.pk, PEAK, "peak");
     two(Lp.now, NOW, "now");
 
-    // Dot of the month in focus (the latest has its own).
-    const focus = svgSel.append("circle").attr("r", 4.5).attr("stroke", COLORS.paper).attr("stroke-width", 2).style("display", "none");
+    // Dot of the month in focus (the latest has its own): red, or secondary ink on the dashed months.
+    const focus = svgSel.append("circle").attr("r", 5).attr("data-k", "focus").style("display", "none");
 
     const state = ro?.state();
     ro?.destroy();
@@ -222,7 +242,8 @@ export async function render(el, d3) {
       mark: (i, st) => {
         if (st === "idle") { focus.style("display", "none"); return; }
         const r = byI.get(i);
-        focus.style("display", null).attr("cx", x(i)).attr("cy", y(r.v)).attr("fill", r.cross ? COLORS.ink2 : COLORS.red);
+        focus.style("display", null).attr("cx", x(i)).attr("cy", y(r.v))
+          .attr("class", r.cross ? ST.cross.mark : ST.share.mark);
       },
     });
   };

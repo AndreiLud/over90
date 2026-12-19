@@ -4,8 +4,22 @@
 // calculation in grey dashes with one label, the unemployment sentence as a note after the caption, the unit
 // linked to the glossary, and the fit (kicker to buttons within 836 px at 1440x900; title and chart together
 // on the phone, the chart at most 60% of the window).
+// Adjustment 3: the Selic in its site-wide colour and form (rust, in steps), the rate as the red line of the
+// subject, thinner; the months out of the calculation in grey dashes; a time chart (lighter grid, zero lines
+// in the context tone); keys that repeat each line.
 import { test, expect } from "@playwright/test";
 import { PAGES, watch, openScreen, expectDrawn, openDetail } from "./helpers.mjs";
+
+// The same values as tests/site/brasil.spec.mjs (styles/base.css --c-selic, --c-subject; --ink, --ink-2, --context).
+const RGB = { selic: "rgb(138, 44, 7)", rate: "rgb(199, 85, 48)", ink: "rgb(28, 27, 24)", ink2: "rgb(87, 83, 75)",
+  context: "rgb(207, 200, 186)" };
+// Segments of a path ("M x,y L x,y ..."); a line in steps only runs flat or straight up and down.
+const diagonals = (sv, sel) => sv.evaluate((s, q) => {
+  const pts = (s.querySelector(q).getAttribute("d").match(/-?\d+(\.\d+)?(e-?\d+)?/g) || []).map(Number);
+  let n = 0;
+  for (let k = 2; k + 1 < pts.length; k += 2) if (Math.abs(pts[k] - pts[k - 2]) > 0.01 && Math.abs(pts[k + 1] - pts[k - 1]) > 0.01) n++;
+  return n;
+}, sel);
 
 const strings = (page) => page.evaluate(() => JSON.parse(document.getElementById("strings").textContent));
 const monthText = (S, key) => S.common.fmt.month_short
@@ -66,6 +80,54 @@ for (const p of PAGES) {
       expect(problems).toEqual([]);
     });
 
+    test("each line in its own colour and form, on a light time chart", async ({ page }) => {
+      await openScreen(page, p, "juros");
+      await expectDrawn(page, "lags");
+      const svg = page.locator('#juros [data-chart="lags"] svg');
+      await expect(svg).toHaveClass(/\bk-time\b/);
+      const look = await svg.evaluate((sv) => {
+        const cs = (e) => getComputedStyle(e);
+        const of = (e) => ({ stroke: cs(e).stroke, dash: cs(e).strokeDasharray, width: parseFloat(cs(e).strokeWidth),
+          opacity: parseFloat(cs(e).strokeOpacity), fill: cs(e).fill });
+        const one = (q) => of(sv.querySelector(q));
+        return { selic: one('path[data-series="selic"]'), rate: one('path[data-series="rate"]'), out: one('path[data-series="out"]'),
+          grid: one(".k-grid"), zeros: [...sv.querySelectorAll(".k-baseline")].map(of),
+          keySelic: one('[data-k="key-selic"]'), keyRate: one('[data-k="key-rate"]'),
+          nameSelic: one('[data-k="name-selic"]'), nameRate: one('[data-k="name-rate"]'),
+          marks: [...sv.querySelectorAll("circle")].map((c) => c.getAttribute("class")) };
+      });
+      // The Selic in rust, solid and in steps; the rate red, solid and smooth, the thicker of the two.
+      expect(look.selic.stroke).toBe(RGB.selic);
+      expect(look.selic.dash).toBe("none");
+      expect(await diagonals(svg, 'path[data-series="selic"]')).toBe(0);
+      expect(look.rate.stroke).toBe(RGB.rate);
+      expect(look.rate.dash).toBe("none");
+      expect(look.rate.width).toBe(2);
+      expect(look.selic.width).toBeLessThan(look.rate.width);
+      expect(await diagonals(svg, 'path[data-series="rate"]')).toBeGreaterThan(10);
+      // The months out of the calculation: secondary ink in dashes, no thicker than the Selic.
+      expect(look.out.stroke).toBe(RGB.ink2);
+      expect(look.out.dash).not.toBe("none");
+      expect(look.out.width).toBeLessThanOrEqual(look.selic.width);
+      // Grid almost invisible, both zero lines in the context tone.
+      expect(look.grid.opacity).toBeLessThan(0.5);
+      expect(look.zeros.map((z) => z.stroke)).toEqual([RGB.context, RGB.context]);
+      // Strip names: the Selic's key is a small step in rust and its name rust; the rate's key a red stroke,
+      // its name in ink (red text is too light).
+      expect(look.keySelic.stroke).toBe(RGB.selic);
+      expect(await diagonals(svg, '[data-k="key-selic"]')).toBe(0);
+      expect(look.keyRate.stroke).toBe(RGB.rate);
+      expect(look.nameSelic.fill).toBe(RGB.selic);
+      expect(look.nameRate.fill).toBe(RGB.ink);
+      // End and focus dots in the series colours.
+      expect(look.marks.filter((c) => c === "k-mark-selic").length).toBeGreaterThanOrEqual(1);
+      expect(look.marks.filter((c) => c === "k-mark-subject").length).toBeGreaterThanOrEqual(1);
+      // Readout keys repeat the lines: a step for the Selic, a solid stroke for the rate (thicker: k-key-hi).
+      const keys = await page.locator('#juros [data-readout-for="lags"] .k-ro-item .k-key')
+        .evaluateAll((ks) => ks.map((k) => [...k.classList].filter((c) => c !== "k-key").join(" ")));
+      expect(keys).toEqual(["k-key-step", "k-key-hi"]);
+    });
+
     test("the readout follows the keyboard, a click and a tap", async ({ page, isMobile }) => {
       const problems = watch(page);
       await openScreen(page, p, "juros");
@@ -98,6 +160,8 @@ for (const p of PAGES) {
         await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
       }
       await expect(ro.locator(".k-ro-item").nth(1)).toContainText(outText);
+      // Its key turns to grey dashes, like the line.
+      await expect(ro.locator(".k-ro-item").nth(1).locator(".k-key")).toHaveClass(/\bk-dash\b/);
       const shown = await when.textContent();
       const inside = [];
       for (let i = index(history.excluded_first); i <= index(history.excluded_last); i++) inside.push(monthText(S, keyOf(i)));

@@ -14,6 +14,10 @@ const pick = async (page, uf) => {
 // The fit rule: kicker to the bottom of the detail buttons within a 900 px window under the 48 px bar,
 // 16 px to spare; on the phone the title and the chart in one window, the chart at most 60% of its height.
 const FIT = 836;
+// Colours as the browser paints them (styles/base.css: --c-subject for the series the title talks about,
+// --ink-2 for the muted line, --c-ref for the reference level, --context for the zero line).
+const RGB = { state: "rgb(199, 85, 48)", br: "rgb(87, 83, 75)", ref: "rgb(143, 139, 132)", context: "rgb(207, 200, 186)",
+  paper: "rgb(245, 242, 235)" };
 
 for (const p of PAGES) {
   test.describe(`estado ${p.lang}`, () => {
@@ -32,6 +36,47 @@ for (const p of PAGES) {
       await expect(table).toBeVisible();
       await expect(table.locator("thead th").nth(1)).toHaveText(T.states[T.default].name);
       expect(problems).toEqual([]);
+    });
+
+    test("each line keeps its colour and form: the state red and thick, Brazil thin, the average light and solid", async ({ page }) => {
+      await openScreen(page, p, "estado");
+      await expectDrawn(page, "state");
+      const look = async () => svg(page).evaluate((s) => {
+        const cs = (e) => getComputedStyle(e);
+        const of = (e) => ({ stroke: cs(e).stroke, fill: cs(e).fill, dash: cs(e).strokeDasharray, width: parseFloat(cs(e).strokeWidth),
+          opacity: parseFloat(cs(e).strokeOpacity) });
+        const q = (sel) => s.querySelector(sel);
+        return { time: s.classList.contains("k-time"), state: of(q('path[data-series="state"]')), br: of(q('path[data-series="br"]')),
+          ref: of(q('[data-k="pre-line"]')), refKey: of(q('[data-k="pre-key"]')), dotState: of(q('[data-k="dot-state"]')),
+          dotBr: of(q('[data-k="dot-br"]')), ago: of(q('[data-k="ago-dot"]')), grid: of(q(".k-grid")), zero: of(q(".k-baseline")) };
+      });
+      for (const uf of [null, "TO", "DF"]) {
+        if (uf) await pick(page, uf);
+        const l = await look();
+        // A time chart: the grid almost invisible, the zero line in the context tone.
+        expect(l.time, uf).toBe(true);
+        expect(l.grid.opacity, uf).toBeLessThan(0.5);
+        expect(l.zero.stroke, uf).toBe(RGB.context);
+        // The state is the series the title talks about: red, solid, the thickest line; Brazil thinner, solid,
+        // in secondary ink; the pre-pandemic average solid (dashes and dots name series on this site), the
+        // thinnest and lighter than both.
+        expect([l.state.stroke, l.br.stroke, l.ref.stroke, l.refKey.stroke], uf).toEqual([RGB.state, RGB.br, RGB.ref, RGB.ref]);
+        expect([l.state.dash, l.br.dash, l.ref.dash, l.refKey.dash], uf).toEqual(["none", "none", "none", "none"]);
+        expect(l.state.width, uf).toBeGreaterThan(l.br.width);
+        expect(l.br.width, uf).toBeGreaterThan(l.ref.width);
+        expect(l.state.width, uf).toBeLessThanOrEqual(2);
+        // End dots in the colour of their line, with a paper ring; the year-ago circle hollow on the red line.
+        expect([l.dotState.fill, l.dotBr.fill, l.dotState.stroke], uf).toEqual([RGB.state, RGB.br, RGB.paper]);
+        expect([l.ago.fill, l.ago.stroke], uf).toEqual([RGB.paper, RGB.state]);
+      }
+      // The readout keys repeat the lines: both solid, red and thicker for the state, secondary ink for Brazil.
+      const keys = await page.locator('#estado [data-readout-for="state"] .k-key').evaluateAll((ks) => ks.map((k) =>
+        ({ extra: [...k.classList].filter((c) => c !== "k-key").join(" "), color: getComputedStyle(k).borderTopColor })));
+      expect(keys).toEqual([{ extra: "k-key-hi", color: RGB.state }, { extra: "", color: RGB.br }]);
+      // The words that describe the lines say what the chart shows: no dashed average any more.
+      const S = await strings(page);
+      const how = await page.locator("#estado-ler").textContent();
+      for (const t of [S.estado.chart_label, how]) expect(t).not.toMatch(/tracejad|dashed/i);
     });
 
     test("the picker sits before the title, in alphabetical order, and redraws the screen", async ({ page }) => {

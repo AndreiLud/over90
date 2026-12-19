@@ -2,7 +2,9 @@
 names who got worse, the support gives the average rate of both client types from and to, and the slope
 chart (site/js/charts/periods.js) joins the average of the first period to the average of the latest one,
 two columns only. The periods in between are in the table, written here, so it also shows without
-JavaScript; "Como ler" points to the month by month curve of chapter 1."""
+JavaScript; "Como ler" points to the month by month curve of chapter 1. The title variant also goes to the page
+(data-variant on the title), so the chart gives the thicker line and the bold name to the client type the
+title talks about."""
 
 from __future__ import annotations
 

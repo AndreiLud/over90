@@ -53,7 +53,7 @@
   "year_ago": "{month}, a year earlier",
   "year_ago_short": "a year earlier",
   "in_12": "in 12 months",
-  "chart_label": "Delinquency month by month from {start} to {end}: {name} in red, Brazil in grey, the state's pre-pandemic average dashed, and the periods.",
+  "chart_label": "Delinquency month by month from {start} to {end}: {name} as a red line, Brazil as a thinner dark grey line, the state's pre-pandemic average as a straight light grey line, and the periods.",
   "table_caption": "In %, from the latest month to the earliest.",
   "how_state": {
     "rise": "The hollow circle marks the same month a year earlier: the rise in the title runs from it to the latest month. The sentence under the title counts how many states had a larger or a smaller rise; as it compares only two months, one unusual month can change that position.",
@@ -61,7 +61,7 @@
     "steady": "The hollow circle marks the same month a year earlier; the title compares that month's rate with the latest month's."
   },
   "how_to_read": [
-    "The red line is the chosen state; the grey one is Brazil, for comparison. The dashed line is the state's average before the pandemic, from {pre_start} to {pre_end}: it shows how far today's rate is from the level of those years.",
+    "The red line is the chosen state; the thinner dark grey one is Brazil, for comparison. The straight light grey line is the state's average before the pandemic, from {pre_start} to {pre_end}: it shows how far today's rate is from the level of those years.",
     "The chart's scale changes with the state, so the whole line shows. To compare two states, use the numbers in the title and in the line under the chart.",
     "The band under the years shows the site's periods; the hatching marks the months since {break_month}, when the new accounting rule took effect.",
     "Smoothing the curve replaces each month with the average of the 12 months up to it. The average does not mix months from before and after {break_month}, so the smoothed line starts again in {restart}.",
