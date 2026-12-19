@@ -15,9 +15,34 @@ const W = S.common.fmt;             // words of the number formats, from common.
 
 /* ------------------------------------------------------------------ colours */
 
-export const TONES = ["#EEE8DC", "#E2DACB"];
+// Period ruler tones (--ruler-a and --ruler-b in styles/base.css), lighter than the old bands.
+export const TONES = ["#F0ECE3", "#E8E2D5"];
 export const COLORS = {
   paper: "#F5F2EB", ink: "#1C1B18", ink2: "#57534B", context: "#CFC8BA", red: "#C75530", bandA: TONES[0], bandB: TONES[1],
+};
+/**
+ * One colour and one line form per series, the same on every chart (styles/base.css draws them with the
+ * --c-* tokens): line: class of the path (stroke, width, dash), mark: class of the end dot and focus dot
+ * (fill), name: class of the name in a direct label, row: spread into a renderReading row (key colour and form).
+ * subject: the one red series of a chart, the one the title talks about when it is neither individuals nor
+ * businesses (Brasil on the opening, the chosen state, the highlighted type of credit, the watch list share,
+ * delinquency in juros): solid, the thick line, a thicker readout key (hi), its name in bold ink.
+ * pf: blue, long dashes. pj: ink, dots. Together, as a pair, on every screen that shows both.
+ * selic: rust, solid, drawn in steps (d3.curveStepAfter: the target changes at Copom meetings).
+ * unemp: dark blue, solid and continuous. muted: secondary ink, thin and solid (Brasil when it is not what
+ * the title talks about, the other lines of a small multiple). ref: a reference level (the pre-pandemic average), a thin
+ * solid line lighter than every series; it has no readout key.
+ *   path.attr("class", SERIES_STYLE.pf.line); readout row: { ...SERIES_STYLE.pf.row, label, value }
+ * A series the title talks about keeps its colour and form and adds the class k-s-hi (thicker).
+ */
+export const SERIES_STYLE = {
+  subject: { color: "var(--c-subject)", line: "k-s-subject", mark: "k-mark-subject", name: "k-label-hi", row: { key: "var(--c-subject)", hi: true } },
+  pf: { color: "var(--c-pf)", line: "k-s-pf", mark: "k-mark-pf", name: "k-name-pf", row: { key: "var(--c-pf)", shape: "longdash" } },
+  pj: { color: "var(--c-pj)", line: "k-s-pj", mark: "k-mark-pj", name: "k-name-pj", row: { key: "var(--c-pj)", shape: "dot" } },
+  selic: { color: "var(--c-selic)", line: "k-s-selic", mark: "k-mark-selic", name: "k-name-selic", step: true, row: { key: "var(--c-selic)", shape: "step" } },
+  unemp: { color: "var(--c-unemp)", line: "k-s-unemp", mark: "k-mark-unemp", name: "k-name-unemp", row: { key: "var(--c-unemp)" } },
+  muted: { color: "var(--ink-2)", line: "k-s-muted", mark: "k-mark-muted", name: "k-label", row: { key: "var(--ink-2)" } },
+  ref: { color: "var(--c-ref)", line: "k-s-ref" },
 };
 // The diverging scale of the maps lives in src/over90/render.py (RISE, FALL, FLAT, BREAKS); the estados
 // screen writes it into its page JSON, so the browser and the server use one palette.
@@ -267,7 +292,7 @@ export function hatchPattern(target) {
   let defs = svg.querySelector(":scope > defs");
   if (!defs) { defs = el("defs"); svg.prepend(defs); }
   const pat = el("pattern", { id, patternUnits: "userSpaceOnUse", width: 4, height: 4, patternTransform: "rotate(45)" }, defs);
-  el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: COLORS.ink, "stroke-opacity": 0.38, "stroke-width": 1.2 }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: COLORS.ink, "stroke-opacity": 0.3, "stroke-width": 1.2 }, pat);
   svg.dataset.kHatch = id;
   return `url(#${id})`;
 }
@@ -398,7 +423,8 @@ export function yearAxis(target, x, { top = 0, first, last, maxTicks = 6, minGap
 
 /**
  * Almost invisible grid and y labels, with few ticks. y: scale with ticks() (d3) or pass values.
- * Zero becomes the baseline in secondary ink. format: value → text (default fmt.pct with no decimals).
+ * Zero becomes the baseline in secondary ink; on a time chart (class k-time on its svg) the grid is lighter
+ * still and the zero line takes the context tone. format: value → text (default fmt.pct with no decimals).
  */
 export function yGrid(target, y, { left, right, ticks = 3, values, format = (v) => fmt.pct(v, 0), labelGap = 8 } = {}) {
   const g = el("g", { class: "k-ygrid" }, nodeOf(target));
@@ -550,9 +576,11 @@ export function pointLabel(target, { x, y, lines, anchor = "end", lineHeight = 1
 
 /**
  * Writes a reading into an element (the fixed line or the tip).
- * content: { head: ["out/2026", "Juros caem de novo"], rows: [{ key, dash, box, label, value, note }], foot }.
- * key is a CSS colour (e.g. "var(--red)") and draws a legend stroke (dash: dashed); box: true draws a 12 px
- * square instead, for bar charts; no key, no mark.
+ * content: { head: ["out/2026", "Juros caem de novo"], rows: [{ key, dash, hi, shape, box, label, value, note }], foot }.
+ * key is a CSS colour (e.g. "var(--red)") and draws a legend stroke (dash: dashed; hi: thicker, for the red
+ * series of the title); shape draws it in the series' own form: "longdash", "dot" or "step" (class
+ * k-key-<shape>; SERIES_STYLE.<series>.row gives key, shape and hi together); box: true draws a 12 px square
+ * instead, for bar charts; no key, no mark.
  */
 export function renderReading(target, content, { hint = null } = {}) {
   const box = nodeOf(target);
@@ -565,7 +593,7 @@ export function renderReading(target, content, { hint = null } = {}) {
     // Key, label and value stay together in .k-ro-main (the label may wrap, the value never starts a line);
     // the note follows, on its own line on a phone (styles/base.css).
     for (const r of content.rows) {
-      const keyCls = `k-key${r.box ? " k-key-box" : r.dash ? " k-dash" : ""}`;
+      const keyCls = `k-key${r.box ? " k-key-box" : r.shape ? ` k-key-${r.shape}` : r.dash ? " k-dash" : r.hi ? " k-key-hi" : ""}`;
       rows.append(h("span", { class: "k-ro-item" },
         h("span", { class: "k-ro-main" },
           r.key ? h("span", { class: keyCls, style: `--key: ${r.key}`, "aria-hidden": "true" }) : null,

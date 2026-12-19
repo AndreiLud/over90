@@ -22,9 +22,30 @@
   --ink-2: #57534B;
   --context: #CFC8BA;
   --red: #C75530;
-  --band-a: #EEE8DC;          /* period ruler, tone 1 */
-  --band-b: #E2DACB;          /* period ruler, tone 2 */
+  --band-a: #EEE8DC;          /* open detail button, lista bars, glossary target */
+  --band-b: #E2DACB;
+  --ruler-a: #F0ECE3;         /* period ruler, tone 1 (TONES in site/js/lib.js; also the method's period legend) */
+  --ruler-b: #E8E2D5;         /* period ruler, tone 2 */
   --hover: #ECE7DC;
+  /* Series: one colour and one line form each, on every chart (SERIES_STYLE in site/js/lib.js). Red only for
+     the series the title talks about when it is neither individuals nor businesses (Brasil on the opening, the
+     state, the highlighted type of credit, the watch list share, delinquency in juros), one per chart;
+     individuals and businesses always as a pair; the Selic and unemployment from the dark ends of the map's
+     warm and blue scales; the reference level lighter than any series and solid. Names in their colour pass
+     4.5:1 on paper (red does not: its name goes in ink). */
+  --c-subject: var(--red);    /* the red series of the title: solid, the thick line */
+  --c-pf: #376FA6;            /* individuals: blue, long dashes */
+  --c-pj: var(--ink);         /* businesses: ink, dots */
+  --c-selic: #8A2C07;         /* Selic: rust, in steps */
+  --c-unemp: #205282;         /* unemployment: dark blue, continuous */
+  --c-ref: #8F8B84;           /* reference level (pre-pandemic average, 1x, typical level): solid, lighter than any
+                                 series and 3:1 on paper, as a line whose place carries meaning needs */
+  --w-hi: 2px;                /* the series the title talks about */
+  --w-series: 1.5px;          /* every other series */
+  --w-muted: 1.25px;          /* secondary ink lines, Brasil when it is not what the title talks about */
+  --w-ref: 1px;               /* reference level */
+  --dash-pf: 7 3;             /* long dashes */
+  --dash-pj: 0.1 3.6;         /* round dots (with stroke-linecap: round and a 2 px stroke) */
   --flat: #D9D4CA;            /* map: no change */
   --margin-grid: rgb(28 27 24 / 0.045);
 
@@ -59,6 +80,7 @@
   :root {
     --fs-hero-num: 72px; --fs-hero-title: 36px; --fs-title: 28px; --fs-support: 18px; --fs-body: 17px;
     --gap-screens: 64px; --pad: 20px;
+    --w-series: 1.25px;
   }
 }
 
@@ -248,6 +270,41 @@ button { font: inherit; color: inherit; }
 .k-svg .k-hit { fill: transparent; cursor: crosshair; }
 .k-svg { user-select: none; -webkit-user-select: none; }
 
+/* Time charts (class k-time on the svg): the grid almost invisible, the zero line in the context tone. */
+.k-svg.k-time .k-grid { stroke-opacity: 0.38; }
+.k-svg.k-time .k-baseline { stroke: var(--context); }
+
+/* Series lines (SERIES_STYLE in lib.js): colour, width and form. k-s-hi marks the series of the title. */
+.k-svg :is(.k-s-subject, .k-s-pf, .k-s-pj, .k-s-selic, .k-s-unemp, .k-s-muted, .k-s-ref) { fill: none; stroke-linejoin: round; }
+.k-svg .k-s-subject { stroke: var(--c-subject); stroke-width: var(--w-hi); stroke-linecap: round; }
+.k-svg .k-s-pf { stroke: var(--c-pf); stroke-width: var(--w-series); stroke-dasharray: var(--dash-pf); }
+.k-svg .k-s-pj { stroke: var(--c-pj); stroke-width: 2px; stroke-dasharray: var(--dash-pj); stroke-linecap: round; }
+.k-svg .k-s-selic { stroke: var(--c-selic); stroke-width: var(--w-series); stroke-linejoin: miter; }
+.k-svg .k-s-unemp { stroke: var(--c-unemp); stroke-width: var(--w-series); }
+.k-svg .k-s-muted { stroke: var(--ink-2); stroke-width: var(--w-muted); }
+.k-svg .k-s-ref { stroke: var(--c-ref); stroke-width: var(--w-ref); }
+.k-svg :is(.k-s-pf, .k-s-selic, .k-s-unemp, .k-s-muted).k-s-hi { stroke-width: var(--w-hi); }
+.k-svg .k-s-pj.k-s-hi { stroke-width: 2.75px; stroke-dasharray: 0.1 4.5; }
+/* End and focus dots in the series colour, with a paper ring. */
+.k-svg :is(.k-mark-subject, .k-mark-pf, .k-mark-pj, .k-mark-selic, .k-mark-unemp, .k-mark-muted) { stroke: var(--paper); stroke-width: 1.5; }
+.k-svg .k-mark-subject { fill: var(--c-subject); }
+.k-svg .k-mark-pf { fill: var(--c-pf); }
+.k-svg .k-mark-pj { fill: var(--c-pj); }
+.k-svg .k-mark-selic { fill: var(--c-selic); }
+.k-svg .k-mark-unemp { fill: var(--c-unemp); }
+.k-svg .k-mark-muted { fill: var(--ink-2); }
+/* Names in direct labels, in their series colour (the red series keeps k-label-hi: ink and bold). */
+.k-svg .k-name-pf { fill: var(--c-pf); }
+.k-svg .k-name-pj { fill: var(--c-pj); }
+.k-svg .k-name-selic { fill: var(--c-selic); }
+.k-svg .k-name-unemp { fill: var(--c-unemp); }
+/* Events: a small paper ring on the line (not a data point) and a solid hairline up to its label. */
+.k-svg .k-event-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+.k-svg .k-event-leader { stroke: var(--context); stroke-width: 1; }
+/* A heading inside a chart ("Para comparar: ..."): the lead in secondary ink, the rest in ink. */
+.k-svg .k-chart-head { fill: var(--ink); }
+.k-svg .k-chart-head-lead { fill: var(--ink-2); }
+
 /* ---------- Fixed readout line and the floating tip ---------- */
 .k-readout { margin: var(--gap-caption) 0 0; padding-top: var(--s1); border-top: 1px solid var(--context);
   font-size: var(--fs-small); line-height: 20px; color: var(--ink); }
@@ -266,8 +323,20 @@ button { font: inherit; color: inherit; }
 .k-key { flex: none; display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--key, var(--ink));
   transform: translateY(-4px); }
 .k-key.k-dash { border-top-style: dashed; }
+/* The red series of the title (SERIES_STYLE.subject.row, hi: true): a thicker stroke, as its line is thicker,
+   so its key differs from a muted one by weight too, not only by colour. */
+.k-key.k-key-hi { border-top-width: 3.5px; transform: translateY(-4.5px); }
 /* Bar charts: a 12 px square in the bar's colour (renderReading rows with box: true). */
 .k-key.k-key-box { width: 12px; height: 12px; border-top: 0; background: var(--key, var(--ink)); transform: translateY(1px); }
+/* Keys in the series' own form (renderReading rows with shape; SERIES_STYLE.<series>.row). */
+.k-key.k-key-longdash { border-top: 0; height: 2.5px;
+  background: repeating-linear-gradient(90deg, var(--key, var(--ink)) 0 7px, transparent 7px 10px); }
+.k-key.k-key-dot { border-top: 0; height: 3px;
+  background: radial-gradient(circle, var(--key, var(--ink)) 0 1.3px, transparent 1.55px) 0 50% / 4px 3px repeat-x; }
+.k-key.k-key-step { border-top: 0; height: 8px; transform: translateY(-1px); background:
+  linear-gradient(var(--key, var(--ink)), var(--key, var(--ink))) 0 6px / 9px 2px no-repeat,
+  linear-gradient(var(--key, var(--ink)), var(--key, var(--ink))) 7px 0 / 2px 8px no-repeat,
+  linear-gradient(var(--key, var(--ink)), var(--key, var(--ink))) 7px 0 / 9px 2px no-repeat; }
 .k-ro-val { font-weight: 600; }
 .k-ro-note { color: var(--ink-2); }
 .k-ro-foot { margin: 4px 0 0; color: var(--ink-2); }
