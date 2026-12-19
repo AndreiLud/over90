@@ -13,12 +13,13 @@
   "caption": "Saldo com parcela atrasada há mais de 90 dias, em % da carteira, de {start} a {end}.",
   "note_1590": "A fatia com atraso de 15 a 90 dias, que a regra não altera, {change}.",
   "ref": "média pré-pandemia: {rate}",
-  "macro_title": "Juros básicos e desemprego, em %",
+  "macro_title": "Para comparar: juros básicos (Selic) e desemprego, em %",
+  "macro_title_short": "Para comparar: Selic e desemprego, em %",
   "selic": "Selic",
   "unemployment": "Desemprego",
   "ma_gap": "média recomeça em {restart} (regra nova)",
   "event_foot": "Evento: {events}",
-  "chart_label": "Inadimplência de {start} a {end}: Brasil em vermelho, pessoas físicas e empresas em cinza, a média de antes da pandemia tracejada, os períodos e os eventos marcados; embaixo, num painel à parte com escala própria, os juros básicos (Selic) em degraus e o desemprego.",
+  "chart_label": "Inadimplência de {start} a {end}: Brasil em linha vermelha contínua, pessoas físicas em traços azuis, empresas em pontos pretos e a média de antes da pandemia numa linha cinza fina, com os períodos e os eventos marcados; embaixo, para comparar, num painel com a mesma escala em % para os dois, os juros básicos (Selic), em degraus, e o desemprego.",
   "table_caption": "Em %, do mês mais recente ao mais antigo.",
   "table_cols": {
     "month": "Mês",
@@ -29,9 +30,9 @@
     "unemployment": "Desemprego"
   },
   "read": {
-    "lines": "A linha vermelha é o Brasil, com pessoas físicas e empresas juntas; as cinza mostram cada um dos dois em separado. A linha tracejada marca a média de antes da pandemia, {pre_rate}.",
-    "strip": "Embaixo, num painel à parte, com escala própria e a mesma linha do tempo, a Selic (a taxa básica de juros, que o Copom define) em degraus e o desemprego (a taxa de desocupação do IBGE).",
-    "ruler": "A faixa sob os anos mostra os períodos do site; o hachurado marca os meses desde {break_month}, quando passou a valer a regra contábil nova. Os pontos na linha vermelha marcam eventos.",
+    "lines": "A linha vermelha contínua é o Brasil, com pessoas físicas e empresas juntas. A azul, em traços, mostra as pessoas físicas e a preta, em pontos, as empresas. A linha cinza fina e reta marca a média de antes da pandemia, {pre_rate}.",
+    "strip": "Embaixo, para comparar, os juros básicos (a Selic, que o Copom define) em linha cor de ferrugem, em degraus, e o desemprego (a taxa de desocupação do IBGE) em linha azul-escura, na mesma escala em % e na mesma linha do tempo.",
+    "ruler": "A faixa sob os anos mostra os períodos do site; o hachurado marca os meses desde {break_month}, quando passou a valer a regra contábil nova. Os pequenos círculos na linha vermelha marcam eventos.",
     "smooth": "Suavizar a curva troca cada mês pela média dos 12 meses até ele: o vaivém de cada mês some e a tendência fica mais clara. A média não mistura meses de antes e de depois de {break_month}, por isso a linha suavizada recomeça em {restart}.",
     "touch": "Passe o mouse para ver qualquer mês; clique, toque ou use as setas do teclado para fixá-lo na linha abaixo do gráfico."
   },

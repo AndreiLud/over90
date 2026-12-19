@@ -13,12 +13,13 @@
   "caption": "Balance with an instalment more than 90 days late, as % of the portfolio, from {start} to {end}.",
   "note_1590": "The share 15 to 90 days late, untouched by the rule, {change}.",
   "ref": "pre-pandemic average: {rate}",
-  "macro_title": "Policy rate and unemployment, in %",
+  "macro_title": "For comparison: policy rate (Selic) and unemployment, in %",
+  "macro_title_short": "For comparison: Selic and unemployment, in %",
   "selic": "Selic",
   "unemployment": "Unemployment",
   "ma_gap": "average starts again in {restart} (new rule)",
   "event_foot": "Event: {events}",
-  "chart_label": "Delinquency from {start} to {end}: Brazil in red, individuals and businesses in grey, the pre-pandemic average dashed, the periods and the marked events; below, in a separate panel with its own scale, the policy rate (Selic) in steps and unemployment.",
+  "chart_label": "Delinquency from {start} to {end}: Brazil as a solid red line, individuals in blue dashes, businesses in black dots and the pre-pandemic average as a thin grey line, with the periods and the marked events; below, for comparison, in one panel with the same % scale for both, the policy rate (Selic), in steps, and unemployment.",
   "table_caption": "In %, from the latest month to the earliest.",
   "table_cols": {
     "month": "Month",
@@ -29,9 +30,9 @@
     "unemployment": "Unemployment"
   },
   "read": {
-    "lines": "The red line is Brazil, individuals and businesses together; the grey ones show each of the two on its own. The dashed line marks the pre-pandemic average, {pre_rate}.",
-    "strip": "Below, in a separate panel with its own scale and the same time line, the Selic (the policy interest rate, set by the Copom) in steps and unemployment (the IBGE unemployment rate).",
-    "ruler": "The band under the years shows the site's periods; the hatching marks the months since {break_month}, when the new accounting rule took effect. The dots on the red line mark events.",
+    "lines": "The solid red line is Brazil, individuals and businesses together. The blue one, in dashes, shows individuals and the black one, in dots, businesses. The thin straight grey line marks the pre-pandemic average, {pre_rate}.",
+    "strip": "Below, for comparison, the policy rate (the Selic, set by the Copom) as a rust-coloured line in steps and unemployment (the IBGE unemployment rate) as a dark blue line, on the same % scale and the same time line.",
+    "ruler": "The band under the years shows the site's periods; the hatching marks the months since {break_month}, when the new accounting rule took effect. The small circles on the red line mark events.",
     "smooth": "Smoothing the curve replaces each month with the average of the 12 months up to it: the month to month swings go away and the trend is easier to see. The average does not mix months from before and after {break_month}, so the smoothed line starts again in {restart}.",
     "touch": "Hover to see any month; click, tap or use the arrow keys to fix it in the line under the chart."
   },

@@ -1,12 +1,30 @@
-// Screen 1 (brasil): the whole series of the national rate in red, individuals and businesses in grey, the
-// pre-pandemic average (dashed), up to three labelled events on the red line and, after a clear gap, a
-// separate panel with its own one-line title: the Selic target (a stepped line) and unemployment (a solid
-// line), both in grey, on the same time axis; then the years and the period ruler. On a phone the main panel
-// keeps its own year ticks, so the first window shows years even when the panel below is under the fold.
-// A switch under the chart smooths the lines with a 12-month average that never mixes months of the old and
-// the new accounting rule. Every number comes from site/data; every word from S.brasil and S.common.
+// Screen 1 (brasil): the whole series of the national rate with individuals and businesses, three lines of
+// almost the same weight, each in its own colour and form (SERIES_STYLE in lib.js): Brasil red and solid (the
+// series the title talks about, SERIES_STYLE.subject),
+// individuals blue in long dashes, businesses ink in dots; the pre-pandemic average as a thin solid line
+// lighter than any series; two labelled events on desktop, one on a phone, each a small ring on the red line.
+// Under it, after a short heading that says it is there for comparison, one panel aligned in time with a %
+// scale common to both series (zero and the top value labelled): the Selic target in steps (it changes at
+// Copom meetings) and unemployment as a continuous line, both one step thinner than the main series, each
+// with its colour, its end mark (a square, a dot) and its name at the end (the values are in the readout); then the
+// years, right under that panel, and the period ruler. On a phone the main panel keeps its own year ticks, so
+// the first window shows years even when the lower panel is under the fold. The event labels sit inside the
+// main panel, over its empty top, when no line runs there (else in a lane over it). A switch under the chart
+// smooths the lines with a 12-month average that never mixes months of the old and the new accounting rule.
+// Every number comes from site/data; every word from S.brasil and S.common. Panel sizes are set in OPT.
 import { S, fmt, fill, el, load, fontsReady, textWidth, mi, yearAxis, yGrid, periodRuler, periodNameAt,
-  pointLabel, chartReadout, dataTable, COLORS, NARROW, ready, onResize } from "../lib.js";
+  pointLabel, chartReadout, dataTable, SERIES_STYLE, NARROW, ready, onResize } from "../lib.js";
+
+const OPT = {
+  events: { wide: 2, narrow: 1 },     // labelled events on desktop and on a phone (the most important first)
+  mainH: 154,                         // main panel on desktop
+  phoneMain: 228,                     // lane and main panel together on a phone (the panel keeps this height
+                                      // when the event labels sit inside it)
+  macroH: { wide: 72, narrow: 56 },   // the lower panel
+  headGap: { wide: 32, narrow: 24 },  // from the main panel's zero line (its years on a phone) to the heading's baseline
+  headToPanel: 19,                    // from the heading's baseline to the lower panel's top line (8 px clear over its label)
+  macroGap: { wide: 6, narrow: 8 },   // least room between the lower panel's two labels
+};
 
 // Events labelled on the line, most important first (ids of periods.json events, all marked highlight).
 // The other highlighted events are read on a tap, in the readout line. When the labels cannot all be placed,
@@ -20,7 +38,7 @@ const LANGS = ["pt", "en"];
 const MODES = [[1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [3, 2]];
 
 /**
- * Event labels in a lane over the chart, each with a leader down to its dot. Each label has up to three
+ * Event labels in a lane over the chart, each with a leader down to its ring. Each label has up to three
  * forms (one, two or three lines); the modes are tried one row first, and in each mode the placement with
  * the fewest lines, the fewest rows and the most labels on their natural side wins. A leader never crosses
  * another label, and labels in different rows never sit over each other (stacked, two labels read as one).
@@ -71,6 +89,7 @@ export async function render(el0, d3) {
   const [hist, per, facts] = await Promise.all(["history.json", "periods.json", "facts.json"].map(load));
   await fontsReady();
   const B = S.brasil;
+  const ST = SERIES_STYLE;
   const figure = el0.closest("figure");
   const readout = figure.querySelector('[data-readout-for="long"]');
   const toggle = figure.querySelector('[data-ma="long"]');
@@ -89,12 +108,17 @@ export async function render(el0, d3) {
   });
   const smooth = Object.fromEntries(Object.entries(raw).map(([g, v]) => [g, average(v)]));
   const SERIES = [
-    { key: "PF", name: S.common.pf },
-    { key: "Total", name: S.common.series_total, hi: true },
-    { key: "PJ", name: S.common.pj },
+    { key: "PF", name: S.common.pf, st: ST.pf },
+    { key: "Total", name: S.common.series_total, hi: true, st: ST.subject },
+    { key: "PJ", name: S.common.pj, st: ST.pj },
   ];
   const macroOf = (list) => new Map(list.map(([k, v]) => [mi(k), v]));
   const selic = macroOf(hist.macro.selic), unemp = macroOf(hist.macro.unemployment);
+  // The lower panel: both series on one % scale (both are rates), so they can be compared directly.
+  const MACRO = [
+    { key: "selic", map: selic, name: B.selic, st: ST.selic, text: (v) => fmt.selic(v) },
+    { key: "unemployment", map: unemp, name: B.unemployment, st: ST.unemp, text: (v) => fmt.pct(v) },
+  ];
   const base = facts.periods.list.find((p) => p.id === "pre_pandemic") || facts.periods.list[0];
   const events = per.events
     .map((e) => ({ ...e, i: mi(e.start_date.slice(0, 7)), name: S.lang === "pt" ? e.label_pt : e.label_en,
@@ -109,7 +133,7 @@ export async function render(el0, d3) {
   const shown = (g) => (smoothOn ? smooth[g] : raw[g]);
   const valueAt = (g, i) => { const j = i - i0; return shown(g)[j] ?? raw[g][j]; };
 
-  /* ---------- readout: the month's values; with smoothing, the Brasil average too ---------- */
+  /* ---------- readout: the month's values, each key in its line's colour and form ---------- */
   const reading = (i) => {
     const j = i - i0;
     const t = raw.Total[j];
@@ -118,12 +142,11 @@ export async function render(el0, d3) {
       ? (smooth.Total[j] != null ? `${S.common.ma_head}: ${fmt.pct(smooth.Total[j])}` : null)
       : (j >= 12 ? fmt.moveYear(i, t - raw.Total[j - 12], { span: B.in_12 }) : null);
     const rows = [
-      { key: COLORS.red, label: S.common.series_total, value: fmt.pct(t), note },
-      { key: COLORS.ink2, label: S.common.pf, value: fmt.pct(raw.PF[j]) },
-      { key: COLORS.ink2, label: S.common.pj, value: fmt.pct(raw.PJ[j]) },
+      { ...ST.subject.row, label: S.common.series_total, value: fmt.pct(t), note },
+      { ...ST.pf.row, label: S.common.pf, value: fmt.pct(raw.PF[j]) },
+      { ...ST.pj.row, label: S.common.pj, value: fmt.pct(raw.PJ[j]) },
     ];
-    if (selic.has(i)) rows.push({ key: COLORS.ink2, label: B.selic, value: fmt.selic(selic.get(i)) });
-    if (unemp.has(i)) rows.push({ key: COLORS.ink2, label: B.unemployment, value: fmt.pct(unemp.get(i)) });
+    for (const m of MACRO) if (m.map.has(i)) rows.push({ ...m.st.row, label: m.name, value: m.text(m.map.get(i)) });
     const ev = eventsAt(i);
     return {
       head: [fmt.month(i), periodNameAt(per, i)],
@@ -153,10 +176,11 @@ export async function render(el0, d3) {
     const W = Math.round(el0.clientWidth);
     if (!W) return;
     const narrow = W < NARROW;
-    const svg = d3.create("svg").attr("class", "k-svg").attr("viewBox", `0 0 ${W} 600`);
+    const pick = (o) => (narrow ? o.narrow : o.wide);
+    const svg = d3.create("svg").attr("class", "k-svg k-time").attr("viewBox", `0 0 ${W} 600`);
     el0.replaceChildren(svg.node());
     const sv = svg.node();
-    const bold = (cls) => cls === "k-label-hi" || cls === "k-value";
+    const bold = (cls) => /k-label-hi|k-value/.test(cls);
     const tw = (t, cls, size = 14) => textWidth(t, { svg: sv, cls, size, weight: bold(cls) ? 600 : 400 });
     const boxes = [];                                  // text already placed: [x0, y0, x1, y1]
     const leaders = [];                                // event leaders: [x0, y0, x1, y1]
@@ -178,44 +202,44 @@ export async function render(el0, d3) {
     };
 
     /* -- the last values and their labels decide the right margin -- */
+    // Names in their series colour (Brasil in ink, bold: red text would be too light on paper), values in ink.
     const ends = SERIES.map((s) => ({ ...s, v: valueAt(s.key, i1) }))
-      .map((s) => ({ ...s, lines: [{ text: s.name, cls: s.hi ? "k-label-hi" : "k-label" }, { text: fmt.pct(s.v), cls: s.hi ? "k-value" : "k-label" }] }))
+      .map((s) => ({ ...s, lines: [{ text: s.name, cls: s.st.name }, { text: fmt.pct(s.v), cls: s.hi ? "k-value" : "k-label" }] }))
       .map((s) => ({ ...s, w: Math.max(...s.lines.map((l) => tw(l.text, l.cls))) }));
     const top = ends.reduce((a, b) => (b.v > a.v ? b : a));
-    // The lower panel's end labels, in secondary ink: "Selic 13,75%" beside the line on desktop, name above
-    // value on a phone (so the right margin stays narrow).
-    const macroEnds = [
-      { key: "selic", map: selic, name: B.selic, text: fmt.selic(selic.get(i1)) },
-      { key: "unemployment", map: unemp, name: B.unemployment, text: fmt.pct(unemp.get(i1)) },
-    ].filter((m) => m.map.has(i1));
-    for (const m of macroEnds) {
-      m.lines = narrow ? [{ text: m.name, cls: "k-label" }, { text: m.text, cls: "k-label" }] : [{ text: `${m.name} ${m.text}`, cls: "k-label" }];
-      m.w = Math.max(...m.lines.map((l) => tw(l.text, l.cls)));
-    }
+    // The lower panel's end labels: the name only, in one line and in its colour, at every size. No main
+    // label has that form (they always add the value), and no value there can be read as one of the main
+    // panel's (unemployment and Brasil may end on the same figure). The readout gives both values.
+    const macroEnds = MACRO.filter((m) => m.map.has(i1))
+      .map((m) => ({ ...m, lines: [{ text: m.name, cls: m.st.name }], w: tw(m.name, m.st.name) }));
     // Desktop: every label beside its point. Phone: when the top line has the widest label, it goes above its
     // point, so the margin only has to fit the others.
     const others = ends.filter((s) => s !== top);
     const topAbove = narrow && top.w > Math.max(...others.map((s) => s.w), ...macroEnds.map((m) => m.w));
-    const besideW = Math.max(...(topAbove ? others : ends).map((s) => s.w), ...macroEnds.map((m) => m.w));
-    const gapR = 8;
+    const mainW = Math.max(...(topAbove ? others : ends).map((s) => s.w));
+    const besideW = Math.max(mainW, ...macroEnds.map((m) => m.w));
+    const gapR = 10;
     const R = W - Math.ceil(besideW) - gapR - 2;
-    const Lm = Math.ceil(Math.max(tw(fmt.pct(10, 0), "k-tick", 12), tw(fmt.pct(8, 0), "k-tick", 12))) + 8;
+    const Lm = Math.ceil(Math.max(tw(fmt.pct(10, 0), "k-tick", 12), tw(fmt.pct(15, 0), "k-tick", 12))) + 8;
     const x = d3.scaleLinear().domain([i0 - 0.5, i1 + 0.5]).range([Lm, R]);
     const xEnd = x(i1);
 
     /* -- event lane over the chart: the same events in both languages -- */
+    const maxEvents = pick(OPT.events);
     const formsOf = (text) => [[text], splits(text, 2, "k-event"), splits(text, 3, "k-event")].filter(Boolean)
       .map((lines) => ({ lines, w: Math.max(...lines.map((t) => tw(t, "k-event"))) }));
-    const itemsIn = (lang) => labelled.map((e) => ({ e, x: x(e.i), forms: formsOf(e.names[lang]) }));
+    const itemsIn = (lang) => labelled.slice(0, maxEvents).map((e) => ({ e, x: x(e.i), forms: formsOf(e.names[lang]) }));
     const keep = Math.min(...LANGS.map((lang) => laneLayout(itemsIn(lang), W).placed.length));
     const lane = laneLayout(itemsIn(S.lang).slice(0, keep), W);
     const laneH = lane.rows ? lane.rows * lane.rowH + 8 : 0;
-    const lineY = (p) => 14 + p.row * lane.rowH;      // baseline of a label's first line
-    for (const p of lane.placed) boxes.push([p.a, lineY(p) - ASC, p.b, lineY(p) + (p.form.lines.length - 1) * LH + DESC]);
+    let laneTop = 0;                                   // inside the main panel, the labels may start lower
+    const lineY = (p) => laneTop + 14 + p.row * lane.rowH;   // baseline of a label's first line
+    const laneBox = (p) => [p.a, lineY(p) - ASC, p.b, lineY(p) + (p.form.lines.length - 1) * LH + DESC];
     const leaderX = lane.placed.map((p) => p.item.x);
 
-    // Phone: the top line's label above its point, right-aligned to the chart; when a leader would run
-    // through it, the name takes two lines (narrower), or the label moves left of the leader.
+    // Phone: the top line's label above its point, right-aligned 2 px inside the chart (the glyphs and their
+    // paper halo run a little past the text box); when a leader would run through it, the name takes two
+    // lines (narrower), or the label moves left of the leader.
     let topLabel = null;
     if (topAbove) {
       const value = top.lines[1];
@@ -223,7 +247,8 @@ export async function render(el0, d3) {
       const forms = [top.lines, two && [...two.map((t) => ({ text: t, cls: top.lines[0].cls })), value]].filter(Boolean)
         .map((lines) => ({ lines, w: Math.max(...lines.map((l) => tw(l.text, l.cls))) }));
       const clearOf = (a, b) => leaderX.every((lx) => lx < a - 4 || lx > b + 4);
-      topLabel = forms.map((f) => ({ ...f, right: W })).find((f) => clearOf(W - f.w, W));
+      const RIGHT = W - 2;
+      topLabel = forms.map((f) => ({ ...f, right: RIGHT })).find((f) => clearOf(RIGHT - f.w, RIGHT));
       if (!topLabel) {
         const lx = Math.min(...leaderX.filter((v) => v > W - forms[0].w - 4));
         topLabel = { ...forms[0], right: lx - 6 };
@@ -231,60 +256,110 @@ export async function render(el0, d3) {
     }
 
     /* -- vertical layout -- */
-    // On a phone the lane and the main panel share a fixed height (a three-line lane leaves the panel a
-    // little shorter), so the title and the main panel fit one window in both languages.
-    const PT = laneH + 6;
-    const PH = narrow ? Math.max(160, 228 - PT) : 168;
-    const PB = PT + PH;
-    const mainYears = narrow;                          // phone: years under the main panel too
-    const G = PB + (mainYears ? 22 : 0);
-    const titleY = G + (narrow ? 24 : 30);             // baseline of the lower panel's title
-    const ST = titleY + DESC + (narrow ? 10 : 8);
-    const SH = narrow ? 40 : 44;
-    const SB = ST + SH;
-
+    // On a phone the main panel has a fixed height (lane included), so the title and the main panel fit one
+    // window in both languages.
+    const PH = narrow ? Math.max(160, OPT.phoneMain - laneH - 6) : OPT.mainH;
     // y: from zero, with room above the top line for its label on the phone.
     const vmax = d3.max(SERIES, (s) => d3.max(raw[s.key]));
     let yMax = Math.ceil(vmax * 1.04);
     if (topLabel) while ((yMax - top.v) * PH / yMax < topLabel.lines.length * LH + 6) yMax += 1;
-    const y = d3.scaleLinear().domain([0, yMax]).range([PB, PT]);
-    const smax = d3.max(months, (i) => Math.max(selic.get(i) ?? 0, unemp.get(i) ?? 0));
-    const ys = d3.scaleLinear().domain([0, smax * 1.08]).range([SB, ST]);
+    const yFrom = (pt) => d3.scaleLinear().domain([0, yMax]).range([pt + PH, pt]);
+    // The event labels go inside the main panel, over its empty top, when no line (monthly or smoothed) runs
+    // under any of them there, no grid line runs through them and they clear the phone's top label; they may
+    // start a little lower to clear the top grid line. Else they keep their lane over the panel.
+    const inPT = yMax % 2 ? 6 : 10;                    // a grid line at the very top needs room for its label
+    const yIn = yFrom(inPT);
+    const gridYs = d3.range(0, yMax + 0.01, 2).map((v) => Math.round(yIn(v)) + 0.5);
+    const fitsAt = (top0) => {
+      laneTop = top0;
+      return lane.placed.every((p) => {
+        const [, b0, , b1] = laneBox(p);
+        if (topLabel && p.b + 6 >= topLabel.right - topLabel.w) return false;
+        if (gridYs.some((gy) => gy >= b0 - 3 && gy <= b1 + 3)) return false;
+        return months.every((i, j) => x(i) < p.a - 4 || x(i) > p.b + 4
+          || SERIES.every((s) => [raw[s.key][j], smooth[s.key][j]].every((v) => v == null || yIn(v) > b1 + 4)));
+      });
+    };
+    const inside = lane.placed.length > 0 && [0, 2, 4, 6, 8, 10, 12, 14, 16].some(fitsAt);
+    if (!inside) laneTop = 0;
+    for (const p of lane.placed) boxes.push(laneBox(p));
+    const PT = inside ? inPT : laneH + 6;
+    const PB = PT + PH;
+    const y = yFrom(PT);
+    const mainYears = narrow;                          // phone: years under the main panel too
+    const G = PB + (mainYears ? 22 : 0);
+
+    // The lower panel's heading, in one line: the full form when it fits, else the shorter one.
+    const headBase = G + pick(OPT.headGap);
+    const headForms = [B.macro_title, B.macro_title_short].filter(Boolean);
+    const headW = (t) => tw(t, "k-chart-head");
+    const headText = headForms.find((t) => headW(t) <= W) || headForms.reduce((a, b) => (headW(b) < headW(a) ? b : a));
+    const MT = headBase + OPT.headToPanel;
+    const MH = pick(OPT.macroH);
+    const MB = MT + MH;
+    // One % scale for both, from zero to the first multiple of 5 at or over the highest value of either.
+    const mMax = d3.max(MACRO, (m) => d3.max(months, (i) => m.map.get(i) ?? 0));
+    const mTop = Math.max(5, Math.ceil(mMax / 5) * 5);
+    const ym = d3.scaleLinear().domain([0, mTop]).range([MB, MT]);
 
     yGrid(sv, y, { left: Lm, right: R, values: d3.range(0, yMax + 0.01, 2) });
-    yGrid(sv, ys, { left: Lm, right: R, values: [0, 10] });
+    yGrid(sv, ym, { left: Lm, right: R, values: [0, mTop] }).dataset.panel = "macro";
+    {
+      const [lead, ...rest] = headText.split(": ");
+      const t = el("text", { class: "k-chart-head k-halo", x: 0, y: headBase, "data-k": "strip-title" }, sv);
+      if (rest.length) {
+        el("tspan", { class: "k-chart-head-lead" }, t).textContent = `${lead}: `;
+        el("tspan", {}, t).textContent = rest.join(": ");
+      } else t.textContent = headText;
+      boxes.push([0, headBase - ASC, headW(headText), headBase + DESC]);
+    }
     if (mainYears) yearAxis(sv, x, { top: PB, first: i0, last: i1 });
-    const ax = yearAxis(sv, x, { top: SB, first: i0, last: i1 });
-    const ruler = periodRuler(sv, x, { top: SB + ax.height + 4, periods: per, accountingMonth: brk, first: i0, last: i1, narrow });
+    const ax = yearAxis(sv, x, { top: MB, first: i0, last: i1 });
+    const ruler = periodRuler(sv, x, { top: MB + ax.height + 4, periods: per, accountingMonth: brk, first: i0, last: i1, narrow });
     const H = Math.ceil(ruler.bottom + 4);
     svg.attr("viewBox", `0 0 ${W} ${H}`);
     sv.dataset.mainBottom = G;                         // bottom of the main panel with its years (tests, probes)
     sv.querySelectorAll(".k-years text, .k-ruler text, .k-ygrid text").forEach((t) => {
       const b = t.getBBox(); boxes.push([b.x, b.y, b.x + b.width, b.y + b.height]);
     });
-    // Leaders: from under their label down to their dot on the red line.
+    // Leaders: from under their label down to the top of their ring on the red line.
+    const ringR = narrow ? 3.25 : 3.5;
     const leaderOf = (p) => {
       const yTop = lineY(p) + (p.form.lines.length - 1) * LH + 5;
-      return [p.item.x - 1, yTop, p.item.x + 1, y(valueAt("Total", p.item.e.i)) - 7];
+      return [p.item.x - 1, yTop, p.item.x + 1, y(valueAt("Total", p.item.e.i)) - ringR - 1.5];
     };
     for (const p of lane.placed) leaders.push(leaderOf(p));
 
-    /* -- pre-pandemic average: dashed line, and its key in the empty band over zero -- */
+    /* -- pre-pandemic average: a thin solid line lighter than any series, and its key over zero -- */
     const yRef = Math.round(y(base.total)) + 0.5;
-    el("line", { class: "k-ref", x1: Lm, x2: R, y1: yRef, y2: yRef, "data-k": "ref-line" }, sv);
+    el("line", { class: ST.ref.line, x1: Lm, x2: R, y1: yRef, y2: yRef, "data-k": "ref-line" }, sv);
     const refText = fill(B.ref, { rate: fmt.pct(base.total) });
     const keyY = PB - 10;
-    el("line", { class: "k-ref", x1: Lm + 6, x2: Lm + 26, y1: keyY - 4.5, y2: keyY - 4.5 }, sv);
+    el("line", { class: ST.ref.line, x1: Lm + 6, x2: Lm + 26, y1: keyY - 4.5, y2: keyY - 4.5 }, sv);
     pointLabel(sv, { x: Lm + 32, y: keyY, anchor: "start", lines: [{ text: refText, cls: "k-label" }] }).dataset.k = "ref";
     boxes.push([Lm + 6, keyY - ASC, Lm + 32 + tw(refText, "k-label"), keyY + DESC]);
 
-    /* -- the lower panel: its title, the Selic in steps and unemployment, both solid and grey -- */
-    const st = el("text", { class: "k-label k-halo", x: 0, y: titleY, "data-k": "strip-title" }, sv);
-    st.textContent = B.macro_title;
-    boxes.push([0, titleY - ASC, tw(B.macro_title, "k-label"), titleY + DESC]);
-    const mline = (map, curve) => d3.line().curve(curve).defined((i) => map.has(i)).x((i) => x(i)).y((i) => ys(map.get(i)));
-    svg.append("path").attr("class", "k-macro k-macro-step").attr("data-series", "selic").attr("d", mline(selic, d3.curveStepAfter)(months));
-    svg.append("path").attr("class", "k-macro").attr("data-series", "unemployment").attr("d", mline(unemp, d3.curveLinear)(months));
+    /* -- the lower panel: the Selic in steps and unemployment, on the same scale, no fill -- */
+    // Its lines are one step thinner than the main series (styles/screens/brasil.css), and its end and focus
+    // marks differ in shape too: a small square for the Selic, a dot for unemployment, so the two lines part
+    // without colour (in grey they have almost the same tone).
+    const MARK = narrow ? 2.5 : 2.75;
+    const moveMark = (node, cx, cy) => {
+      if (node.tagName === "rect") { node.setAttribute("x", cx - MARK); node.setAttribute("y", cy - MARK); }
+      else { node.setAttribute("cx", cx); node.setAttribute("cy", cy); }
+    };
+    const macroMark = (m, cx, cy, attrs = {}) => {
+      const node = m.st.step
+        ? el("rect", { class: m.st.mark, width: 2 * MARK, height: 2 * MARK, ...attrs }, sv)
+        : el("circle", { class: m.st.mark, r: MARK, ...attrs }, sv);
+      moveMark(node, cx, cy);
+      return node;
+    };
+    for (const m of MACRO) {
+      const line = d3.line().curve(m.st.step ? d3.curveStepAfter : d3.curveLinear).defined((i) => m.map.has(i))
+        .x((i) => x(i)).y((i) => ym(m.map.get(i)));
+      svg.append("path").attr("class", m.st.line).attr("data-series", m.key).attr("d", line(months));
+    }
 
     /* -- lines -- */
     const pts = (vals) => months.map((i, j) => (vals[j] == null ? null : [x(i), y(vals[j])]));
@@ -299,8 +374,9 @@ export async function render(el0, d3) {
     for (const s of [...SERIES].sort((a, b) => (a.hi ? 1 : 0) - (b.hi ? 1 : 0))) {
       const p = pts(shown(s.key));
       polys.push(p);
-      svg.append("path").attr("class", s.hi ? "k-line k-line-hi" : "k-line").attr("data-series", s.key).attr("d", line(p));
+      svg.append("path").attr("class", s.st.line).attr("data-series", s.key).attr("d", line(p));
     }
+    for (const m of macroEnds) macroMark(m, xEnd, ym(m.map.get(i1))).dataset.k = `mark-${m.key}`;
 
     const hitsLine = (r, list) => list.some((poly) => {
       for (let k = 1; k < poly.length; k++) {
@@ -334,16 +410,16 @@ export async function render(el0, d3) {
       return pointLabel(sv, { x: c.x, y: c.y, anchor: c.anchor, lines: item.lines, lineHeight: LH });
     };
     const heightOf = (item) => (item.lines.length - 1) * LH + ASC + DESC;
-    // Labels beside the last points, in the order of the points, pushed apart so none touches the next and
-    // kept between lo and hi.
-    const besideAll = (list, lo, hi) => {
+    // Labels beside the last points, in the order of the points, pushed apart so none comes nearer the next
+    // than gap, and kept between lo and hi.
+    const besideAll = (list, lo, hi, gap = 3) => {
       list.sort((a, b) => a.py - b.py);
       let prev = -Infinity;
-      for (const it of list) { it.top = Math.max(it.py - heightOf(it.item) / 2, prev + 3); prev = it.top + heightOf(it.item); }
+      for (const it of list) { it.top = Math.max(it.py - heightOf(it.item) / 2, prev + gap); prev = it.top + heightOf(it.item); }
       let limit = hi;
-      for (let k = list.length - 1; k >= 0; k--) { const it = list[k]; it.top = Math.min(it.top, limit - heightOf(it.item)); limit = it.top - 3; }
+      for (let k = list.length - 1; k >= 0; k--) { const it = list[k]; it.top = Math.min(it.top, limit - heightOf(it.item)); limit = it.top - gap; }
       let floor = lo;
-      for (const it of list) { it.top = Math.max(it.top, floor); floor = it.top + heightOf(it.item) + 3; }
+      for (const it of list) { it.top = Math.max(it.top, floor); floor = it.top + heightOf(it.item) + gap; }
       for (const it of list) {
         const yLast = it.top + ASC + (it.item.lines.length - 1) * LH;
         boxes.push(boxOf(xEnd + gapR, yLast, it.item.lines, "start", it.item.w));
@@ -354,7 +430,7 @@ export async function render(el0, d3) {
     let lo = PT - 4;
     for (const s of ends) {
       const py = y(s.v);
-      el("circle", { class: s.hi ? "k-dot-hi" : "k-dot", cx: xEnd, cy: py, r: s.hi ? 4.5 : 3.5 }, sv);
+      el("circle", { class: s.st.mark, cx: xEnd, cy: py, r: s.hi ? (narrow ? 4 : 4.25) : 3.25 }, sv);
       if (topLabel && s === top) {
         // Phone: the top line's label sits above its point, clear of the line's highest value under the
         // label (the raw line too, when smoothed) and of the event leaders.
@@ -384,23 +460,24 @@ export async function render(el0, d3) {
         || place(one, [{ x: xx, y: yTop - 6, anchor: "end" }], polys);
       t.dataset.k = "ma-note";
     }
-    // The lower panel's labels may rise into the title row only where the title leaves the margin free; on a
-    // phone they may also go down beside the years (nothing else is drawn right of the plot there).
-    const titleClear = tw(B.macro_title, "k-label") + 6 <= xEnd + gapR;
-    const stripLo = titleClear ? ST - (narrow ? 22 : 8) : titleY + DESC + 3;
-    const stripHi = narrow ? SB + 34 : SB + 4;
-    besideAll(macroEnds.map((m) => ({ item: m, py: ys(m.map.get(i1)), k: `end-${m.key}` })), stripLo, stripHi);
+    // The lower panel's labels beside their last points, apart from each other; they stay under the heading
+    // when the heading reaches the margin, else they may rise a little over the panel; on a phone they may go
+    // down beside the years (nothing else is drawn right of the plot there).
+    const headClear = headW(headText) + 6 <= xEnd + gapR;
+    const loM = headClear ? MT - 14 : headBase + DESC + 4;
+    const hiM = narrow ? MB + 30 : MB + 8;
+    besideAll(macroEnds.map((m) => ({ item: m, py: ym(m.map.get(i1)), k: `end-${m.key}` })), loM, hiM, pick(OPT.macroGap));
 
-    /* -- events: a dot on the red line and a thin leader up to the label -- */
+    /* -- events: a ring on the red line and a hairline up to the label -- */
     lane.placed.forEach((p, k) => {
       const e = p.item.e;
       const [, ly0, , ly1] = leaders[k];
-      el("line", { class: "k-leader", x1: p.item.x, x2: p.item.x, y1: ly0, y2: ly1, "data-event": e.event_id }, sv);
+      el("line", { class: "k-event-leader k-leader", x1: p.item.x, x2: p.item.x, y1: ly0, y2: ly1, "data-event": e.event_id }, sv);
       const lines = p.form.lines.map((text) => ({ text, cls: "k-event" }));
       const t = pointLabel(sv, { x: p.anchor === "start" ? p.a : p.b, y: lineY(p) + (lines.length - 1) * LH, anchor: p.anchor, lines, lineHeight: LH });
       t.dataset.k = "event";
       t.dataset.event = e.event_id;
-      el("circle", { class: "k-event-dot", cx: p.item.x, cy: y(valueAt("Total", e.i)), r: narrow ? 4 : 4.5, "data-event": e.event_id }, sv);
+      el("circle", { class: "k-event-ring k-event-dot", cx: p.item.x, cy: y(valueAt("Total", e.i)), r: ringR, "data-event": e.event_id }, sv);
     });
 
     /* -- smoothed: why the averages stop for a year at the rule, by the gap -- */
@@ -426,7 +503,7 @@ export async function render(el0, d3) {
       const px = x(months[pk]), py = y(tot[pk]);
       const item = { lines: [{ text: `${S.common.peak} ${fmt.pct(tot[pk])}`, cls: "k-label" }, { text: fmt.month(months[pk]), cls: "k-label" }] };
       item.w = Math.max(...item.lines.map((l) => tw(l.text, l.cls)));
-      el("circle", { class: "k-dot", cx: px, cy: py, r: 3.5 }, sv);
+      el("circle", { class: ST.subject.mark, cx: px, cy: py, r: 3.5 }, sv);
       const mid = py - heightOf(item) / 2 + ASC + LH;
       place(item, [
         { x: px, y: py - 9, anchor: "middle" }, { x: px, y: py - 15, anchor: "middle" },
@@ -436,15 +513,16 @@ export async function render(el0, d3) {
       ], polys).dataset.k = "peak";
     }
 
-    /* -- the reading: crosshair, focus dots, tip, keyboard -- */
-    const focus = SERIES.map((s) => el("circle", { class: s.hi ? "k-focus-hi" : "k-focus", r: s.hi ? 5 : 3.5, style: "display:none" }, sv));
+    /* -- the reading: crosshair, focus dots (every line, in its colour), tip, keyboard -- */
+    const focus = SERIES.map((s) => el("circle", { class: s.st.mark, r: s.hi ? 5 : 3.5, style: "display:none" }, sv));
+    const focusM = MACRO.map((m) => macroMark(m, 0, 0, { style: "display:none" }));
     const state = ro?.state();
     ro?.destroy();
     ro = chartReadout({
       svg: sv, readout, x, points: months,
-      plot: { left: Lm, right: R, top: PT, bottom: SB },
-      hit: { left: Lm, right: Math.min(W, R + gapR), top: 0, bottom: SB },
-      // Near an event dot, the tap or the mouse picks its month.
+      plot: { left: Lm, right: R, top: PT, bottom: MB },
+      hit: { left: Lm, right: Math.min(W, R + gapR), top: 0, bottom: MB },
+      // Near an event ring, the tap or the mouse picks its month.
       nearest: (px, py) => {
         const ev = events.find((e) => Math.hypot(x(e.i) - px, y(valueAt("Total", e.i)) - py) <= 14);
         if (ev) return ev.i;
@@ -458,11 +536,16 @@ export async function render(el0, d3) {
           focus[k].setAttribute("cy", y(valueAt(s.key, i)));
           focus[k].style.display = st === "active" ? "" : "none";
         });
+        MACRO.forEach((m, k) => {
+          const has = m.map.has(i);
+          if (has) moveMark(focusM[k], x(i), ym(m.map.get(i)));
+          focusM[k].style.display = st === "active" && has ? "" : "none";
+        });
       },
       state,
     });
     // Labels stay over the crosshair, so it never crosses text.
-    sv.querySelectorAll("[data-k='event'], [data-k^='end-'], [data-k='ref'], [data-k='ma-note'], [data-k='ma-gap'], [data-k='peak'], [data-k^='strip-']").forEach((t) => sv.append(t));
+    sv.querySelectorAll("[data-k='event'], [data-k^='end-'], [data-k='ref'], [data-k='ma-note'], [data-k='ma-gap'], [data-k='peak'], [data-k='strip-title']").forEach((t) => sv.append(t));
     sv.dataset.smooth = smoothOn ? "1" : "0";
   };
 

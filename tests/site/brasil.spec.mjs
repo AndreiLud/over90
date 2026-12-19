@@ -1,12 +1,17 @@
-// Screen brasil (chapter 1): the opening, the long curve with its lower panel (Selic and unemployment), its
-// readout, the smoothing switch, the details, and the fit of the opening in one window.
+// Screen brasil (chapter 1): the opening, the long curve (Brasil, individuals and businesses, each in its own
+// colour and form) with its lower panel (Selic and unemployment on one % scale), its readout, the smoothing
+// switch, the details, and the fit of the opening in one window.
 import { test, expect } from "@playwright/test";
 import { PAGES, watch, openScreen, expectDrawn, openDetail } from "./helpers.mjs";
 
 const chart = (page) => page.locator('[data-chart="long"]');
 const svg = (page) => page.locator('[data-chart="long"] svg');
 const readoutHead = (page) => page.locator('[data-readout-for="long"] .k-ro-when');
-const LABELLED = ["reg_cmn4966_contabil", "auxilio_pagamentos_2020", "novo_desenrola_mp1355"];
+// Labelled events: two on desktop, one on a phone (the most important first), the same in both languages.
+const LABELLED = { desktop: ["reg_cmn4966_contabil", "auxilio_pagamentos_2020"], phone: ["reg_cmn4966_contabil"] };
+// Series colours (styles/base.css: --c-subject, --c-pf, --c-pj, --c-selic, --c-unemp, --c-ref).
+const RGB = { Total: "rgb(199, 85, 48)", PF: "rgb(55, 111, 166)", PJ: "rgb(28, 27, 24)", selic: "rgb(138, 44, 7)",
+  unemployment: "rgb(32, 82, 130)", ref: "rgb(143, 139, 132)" };
 
 // Text boxes of the chart that overlap, leave the chart, or are crossed by an event leader.
 const chartIssues = (s) => {
@@ -43,14 +48,27 @@ for (const p of PAGES) {
       await expect(page.locator("#brasil .k-hero-delta")).toHaveText(/\d+[.,]\d%.+\d{4}.+\d+[.,]\d%.+\d{4}\.$/);
       await expect(page.locator("#brasil .k-hero-date")).toHaveCount(0);
       await expectDrawn(page, "long");
-      // Brasil in red, individuals and businesses in grey, the Selic and unemployment in the lower panel.
+      // Each series in its own colour and form: Brasil red and solid, individuals blue in long dashes,
+      // businesses ink in dots; the Selic and unemployment in the lower panel; the average thin, solid, lighter.
       for (const s of ["Total", "PF", "PJ", "selic", "unemployment"]) await expect(svg(page).locator(`path[data-series="${s}"]`)).toHaveCount(1);
-      expect(await svg(page).locator('path[data-series="Total"]').evaluate((e) => getComputedStyle(e).stroke)).toBe("rgb(199, 85, 48)");
-      expect(await svg(page).locator('path[data-series="PF"]').evaluate((e) => getComputedStyle(e).stroke)).toBe("rgb(87, 83, 75)");
-      // At most three labelled events, the period ruler with the accounting hatch, the pre-pandemic average.
+      const look = await svg(page).evaluate((sv) => {
+        const cs = (e) => getComputedStyle(e);
+        const of = (e) => ({ stroke: cs(e).stroke, dash: cs(e).strokeDasharray, width: parseFloat(cs(e).strokeWidth) });
+        const out = Object.fromEntries(["Total", "PF", "PJ", "selic", "unemployment"].map((k) => [k, of(sv.querySelector(`path[data-series="${k}"]`))]));
+        out.ref = of(sv.querySelector('[data-k="ref-line"]'));
+        return out;
+      });
+      for (const [k, rgb] of Object.entries(RGB)) expect(look[k].stroke, k).toBe(rgb);
+      expect(look.Total.dash).toBe("none");
+      expect(look.PF.dash).not.toBe("none");
+      expect(look.PJ.dash).not.toBe("none");
+      expect(look.PF.dash).not.toBe(look.PJ.dash);
+      expect(look.ref.dash).toBe("none");
+      expect(look.ref.width).toBeLessThan(Math.min(look.Total.width, look.PF.width, look.PJ.width));
+      // Two labelled events at most, the period ruler with the accounting hatch, the pre-pandemic average.
       const events = await svg(page).locator('[data-k="event"]').count();
       expect(events).toBeGreaterThan(0);
-      expect(events).toBeLessThanOrEqual(3);
+      expect(events).toBeLessThanOrEqual(2);
       await expect(svg(page).locator('[data-k="hatch-label"]')).toHaveCount(1);
       await expect(svg(page).locator('[data-k="ref"]')).toHaveCount(1);
       await openDetail(page, "brasil", "tabela");
@@ -62,41 +80,91 @@ for (const p of PAGES) {
       expect(problems).toEqual([]);
     });
 
-    test("the lower panel has its own title, solid grey lines and its own end labels, apart from the main panel", async ({ page }) => {
+    test("the lower panel: its heading, one % scale for both, the Selic in steps, unemployment continuous, names apart in their own form", async ({ page, isMobile }) => {
       await openScreen(page, p, "brasil");
       await expectDrawn(page, "long");
-      const r = await svg(page).evaluate((s) => {
-        const box = (e) => e.getBoundingClientRect();
-        const main = box(s.querySelector('path[data-series="Total"]'));
-        const base0 = box(s.querySelector(".k-ygrid .k-baseline"));
-        const strip = ["selic", "unemployment"].map((k) => s.querySelector(`path[data-series="${k}"]`));
-        const title = s.querySelector('[data-k="strip-title"]');
-        const ends = ["selic", "unemployment"].map((k) => s.querySelector(`[data-k="end-${k}"]`));
-        const mainEnds = [...s.querySelectorAll('[data-k="end-PF"], [data-k="end-Total"], [data-k="end-PJ"]')].map(box);
-        return {
-          dash: strip.map((e) => getComputedStyle(e).strokeDasharray),
-          stroke: strip.map((e) => getComputedStyle(e).stroke),
-          title: title?.textContent, titleRows: title ? title.querySelectorAll("tspan").length : -1,
-          titleTop: title && box(title).top, mainBottom: base0.bottom, mainTop: main.top,
-          stripTop: Math.min(...strip.map((e) => box(e).top)),
-          endFill: ends.map((e) => getComputedStyle(e.querySelector("tspan")).fill),
-          endSize: ends.map((e) => getComputedStyle(e.querySelector("tspan")).fontSize),
-          endTops: ends.map((e) => box(e).top), mainEndBottom: Math.max(...mainEnds.map((b) => b.bottom)),
-        };
-      });
-      expect(r.dash).toEqual(["none", "none"]);
-      expect(r.stroke).toEqual(["rgb(87, 83, 75)", "rgb(87, 83, 75)"]);
-      expect(r.title).toMatch(/%$/);
-      expect(r.titleRows).toBe(0);
-      // Title under the main panel, lines under the title, end labels never level with the main ones.
-      expect(r.titleTop).toBeGreaterThan(r.mainBottom + 8);
-      expect(r.stripTop).toBeGreaterThan(r.titleTop);
-      expect(r.endFill).toEqual(["rgb(87, 83, 75)", "rgb(87, 83, 75)"]);
-      expect(r.endSize).toEqual(["14px", "14px"]);
-      for (const t of r.endTops) expect(t).toBeGreaterThan(r.mainEndBottom);
+      const widths = isMobile ? [{ width: 412, height: 839 }, { width: 360, height: 740 }] : [{ width: 1440, height: 900 }, { width: 1024, height: 768 }];
+      for (const size of widths) {
+        await page.setViewportSize(size);
+        await expect.poll(() => svg(page).evaluate((s) => Math.round(s.viewBox.baseVal.width))).toBe(await chart(page).evaluate((e) => Math.round(e.clientWidth)));
+        const r = await svg(page).evaluate((s) => {
+          const box = (e) => e.getBoundingClientRect();
+          const base0 = box(s.querySelector(".k-ygrid .k-baseline"));
+          const strip = ["selic", "unemployment"].map((k) => s.querySelector(`path[data-series="${k}"]`));
+          const main = ["Total", "PF", "PJ"].map((k) => s.querySelector(`path[data-series="${k}"]`));
+          const title = s.querySelector('[data-k="strip-title"]');
+          const ends = ["selic", "unemployment"].map((k) => s.querySelector(`[data-k="end-${k}"]`));
+          const mainLabels = ["PF", "Total", "PJ"].map((k) => s.querySelector(`[data-k="end-${k}"]`));
+          const mainEnds = mainLabels.map(box);
+          const grid = s.querySelector('.k-ygrid[data-panel="macro"]');
+          const gridYs = [...grid.querySelectorAll("line")].map((l) => box(l).top);
+          // Segments of a path ("M x,y L x,y ..."): a line in steps only runs flat or straight up and down.
+          const segs = (e) => {
+            const pts = (e.getAttribute("d").match(/-?\d+(\.\d+)?(e-?\d+)?/g) || []).map(Number);
+            const out = [];
+            for (let k = 2; k + 1 < pts.length; k += 2) out.push([pts[k] - pts[k - 2], pts[k + 1] - pts[k - 1]]);
+            return out;
+          };
+          const diagonal = (e) => segs(e).filter(([dx, dy]) => Math.abs(dx) > 0.01 && Math.abs(dy) > 0.01).length;
+          const width = (e) => parseFloat(getComputedStyle(e).strokeWidth);
+          return {
+            dash: strip.map((e) => getComputedStyle(e).strokeDasharray),
+            stroke: strip.map((e) => getComputedStyle(e).stroke),
+            diagonal: strip.map(diagonal),
+            stripWidth: strip.map(width), mainWidth: main.map(width),
+            title: title?.textContent, lead: title?.querySelector(".k-chart-head-lead")?.textContent,
+            titleTop: title && box(title).top, mainBottom: base0.bottom,
+            stripTop: Math.min(...strip.map((e) => box(e).top)), stripBottom: Math.max(...strip.map((e) => box(e).bottom)),
+            gridLabels: [...grid.querySelectorAll("text")].map((t) => t.textContent),
+            gridTop: Math.min(...gridYs), gridBottom: Math.max(...gridYs),
+            endFill: ends.map((e) => getComputedStyle(e.querySelector("tspan")).fill),
+            endSize: ends.map((e) => getComputedStyle(e.querySelector("tspan")).fontSize),
+            endLines: ends.map((e) => e.querySelectorAll("tspan").length),
+            endText: ends.map((e) => e.textContent),
+            mainLines: mainLabels.map((e) => e.querySelectorAll("tspan").length),
+            marks: ["selic", "unemployment"].map((k) => s.querySelector(`[data-k="mark-${k}"]`)?.tagName),
+            endBoxes: ends.map((e) => { const b = box(e); return [b.top, b.bottom]; }),
+            endTops: ends.map((e) => box(e).top), mainEndBottom: Math.max(...mainEnds.map((b) => b.bottom)),
+          };
+        });
+        const at = `${size.width}`;
+        expect(r.dash, at).toEqual(["none", "none"]);
+        expect(r.stroke, at).toEqual([RGB.selic, RGB.unemployment]);
+        // The Selic in steps (no diagonal segment), unemployment a continuous line (diagonal segments).
+        expect(r.diagonal[0], at).toBe(0);
+        expect(r.diagonal[1], at).toBeGreaterThan(10);
+        // The panel to compare with is lighter: its lines are thinner than every line of the main panel.
+        for (const w of r.stripWidth) expect(w, at).toBeLessThan(Math.min(...r.mainWidth));
+        // "Para comparar: ..., em %": the lead in its own tone, the unit at the end.
+        expect(r.title, at).toMatch(/%$/);
+        expect(r.title.startsWith(r.lead), at).toBe(true);
+        // One scale for both: zero and a top value labelled, and both lines inside it.
+        expect(r.gridLabels.length, at).toBe(2);
+        expect(r.gridLabels[0], at).toMatch(/^0\s?%$/);
+        expect(r.gridLabels[1], at).toMatch(/^\d+\s?%$/);
+        expect(r.stripTop, at).toBeGreaterThanOrEqual(r.gridTop - 2);
+        expect(r.stripBottom, at).toBeLessThanOrEqual(r.gridBottom + 1);
+        // Heading under the main panel, lines under the heading, end labels never level with the main ones.
+        expect(r.titleTop, at).toBeGreaterThan(r.mainBottom + 8);
+        expect(r.stripTop, at).toBeGreaterThan(r.titleTop);
+        // The names in their colour, in one line and without a value: a form no main label has (name and
+        // value), so no figure there reads as one of the main panel's.
+        expect(r.endFill, at).toEqual([RGB.selic, RGB.unemployment]);
+        expect(r.endSize, at).toEqual(["14px", "14px"]);
+        expect(r.endLines, at).toEqual([1, 1]);
+        for (const t of r.endText) expect(t, at).not.toMatch(/\d/);
+        for (const n of r.mainLines) expect(n, at).toBeGreaterThanOrEqual(2);
+        // A second cue besides colour: a square at the end of the Selic, a dot at the end of unemployment.
+        expect(r.marks, at).toEqual(["rect", "circle"]);
+        for (const t of r.endTops) expect(t, at).toBeGreaterThan(r.mainEndBottom);
+        // The two names never touch: at least 4 px between their boxes.
+        const [a, b] = [...r.endBoxes].sort((u, v) => u[0] - v[0]);
+        expect(b[0] - a[1], at).toBeGreaterThanOrEqual(4);
+        expect(await svg(page).evaluate(chartIssues), at).toEqual([]);
+      }
     });
 
-    test("the three events are labelled in both languages, at every width, and no leader crosses a label", async ({ page, isMobile }) => {
+    test("two events on desktop and one on a phone, the same in both languages, and no leader crosses a label", async ({ page, isMobile }) => {
       await openScreen(page, p, "brasil");
       await expectDrawn(page, "long");
       const widths = isMobile ? [{ width: 360, height: 740 }, { width: 412, height: 839 }] : [{ width: 1024, height: 768 }, { width: 1440, height: 900 }];
@@ -104,7 +172,7 @@ for (const p of PAGES) {
         await page.setViewportSize(size);
         await expect.poll(() => svg(page).evaluate((s) => Math.round(s.viewBox.baseVal.width))).toBe(await chart(page).evaluate((e) => Math.round(e.clientWidth)));
         const ids = await svg(page).locator('[data-k="event"]').evaluateAll((ts) => ts.map((t) => t.dataset.event));
-        expect(ids.sort(), `${size.width}`).toEqual([...LABELLED].sort());
+        expect(ids.sort(), `${size.width}`).toEqual([...LABELLED[isMobile ? "phone" : "desktop"]].sort());
         expect(await svg(page).evaluate(chartIssues), `${size.width}`).toEqual([]);
       }
     });
@@ -129,6 +197,10 @@ for (const p of PAGES) {
     test("the readout shows the latest month, follows the keyboard and marks the changes across the rule", async ({ page }) => {
       await openScreen(page, p, "brasil");
       await expectDrawn(page, "long");
+      // Each key repeats its line: Brasil solid and thicker (the red series of the title), individuals long
+      // dashes, businesses dots, the Selic a step, unemployment solid.
+      const keys = await page.locator('[data-readout-for="long"] .k-ro-item .k-key').evaluateAll((ks) => ks.map((k) => [...k.classList].filter((c) => c !== "k-key").join(" ")));
+      expect(keys).toEqual(["k-key-hi", "k-key-longdash", "k-key-dot", "k-key-step", ""]);
       const note = page.locator('[data-readout-for="long"] .k-ro-item').first().locator(".k-ro-note");
       const across = /\((compara regra antiga e nova|compares old and new rule)\)$/;
       const last = await readoutHead(page).textContent();

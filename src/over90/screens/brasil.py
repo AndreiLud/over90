@@ -1,7 +1,8 @@
 """Chapter 1, "Quanto?": the opening. The title says where the national rate stands in the series, the big
 number says what it means in reais, one line under it gives the 12-month change, one support line names the
-accounting rule, and the long curve (site/js/charts/long.js) shows the whole series with the periods, three
-events, the pre-pandemic average and, in a separate panel with its own title, the Selic and unemployment.
+accounting rule, and the long curve (site/js/charts/long.js) shows the whole series with the periods, two
+events (one on a phone), the pre-pandemic average and, under a heading that says it is there for comparison,
+one panel with the Selic and unemployment on a common % scale.
 The note under the chart gives the 15 to 90 day arrears, which the rule does not change. The details hold
 the amounts in reais, the Banco Central's two estimates of the rule's effect, the turn of the year after the
 rule, the highest level before the rule and the individuals' 15 to 90 day arrears."""

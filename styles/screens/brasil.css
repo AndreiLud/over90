@@ -1,14 +1,13 @@
-/* Chapter 1, brasil: the opening and the long curve. The shared hero classes (.k-hero-*) and the switch
-   under the chart (.k-controls-below) are in styles/base.css; this file sets the opening's columns, where the
-   switch goes on a wide screen, and the marks of site/js/charts/long.js. */
+/* Chapter 1, brasil: the opening and the long curve. The shared hero classes (.k-hero-*), the switch under
+   the chart (.k-controls-below) and the series lines, marks, names and readout keys (.k-s-*, .k-mark-*,
+   .k-name-*, .k-key-*) are in styles/base.css; this file sets the opening's columns, where the switch goes on
+   a wide screen, and what is particular to site/js/charts/long.js. */
 #brasil {
-  --brasil-line-hi: 3px;         /* Brasil, the red line */
-  --brasil-line: 1.25px;         /* individuals and businesses */
-  --brasil-macro: 1.5px;         /* Selic and unemployment, in the panel under the main one */
   --brasil-figure-col: 312px;    /* the big number's column on a wide screen: the title keeps two lines */
+  --brasil-macro-w: var(--w-muted); /* the lower panel's lines (Selic, unemployment): one step under the main series */
 }
 @media (max-width: 599px) {
-  #brasil { --brasil-line-hi: 2.5px; --brasil-line: 1.25px; }
+  #brasil { --brasil-macro-w: 1px; }
 }
 
 /* ---------- Opening on a wide screen: a narrower number column, so the title takes two lines and the
@@ -35,21 +34,11 @@
 }
 
 /* ---------- Marks of the long curve ---------- */
-#brasil .k-svg .k-line { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-line); stroke-linejoin: round; }
-#brasil .k-svg .k-line-hi { stroke: var(--red); stroke-width: var(--brasil-line-hi); stroke-linecap: round; }
+/* When smoothed, the monthly lines stay behind as context hairlines. */
 #brasil .k-svg .k-raw { fill: none; stroke: var(--context); stroke-width: 1; stroke-linejoin: round; }
-/* The dashed line means one thing only: the pre-pandemic average. */
-#brasil .k-svg .k-ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
-/* Selic (stepped) and unemployment (solid), both grey and solid. */
-#brasil .k-svg .k-macro { fill: none; stroke: var(--ink-2); stroke-width: var(--brasil-macro); stroke-linejoin: round; }
-#brasil .k-svg .k-dot { fill: var(--ink-2); }
-#brasil .k-svg .k-dot-hi { fill: var(--red); stroke: var(--paper); stroke-width: 1.5; }
 #brasil .k-svg .k-event { fill: var(--ink); }
-/* Event dots sit on the red line without a paper ring, so the line has no gaps. */
-#brasil .k-svg .k-event-dot { fill: var(--ink); }
-#brasil .k-svg .k-leader { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 1 3; }
-#brasil .k-svg .k-focus-hi { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
-#brasil .k-svg .k-focus { fill: var(--ink-2); stroke: var(--paper); stroke-width: 1.5; }
+/* The lower panel is there to compare with: its two lines are thinner than the three of the main panel. */
+#brasil .k-svg :is(.k-s-selic, .k-s-unemp) { stroke-width: var(--brasil-macro-w); }
 
 /* ---------- Readout on the phone: Brasil (with its change) on its own row, then two columns:
    individuals and businesses, Selic and unemployment ---------- */
